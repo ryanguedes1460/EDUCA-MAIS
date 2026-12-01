@@ -2,10 +2,21 @@
 import * as store from '../core/store.js';
 import { on } from '../core/bus.js';
 import { toast as baseToast } from '../core/util.js';
+import { iconSvg, iconForEmoji, hasIcon, subjectIconName } from './icones.js';
 
 export const { h, html, render, useState, useEffect, useRef, useMemo, useCallback, createContext, useContext, useLayoutEffect } = window.__P;
 
 export const toast = (msg, ms) => baseToast(msg, ms);
+
+/** Ícone de linha. "name" pode ser o nome do ícone ou um emoji antigo (vira o ícone equivalente). */
+export function Icon({ name, size = 18, stroke = 1.75, cls = '' }) {
+  const n = hasIcon(name) ? name : iconForEmoji(name);
+  if (!n) return html`<span class=${'ico emo ' + cls}>${name}</span>`;
+  return html`<span class=${'ico ' + cls} dangerouslySetInnerHTML=${{ __html: iconSvg(n, size, stroke) }}></span>`;
+}
+/** Marca da Educa Mais (logo oficial). */
+export const Mark = ({ size = 34 }) => html`<img class="mark" src="icons/marca.svg" width=${size} height=${size} alt="" />`;
+export const Brand = ({ href = '#inicio' }) => html`<a class="brand" href=${href} aria-label="Educa Mais, início"><${Mark} /><span class="brand-name">EDUCA <b>MAIS</b></span></a>`;
 
 // ---------- contexto do app (navegação, modais) ----------
 export const AppCtx = createContext(null);
@@ -63,21 +74,21 @@ export function Modal({ title, icon, onClose, children, foot, wide }) {
   }, []);
   return html`<div class="modal-bg" onClick=${e => { if (e.target === e.currentTarget) onClose?.(); }}>
     <div class=${'modal' + (wide ? ' wide' : '')} role="dialog" aria-modal="true" aria-label=${title}>
-      <div class="modal-head">${icon && html`<span style="font-size:22px">${icon}</span>`}<h3 class="grow display" style="font-size:19px">${title}</h3><button class="btn ghost icon" onClick=${onClose} aria-label="Fechar">✕</button></div>
+      <div class="modal-head">${icon && html`<span class="modal-ic">${typeof icon === 'string' ? html`<${Icon} name=${icon} size=${18} />` : icon}</span>`}<h3 class="grow">${title}</h3><button class="btn ghost icon" onClick=${onClose} aria-label="Fechar"><${Icon} name="x" /></button></div>
       <div class="modal-body">${children}</div>
       ${foot && html`<div class="modal-foot">${foot}</div>`}
     </div></div>`;
 }
 
 export function Empty({ icon = '✨', title, children, action }) {
-  return html`<div class="empty"><div class="big">${icon}</div>${title && html`<h3>${title}</h3>`}<div class="small">${children}</div>${action && html`<div class="mt">${action}</div>`}</div>`;
+  return html`<div class="empty"><div class="big"><${Icon} name=${icon} size=${26} stroke=${1.5} /></div>${title && html`<h3>${title}</h3>`}<div class="small">${children}</div>${action && html`<div class="mt">${action}</div>`}</div>`;
 }
 
 export function PageHead({ eyebrow, title, children, actions }) {
-  return html`<div class="row wrap between" style="align-items:flex-end;gap:16px">
-    <div class="col" style="gap:6px;max-width:760px">${eyebrow && html`<span class="eyebrow">${eyebrow}</span>`}<h1>${title}</h1>${children && html`<p class="muted" style="font-size:15.5px">${children}</p>`}</div>
+  return html`<header class="page-head">
+    <div class="col" style="gap:6px;max-width:760px">${eyebrow && html`<span class="eyebrow">${eyebrow}</span>`}<h1>${title}</h1>${children && html`<p class="lead">${children}</p>`}</div>
     ${actions && html`<div class="row wrap">${actions}</div>`}
-  </div>`;
+  </header>`;
 }
 
 export function Bar({ value, max = 100, ok, lg }) {
@@ -94,7 +105,7 @@ export function Ring({ value, max = 100, size = 84, stroke = 9, label, children 
 }
 
 export function Stat({ v, k, icon }) {
-  return html`<div class="card stat">${icon && html`<div style="font-size:20px;margin-bottom:4px">${icon}</div>`}<div class="v num">${v}</div><div class="k">${k}</div></div>`;
+  return html`<div class="card stat">${icon && html`<div class="stat-ic"><${Icon} name=${icon} size=${16} /></div>`}<div class="v num">${v}</div><div class="k">${k}</div></div>`;
 }
 
 export function Tabs({ value, onChange, items }) {
@@ -116,20 +127,15 @@ export function Select({ value, onChange, options, all = 'Todos', ...rest }) {
 }
 
 export function Loading({ text = 'Carregando…' }) {
-  return html`<div class="boot" style="min-height:40vh"><div><div class="brand-mark">E+</div><div class="small">${text}</div></div></div>`;
+  return html`<div class="boot" style="min-height:40vh"><div><div class="spinner"></div><div class="small">${text}</div></div></div>`;
 }
 
 export function ErrorBox({ error }) {
-  return html`<div class="card pad"><${Empty} icon="⚠️" title="Não foi possível abrir esta parte" action=${html`<button class="btn ghost sm" onClick=${() => go('duvidas', 'erro', document.documentElement.dataset.view || '')}>🐞 Relatar ao desenvolvedor</button>`}>${String(error?.message || error || '')}. Recarregue a página. Se estiver sem internet, abra o app uma vez com conexão.</${Empty}></div>`;
+  return html`<div class="card pad"><${Empty} icon="alert" title="Não foi possível abrir esta parte" action=${html`<button class="btn ghost sm" onClick=${() => go('duvidas', 'erro', document.documentElement.dataset.view || '')}>Relatar ao desenvolvedor</button>`}>${String(error?.message || error || '')}. Recarregue a página. Se estiver sem internet, abra o app uma vez com conexão.</${Empty}></div>`;
 }
 
 // ---------- matérias: ícone e cor ----------
-const ICONS = [
-  [/portugu|gramát|língua/i, '📖'], [/literat/i, '📚'], [/reda/i, '✍️'], [/ingl/i, '🇬🇧'], [/espanh/i, '🇪🇸'], [/arte/i, '🎨'], [/educação física/i, '🏃'],
-  [/matem|raciocínio|lógic/i, '📐'], [/físic/i, '⚛️'], [/quím/i, '⚗️'], [/biolog|ciênc/i, '🧬'],
-  [/maranh/i, '🌴'], [/atendimento/i, '🤝'], [/hist/i, '🏛️'], [/geograf/i, '🌎'], [/filosof/i, '🦉'], [/sociolog/i, '👥'], [/direito|legisla|constitu/i, '⚖️'], [/informát|tecnolog/i, '💻'], [/atualidade/i, '📰'], [/administra|economia|finan/i, '💼']
-];
-export const subjectIcon = name => (ICONS.find(([r]) => r.test(name || '')) || [, '📘'])[1];
+export const subjectIcon = name => html`<${Icon} name=${subjectIconName(name)} size=${16} />`;
 export const subjectColor = s => (s?.color && /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : '#6d28d9');
 export const cover = color => `linear-gradient(135deg, ${color}, color-mix(in srgb, ${color} 45%, #000))`;
 

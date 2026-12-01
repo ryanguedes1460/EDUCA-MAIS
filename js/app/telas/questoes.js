@@ -1,6 +1,6 @@
 // Banco de questões, prática com correção na hora, simulado como prova real (correção no fim),
 // desafio do dia, revisão do caderno de erros e listas do professor.
-import { html, useState, useEffect, useRef, useMemo, useApp, go, PageHead, Field, Select, Bar, Empty, Loading, toast, confirmar, subjectIcon } from '../ui.js';
+import { html, useState, useEffect, useRef, useMemo, useApp, go, PageHead, Field, Select, Bar, Empty, Loading, toast, confirmar, subjectIcon, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import * as auth from '../../core/auth.js';
 import { sb } from '../../core/backend.js';
@@ -24,10 +24,10 @@ export function referencia(q, cat) {
 }
 /** Selo de origem (guia de uso de provas): oficial × autoral com referência de estilo. */
 export function Selo({ q, cat }) {
-  if (oficial(q)) return html`<span class="chip ok selo" title="Questão de prova oficial, com o texto original">✅ Questão oficial</span>`;
+  if (oficial(q)) return html`<span class="chip ok selo" title="Questão de prova oficial, com o texto original"><${Icon} name="checkCircle" size=${16} />Questão oficial</span>`;
   const b = cat.board(q.board_id)?.name || '';
   const estilo = /^Estilo /.test(b) ? b.slice(7) : null;
-  return html`<span class="chip selo" title="Questão escrita pela Educa Mais. Não é de prova oficial.">✍️ Autoral${estilo ? ` · referência de estilo: ${estilo}` : ''}</span>`;
+  return html`<span class="chip selo" title="Questão escrita pela Educa Mais. Não é de prova oficial."><${Icon} name="feather" size=${16} />Autoral${estilo ? ` · referência de estilo: ${estilo}` : ''}</span>`;
 }
 const LINK_INEP = 'https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos';
 /** Quadro "Referência da questão": prova, ano, número, matéria e conteúdo. */
@@ -42,7 +42,7 @@ export function RefBox({ q, cat }) {
     ['Conteúdo', [pai?.name, t?.name].filter(Boolean).join(' › ')],
     ['Código', q.code || '']
   ].filter(([, v]) => v);
-  return html`<details class="ref-box mt"><summary>📌 Referência da questão <span class="muted">· ${referencia(q, cat)}</span></summary>
+  return html`<details class="ref-box mt"><summary><${Icon} name="pin" size=${16} />Referência da questão <span class="muted">· ${referencia(q, cat)}</span></summary>
     <dl>${linhas.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>
     ${of && /^ENEM/.test(q.source) ? html`<p class="tiny faint">Fonte: INEP/MEC · ${q.source.split(' · ').slice(0, 3).join(', ')}. Texto reproduzido sem alterações; o número da questão pode variar conforme a cor do caderno. A Educa Mais é uma plataforma independente, sem vínculo ou endosso do INEP/MEC. <a href=${LINK_INEP} target="_blank" rel="noopener">Provas e gabaritos oficiais</a>. Matéria e conteúdo foram classificados automaticamente.</p>`
       : html`<p class="tiny faint">${q.source}</p>`}</details>`;
@@ -120,7 +120,7 @@ function Banco({ cat, start, initial }) {
   const fav = async id => { const cur = await store.get('favorites', id); if (cur && !cur.deleted_at) await store.remove('favorites', id); else await store.put('favorites', { ...(cur || {}), id, deleted_at: null }); setTick(t => t + 1); };
   const nFiltros = Object.entries(f).filter(([k, v]) => v && k !== 'q').length;
   return html`<div class="col fade-in" style="gap:18px">
-    <${PageHead} eyebrow="Banco de questões" title="Questões" actions=${html`<button class="btn" onClick=${() => app.setModal(html`<${SimuladoModal} cat=${cat} onClose=${() => app.setModal(null)} />`)}>📝 Montar simulado</button>`}>${cat.bank.length.toLocaleString('pt-BR')} questões: ${nOficiais.toLocaleString('pt-BR')} de provas oficiais do ENEM, com ano e número, e ${(cat.bank.length - nOficiais).toLocaleString('pt-BR')} autorais em ${usedBoards.size} estilos de prova e concursos. Errou? A questão vira flashcard e entra no caderno de erros.</${PageHead}>
+    <${PageHead} eyebrow="Banco de questões" title="Questões" actions=${html`<button class="btn" onClick=${() => app.setModal(html`<${SimuladoModal} cat=${cat} onClose=${() => app.setModal(null)} />`)}><${Icon} name="note" size=${16} />Montar simulado</button>`}>${cat.bank.length.toLocaleString('pt-BR')} questões: ${nOficiais.toLocaleString('pt-BR')} de provas oficiais do ENEM, com ano e número, e ${(cat.bank.length - nOficiais).toLocaleString('pt-BR')} autorais em ${usedBoards.size} estilos de prova e concursos. Errou? A questão vira flashcard e entra no caderno de erros.</${PageHead}>
     <div class="bank-layout">
       <aside class="card pad bank-filters" aria-label="Filtros">
         <${Field} label="Buscar"><input class="input" type="search" value=${f.q} placeholder="Ex.: crase, juros, Newton" onInput=${e => set('q', e.target.value)} /></${Field}>
@@ -139,7 +139,7 @@ function Banco({ cat, start, initial }) {
       <div class="col" style="gap:12px">
         <div class="card pad row wrap between"><span><b class="num" style="font-size:20px">${res.length.toLocaleString('pt-BR')}</b> ${res.length === 1 ? 'questão encontrada' : 'questões encontradas'}</span>
           <div class="row wrap"><button class="btn primary" disabled=${!res.length} onClick=${() => start({ mode: 'pratica', qs: res.map(r => r.q) })}>▶ Praticar estas</button>
-            <button class="btn" disabled=${!res.length} onClick=${() => start({ mode: 'simulado', qs: res.map(r => r.q).sort(() => Math.random() - 0.5).slice(0, 10), title: 'Simulado rápido · ' + new Date().toLocaleDateString('pt-BR'), limitMs: 0 })}>📝 Simulado com 10</button></div></div>
+            <button class="btn" disabled=${!res.length} onClick=${() => start({ mode: 'simulado', qs: res.map(r => r.q).sort(() => Math.random() - 0.5).slice(0, 10), title: 'Simulado rápido · ' + new Date().toLocaleDateString('pt-BR'), limitMs: 0 })}><${Icon} name="note" size=${16} />Simulado com 10</button></div></div>
         ${res.length ? res.slice(page * PAGE, page * PAGE + PAGE).map(({ q, last, fav: isFav }, i) => html`<div class="card qitem" key=${q.id}>
             <button class="grow" data-action="open" style="all:unset;cursor:pointer;flex:1;min-width:0" onClick=${() => { const list = res.map(r => r.q); const k = page * PAGE + i; start({ mode: 'pratica', qs: [...list.slice(k), ...list.slice(0, k)] }); }}>
               <div class="q-meta"><span class="chip accent">${subjectIcon(cat.subject(q.subject_id)?.name)} ${cat.subject(q.subject_id)?.name || ''}</span>${q.topic_id && html`<span class="chip">${cat.topic(q.topic_id)?.name}</span>`}<span class="chip">${DIFFICULTY[q.difficulty]}</span>${last === true ? html`<span class="chip ok">acertou</span>` : last === false ? html`<span class="chip danger">errou</span>` : null}</div>
@@ -161,7 +161,7 @@ function Comentarios({ q }) {
   if (!sb || !auth.isLogged()) return null;
   if (!navigator.onLine) return html`<p class="tiny faint">Os comentários aparecem quando houver internet.</p>`;
   const send = async () => { if (body.trim().length < 2) return; const { error } = await sb.from('question_comments').insert({ id: uuid(), question_id: q.id, body: body.trim() }); if (error) toast(friendlyError(error)); else { setBody(''); toast('Comentário publicado'); load(); } };
-  return html`<details class="card pad"><summary style="cursor:pointer;font-weight:700">💬 Comentários ${list ? `(${list.length})` : ''}</summary>
+  return html`<details class="card pad"><summary style="cursor:pointer;font-weight:700"><${Icon} name="message" size=${16} />Comentários ${list ? `(${list.length})` : ''}</summary>
     <div class="col mt">${(list || []).map(c => html`<div style="border-bottom:1px solid var(--line);padding-bottom:8px"><p class="pre">${c.body}</p><p class="tiny faint">${new Date(c.created_at).toLocaleString('pt-BR')}${c.user_id === auth.state.user.id ? ' · você' : ''}</p></div>`)}
       <textarea class="input" rows="2" maxlength="2000" placeholder="Escreva um comentário" value=${body} onInput=${e => setBody(e.target.value)}></textarea><div><button class="btn sm" onClick=${send}>Comentar</button></div></div></details>`;
 }
@@ -218,29 +218,29 @@ function Resolver({ run, setRun, cat, onFinish, onQuit }) {
   return html`<div class="col fade-in" style="gap:14px;max-width:920px;margin:0 auto">
     <div class="card pad row wrap between" style="position:sticky;top:64px;z-index:5;padding:10px 14px">
       <div class="row"><button class="btn ghost sm" onClick=${onQuit}>✕ Sair</button><span class="bold">${run.title || label}</span><span class="chip num">${run.i + 1} / ${run.qs.length}</span></div>
-      <div class="row"><span class=${'chip num ' + (run.limitMs && sec < 300 ? 'danger' : 'accent')}>⏱ ${run.limitMs ? 'restam ' : ''}${clock}</span>${exam && html`<button class="btn sm primary" onClick=${onFinish}>Entregar prova (${nRespondidas}/${run.qs.length})</button>`}</div>
+      <div class="row"><span class=${'chip num ' + (run.limitMs && sec < 300 ? 'danger' : 'accent')}><${Icon} name="timer" size=${16} />${run.limitMs ? 'restam ' : ''}${clock}</span>${exam && html`<button class="btn sm primary" onClick=${onFinish}>Entregar prova (${nRespondidas}/${run.qs.length})</button>`}</div>
       <div style="width:100%"><${Bar} value=${nRespondidas} max=${run.qs.length} /></div>
     </div>
     ${run.qs.length <= 90 && html`<div class="dots" aria-label="Questões">${run.qs.map((_, i) => html`<button class=${[i === run.i ? 'cur' : '', exam ? (run.chosen[i] ? 'ans' : '') : run.res[i] === true ? 'ok' : run.res[i] === false ? 'no' : ''].join(' ')} onClick=${() => (exam || run.res[i] !== undefined || i <= run.res.length) && setRun({ ...run, i })}>${i + 1}</button>`)}</div>`}
     <article class="card pad-lg">
       <div class="row between top"><div class="q-meta"><span class="chip accent">${subjectIcon(s?.name)} ${s?.name || ''}</span>${tp && html`<span class="chip">${tp.name}</span>`}<span class="chip">${DIFFICULTY[q.difficulty]}</span><${Selo} q=${q} cat=${cat} /></div>
         <button class=${'star' + (fav ? ' on' : '')} aria-pressed=${fav} aria-label="Favoritar" onClick=${toggleFav}>${fav ? '★' : '☆'}</button></div>
-      ${oficial(q) && html`<p class="q-ref">📌 ${referencia(q, cat)}</p>`}
+      ${oficial(q) && html`<p class="q-ref"><${Icon} name="pin" size=${16} />${referencia(q, cat)}</p>`}
       <div class="q-text" id="qText" dangerouslySetInnerHTML=${{ __html: richText(q.statement) }}></div>
       ${q.image_path && (img ? html`<img class="q-img" src=${img} alt=${q.image_alt || 'Imagem da questão'} />` : html`<p class="small muted">${q.image_alt ? 'Imagem: ' + q.image_alt : 'Imagem da questão (aparece com internet).'}</p>`)}
       <div class="q-opts" role="radiogroup">${q.options.map((o, i) => {
         const show = answered && !exam;
         const cls = ['opt', sel === o.id && !show ? 'sel' : '', show && o.is_correct ? 'ok' : '', show && o.id === run.chosen[run.i] && !o.is_correct ? 'no' : '', cut.has(o.id) && !show ? 'cut' : ''].join(' ');
         return html`<div class="row" style="gap:6px;align-items:stretch"><button class=${cls + ' grow'} role="radio" aria-checked=${sel === o.id} disabled=${show} onClick=${() => pick(o.id)}><span class="L">${q.qtype === 'true_false' ? (i ? 'E' : 'C') : LETRAS[i]}</span><span class="opt-body" dangerouslySetInnerHTML=${{ __html: richText(o.body) }}></span></button>
-          ${!show && q.options.length > 2 && html`<button class="btn ghost icon" style="height:auto" title="Riscar esta alternativa" aria-label="Riscar alternativa" onClick=${() => { const c = new Set(cut); c.has(o.id) ? c.delete(o.id) : c.add(o.id); setCut(c); }}>✂</button>`}</div>`;
+          ${!show && q.options.length > 2 && html`<button class="btn ghost icon" style="height:auto" title="Riscar esta alternativa" aria-label="Riscar alternativa" onClick=${() => { const c = new Set(cut); c.has(o.id) ? c.delete(o.id) : c.add(o.id); setCut(c); }}><${Icon} name="scissors" size=${16} /></button>`}</div>`;
       })}</div>
-      ${hint && html`<div class="explain mt">💡 <b>Dica:</b> ${q.hint}</div>`}
+      ${hint && html`<div class="explain mt"><${Icon} name="lightbulb" size=${16} /><b>Dica:</b> ${q.hint}</div>`}
       ${answered && !exam && html`<div class="explain mt" id="qExp" aria-live="polite"><b style=${{ color: run.res[run.i] ? 'var(--ok)' : 'var(--danger)' }}>${run.res[run.i] ? '✓ Correto!' : '✗ Resposta incorreta.'}</b>${!run.res[run.i] && right ? html` A certa é a <b>${LETRAS[q.options.indexOf(right)]}</b>.` : ''} ${q.explanation}
         ${auth.isLogged() && html`<div class="mt small"><a href=${'#duvidas/nova/questao/' + q.id}>Ainda com dúvida? Pergunte ao professor →</a></div>`}</div>`}
       <${RefBox} q=${q} cat=${cat} />
     </article>
     <div class="row wrap between">
-      <div class="row">${exam && html`<button class="btn" disabled=${!run.i} onClick=${prev}>← Anterior</button>`}${!exam && !answered && q.hint && !hint && html`<button class="btn ghost" onClick=${() => setHint(true)}>💡 Pedir dica</button>`}</div>
+      <div class="row">${exam && html`<button class="btn" disabled=${!run.i} onClick=${prev}>← Anterior</button>`}${!exam && !answered && q.hint && !hint && html`<button class="btn ghost" onClick=${() => setHint(true)}><${Icon} name="lightbulb" size=${16} />Pedir dica</button>`}</div>
       <div class="row"><span class="tiny faint hide-sm">Teclas A–E e Enter</span>
         ${exam ? html`<button class="btn primary" onClick=${next}>${run.i === run.qs.length - 1 ? 'Ver resumo' : 'Próxima →'}</button>`
           : answered ? html`<button class="btn primary" id="nextBtn" onClick=${next}>${run.i === run.qs.length - 1 ? 'Ver resultado' : 'Próxima →'}</button>`
@@ -402,7 +402,7 @@ export default function Questoes({ params = [], modo }) {
     return () => { ok = false; const r = runRef.current; if (r) saveSession(r); };
   }, []);
 
-  if (msg === 'feito') return html`<div class="card hero center fade-in" style="max-width:700px;margin:0 auto;display:grid;justify-items:center;gap:10px"><div style="font-size:56px">🏆</div><h1>Desafio de hoje concluído!</h1><p>Volte amanhã para um desafio novo. Enquanto isso, que tal refazer os erros ou fazer um simulado?</p><div class="row wrap" style="justify-content:center"><button class="btn primary" onClick=${() => go('erros')}>Caderno de erros</button><button class="btn" onClick=${() => go('questoes')}>Banco de questões</button></div></div>`;
+  if (msg === 'feito') return html`<div class="card hero center fade-in" style="max-width:700px;margin:0 auto;display:grid;justify-items:center;gap:10px"><div style="font-size:56px"><${Icon} name="trophy" size=${40} stroke=${1.5} /></div><h1>Desafio de hoje concluído!</h1><p>Volte amanhã para um desafio novo. Enquanto isso, que tal refazer os erros ou fazer um simulado?</p><div class="row wrap" style="justify-content:center"><button class="btn primary" onClick=${() => go('erros')}>Caderno de erros</button><button class="btn" onClick=${() => go('questoes')}>Banco de questões</button></div></div>`;
   if (msg) return html`<div class="card pad">${msg.includes('Preparando') ? html`<${Loading} text=${msg} />` : html`<${Empty} icon="📋" title="Lista">${msg}</${Empty}><div class="center"><button class="btn" onClick=${() => go('turmas')}>Minhas turmas</button></div>`}</div>`;
   if (!cat) return html`<${Loading} />`;
   if (fim) return html`<${Resultado} run=${fim} cat=${cat} onBack=${() => { setFim(null); if (modo === 'desafio') go('praticar'); }} />`;

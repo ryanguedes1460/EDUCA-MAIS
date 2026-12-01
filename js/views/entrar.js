@@ -51,7 +51,9 @@ export default {
           <p>Questões, flashcards, metas e desempenho salvos na sua conta, em qualquer aparelho.</p></div>
         ${auth.state.urlError ? html`<div class="banner bad" role="alert">${auth.state.urlError}</div>` : ''}
         <div class="card stack">
-          ${tab !== 'nova-senha' ? html`<div class="tabs" role="tablist">
+          ${tab !== 'nova-senha' ? html`<div class="auth-head"><h2>${tab === 'cadastro' ? 'Crie sua conta' : tab === 'recuperar' ? 'Recuperar acesso' : 'Bem-vindo de volta'}</h2>
+            <p class="muted small">${tab === 'cadastro' ? 'Leva menos de um minuto. Depois, a equipe libera o seu acesso.' : tab === 'recuperar' ? 'Enviaremos um link para o seu e-mail.' : 'Entre para continuar de onde parou.'}</p></div>
+          <div class="tabs" role="tablist">
             <button type="button" role="tab" aria-selected="${tab === 'entrar'}" data-tab="entrar">Entrar</button>
             ${signupOpen ? html`<button type="button" role="tab" aria-selected="${tab === 'cadastro'}" data-tab="cadastro">Criar conta</button>` : ''}
             <button type="button" role="tab" aria-selected="${tab === 'recuperar'}" data-tab="recuperar">Esqueci a senha</button></div>` : ''}

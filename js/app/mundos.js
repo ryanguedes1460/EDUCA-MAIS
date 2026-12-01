@@ -4,14 +4,14 @@ import * as aparencia from '../core/aparencia.js';
 import { on } from '../core/bus.js';
 
 export const WORLDS = [
-  { id: 'noite', theme: 'dark', label: 'Noite de estudo', icon: '🕯️', dark: true, prev: ['#0e0b09', '#e0a83b'] },
+  { id: 'noite', theme: 'dark', label: 'Noite (padrão)', icon: '🌙', dark: true, prev: ['#0d0b09', '#e0a83b'] },
   { id: 'espaco', theme: 'meia-noite', label: 'Espaço', icon: '🚀', dark: true, prev: ['#050a14', '#38bdf8'] },
   { id: 'neon', theme: 'roxo', label: 'Neon', icon: '🌆', dark: true, prev: ['#0b0710', '#facc15'] },
   { id: 'floresta', theme: 'forest', label: 'Floresta', icon: '🌿', dark: true, prev: ['#070d09', '#86efac'] },
   { id: 'oceano', theme: 'ocean', label: 'Oceano', icon: '🌊', dark: true, prev: ['#04121a', '#2dd4bf'] },
   { id: 'cafe', theme: 'cafe', label: 'Cafeteria', icon: '☕', dark: true, prev: ['#140e0a', '#e0a46b'] },
   { id: 'biblioteca', theme: 'sepia', label: 'Biblioteca (claro)', icon: '📜', dark: false, prev: ['#f3ead7', '#9a3412'] },
-  { id: 'aurora', theme: 'light', label: 'Aurora (claro)', icon: '☀️', dark: false, prev: ['#f5f7fb', '#6d28d9'] },
+  { id: 'aurora', theme: 'light', label: 'Dia (claro)', icon: '☀️', dark: false, prev: ['#f7f6f3', '#b45309'] },
   { id: 'sakura', theme: 'rosa', label: 'Sakura (claro)', icon: '🌸', dark: false, prev: ['#fff5f8', '#db2777'] },
   { id: 'contraste', theme: 'contrast', label: 'Alto contraste', icon: '◐', dark: true, prev: ['#000000', '#ffd400'] }
 ];

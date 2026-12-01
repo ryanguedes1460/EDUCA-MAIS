@@ -1,5 +1,5 @@
 // Caderno de erros: o que você errou da última vez, por matéria, para refazer até acertar.
-import { html, useData, go, PageHead, Empty, Bar, subjectIcon } from '../ui.js';
+import { html, useData, go, PageHead, Empty, Bar, subjectIcon, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import { catalog } from '../../core/conteudo.js';
 import { wrongNow } from '../jogo.js';
@@ -18,7 +18,7 @@ export default function Erros() {
   for (const x of d.wrong) { const s = d.cat.subject(x.q.subject_id); const k = s?.id ?? 0; if (!by.has(k)) by.set(k, { s, list: [] }); by.get(k).list.push(x); }
   const total = d.wrong.length + d.fixed;
   return html`<div class="col fade-in" style="gap:20px">
-    <${PageHead} eyebrow="Revisão inteligente" title="Caderno de erros" actions=${d.wrong.length > 0 && html`<button class="btn primary" onClick=${() => go('questoes', 'revisar')}>🩹 Refazer erros (${Math.min(30, d.wrong.length)})</button>`}>Toda questão que você errou fica aqui até você acertar de novo. Quando acerta, ela sai sozinha.</${PageHead}>
+    <${PageHead} eyebrow="Revisão inteligente" title="Caderno de erros" actions=${d.wrong.length > 0 && html`<button class="btn primary" onClick=${() => go('questoes', 'revisar')}><${Icon} name="bandage" size=${16} />Refazer erros (${Math.min(30, d.wrong.length)})</button>`}>Toda questão que você errou fica aqui até você acertar de novo. Quando acerta, ela sai sozinha.</${PageHead}>
     ${total > 0 && html`<div class="card pad"><div class="row between small"><span>Erros corrigidos</span><span class="num muted">${d.fixed} de ${total}</span></div><div class="mt" style="margin-top:8px"><${Bar} value=${d.fixed} max=${total} ok /></div></div>`}
     ${!d.wrong.length ? html`<div class="card"><${Empty} icon="🎉" title="Nenhum erro pendente" action=${html`<button class="btn primary" onClick=${() => go('questoes')}>Praticar questões</button>`}>Quando você errar uma questão, ela aparece aqui para você refazer.</${Empty}></div>`
       : [...by.values()].sort((a, b) => b.list.length - a.list.length).map(({ s, list }) => html`<section class="card pad col">

@@ -1,5 +1,5 @@
 // Cronograma da semana (com geração automática que se ajusta ao seu desempenho) e metas.
-import { html, useState, useApp, useData, go, PageHead, Tabs, Modal, Field, Select, Ring, Empty, toast, confirmar } from '../ui.js';
+import { html, useState, useApp, useData, go, PageHead, Tabs, Modal, Field, Select, Ring, Empty, toast, confirmar, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import { catalog } from '../../core/conteudo.js';
 import { goalProgress, GOAL_KINDS, accuracy } from '../../lib/stats.js';
@@ -81,18 +81,18 @@ export default function Cronograma({ params = [] }) {
   const done = d.tasks.filter(doneThisWeek).length;
   const horas = (d.tasks.reduce((a, t) => a + (+t.duration_min || 0), 0) / 60).toFixed(1).replace('.', ',');
   return html`<div class="col fade-in" style="gap:18px">
-    <${PageHead} eyebrow="Planejamento" title="Cronograma e metas" actions=${tab === 'semana' && html`<button class="btn" id="addTask" onClick=${() => app.setModal(html`<${TaskForm} onClose=${close} />`)}>+ Atividade</button><button class="btn primary" data-action="gerar" onClick=${() => app.setModal(html`<${GerarForm} onClose=${close} />`)}>✨ Montar automático</button>`}>Organize a semana e acompanhe as metas com o que você realmente estudou.</${PageHead}>
+    <${PageHead} eyebrow="Planejamento" title="Cronograma e metas" actions=${tab === 'semana' && html`<button class="btn" id="addTask" onClick=${() => app.setModal(html`<${TaskForm} onClose=${close} />`)}>+ Atividade</button><button class="btn primary" data-action="gerar" onClick=${() => app.setModal(html`<${GerarForm} onClose=${close} />`)}><${Icon} name="sparkles" size=${16} />Montar automático</button>`}>Organize a semana e acompanhe as metas com o que você realmente estudou.</${PageHead}>
     <${Tabs} value=${tab} onChange=${setTab} items=${[['semana', 'Semana'], ['metas', 'Metas']]} />
     ${tab === 'semana' ? html`
       <div class="row wrap between"><span class="chip num">${done} de ${d.tasks.length} concluídas nesta semana · ${horas} h planejadas</span>${done > 0 && html`<button class="btn ghost sm" onClick=${async () => { if (await confirmar(app.setModal, { title: 'Recomeçar a semana', text: 'Desmarcar todas as atividades concluídas?' })) for (const t of d.tasks.filter(doneThisWeek)) await store.patch('plan_tasks', t.id, { done_on: null }); }}>Recomeçar semana</button>`}</div>
-      ${!d.tasks.length ? html`<div class="card"><${Empty} icon="🗓️" title="Sua semana está vazia" action=${html`<button class="btn primary" onClick=${() => app.setModal(html`<${GerarForm} onClose=${close} />`)}>✨ Montar cronograma automático</button>`}>Diga para que você estuda e quanto tempo tem. A plataforma monta a semana e dá mais tempo às matérias em que você mais erra.</${Empty}></div>` : html`
+      ${!d.tasks.length ? html`<div class="card"><${Empty} icon="🗓️" title="Sua semana está vazia" action=${html`<button class="btn primary" onClick=${() => app.setModal(html`<${GerarForm} onClose=${close} />`)}><${Icon} name="sparkles" size=${16} />Montar cronograma automático</button>`}>Diga para que você estuda e quanto tempo tem. A plataforma monta a semana e dá mais tempo às matérias em que você mais erra.</${Empty}></div>` : html`
       <div class="week-scroll"><div class="week">${DAYS.map((dn, i) => { const list = d.tasks.filter(t => t.weekday === i).sort((a, b) => a.start_time.localeCompare(b.start_time)); const mins = list.reduce((s, t) => s + (+t.duration_min || 0), 0);
         return html`<div class=${'card day' + (i === today ? ' today' : '')}><h3>${dn}<span class="tiny muted num">${mins ? (mins / 60).toFixed(1).replace('.', ',') + ' h' : ''}</span></h3>
           ${list.map(t => html`<div class=${'task' + (doneThisWeek(t) ? ' done' : '')} style=${{ '--c': colorOf(t.title) }}><input type="checkbox" checked=${doneThisWeek(t)} aria-label=${'Concluir ' + t.title} onChange=${e => store.patch('plan_tasks', t.id, { done_on: e.target.checked ? dayKey() : null })} />
             <button style="all:unset;cursor:pointer;flex:1" onClick=${() => app.setModal(html`<${TaskForm} task=${t} onClose=${close} />`)}><div class="t-name">${t.title}</div><div class="t-time">${String(t.start_time).slice(0, 5)} · ${t.duration_min} min</div></button></div>`)}
           ${!list.length && html`<span class="tiny faint">Livre</span>`}</div>`; })}</div></div>`}`
     : html`<div class="grid g2">${Object.entries(GOAL_KINDS).map(([kind, info]) => { const g = d.goals.find(x => x.kind === kind && x.active !== false); const p = g ? goalProgress(g, d) : null;
-        return html`<div class="card pad row" style="gap:16px">${g ? html`<${Ring} value=${p.value} max=${p.target} label=${info.name} />` : html`<div style="font-size:34px;width:84px;text-align:center">🎯</div>`}
+        return html`<div class="card pad row" style="gap:16px">${g ? html`<${Ring} value=${p.value} max=${p.target} label=${info.name} />` : html`<div style="font-size:34px;width:84px;text-align:center"><${Icon} name="target" size=${40} stroke=${1.5} /></div>`}
           <div class="grow col" style="gap:6px"><h3>${info.name}</h3>${g ? html`<p class="num">${p.value}${p.unit || ''} de ${p.target}${p.unit || ''} <span class="small muted">${p.label}</span></p>` : html`<p class="small muted">Meta desativada.</p>`}
             <div class="row"><button class=${'btn sm ' + (g ? '' : 'primary')} onClick=${() => app.setModal(html`<${GoalForm} kind=${kind} cur=${g} onClose=${close} />`)}>${g ? 'Alterar' : 'Ativar'}</button>${g && html`<button class="btn ghost sm" onClick=${() => store.patch('goals', kind, { active: false })}>Desativar</button>`}</div></div></div>`; })}</div>`}
   </div>`;

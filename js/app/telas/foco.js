@@ -1,6 +1,6 @@
 // Sala de foco: tela cheia com Pomodoro, sons ambientes gerados no aparelho (funcionam offline),
 // meta da sessão e registro automático das horas.
-import { html, useState, useEffect, useData, go, Bar, Field, Select, toast } from '../ui.js';
+import { html, useState, useEffect, useData, go, Bar, Field, Select, toast, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import * as aparencia from '../../core/aparencia.js';
 import { catalog } from '../../core/conteudo.js';
@@ -90,11 +90,11 @@ export default function Foco() {
       <div class="row wrap" style="justify-content:center">
         <button class="btn ghost sm" onClick=${() => go('inicio')}>← Sair da sala</button>
         <div class="seg">${MODES.map(([k, n]) => html`<button class=${T.mode === k ? 'on' : ''} onClick=${() => setMode(k)}>${n}</button>`)}</div>
-        <button class="btn ghost sm hide-sm" onClick=${full}>⛶ Tela cheia</button>
+        <button class="btn ghost sm hide-sm" onClick=${full}><${Icon} name="maximize" size=${16} />Tela cheia</button>
       </div>
       <div class="ring-xl"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r=${r} fill="none" stroke="var(--panel2)" stroke-width="4" /><circle cx="50" cy="50" r=${r} fill="none" stroke=${T.mode === 'foco' ? 'var(--accent)' : 'var(--ok)'} stroke-width="4" stroke-linecap="round" stroke-dasharray=${C} stroke-dashoffset=${C * (1 - left / total)} style="transition:stroke-dashoffset .3s linear" /></svg>
         <div class="t"><div><div class="clock" role="timer">${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}</div><div class="lbl">${MODES.find(x => x[0] === T.mode)[1]}${T.subject ? ' · ' + T.subject : ''}</div><div class="tiny faint mt">Bloco ${T.cycle % 4 + 1} de 4</div></div></div></div>
-      ${T.goal && html`<div class="chip accent" style="font-size:14px;padding:6px 14px">🎯 ${T.goal}</div>`}
+      ${T.goal && html`<div class="chip accent" style="font-size:14px;padding:6px 14px"><${Icon} name="target" size=${16} />${T.goal}</div>`}
       <div class="row"><button class="btn primary lg" style="min-width:160px" onClick=${toggle}>${T.running ? '⏸ Pausar' : left < total ? '▶ Continuar' : '▶ Começar'}</button><button class="btn" onClick=${() => setMode(T.mode)}>↺</button><button class="btn" onClick=${() => T.mode === 'foco' ? setMode(T.cycle % 4 === 3 ? 'longa' : 'curta') : setMode('foco')}>⏭</button></div>
     </section>
     <aside class="room-side">
@@ -105,7 +105,7 @@ export default function Foco() {
         ${T.todos.map((t, i) => html`<label class="check"><input type="checkbox" checked=${t.done} onChange=${() => { t.done = !t.done; force(x => x + 1); }} /><span style=${t.done ? 'text-decoration:line-through;color:var(--muted)' : ''}>${t.t}</span><button class="x" onClick=${() => { T.todos.splice(i, 1); force(x => x + 1); }} aria-label="Remover">×</button></label>`)}
         <input class="input sm" placeholder="+ adicionar tarefa e Enter" value=${todo} onInput=${e => setTodo(e.target.value)} onKeyDown=${e => { if (e.key === 'Enter' && todo.trim()) { T.todos.push({ t: todo.trim(), done: false }); setTodo(''); } }} /></div>
       <div class="col" style="gap:6px"><span class="small muted bold">Som ambiente (funciona sem internet)</span>
-        <div class="sound-grid">${SONS.map(([k, ic, n]) => html`<button class=${som2 === k ? 'on' : ''} onClick=${() => { tocar(k); setSom(k); }}><span class="i">${ic}</span>${n}</button>`)}</div></div>
+        <div class="sound-grid">${SONS.map(([k, ic, n]) => html`<button class=${som2 === k ? 'on' : ''} onClick=${() => { tocar(k); setSom(k); }}><span class="i"><${Icon} name=${ic} size=${20} /></span>${n}</button>`)}</div></div>
       <div class="grid g3" style="gap:8px">${MODES.map(([k, n]) => html`<${Field} label=${n}><input class="input sm num" type="number" min="1" max=${k === 'foco' ? 180 : 90} value=${D[k]} onChange=${e => setDur(k, Math.min(+e.target.max, Math.max(1, +e.target.value || D[k])))} /></${Field}>`)}</div>
       <div><span class="small muted bold">Hoje</span>${hoje.length ? hoje.slice().reverse().slice(0, 8).map(x => html`<div class="row between small" style="padding:5px 0;border-bottom:1px solid var(--line)"><span>${{ foco: '⏱️ Foco', questoes: '✏️ Questões', revisao: '🃏 Revisão', leitura: '📖 Leitura' }[x.kind] || 'Estudo'}${x.subject ? ': ' + x.subject : ''}</span><span class="muted num">${new Date(x.started_at).toTimeString().slice(0, 5)} · ${fmtMin(x.duration_sec / 60)}</span></div>`) : html`<p class="tiny faint">Nenhuma sessão hoje ainda.</p>`}</div>
     </aside>

@@ -86,7 +86,7 @@ describe('fluxo completo do estudante', () => {
 
   test('personalização e dados aparecem em outro aparelho (memória na conta)', async () => {
     await go(A, 'perfil');
-    await A.click('button.world:has-text("Noite de estudo")');
+    await A.click('button.world:has-text("Noite (padrão)")');
     await A.click('button.swatch[aria-label="Cor #22c55e"]');
     await go(A, 'anotacoes');
     await A.click('[data-action=new]');

@@ -1,5 +1,5 @@
 // Anotações: caderno digital com busca, matéria e favoritos. Salva sozinho enquanto você escreve.
-import { html, useState, useEffect, useRef, useApp, useData, go, PageHead, Empty, Select, toast, confirmar, subjectIcon } from '../ui.js';
+import { html, useState, useEffect, useRef, useApp, useData, go, PageHead, Empty, Select, toast, confirmar, subjectIcon, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import { catalog } from '../../core/conteudo.js';
 import { norm, fmtDateTime } from '../../core/util.js';
@@ -17,7 +17,7 @@ function Editor({ note, cat, onDelete }) {
   return html`<div class="card pad col" style="gap:10px">
     <div class="row wrap between"><div class="row"><${Select} value=${note.subject_id ? String(note.subject_id) : ''} onChange=${v => store.patch('notes', note.id, { subject_id: v ? +v : null })} all="Sem matéria" options=${cat.subjects.map(s => [s.id, s.name])} style="width:auto" />
       <button class=${'star' + (note.is_favorite ? ' on' : '')} aria-pressed=${!!note.is_favorite} onClick=${() => store.patch('notes', note.id, { is_favorite: !note.is_favorite })}>${note.is_favorite ? '★' : '☆'}</button></div>
-      <div class="row"><span class="tiny faint">${saved ? '✓ salvo' : 'salvando…'} · ${words} palavras</span><button class="btn ghost sm" onClick=${onDelete}>🗑</button></div></div>
+      <div class="row"><span class="tiny faint">${saved ? '✓ salvo' : 'salvando…'} · ${words} palavras</span><button class="btn ghost sm" onClick=${onDelete}><${Icon} name="trash" size=${16} /></button></div></div>
     <input id="noteTitle" class="input display" style="font-size:22px;border:0;background:transparent;box-shadow:none;padding:4px 0" placeholder="Título" value=${title} maxlength="120" onInput=${e => change('title', e.target.value)} />
     <textarea id="noteBody" class="input editor-area" placeholder="Escreva aqui. Dica: resuma com as suas palavras, isso ajuda a lembrar." value=${body} onInput=${e => change('body', e.target.value)}></textarea>
   </div>`;
