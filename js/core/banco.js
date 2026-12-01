@@ -1,6 +1,7 @@
 // Banco de questões grande, em dois arquivos compactos:
 //   conteudo/banco.json   milhares de questões autorais (ids e1000000-…)
 //   conteudo/provas.json  questões oficiais do ENEM 2009–2025, autorais de concursos, vestibulares e do ensino médio (ids e2000000-…)
+//   conteudo/colecao.json coleção curada 2.4: fundamental (1º ao 9º ano), médio e ENEM, autorais (ids e3000000-…)
 // Usado por quem estuda sem conta e como reserva offline.
 // Aqui eles viram o mesmo formato das questões do banco de dados, com os mesmos ids.
 const hex = (n, w) => n.toString(16).padStart(w, '0');
@@ -8,16 +9,18 @@ export const bid = n => `e1000000-0000-4000-a000-${hex(n, 12)}`;
 export const boid = (n, p) => `e1000000-0000-4000-b000-${hex(n * 10 + p, 12)}`;
 export const pid = n => `e2000000-0000-4000-a000-${hex(n, 12)}`;
 export const poid = (n, p) => `e2000000-0000-4000-b000-${hex(n * 10 + p, 12)}`;
-export const VERSAO = 5;
+export const cid = n => `e3000000-0000-4000-a000-${hex(n, 12)}`;
+export const coid = (n, p) => `e3000000-0000-4000-b000-${hex(n * 10 + p, 12)}`;
+export const VERSAO = 6;
 // As questões dos arquivos têm, no banco de dados, data até esta e ids nesta faixa:
 // quem já tem os arquivos no aparelho só precisa baixar do servidor o que mudou depois.
 export const DATA = '2026-11-28T00:00:00.000Z';
-export const ID_MIN = 'e1000000-0000-4000-a000-000000000000', ID_MAX = 'e2000000-0000-4000-a000-ffffffffffff';
+export const ID_MIN = 'e1000000-0000-4000-a000-000000000000', ID_MAX = 'e3000000-0000-4000-a000-ffffffffffff';
 
-/** Converte um arquivo compacto no formato das tabelas. prefixo 'e2' usa os ids de provas.json. */
+/** Converte um arquivo compacto no formato das tabelas. prefixo 'e2' usa os ids de provas.json; 'e3', os de colecao.json. */
 export function expandir(raw, prefixo = 'e1') {
-  const now = prefixo === 'e2' ? '2026-11-28T00:00:00.000Z' : '2026-11-26T00:00:00.000Z';
-  const qid = prefixo === 'e2' ? pid : bid, oid = prefixo === 'e2' ? poid : boid;
+  const now = prefixo === 'e1' ? '2026-11-26T00:00:00.000Z' : '2026-11-28T00:00:00.000Z';
+  const qid = { e1: bid, e2: pid, e3: cid }[prefixo], oid = { e1: boid, e2: poid, e3: coid }[prefixo];
   const nomes = Object.fromEntries((raw.boards || []).map(b => [b.id, b.name.replace('Estilo ', '')]));
   const questions = raw.q.map(([code, subject_id, topic_id, level, difficulty, theme, statement, explanation, hint, opts, correct, board, year, source], i) => {
     const n = i + 1, id = qid(n), board_id = board || 1;
@@ -39,7 +42,7 @@ async function json(nome) {
 }
 
 export async function baixar() {
-  const [a, b] = await Promise.all([json('banco.json'), json('provas.json')]);
-  const x = expandir(a, 'e1'), y = expandir(b, 'e2');
-  return { subjects: [...x.subjects, ...y.subjects], topics: [...x.topics, ...y.topics], boards: [...x.boards, ...y.boards], questions: [...x.questions, ...y.questions] };
+  const partes = (await Promise.all([json('banco.json'), json('provas.json'), json('colecao.json')])).map((raw, i) => expandir(raw, ['e1', 'e2', 'e3'][i]));
+  const juntar = k => partes.flatMap(p => p[k]);
+  return { subjects: juntar('subjects'), topics: juntar('topics'), boards: juntar('boards'), questions: juntar('questions') };
 }
