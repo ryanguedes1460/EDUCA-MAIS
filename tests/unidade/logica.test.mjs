@@ -311,3 +311,48 @@ describe('versão 2.3: conteúdo do ensino médio', () => {
     assert.ok(n >= 500);
   });
 });
+
+// ---------------- 2.4: coleção curada (fundamental, médio e ENEM) ----------------
+import { cid } from '../../js/core/banco.js';
+
+describe('versão 2.4: coleção curada de questões', () => {
+  const raw = JSON.parse(rfs(new URL('../../conteudo/colecao.json', import.meta.url), 'utf8'));
+  const c = expandir(raw, 'e3');
+  const outros = [JSON.parse(rfs(new URL('../../conteudo/banco.json', import.meta.url))), JSON.parse(rfs(new URL('../../conteudo/provas.json', import.meta.url)))];
+  test('mais de mil questões, 5 alternativas distintas, uma correta, explicação e referência autoral', () => {
+    assert.ok(c.questions.length >= 1000, `só ${c.questions.length}`);
+    for (const q of c.questions) {
+      assert.equal(q.options.length, 5, q.code);
+      assert.equal(q.options.filter(o => o.is_correct).length, 1, q.code);
+      assert.equal(new Set(q.options.map(o => o.body)).size, 5, q.code);
+      assert.ok(q.explanation.length >= 15 && q.statement.length >= 10, q.code);
+      assert.match(q.source, /Questão autoral da Educa Mais \(coleção 2\.4\).*Não é uma questão oficial\./, q.code);
+      assert.doesNotMatch(q.statement + q.explanation + q.options.map(o => o.body).join('|'), /NaN|undefined|Infinity|\[object|null/, q.code);
+      assert.ok(['fundamental', 'medio', 'enem'].includes(q.level), q.code);
+    }
+  });
+  test('ids na faixa e3, iguais aos do SQL, e sem colidir com os outros arquivos', () => {
+    assert.equal(c.questions[0].id, cid(1));
+    const sql = rfs(new URL('../../supabase/banco-de-questoes/colecao-01.sql', import.meta.url), 'utf8');
+    assert.ok(sql.includes(`'${cid(1)}', '${c.questions[0].code}'`));
+    assert.equal(new Set(c.questions.map(q => q.code)).size, c.questions.length);
+    const enunciados = new Set(outros.flatMap(o => o.q.map(q => q[6])));
+    for (const q of c.questions) assert.ok(!enunciados.has(q.statement), 'repetida: ' + q.code);
+    assert.equal(new Set(c.questions.map(q => q.statement)).size, c.questions.length);
+    const topicosAntigos = new Set(outros.flatMap(o => o.topics.map(t => t.id)));
+    for (const t of raw.topics) assert.ok(!topicosAntigos.has(t.id) && t.id >= 700 && t.id < 1000, 'conteúdo ' + t.id);
+  });
+  test('cobre o fundamental do 1º ao 9º ano e as matérias da BNCC, com fácil, médio e difícil', () => {
+    const anos = new Set(c.questions.map(q => (q.source.match(/Fundamental, (\d)º ano/) || [])[1]).filter(Boolean));
+    for (let a = 1; a <= 9; a++) assert.ok(anos.has(String(a)), 'falta o ' + a + 'º ano');
+    const mats = new Set(c.questions.filter(q => q.level === 'fundamental').map(q => q.subject_id));
+    for (const id of [1, 2, 3, 8, 9, 15, 16, 23]) assert.ok(mats.has(id), 'falta a matéria ' + id);
+    for (const d of [1, 2, 3]) assert.ok(c.questions.some(q => q.difficulty === d), 'falta dificuldade ' + d);
+    assert.ok(c.questions.filter(q => q.level !== 'fundamental').length >= 50);
+  });
+  test('a posição da alternativa correta varia (o gabarito não fica sempre na mesma letra)', () => {
+    const pos = [0, 0, 0, 0, 0];
+    for (const q of c.questions) pos[q.options.findIndex(o => o.is_correct)]++;
+    for (const n of pos) assert.ok(n > c.questions.length * 0.12, 'distribuição do gabarito: ' + pos.join(', '));
+  });
+});
