@@ -117,8 +117,8 @@ export function friendlyError(e) {
 // ---------------- Texto das questões ----------------
 // As questões oficiais do ENEM trazem um Markdown simples: **negrito**, _itálico_,
 // <sub>/<sup> e imagens ![](conteudo/enem/...). Só isso é convertido; o resto é texto.
-// Figuras autorais (gráficos, triângulos, circuitos) ficam em conteudo/figuras/*.svg.
-const IMG_OK = /^conteudo\/(enem\/\d{4}\/[a-z0-9-]+\.webp|figuras\/[a-f0-9]{14}\.svg)$/;
+// Figuras autorais (gráficos, triângulos, circuitos) ficam em conteudo/figuras/*.svg; placas de trânsito, em conteudo/placas/*.svg.
+const IMG_OK = /^conteudo\/(enem\/\d{4}\/[a-z0-9-]+\.webp|figuras\/[a-f0-9]{14}\.svg|placas\/[a-z0-9-]{2,30}\.svg)$/;
 export function richText(s) {
   let t = esc(s);
   t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => IMG_OK.test(src) ? `<img class="q-img" loading="lazy" src="${src}" alt="${alt || 'Imagem da questão'}"${src.endsWith('.svg') ? ' data-figura="1"' : ''}>` : '');

@@ -27,7 +27,9 @@ async function carregarBanco() {
   try {
     const b = await banco.baixar();
     if (store.currentScope() !== escopo) return;
+    if (b.areas.length) await store.putRaw('areas', b.areas);
     await store.putRaw('subjects', b.subjects); await store.putRaw('topics', b.topics); if (b.boards.length) await store.putRaw('exam_boards', b.boards);
+    if (b.materiais.length) await store.putRaw('driver_materials', b.materiais);
     for (let i = 0; i < b.questions.length; i += 500) {
       if (store.currentScope() !== escopo) return;   // a pessoa entrou na conta no meio: para
       await store.putRaw('questions', b.questions.slice(i, i + 500));
@@ -58,6 +60,6 @@ export async function catalog() {
   return cache;
 }
 
-export const LEVELS = { fundamental: 'Ensino fundamental', medio: 'Ensino médio', enem: 'ENEM e vestibular', concurso: 'Concursos' };
+export const LEVELS = { fundamental: 'Ensino fundamental', medio: 'Ensino médio', enem: 'ENEM e vestibular', concurso: 'Concursos', cnh: 'Habilitação (CNH)' };
 export const DIFFICULTY = { 1: 'Muito fácil', 2: 'Fácil', 3: 'Média', 4: 'Difícil', 5: 'Muito difícil' };
 export const QTYPES = { multiple_choice: 'Múltipla escolha', true_false: 'Certo ou errado' };

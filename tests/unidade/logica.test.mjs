@@ -356,3 +356,72 @@ describe('versão 2.4: coleção curada de questões', () => {
     for (const n of pos) assert.ok(n > c.questions.length * 0.12, 'distribuição do gabarito: ' + pos.join(', '));
   });
 });
+
+// ---------------- Formação de Condutores (CNH) ----------------
+import { md, montarProva, aprovado, validarMaterial, REGRAS_PADRAO, DISTRIBUICAO, AREA_CNH } from '../../js/lib/condutores.js';
+import PLACAS_CNH from '../../js/data/placas-cnh.js';
+describe('Formação de Condutores (CNH)', () => {
+  const raw = JSON.parse(rfs(new URL('../../conteudo/condutores.json', import.meta.url), 'utf8'));
+  const c = expandir(raw, 'e4');
+  test('questões autorais, nível cnh, banca autoral e aviso de que não são oficiais', () => {
+    assert.ok(c.questions.length >= 300, 'total ' + c.questions.length);
+    for (const q of c.questions) {
+      assert.equal(q.level, 'cnh', q.code);
+      assert.equal(q.board_id, 90, q.code);
+      assert.match(q.source, /Questão autoral da Educa Mais · Formação de Condutores.*Fundamento: .+Não é questão oficial do DETRAN nem do Banco Nacional de Questões da SENATRAN\./, q.code);
+      assert.equal(q.options.length, 4, 'a prova oficial tem 4 alternativas: ' + q.code);
+      assert.equal(q.options.filter(o => o.is_correct).length, 1, q.code);
+      assert.equal(new Set(q.options.map(o => o.body)).size, 4, 'alternativas repetidas: ' + q.code);
+      assert.ok(q.explanation && q.explanation.length > 20, 'sem explicação: ' + q.code);
+      assert.doesNotMatch(q.statement + q.explanation + q.options.map(o => o.body).join('|'), /NaN|undefined|\[object/, q.code);
+    }
+    assert.equal(new Set(c.questions.map(q => q.code)).size, c.questions.length);
+    assert.equal(new Set(c.questions.map(q => q.statement + q.options.map(o => o.body).join())).size, c.questions.length);
+  });
+  test('cobre os nove assuntos do conteúdo programático e cada assunto tem resumo e aula', () => {
+    const subs = raw.subjects.filter(s => s.area_id === AREA_CNH);
+    assert.equal(subs.length, 9);
+    for (const s of subs) {
+      assert.ok(c.questions.filter(q => q.subject_id === s.id).length >= 10, 'poucas questões em ' + s.name);
+      assert.ok(raw.materiais.some(m => m.kind === 'resumo' && m.subject_id === s.id), 'sem resumo: ' + s.name);
+      assert.ok(s.name in DISTRIBUICAO, 'fora do simulado: ' + s.name);
+    }
+    for (const m of raw.materiais) { assert.equal(validarMaterial(m), null, m.title); assert.ok(m.legal_basis && m.reviewed_at, 'sem fundamento: ' + m.title); }
+  });
+  test('placas: toda imagem citada existe e toda placa tem arquivo', () => {
+    const arquivos = new Set(PLACAS_CNH.map(p => p.file));
+    for (const p of PLACAS_CNH) assert.ok(rfs(new URL(`../../conteudo/placas/${p.file}.svg`, import.meta.url), 'utf8').startsWith('<svg'), p.code);
+    for (const q of c.questions) for (const m of (q.statement + q.options.map(o => o.body).join(' ')).matchAll(/conteudo\/placas\/([a-z0-9-]+)\.svg/g)) assert.ok(arquivos.has(m[1]), q.code + ' cita ' + m[1]);
+  });
+  test('regras da prova (Resolução CONTRAN 1.020/2025): 30 questões, 20 acertos, 60 minutos', () => {
+    assert.deepEqual([REGRAS_PADRAO.questoes, REGRAS_PADRAO.acertos, REGRAS_PADRAO.minutos, REGRAS_PADRAO.alternativas], [30, 20, 60, 4]);
+    assert.deepEqual(raw.regras && [raw.regras.questoes, raw.regras.acertos], [30, 20]);
+    assert.equal(aprovado(20, 30, REGRAS_PADRAO), true);
+    assert.equal(aprovado(19, 30, REGRAS_PADRAO), false);
+    assert.equal(aprovado(10, 15, REGRAS_PADRAO), true, 'mínimo proporcional: 10 de 15');
+    assert.equal(aprovado(9, 15, REGRAS_PADRAO), false);
+    assert.equal(aprovado(0, 0, REGRAS_PADRAO), false);
+  });
+  test('simulado completo: 30 questões diferentes com todos os assuntos', () => {
+    const subjects = raw.subjects.filter(s => s.area_id === AREA_CNH);
+    const prova = montarProva({ subjects, qs: c.questions, ultima: new Map() }, 30);
+    assert.equal(prova.length, 30);
+    assert.equal(new Set(prova.map(q => q.id)).size, 30);
+    for (const s of subjects) assert.ok(prova.some(q => q.subject_id === s.id), 'faltou ' + s.name);
+    assert.equal(montarProva({ subjects, qs: c.questions, ultima: new Map() }, 12).length, 12);
+  });
+  test('texto dos materiais vira HTML seguro (sem script) com títulos, listas e tabelas', () => {
+    const h = md('## Título\n- item **forte**\n\n| A | B |\n|---|---|\n| 1 | 2 |\n<script>alert(1)</script>');
+    assert.match(h, /<h3>Título<\/h3>/); assert.match(h, /<ul><li>item <b>forte<\/b><\/li><\/ul>/); assert.match(h, /<th>A<\/th>.*<td>2<\/td>/s);
+    assert.doesNotMatch(h, /<script/);
+  });
+  test('validação dos materiais segue as regras do banco', () => {
+    const ok = { kind: 'aula', title: 'Aula', body: '' };
+    assert.equal(validarMaterial(ok), null);
+    assert.ok(validarMaterial({ ...ok, kind: 'outro' }));
+    assert.ok(validarMaterial({ ...ok, uf: 'XX' }));
+    assert.ok(validarMaterial({ ...ok, source_url: 'http://detran.gov.br' }));
+    assert.ok(validarMaterial({ ...ok, video_url: 'javascript:alert(1)' }));
+    assert.equal(validarMaterial({ ...ok, uf: 'MA', source_url: 'https://www.detran.ma.gov.br/' }), null);
+  });
+});

@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 3.1.0 (em desenvolvimento, branch do PR da Formação de Condutores, sobre a 3.0)
+**Novo**
+- **Educa Mais — Formação de Condutores** (`#condutores`): área para a prova teórica do DETRAN e a CNH, com painel, 9 assuntos, resumos, aulas, 63 placas desenhadas pela plataforma, simulado completo (30 questões, mínimo de 20 acertos, regra da Resolução CONTRAN nº 1.020/2025), simulado por assunto, revisão inteligente, plano de estudos, cronograma da CNH e regras por estado. Detalhes em [FORMACAO_CONDUTORES.md](FORMACAO_CONDUTORES.md).
+- 351 questões autorais de CNH (nível `cnh`), cada uma com explicação e fundamento legal, marcadas como não oficiais.
+- Administração > Formação de Condutores: questões, materiais (criar, editar, ordenar, publicar, arquivar e excluir), regras da prova e códigos das placas.
+- Flashcards e correção dos simulados mostram imagens (placas).
+- Banco: migração `20261202001500_formacao_condutores.sql` (tabela `driver_materials`, nível `cnh`, `cnh_regras`) e `banco-de-questoes/condutores-01.sql`.
+
 ## 2.3.0 (em desenvolvimento, branch do PR #3)
 **Novo**
 - **Ensino médio completo**: 2.420 questões autorais novas dos conteúdos que faltavam, como gravitação (272 questões: lei de Newton, gravidade em altitude, Kepler, satélites, peso em outros astros), MHS, ondas sonoras, hidrostática, termodinâmica, óptica, eletrostática, magnetismo, termoquímica, cinética, equilíbrio, eletroquímica, radioatividade, nomenclatura orgânica, genética (2ª lei de Mendel, herança ligada ao X), trigonometria, geometria espacial, combinatória, e tabelas de conceitos de Biologia, Química, História, Geografia, Filosofia, Sociologia e Português.

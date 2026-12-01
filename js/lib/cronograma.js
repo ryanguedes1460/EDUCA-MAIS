@@ -5,7 +5,8 @@ export const OBJETIVOS = {
   vestibular: { nome: 'Vestibular (FUVEST, Unicamp, UFPR, UFPE, UFAM e outros)', mats: [['Matemática', 4], ['Português', 3], ['Literatura', 2], ['Física', 3], ['Química', 3], ['Biologia', 3], ['História', 2], ['Geografia', 2], ['Inglês', 1], ['Redação', 2]] },
   medio: { nome: 'Ensino médio (provas da escola)', mats: [['Matemática', 3], ['Português', 3], ['Física', 2], ['Química', 2], ['Biologia', 2], ['História', 2], ['Geografia', 2], ['Inglês', 1], ['Literatura', 1]] },
   fundamental: { nome: 'Ensino fundamental', mats: [['Matemática', 3], ['Português', 3], ['Ciências', 2], ['História', 1], ['Geografia', 1], ['Inglês', 1]] },
-  concurso: { nome: 'Concurso público', mats: [['Português', 4], ['Raciocínio lógico', 3], ['Direito', 3], ['Matemática', 1]] }
+  concurso: { nome: 'Concurso público', mats: [['Português', 4], ['Raciocínio lógico', 3], ['Direito', 3], ['Matemática', 1]] },
+  cnh: { nome: 'Prova teórica do DETRAN (CNH)', mats: [['Legislação de Trânsito', 3], ['Placas e Sinalização', 3], ['Circulação e Conduta', 3], ['Infrações e Penalidades', 2], ['Direção Defensiva', 3], ['Primeiros Socorros', 2], ['Meio Ambiente e Cidadania', 1], ['Mecânica Básica', 2], ['Situações Práticas', 1]] }
 };
 
 /** Distribui as matérias pelos dias e horários livres, intercalando para não repetir a mesma matéria seguida. */

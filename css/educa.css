@@ -861,3 +861,35 @@ table.t th { font-weight: 600; text-transform: uppercase; font-size: 11px; lette
 .ico { vertical-align: -3px; }
 summary > .ico, p > .ico, .explain > .ico, h1 > .ico, h2 > .ico, h3 > .ico, .q-ref > .ico, .face > .ico { margin-right: 6px; }
 summary > .ico { color: var(--accent); }
+
+/* ---------- Formação de Condutores (CNH) ---------- */
+.cnh-hero .eyebrow { color: var(--accent); }
+.cnh-hero .stat-row > div { display: flex; flex-direction: column; }
+.cnh-cols { align-items: start; }
+.cnh-hbar { all: unset; display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px 6px; margin: 0 -6px; border-radius: 8px; }
+.cnh-hbar:hover { background: var(--panel2); }
+.cnh-hbar:focus-visible { outline: 2px solid var(--accent); }
+.cnh-rec { gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cnh-rec:last-child { border-bottom: 0; }
+.cnh-aviso { background: var(--panel2); }
+.cnh-aviso > .ico { color: var(--accent); margin-top: 2px; }
+.placas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.placa-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 12px; text-align: center; cursor: pointer; color: var(--text); font: inherit; }
+.placa-card:hover { border-color: var(--line2); }
+.placa-card .placa-img { width: 96px; height: 96px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .18)); }
+.cnh-evol { position: relative; display: flex; align-items: flex-end; gap: 8px; height: 150px; padding-top: 8px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.cnh-evol > .col { align-items: center; gap: 4px; min-width: 26px; flex: 1; }
+.cnh-evol i { display: block; width: 100%; max-width: 34px; border-radius: 6px 6px 0 0; background: var(--danger, #dc2626); opacity: .75; }
+.cnh-evol i.ok { background: var(--ok, #16a34a); opacity: .9; }
+.cnh-evol .linha { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--accent); pointer-events: none; }
+.cnh-plano { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.md h3 { font-size: 16px; margin: 18px 0 8px; }
+.md h3:first-child { margin-top: 0; }
+.md p { margin: 0 0 10px; line-height: 1.65; }
+.md ul, .md ol { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 4px; line-height: 1.6; }
+.md .md-t { margin: 6px 0 12px; max-width: 520px; }
+.fc-text { white-space: pre-wrap; }
+.fc-text .q-img { display: block; margin: 8px auto; max-height: 180px; background: none; border: 0; }
+.opt-mini .q-img { max-height: 70px; margin: 0; display: inline-block; vertical-align: middle; }
+.q-img[src*="conteudo/placas/"] { max-width: 180px !important; width: 180px; border: 0 !important; background: none !important; }
+.opt-body .q-img[src*="conteudo/placas/"] { width: 92px; max-height: 92px; }

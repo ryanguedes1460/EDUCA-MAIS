@@ -10,6 +10,8 @@
 - **Pelo painel** (mais fácil): Administração > Questões > Nova questão. Salve como rascunho, revise, e mude para Publicada.
 - **Em lote** (para quem programa): edite `conteudo/questoes-iniciais.json` e `conteudo/catalogo.json`, rode `npm run conteudo` e `npm run build`, e crie uma migração nova com o SQL gerado.
 
+- **Formação de Condutores (CNH)**: pelo painel em Administração > Formação de Condutores, ou em lote em `scripts/condutores/` com `node scripts/gerar-condutores.mjs`. Ver [FORMACAO_CONDUTORES.md](FORMACAO_CONDUTORES.md), inclusive a revisão quando a lei de trânsito mudar.
+
 Use só questões próprias ou com licença de uso. Questões do ENEM/INEP são públicas, mas cite a fonte no campo "Fonte".
 
 ## Mudar o app

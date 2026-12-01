@@ -1,6 +1,8 @@
 // Ícones de linha (24×24, traço) usados no visual 3.0.
 // Desenhos no estilo do conjunto Lucide (licença ISC, https://lucide.dev).
 const P = {
+  car: '<path d="M5 16H4a1 1 0 0 1-1-1v-3.5l2.2-5A2 2 0 0 1 7 5.3h10a2 2 0 0 1 1.8 1.2l2.2 5V15a1 1 0 0 1-1 1h-1"/><path d="M3 11.5h18"/><circle cx="7.5" cy="16" r="2"/><circle cx="16.5" cy="16" r="2"/><path d="M9.5 16h5"/>',
+  signpost: '<path d="M12 3v18"/><path d="M5 6h11l3 2.5L16 11H5z"/><path d="M19 14H8l-3 2.5L8 19h11z"/>',
   home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
   book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19v-5"/>',
   bookOpen: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
@@ -98,12 +100,14 @@ const EMOJI = {
   '✨': 'sparkles', '⚠️': 'alert', '🎉': 'trophy', '🏆': 'trophy', '⭐': 'star', '⏰': 'clock', '🌱': 'leaf', '🔒': 'lock', '👈': 'arrowRight', '📖': 'bookOpen',
   '🧑‍🏫': 'teacher', '🎓': 'graduation', '🏢': 'building', '⏸️': 'pause', '🔖': 'list', '✓': 'check', '✅': 'checkCircle', '🛡️': 'shield', '👥': 'users', '⚙️': 'settings',
   '🗑': 'trash', '🗑️': 'trash', '✂': 'scissors', '✂️': 'scissors', '⛶': 'maximize', '🔇': 'volumeX', '🎧': 'headphones', '☕': 'coffee', '🌧️': 'rain', '🌫️': 'cloud', '🌊': 'waves',
-  '💡': 'lightbulb', '📌': 'pin', '🔁': 'refresh', '🔀': 'shuffle', '🎲': 'dice', '📋': 'clipboard', '🐞': 'alert', '🏫': 'building', '👤': 'user', '🌓': 'moon', '🔄': 'refresh', '⏸': 'pause', '❓': 'message', '🎨': 'palette'
+  '💡': 'lightbulb', '📌': 'pin', '🔁': 'refresh', '🔀': 'shuffle', '🎲': 'dice', '📋': 'clipboard', '🐞': 'alert', '🏫': 'building', '👤': 'user', '🌓': 'moon', '🔄': 'refresh', '⏸': 'pause', '❓': 'message', '🎨': 'palette', '🚗': 'car'
 };
 export const iconForEmoji = e => EMOJI[(e || '').trim()];
 
 // ---------- matérias ----------
 const MATERIAS = [
+  [/legislação de trânsito/i, 'scale'], [/placas|sinaliza/i, 'signpost'], [/circulação e conduta/i, 'car'], [/direção defensiva/i, 'shield'], [/primeiros socorros/i, 'heart'],
+  [/meio ambiente/i, 'leaf'], [/mecânica/i, 'tools'], [/infrações/i, 'alert'], [/situações práticas/i, 'route'],
   [/portugu|gramát|língua portuguesa/i, 'book'], [/literat/i, 'bookOpen'], [/reda/i, 'feather'], [/ingl|espanh|estrangeira/i, 'languages'], [/arte/i, 'palette'], [/educação física/i, 'activity'],
   [/matem|raciocínio|lógic/i, 'calc'], [/físic/i, 'atom'], [/quím/i, 'flask'], [/biolog|ciênc/i, 'leaf'], [/sus|saúde|enferm/i, 'heart'],
   [/maranh/i, 'palm'], [/atendimento/i, 'users'], [/hist/i, 'scroll'], [/geograf/i, 'globe'], [/filosof|sociolog/i, 'brain'], [/direito|legisla|constitu/i, 'scale'], [/informát|tecnolog/i, 'monitor'], [/atualidade/i, 'newspaper'], [/administra|economia|finan/i, 'briefcase']

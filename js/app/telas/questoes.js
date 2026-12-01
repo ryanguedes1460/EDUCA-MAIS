@@ -11,6 +11,7 @@ import * as aparencia from '../../core/aparencia.js';
 import { dailyQuestions, wrongNow, XP } from '../jogo.js';
 import { SimuladoModal } from './praticar.js';
 import { registrar } from '../../core/atividade.js';
+import { aprovado as aprovadoCnh } from '../../lib/condutores.js';
 
 const PAGE = 20;
 const EMPTY = { origem: '', area: '', subject: '', topic: '', level: '', difficulty: '', board: '', year: '', qtype: '', situacao: '', q: '' };
@@ -65,7 +66,9 @@ async function wrongToFlashcard(q) {
   if (cards.some(c => c.source_question_id === q.id)) return false;
   const d = await errorsDeck();
   const right = q.options.find(o => o.is_correct);
-  await store.put('flashcards', { deck_id: d.id, front: plainText(q.statement).slice(0, 1000), back: `${right ? plainText(right.body) + '\n\n' : ''}${q.explanation}`.slice(0, 3000), subject_id: q.subject_id, is_favorite: false, source_question_id: q.id, ease: 2.5, interval_days: 0, repetitions: 0, lapses: 0, due_at: nowISO(), last_reviewed_at: null });
+  // com figura ou placa, o cartão mantém a imagem (o flashcard mostra o texto formatado)
+  const curto = (s, n) => (String(s).length <= n ? String(s) : plainText(s).slice(0, n));
+  await store.put('flashcards', { deck_id: d.id, front: curto(q.statement, 1000), back: `${right ? (right.body.length <= 600 ? right.body : plainText(right.body)) + '\n\n' : ''}${q.explanation}`.slice(0, 3000), subject_id: q.subject_id, is_favorite: false, source_question_id: q.id, ease: 2.5, interval_days: 0, repetitions: 0, lapses: 0, due_at: nowISO(), last_reviewed_at: null });
   return true;
 }
 const imgCache = new Map();
@@ -258,12 +261,17 @@ function Resultado({ run, cat, onBack }) {
   const weak = Object.entries(by).filter(([, [a, b]]) => a < b).map(([s]) => s);
   const p = Math.round(ok / Math.max(1, n) * 100);
   const [ver, setVer] = useState(false);
+  // Simulado da Formação de Condutores: aprovado com o mínimo de acertos da regra vigente
+  const cnh = run.mode === 'simulado' && run.cnh?.minimo ? run.cnh : null;
+  const aprovado = cnh && aprovadoCnh(ok, n, { acertos: cnh.minimo, questoes: cnh.total || n });
   return html`<div class="col fade-in" style="gap:18px;max-width:860px;margin:0 auto">
     <section class="card hero center" style="display:grid;justify-items:center;gap:8px">
       <span class="eyebrow">Resultado · ${run.title || 'Prática'}</span>
       <div class="big-score num">${ok}/${n}</div>
       <p class="num">${p}% de acerto em ${Math.floor(secs / 60)} min ${secs % 60} s</p>
       <div style="font-size:34px">${p >= 90 ? '🏆' : p >= 70 ? '🌟' : p >= 50 ? '💪' : '📚'}</div>
+      ${cnh && html`<div class=${'chip ' + (aprovado ? 'ok' : 'danger')} style="font-size:15px;padding:8px 14px"><${Icon} name=${aprovado ? 'checkCircle' : 'alert'} size=${16} />${aprovado ? 'Aprovado neste simulado' : 'Ainda não atingiu o mínimo'}</div>
+        <p class="small muted" style="max-width:60ch">Mínimo para aprovação: ${Math.ceil(cnh.minimo * n / (cnh.total || n))} acertos em ${n} questões${cnh.fonte ? ` (${cnh.fonte})` : ''}. Simulado de treino com questões autorais, não é a prova oficial.</p>`}
       <p style="max-width:56ch">${p >= 90 ? 'Excelente! Você está voando.' : p >= 70 ? 'Muito bom! Falta pouco para gabaritar.' : p >= 50 ? 'Bom caminho. Revise os erros e tente de novo.' : 'Errar faz parte. Cada erro virou flashcard para você revisar.'}</p>
       ${run.tri && html`<div class="card pad" style="max-width:460px;text-align:left;background:var(--panel2)"><div class="row between"><b>Nota estimada estilo TRI</b><span class="big-score num" style="font-size:36px">${run.tri.nota}</span></div>
         <p class="small muted">Como no ENEM, acertar as fáceis pesa na coerência da nota.${run.tri.coerencia === 'baixa' ? ' Você errou fáceis e acertou difíceis, por isso a nota ficou menor.' : ''} É uma estimativa para treino, não a nota oficial.</p></div>`}
@@ -271,12 +279,12 @@ function Resultado({ run, cat, onBack }) {
     <section class="card pad col"><h3>Por matéria</h3>${Object.entries(by).map(([k, [a, b]]) => html`<div class="hbar"><div class="row between small"><span>${subjectIcon(k)} ${k}</span><span class="num muted">${a}/${b}</span></div><${Bar} value=${a} max=${b} ok=${a === b} /></div>`)}
       ${weak.length > 0 && html`<p class="small mt">Vale reforçar <b>${weak.join(', ')}</b>. Os erros já estão no <a href="#erros">caderno de erros</a> e nos flashcards.</p>`}</section>
     <div class="row wrap" style="justify-content:center">
-      ${run.assignment ? html`<button class="btn primary" onClick=${() => go('turmas')}>Voltar para Minhas turmas</button>` : html`<button class="btn primary" onClick=${onBack}>Continuar praticando</button>`}
+      ${run.assignment ? html`<button class="btn primary" onClick=${() => go('turmas')}>Voltar para Minhas turmas</button>` : run.cnh ? html`<button class="btn primary" onClick=${() => go('condutores', run.mode === 'simulado' ? 'simulados' : 'revisao')}>Voltar à Formação de Condutores</button>` : html`<button class="btn primary" onClick=${onBack}>Continuar praticando</button>`}
       <button class="btn" onClick=${() => setVer(!ver)}>${ver ? 'Esconder' : 'Ver'} correção</button>
       ${weak.length > 0 && html`<button class="btn ghost" onClick=${() => go('erros')}>Refazer os erros</button>`}
       <button class="btn ghost" onClick=${() => go('progresso')}>Ver progresso</button></div>
     ${ver && run.qs.map((q, i) => { const ch = q.options.find(o => o.id === run.chosen[i]); const r = q.options.find(o => o.is_correct); return html`<div class="card pad col" style="gap:6px"><div class="row between"><b>Questão ${i + 1}</b><span class=${'chip ' + (run.res[i] ? 'ok' : 'danger')}>${run.res[i] ? 'acertou' : ch ? 'errou' : 'sem resposta'}</span></div>
-      <p class="small">${(t => t.slice(0, 260) + (t.length > 260 ? '…' : ''))(plainText(q.statement))}</p>${ch && !run.res[i] && html`<p class="small" style="color:var(--danger)">Sua resposta: ${plainText(ch.body)}</p>`}<p class="small" style="color:var(--ok)">Certa: ${plainText(r?.body)}</p><p class="tiny faint">${referencia(q, cat)}</p><p class="small muted">${q.explanation}</p></div>`; })}
+      <div class="small q-text" dangerouslySetInnerHTML=${{ __html: richText(q.statement.length > 600 ? plainText(q.statement).slice(0, 600) + '…' : q.statement) }}></div>${ch && !run.res[i] && html`<div class="small row" style="color:var(--danger);gap:6px">Sua resposta: <span class="opt-mini" dangerouslySetInnerHTML=${{ __html: richText(ch.body) }}></span></div>`}<div class="small row" style="color:var(--ok);gap:6px">Certa: <span class="opt-mini" dangerouslySetInnerHTML=${{ __html: richText(r?.body || '') }}></span></div><p class="tiny faint">${referencia(q, cat)}</p><p class="small muted">${q.explanation}</p></div>`; })}
   </div>`;
 }
 
@@ -297,7 +305,9 @@ export default function Questoes({ params = [], modo }) {
     if (!att && (mode === 'simulado' || mode === 'desafio')) att = await store.put('exam_attempts', { title: (title || 'Simulado').slice(0, 120), filters: { ids: qs.map(q => q.id), limitMs, ...extra }, total: qs.length, correct: 0, started_at: nowISO(), finished_at: null, assignment_id: assignment?.assignment_id || null });
     if (att && mode === 'simulado' && !attempt) history.replaceState(null, '', '#questoes/simulado/' + att.id);
     setFim(null);
-    setRun({ mode, qs, i: 0, res: res || [], chosen: chosen || [], t0: att ? new Date(att.started_at).getTime() : t, active: 0, attempt: att, title, limitMs, assignment });
+    // cnh = simulado ou prática da Formação de Condutores ({ minimo: acertos para aprovar })
+    const cnh = extra.cnh || att?.filters?.cnh || null;
+    setRun({ mode, qs, i: 0, res: res || [], chosen: chosen || [], t0: att ? new Date(att.started_at).getTime() : t, active: 0, attempt: att, title, limitMs, assignment, cnh });
     window.scrollTo(0, 0);
   };
 
@@ -321,10 +331,10 @@ export default function Questoes({ params = [], modo }) {
       store.meta.set('sim:' + r.attempt?.id, null).catch(() => {});
     }
     const ok = res.filter(x => x === true).length;
-    const tri = (r.mode === 'simulado' || r.mode === 'desafio') && r.qs.length >= 5 ? notaTRI(r.qs.map((q, i) => ({ difficulty: q.difficulty, ok: res[i] === true }))) : null;
+    const tri = !r.cnh && (r.mode === 'simulado' || r.mode === 'desafio') && r.qs.length >= 5 ? notaTRI(r.qs.map((q, i) => ({ difficulty: q.difficulty, ok: res[i] === true }))) : null;
     if (r.attempt) { await store.patch('exam_attempts', r.attempt.id, { finished_at: nowISO(), correct: ok, total: r.qs.length }); if (tri) await store.meta.set('tri:' + r.attempt.id, tri.nota); }
     await saveSession(r);
-    registrar(r.mode === 'simulado' ? 'simulado.entregar' : r.mode === 'desafio' ? 'desafio.concluir' : 'pratica.concluir', r.title || null, { acertos: ok, total: r.qs.length, nota: tri?.nota ?? null });
+    registrar(r.mode === 'simulado' ? 'simulado.entregar' : r.mode === 'desafio' ? 'desafio.concluir' : 'pratica.concluir', r.title || null, { acertos: ok, total: r.qs.length, nota: tri?.nota ?? null, ...(r.cnh ? { cnh: true } : {}) });
     if (r.mode === 'desafio') toast(`Desafio concluído! +${XP.desafio} XP`, 3000);
     setFim({ ...r, res, endAt: Date.now(), tri });
     setRun(null);
@@ -341,6 +351,7 @@ export default function Questoes({ params = [], modo }) {
     if (r) await saveSession(r);
     setRun(null);
     if (r?.assignment) return go('turmas');
+    if (r?.cnh) return go('condutores');
     if (modo === 'desafio' || r?.mode === 'revisao') return go('praticar');
     history.replaceState(null, '', '#questoes');
   };
@@ -372,8 +383,13 @@ export default function Questoes({ params = [], modo }) {
         if (!(att && !att.finished_at && await resume(att, 'simulado'))) history.replaceState(null, '', '#questoes');
       } else if (p0 === 'novo-simulado') {
         const cfg = JSON.parse(sessionStorage.getItem('em:novoSimulado') || 'null'); sessionStorage.removeItem('em:novoSimulado');
-        if (cfg) await begin({ mode: 'simulado', qs: cfg.ids.map(id => c.question(id)).filter(Boolean), title: cfg.title, limitMs: cfg.min * 60e3 });
+        if (cfg) await begin({ mode: 'simulado', qs: cfg.ids.map(id => c.question(id)).filter(Boolean), title: cfg.title, limitMs: cfg.min * 60e3, extra: cfg.cnh ? { cnh: cfg.cnh } : {} });
         else history.replaceState(null, '', '#questoes');
+      } else if (p0 === 'nova-pratica') {
+        // prática com uma lista pronta (ex.: revisão inteligente da Formação de Condutores)
+        const cfg = JSON.parse(sessionStorage.getItem('em:novaPratica') || 'null'); sessionStorage.removeItem('em:novaPratica');
+        const qs = cfg ? cfg.ids.map(id => c.question(id)).filter(Boolean) : [];
+        if (qs.length) await begin({ mode: 'pratica', qs, title: cfg.title, extra: cfg.cnh ? { cnh: cfg.cnh } : {} }); else history.replaceState(null, '', '#questoes');
       } else if (p0 === 'materia' && p1) setInitial({ ...EMPTY, subject: p1 });
       else if (p0 === 'banca' && p1) setInitial({ ...EMPTY, board: p1, ...(params[2] ? { year: params[2] } : {}) });
       else if (p0 === 'conteudo' && p1) { const t = c.topic(+p1); setInitial({ ...EMPTY, subject: t ? String(t.subject_id) : '', topic: p1 }); }

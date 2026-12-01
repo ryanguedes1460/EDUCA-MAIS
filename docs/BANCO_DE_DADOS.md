@@ -23,9 +23,10 @@ PostgreSQL no Supabase. A estrutura está em `supabase/migrations/` (em ordem) e
 **Conteúdo** (leitura para todos, escrita só com `content.manage`)
 - `areas` → `subjects` (disciplinas) → `topics` (assuntos, com `parent_id` para subassuntos).
 - `exam_boards` (bancas).
-- `questions`: código, disciplina, assunto, nível (fundamental/médio/enem/concurso), dificuldade 1–5, banca, ano, tipo (múltipla escolha, certo/errado), tema, enunciado, imagem, explicação, dica, fonte, situação (rascunho/publicada/arquivada), busca por texto (`search`, sem acento).
+- `questions`: código, disciplina, assunto, nível (fundamental/médio/enem/concurso/cnh), dificuldade 1–5, banca, ano, tipo (múltipla escolha, certo/errado), tema, enunciado, imagem, explicação, dica, fonte, situação (rascunho/publicada/arquivada), busca por texto (`search`, sem acento).
 - `question_options`: alternativas, com exatamente 1 correta (verificado ao final da transação).
 - `question_comments`, `materials`, `material_access_log`, `app_settings`.
+- `driver_materials` (3.1): resumos, aulas e regras por estado da Formação de Condutores (tipo, assunto, UF, texto, fundamento legal, link oficial, data de conferência, ordem, situação). Lê quem está ativo e não tem a parte `condutores` bloqueada; grava `content.manage`. Ver [FORMACAO_CONDUTORES.md](FORMACAO_CONDUTORES.md).
 
 **Professores e turmas** (1.1)
 - `questions` ganhou `owner_id` (dono; vazio = plataforma), `visibility` (`private`, `pending_public`, `public`) e `updated_by`.

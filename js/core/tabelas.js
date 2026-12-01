@@ -36,7 +36,7 @@ export const USER_TABLES = {
 export const PUSH_ORDER = ['user_settings', 'decks', 'flashcards', 'flashcard_reviews', 'notes', 'plan_tasks', 'goals', 'favorites', 'exam_attempts', 'answers', 'study_sessions', 'lesson_progress'];
 
 // Conteúdo (somente leitura para alunos), guardado no aparelho para uso offline
-export const CONTENT_TABLES = ['areas', 'subjects', 'topics', 'exam_boards', 'questions'];
+export const CONTENT_TABLES = ['areas', 'subjects', 'topics', 'exam_boards', 'questions', 'driver_materials'];
 
 export const ALL_STORES = [...Object.keys(USER_TABLES), ...CONTENT_TABLES, 'meta', 'outbox', 'rejected'];
 
