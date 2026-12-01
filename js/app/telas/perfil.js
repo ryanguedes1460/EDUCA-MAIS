@@ -1,5 +1,5 @@
 // Perfil: mundos visuais, cor de destaque, letra e atalhos da conta.
-import { html, useState, useApp, useData, go, PageHead, Field, Select, Bar, toast } from '../ui.js';
+import { html, useState, useApp, useData, go, PageHead, Field, Select, Bar, toast, Icon } from '../ui.js';
 import * as aparencia from '../../core/aparencia.js';
 import * as store from '../../core/store.js';
 import * as auth from '../../core/auth.js';
@@ -31,11 +31,11 @@ export default function Perfil() {
       <div class="grow"><h1 style="font-size:32px">${nome}</h1>${lv && html`<div class="small muted">Nível ${lv.L} · ${lv.title} · 🔥 ${streakOf(d)} dias seguidos</div><div class="mt" style="max-width:360px;margin-top:8px"><${Bar} value=${lv.into} max=${lv.need} /></div>`}</div>
       ${app.profile?.role === 'admin' && html`<span class="chip accent">Administração</span>`}</div></section>
 
-    <div class="grid feature-grid">${links.map(([ic, a, b, v]) => html`<button class="card feature" onClick=${() => go(...v.split('/'))}><div class="ic">${ic}</div><div><div class="bold">${a}</div><div class="small muted">${b}</div></div></button>`)}</div>
+    <div class="grid feature-grid">${links.map(([ic, a, b, v]) => html`<button class="card feature" onClick=${() => go(...v.split('/'))}><div class="ic"><${Icon} name=${ic} /></div><div><div class="bold">${a}</div><div class="small muted">${b}</div></div></button>`)}</div>
 
     <section class="card pad col"><h2>Mundo visual</h2><p class="small muted">Cada mundo muda as cores, o fundo e as letras dos títulos. Fica salvo na sua conta.</p>
       <div class="world-grid">${WORLDS.map(w => html`<button class=${'world' + (cur === w.id && s.theme !== 'auto' ? ' on' : '')} onClick=${() => { setWorld(w.id).then(() => force(x => x + 1)); }}><div class="prev" style=${{ background: `radial-gradient(circle at 80% 0%, ${w.prev[1]}55, transparent 60%), ${w.prev[0]}` }}>${w.icon}<i style=${{ background: w.prev[1] }}></i></div><div class="nm">${w.label}</div></button>`)}
-        <button class=${'world' + (s.theme === 'auto' ? ' on' : '')} onClick=${() => save({ theme: 'auto' })}><div class="prev" style="background:linear-gradient(90deg,#0e0b09 50%,#f5f7fb 50%)">🌓</div><div class="nm">Automático</div></button></div></section>
+        <button class=${'world' + (s.theme === 'auto' ? ' on' : '')} onClick=${() => save({ theme: 'auto' })}><div class="prev" style="background:linear-gradient(90deg,#0e0b09 50%,#f5f7fb 50%)"><${Icon} name="moon" size=${16} /></div><div class="nm">Automático</div></button></div></section>
 
     <section class="card pad col"><h2>Cor de destaque</h2>
       <div class="swatches"><button class="swatch" aria-pressed=${!s.color_primary} title="Cor do mundo" style="background:conic-gradient(#e0a83b,#38bdf8,#22c55e,#ec4899,#e0a83b)" onClick=${() => save({ color_primary: null })}></button>

@@ -1,7 +1,7 @@
 // Educa Mais 2.0 · inicialização, navegação e estrutura da tela (estilo Nexus).
 // A parte de dados (conta, sincronização, banco offline, liberação por aluno) continua
 // em js/core; as telas novas ficam em js/app/telas.
-import { html, render, useState, useEffect, useRef, AppCtx, Modal, Loading, ErrorBox, go } from './app/ui.js';
+import { html, render, useState, useEffect, useRef, AppCtx, Modal, Loading, ErrorBox, go, Icon, Brand, Mark } from './app/ui.js';
 import { toast, confirmDialog, debounce } from './core/util.js';
 import { configured, configError } from './core/backend.js';
 import * as auth from './core/auth.js';
@@ -17,7 +17,7 @@ import * as atividade from './core/atividade.js';
 import { startWorlds, applyWorld, WORLDS, worldOf, setWorld } from './app/mundos.js';
 import { Busca } from './app/busca.js';
 
-export const VERSION = '2.3.0-dev';
+export const VERSION = '3.0.0-dev';
 
 // ---------------- Telas ----------------
 // feature = parte que a professora pode liberar ou bloquear para cada aluno (js/core/controles.js)
@@ -25,9 +25,9 @@ const T = p => () => import(`./app/telas/${p}.js`);
 const L = p => () => import(`./views/${p}.js`);
 export const VIEWS = {
   inicio: { load: T('inicio'), title: 'Início' },
-  estudar: { load: T('estudar'), title: 'Estudar' },
+  estudar: { load: T('estudar'), title: 'Matérias' },
   aulas: { legacy: L('aulas'), title: 'Aulas', feature: 'aulas', needs: 'login' },
-  praticar: { load: T('praticar'), title: 'Praticar' },
+  praticar: { load: T('praticar'), title: 'Treinos' },
   questoes: { load: T('questoes'), title: 'Questões', feature: 'questoes' },
   desafio: { load: T('questoes'), title: 'Desafio do dia', feature: 'questoes', props: { modo: 'desafio' } },
   erros: { load: T('erros'), title: 'Caderno de erros', feature: 'questoes' },
@@ -63,7 +63,17 @@ export function parseHash() {
   return { view: VIEWS[view] ? view : 'inicio', params };
 }
 
-export const NAV = [['inicio', '🏠', 'Início'], ['estudar', '📚', 'Estudar'], ['praticar', '🎯', 'Praticar'], ['progresso', '📈', 'Progresso']];
+// Navegação principal (barra de baixo no celular)
+export const NAV = [['inicio', 'home', 'Início'], ['estudar', 'bookOpen', 'Estudar'], ['praticar', 'target', 'Praticar'], ['progresso', 'chart', 'Progresso']];
+// Menu lateral, agrupado como nas plataformas de estudo
+const MENU = [
+  [null, [['inicio', 'home', 'Início']]],
+  ['Estudar', [['estudar', 'bookOpen', 'Matérias'], ['trilhas', 'route', 'Trilhas e resumos'], ['aulas', 'play', 'Aulas'], ['redacao', 'feather', 'Redação'], ['anotacoes', 'note', 'Anotações'], ['materiais', 'folder', 'Materiais']]],
+  ['Praticar', [['praticar', 'target', 'Treinos'], ['questoes', 'list', 'Banco de questões'], ['provas', 'landmark', 'Provas e bancas'], ['erros', 'bandage', 'Caderno de erros'], ['flashcards', 'cards', 'Flashcards']]],
+  ['Organizar', [['cronograma', 'calendar', 'Cronograma'], ['progresso', 'chart', 'Progresso'], ['objetivo', 'trophy', 'Meu objetivo'], ['foco', 'timer', 'Sala de foco']]]
+];
+// Telas que acendem um item do menu
+const PARENT = { desafio: 'praticar', resumo: 'trilhas', conta: 'perfil' };
 
 // ---------------- Telas antigas dentro do visual novo ----------------
 function Legacy({ load, params }) {
@@ -95,10 +105,10 @@ function Screen({ def, params, view }) {
 function Pending() {
   const [busy, setBusy] = useState(false);
   return html`<div class="card hero fade-in" style="max-width:760px;margin:20px auto">
-    <div class="chip accent" style="margin-bottom:14px">⏳ Aguardando liberação</div>
+    <div class="chip accent" style="margin-bottom:14px">Aguardando liberação</div>
     <h1>Sua conta está quase pronta</h1>
     <p>Recebemos o seu cadastro${controles.requestedRole() === 'teacher' ? ' como professor' : ''}. Agora a administração confere os dados e escolhe o que a sua conta pode usar. Assim que ela liberar, tudo aparece aqui sozinho.</p>
-    <div class="row wrap mt"><button class="btn primary" disabled=${busy} onClick=${async () => { setBusy(true); await controles.load().catch(() => {}); setBusy(false); toast(controles.isPending() ? 'Ainda aguardando a liberação.' : 'Conta liberada!'); }}>🔄 Verificar de novo</button>
+    <div class="row wrap mt"><button class="btn primary" disabled=${busy} onClick=${async () => { setBusy(true); await controles.load().catch(() => {}); setBusy(false); toast(controles.isPending() ? 'Ainda aguardando a liberação.' : 'Conta liberada!'); }}>Verificar de novo</button>
       <button class="btn ghost" onClick=${() => go('conta')}>Minha conta</button></div></div>`;
 }
 
@@ -126,6 +136,7 @@ function App() {
   const [aviso, setAviso] = useState('');
   const [, force] = useState(0);
   const [upd, setUpd] = useState(!!updateReady);
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     const onHash = () => { setRoute(parseHash()); window.scrollTo(0, 0); };
@@ -174,39 +185,55 @@ function App() {
 
   if (def.bare) {
     return html`<${AppCtx.Provider} value=${app}><div class="auth-wrap">
-      <section class="auth-art"><a class="brand" href="#inicio"><span class="brand-mark">E+</span><span class="brand-name">EDUCA <b>MAIS</b></span></a>
-        <div class="col" style="gap:14px"><div class="chip accent" style="align-self:flex-start">✦ ENEM, vestibulares, fundamental e médio</div><h1>Estude com <span class="hl">tudo num só lugar</span>.</h1>
-          <p class="muted hide-sm" style="font-size:17px;max-width:540px">Mais de 13 mil questões, simulados com nota estilo TRI, flashcards inteligentes, aulas, sala de foco, redação e o seu progresso salvo em qualquer aparelho. Funciona até sem internet.</p>
-          <div class="stat-row hide-sm"><div><b>13 mil+</b><span class="small muted">questões</span></div><div><b>32</b><span class="small muted">estilos de prova</span></div><div><b>10</b><span class="small muted">mundos visuais</span></div></div></div>
-        <span class="tiny faint hide-sm">Educa Mais · plataforma de estudos</span></section>
+      <section class="auth-art"><${Brand} />
+        <div class="auth-pitch"><span class="eyebrow">ENEM · vestibulares · fundamental e médio</span><h1>Estude com <span class="hl">tudo num só lugar</span>.</h1>
+          <p class="lead hide-sm">Questões oficiais do ENEM, simulados com nota estilo TRI, trilhas com resumos e mapas mentais, flashcards e o seu progresso salvo em qualquer aparelho. Funciona até sem internet.</p>
+          <ul class="auth-list hide-sm">${[['list', 'Mais de 21 mil questões com gabarito comentado'], ['route', 'Trilhas do ensino médio com o que mais cai'], ['chart', 'Progresso, metas e cronograma automático']].map(([ic, t]) => html`<li><${Icon} name=${ic} size=${16} />${t}</li>`)}</ul></div>
+        <span class="tiny faint hide-sm">© Educa Mais · plataforma de estudos</span></section>
       <section class="auth-side">${content}</section></div>${modal}</${AppCtx.Provider}>`;
   }
   const [sIc, sLabel, sTitle, sCls] = SYNC[sst.state] || SYNC.idle;
   const nome = auth.state.profile?.display_name || auth.state.user?.email || '';
   const w = WORLDS.find(x => x.id === worldOf(aparencia.settings().theme)) || WORLDS[0];
-  const cycle = () => { const i = WORLDS.indexOf(w); const n = WORLDS[(i + 1) % WORLDS.length]; setWorld(n.id); toast('Mundo: ' + n.label); };
-  const active = k => view === k || (k === 'estudar' && ['aulas', 'anotacoes', 'materiais', 'redacao'].includes(view)) || (k === 'praticar' && ['questoes', 'desafio', 'erros', 'flashcards'].includes(view)) || (k === 'progresso' && ['cronograma'].includes(view));
+  const toggleLuz = () => { const n = w.dark ? 'aurora' : 'noite'; setWorld(n); toast(w.dark ? 'Tema claro' : 'Tema escuro'); };
+  const atual = PARENT[view] || view;
+  const active = k => atual === k;
+  const activeBottom = k => k === atual || (k === 'estudar' && ['trilhas', 'aulas', 'anotacoes', 'materiais', 'redacao'].includes(atual)) || (k === 'praticar' && ['questoes', 'provas', 'erros', 'flashcards'].includes(atual)) || (k === 'progresso' && ['cronograma', 'objetivo'].includes(atual));
+  const extra = [auth.can('teacher.area') && ['professor', 'teacher', 'Área do professor'], auth.can('teacher.area') && ['ferramentas', 'tools', 'Ferramentas'], auth.can('admin.access') && ['admin', 'shield', 'Painel']].filter(Boolean);
+  const grupos = extra.length ? [...MENU, ['Gestão', extra]] : MENU;
+  const link = ([k, ic, l]) => html`<a href=${'#' + k} data-v=${k} class=${active(k) ? 'active' : ''} aria-current=${active(k) ? 'page' : null} onClick=${() => setMenu(false)}><${Icon} name=${ic} />${l}</a>`;
+  const syncChip = (configured || sst.state !== 'local') && html`<button class=${'sync ' + sCls} title=${sTitle} disabled=${!auth.isLogged()} onClick=${() => sync.syncNow({ content: true }).then(() => toast('Sincronizado'))}><span class=${'dot ' + (sCls === 'ok' ? '' : sCls === 'danger' ? 'bad' : 'warn')}></span><span id="syncLabel">${sLabel}${sst.pending ? ` · ${sst.pending} pendente${sst.pending > 1 ? 's' : ''}` : ''}</span></button>`;
+  const full = def.full && !gate;
   return html`<${AppCtx.Provider} value=${app}>
-    <div class="app">
-      <header class="topbar">
-        <a class="brand" href="#inicio" aria-label="Educa Mais, início"><span class="brand-mark">E+</span><span class="brand-name">EDUCA <b>MAIS</b></span></a>
-        <nav class="nav" id="nav" aria-label="Seções">${NAV.map(([k, ic, l]) => html`<a href=${'#' + k} data-v=${k} class=${active(k) ? 'active' : ''} aria-current=${active(k) ? 'page' : null}>${l}</a>`)}
-          <a href="#foco" data-v="foco" class=${view === 'foco' ? 'active' : ''}>Foco</a>
-          ${auth.can('teacher.area') && html`<a href="#professor" data-v="professor" class=${view === 'professor' ? 'active' : ''}>Professor</a>`}
-          ${auth.can('admin.access') && html`<a href="#admin" data-v="admin" class=${view === 'admin' ? 'active' : ''}>Painel</a>`}</nav>
-        <span class="spacer"></span>
-        <button class="searchbtn" onClick=${() => setBusca(true)} aria-label="Buscar (Ctrl+K)">🔎 <span class="txt">Buscar em tudo</span><span class="kbd">Ctrl K</span></button>
-        ${(configured || sst.state !== 'local') && html`<button class=${'chip hide-sm ' + sCls} title=${sTitle} disabled=${!auth.isLogged()} onClick=${() => sync.syncNow({ content: true }).then(() => toast('Sincronizado'))}>${sCls === 'ok' ? html`<span class="dot"></span>` : sIc} <span id="syncLabel">${sLabel}${sst.pending ? ` · ${sst.pending} pendente${sst.pending > 1 ? 's' : ''}` : ''}</span></button>`}
-        <button class="btn ghost icon" onClick=${cycle} title=${'Trocar mundo (agora: ' + w.label + ')'} aria-label="Trocar mundo visual">${w.icon}</button>
-        <button class="btn ghost" id="who" style="padding:3px" onClick=${() => go('perfil')} aria-label="Perfil"><span class="avatar">${(nome[0] || '★').toUpperCase()}</span><span class="sr-only">${nome}</span></button>
-      </header>
-      ${configError && html`<div class="banner-top bad" role="alert">${configError}</div>`}
-      ${aviso && html`<div class="banner-top" role="status">📣 ${aviso}</div>`}
-      ${upd && html`<div class="banner-top">✨ Uma nova versão da Educa Mais está pronta. <button class="btn sm primary" onClick=${() => updateReady?.postMessage('SKIP_WAITING')}>Atualizar agora</button></div>`}
-      <main class=${'main' + (def.full && !gate ? ' full' : '')} id="view" tabindex="-1">${content}</main>
-      ${!(def.full && !gate) && html`<nav class="bottom-nav" aria-label="Seções">${NAV.slice(0, 2).map(([k, ic, l]) => html`<button class=${active(k) ? 'active' : ''} onClick=${() => go(k)}><span class="i">${ic}</span>${l}</button>`)}
-        <button class="fab" onClick=${() => go('foco')}><span class="i">⏱️</span>Foco</button>
-        ${NAV.slice(2).map(([k, ic, l]) => html`<button class=${active(k) ? 'active' : ''} onClick=${() => go(k)}><span class="i">${ic}</span>${l}</button>`)}</nav>`}
+    <div class=${'app' + (menu ? ' menu-open' : '')}>
+      <aside class="sidebar" aria-label="Menu">
+        <div class="side-top"><${Brand} /><button class="btn ghost icon only-sm" onClick=${() => setMenu(false)} aria-label="Fechar menu"><${Icon} name="x" /></button></div>
+        <nav class="side-nav" id="nav" aria-label="Seções">${grupos.map(([g, items]) => html`<div class="side-group">${g && html`<div class="side-label">${g}</div>`}${items.map(link)}</div>`)}</nav>
+        <div class="side-foot">
+          <a href="#duvidas" data-v="duvidas" class=${'side-link' + (active('duvidas') ? ' active' : '')} onClick=${() => setMenu(false)}><${Icon} name="message" />Fale conosco</a>
+          <button class="side-user" id="who" onClick=${() => { setMenu(false); go('perfil'); }} aria-label="Perfil"><span class="avatar">${(nome[0] || '★').toUpperCase()}</span><span class="grow ellipsis"><b>${nome.split(/[ @]/)[0] || 'Meu perfil'}</b><span class="tiny faint">Perfil e aparência</span></span><${Icon} name="settings" size=${16} /></button>
+        </div>
+      </aside>
+      <div class="scrim" onClick=${() => setMenu(false)}></div>
+      <div class="workspace">
+        <header class="topbar">
+          <button class="btn ghost icon only-sm" onClick=${() => setMenu(true)} aria-label="Abrir menu"><${Icon} name="menu" /></button>
+          <span class="only-sm"><${Brand} /></span>
+          <div class="crumb hide-sm">${def.title}</div>
+          <span class="spacer"></span>
+          <button class="searchbtn" onClick=${() => setBusca(true)} aria-label="Buscar (Ctrl+K)"><${Icon} name="search" size=${16} /><span class="txt">Buscar questões, matérias, telas…</span><span class="kbd">Ctrl K</span></button>
+          ${syncChip}
+          <button class="btn ghost icon" onClick=${toggleLuz} title=${w.dark ? 'Usar tema claro' : 'Usar tema escuro'} aria-label="Trocar tema claro ou escuro"><${Icon} name=${w.dark ? 'sun' : 'moon'} /></button>
+          <button class="btn primary sm hide-sm" onClick=${() => go('foco')}><${Icon} name="timer" size=${16} />Estudar agora</button>
+        </header>
+        ${configError && html`<div class="banner-top bad" role="alert">${configError}</div>`}
+        ${aviso && html`<div class="banner-top" role="status"><${Icon} name="sparkles" size=${16} /> ${aviso}</div>`}
+        ${upd && html`<div class="banner-top">Uma nova versão da Educa Mais está pronta. <button class="btn sm primary" onClick=${() => updateReady?.postMessage('SKIP_WAITING')}>Atualizar agora</button></div>`}
+        <main class=${'main' + (full ? ' full' : '')} id="view" tabindex="-1">${content}</main>
+      </div>
+      ${!full && html`<nav class="bottom-nav" aria-label="Seções">${NAV.slice(0, 2).map(([k, ic, l]) => html`<button class=${activeBottom(k) ? 'active' : ''} onClick=${() => go(k)}><${Icon} name=${ic} size=${20} />${l}</button>`)}
+        <button class="fab" onClick=${() => go('foco')}><span class="i"><${Icon} name="timer" size=${20} /></span>Foco</button>
+        ${NAV.slice(2).map(([k, ic, l]) => html`<button class=${activeBottom(k) ? 'active' : ''} onClick=${() => go(k)}><${Icon} name=${ic} size=${20} />${l}</button>`)}</nav>`}
       ${busca && html`<${Busca} onClose=${() => setBusca(false)} />`}
       ${modal}
     </div>

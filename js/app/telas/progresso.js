@@ -1,5 +1,5 @@
 // Progresso: visão geral, horas por mês com cada sessão, acerto por matéria, simulados e conquistas.
-import { html, useState, useData, go, PageHead, Tabs, Stat, Bar, Empty, subjectIcon } from '../ui.js';
+import { html, useState, useData, go, PageHead, Tabs, Stat, Bar, Empty, subjectIcon, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import { catalog } from '../../core/conteudo.js';
 import { columns, heatmap, line } from '../../lib/graficos.js';
@@ -71,7 +71,7 @@ export default function Progresso({ params = [] }) {
       <p class="tiny faint">Como ganhar XP: acerto 10, erro 3 (o esforço conta), revisão de flashcard 2, minuto na sala de foco 1, aula concluída 25, simulado 30, desafio do dia 40.</p>`;
   }
   return html`<div class="col fade-in" style="gap:18px">
-    <${PageHead} eyebrow="Seus números" title="Progresso" actions=${html`<button class="btn" onClick=${() => go('cronograma')}>🗓️ Cronograma e metas</button>`}>Tudo calculado a partir do que você realmente estudou. Nada é inventado.</${PageHead}>
+    <${PageHead} eyebrow="Seus números" title="Progresso" actions=${html`<button class="btn" onClick=${() => go('cronograma')}><${Icon} name="calendar" size=${16} />Cronograma e metas</button>`}>Tudo calculado a partir do que você realmente estudou. Nada é inventado.</${PageHead}>
     <${Tabs} value=${tab} onChange=${setT} items=${[['geral', 'Visão geral'], ['horas', 'Horas de estudo'], ['materias', 'Matérias'], ['simulados', 'Simulados'], ['conquistas', 'Conquistas']]} />
     ${body}</div>`;
 }

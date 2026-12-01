@@ -1,6 +1,6 @@
 // Meu objetivo: perguntas do primeiro acesso (objetivo, prova, dificuldades, nota anterior, meta)
 // e o plano para chegar à nota de corte. Fica salvo nas preferências da conta (user_settings.study_goal).
-import { html, useState, useEffect, useMemo, go, PageHead, Field, Select, Ring, Bar, Loading, toast } from '../ui.js';
+import { html, useState, useEffect, useMemo, go, PageHead, Field, Select, Ring, Bar, Loading, toast, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import * as aparencia from '../../core/aparencia.js';
 import { catalog } from '../../core/conteudo.js';
@@ -132,7 +132,7 @@ function Plano({ o, onEditar }) {
   };
 
   return html`<div class="col fade-in" style="gap:18px">
-    <${PageHead} eyebrow="Meu objetivo" title=${[o.prova || TIPOS[o.tipo]?.nome, o.curso].filter(Boolean).join(' · ')} actions=${html`<button class="btn" onClick=${onEditar}>✏️ Mudar respostas</button>`}>
+    <${PageHead} eyebrow="Meu objetivo" title=${[o.prova || TIPOS[o.tipo]?.nome, o.curso].filter(Boolean).join(' · ')} actions=${html`<button class="btn" onClick=${onEditar}><${Icon} name="pen" size=${16} />Mudar respostas</button>`}>
       ${o.instituicao ? o.instituicao + '. ' : ''}${plano.semanas ? `Faltam ${plano.semanas} semana${plano.semanas > 1 ? 's' : ''} para a prova.` : 'Coloque a data da prova para ver o ritmo semanal.'}</${PageHead}>
 
     <div class="grid g3">
@@ -151,8 +151,8 @@ function Plano({ o, onEditar }) {
         return html`<div class="row between wrap" style="gap:8px"><span><b>${d.materia}</b>${(o.dificuldades || []).includes(d.materia) ? html` <span class="chip warn">dificuldade</span>` : ''}${a && a.n >= 5 ? html` <span class="small muted">· ${Math.round(a.ok / a.n * 100)}% de acerto aqui</span>` : ''}</span>
           <span class="row" style="gap:8px"><span class="small">${String(d.horas).replace('.', ',')} h/semana</span>${s && html`<button class="btn sm" onClick=${() => go('questoes', 'materia', s.id)}>Praticar</button>`}</span></div>`;
       })}</div>
-      <div class="row wrap" style="gap:8px;margin-top:6px"><button class="btn primary" onClick=${montar}>🗓️ Montar meu cronograma com este plano</button>
-        ${atalhos.map(b => html`<button class="btn" onClick=${() => go('questoes', 'banca', b.id)}>🎯 Questões: ${b.name.replace(/^Estilo /, '')}</button>`)}</div></section>
+      <div class="row wrap" style="gap:8px;margin-top:6px"><button class="btn primary" onClick=${montar}><${Icon} name="calendar" size=${16} />Montar meu cronograma com este plano</button>
+        ${atalhos.map(b => html`<button class="btn" onClick=${() => go('questoes', 'banca', b.id)}><${Icon} name="target" size=${16} />Questões: ${b.name.replace(/^Estilo /, '')}</button>`)}</div></section>
 
     <section class="card pad col" style="gap:8px"><h3>Passo a passo</h3><ol class="col" style="gap:6px;padding-left:20px">${plano.passos.map(p => html`<li>${p}</li>`)}</ol>
       <p class="small muted">${esc === 'enem' ? 'Nota de corte: referência aproximada. Confira o valor do último SISU para o seu curso e campus.' : 'Confira sempre o edital oficial da prova.'}</p></section>

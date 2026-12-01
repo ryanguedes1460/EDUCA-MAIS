@@ -1,5 +1,5 @@
 // Praticar: escolha do modo de treino.
-import { html, useState, useApp, useData, go, PageHead, Modal, Field, Select, toast, subjectIcon } from '../ui.js';
+import { html, useState, useApp, useData, go, PageHead, Modal, Field, Select, toast, subjectIcon, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import { catalog, DIFFICULTY } from '../../core/conteudo.js';
 import { isDue } from '../../lib/srs.js';
@@ -20,7 +20,7 @@ export function SimuladoModal({ cat, onClose }) {
     sessionStorage.setItem('em:novoSimulado', JSON.stringify({ ids, min: +min, title: `Simulado${board ? ' ' + (cat.board(+board)?.name || '') : ''} · ${new Date().toLocaleDateString('pt-BR')}` }));
     onClose(); go('questoes', 'novo-simulado', Date.now());
   };
-  return html`<${Modal} title="Montar simulado" icon="📝" onClose=${onClose} foot=${html`<button class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" onClick=${start} disabled=${!pool.length}>Começar (${Math.min(+n, pool.length)} questões)</button>`}>
+  return html`<${Modal} title="Montar simulado" icon="note" onClose=${onClose} foot=${html`<button class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" onClick=${start} disabled=${!pool.length}>Começar (${Math.min(+n, pool.length)} questões)</button>`}>
     <p class="muted small">Como na prova de verdade: você marca as respostas, pode voltar e trocar, e só vê a correção no final, com nota estimada estilo TRI.</p>
     <div class="grid g2">
       <${Field} label="Estilo de prova"><${Select} value=${board} onChange=${setBoard} all="Misturar todos" options=${cat.boards.filter(b => used.has(b.id)).map(b => [b.id, b.name])} /></${Field}>
@@ -41,18 +41,18 @@ export default function Praticar() {
   }, [], ['answers', 'flashcards', 'exam_attempts']);
   if (!d) return html`<div class="skeleton" style="height:240px"></div>`;
   const modes = [
-    ['🔥', 'Desafio do dia', '5 questões escolhidas para hoje, da mais fácil para a mais difícil. Vale +40 XP.', () => go('desafio'), d.desafio ? html`<span class="chip ok tag">✓ feito hoje</span>` : html`<span class="chip accent tag">novo</span>`],
-    ['✏️', 'Banco de questões', `${d.cat.bank.length.toLocaleString('pt-BR')} questões com filtros por estilo de prova, matéria, conteúdo e dificuldade.`, () => go('questoes')],
-    ['📝', 'Simulado', 'Cronometrado, com correção no final e nota estimada estilo TRI.', () => app.setModal(html`<${SimuladoModal} cat=${d.cat} onClose=${() => app.setModal(null)} />`), d.aberto ? html`<span class="chip warn tag">1 em andamento</span>` : null],
-    ['🩹', 'Caderno de erros', d.erros ? `${d.erros} questões que você errou da última vez. Refaça até acertar.` : 'Quando você errar, a questão aparece aqui para refazer.', () => go('erros'), d.erros ? html`<span class="chip danger tag">${d.erros}</span>` : null],
-    ['🃏', 'Flashcards', d.due ? `${d.due} cartões para revisar hoje. Revisão espaçada como no Anki.` : 'Revisão espaçada: o cartão volta logo antes de você esquecer.', () => go('flashcards'), d.due ? html`<span class="chip accent tag">${d.due}</span>` : null],
-    ['✍️', 'Redação', 'Temas no estilo ENEM, folha de 30 linhas e cronômetro.', () => go('redacao')]
+    ['flame', 'Desafio do dia', '5 questões escolhidas para hoje, da mais fácil para a mais difícil. Vale +40 XP.', () => go('desafio'), d.desafio ? html`<span class="chip ok"><${Icon} name="check" size=${12} />feito hoje</span>` : html`<span class="chip accent">novo</span>`],
+    ['list', 'Banco de questões', `${d.cat.bank.length.toLocaleString('pt-BR')} questões com filtros por estilo de prova, matéria, conteúdo e dificuldade.`, () => go('questoes')],
+    ['note', 'Simulado', 'Cronometrado, com correção no final e nota estimada estilo TRI.', () => app.setModal(html`<${SimuladoModal} cat=${d.cat} onClose=${() => app.setModal(null)} />`), d.aberto ? html`<span class="chip warn">1 em andamento</span>` : null],
+    ['bandage', 'Caderno de erros', d.erros ? `${d.erros} questões que você errou da última vez. Refaça até acertar.` : 'Quando você errar, a questão aparece aqui para refazer.', () => go('erros'), d.erros ? html`<span class="chip danger">${d.erros}</span>` : null],
+    ['cards', 'Flashcards', d.due ? `${d.due} cartões para revisar hoje. Revisão espaçada como no Anki.` : 'Revisão espaçada: o cartão volta logo antes de você esquecer.', () => go('flashcards'), d.due ? html`<span class="chip accent">${d.due}</span>` : null],
+    ['landmark', 'Provas e bancas', 'ENEM oficial, vestibulares e concursos, separados por prova e ano.', () => go('provas')]
   ];
-  return html`<div class="col fade-in" style="gap:22px">
-    <${PageHead} eyebrow="Treino" title="Praticar">Escolha como quer treinar hoje. Tudo conta para o seu nível, as missões e o progresso.</${PageHead}>
-    ${d.aberto && html`<div class="card pad row wrap between"><div class="row"><span style="font-size:28px">⏸️</span><div><b>${d.aberto.title}</b><div class="small muted">Simulado em andamento</div></div></div><button class="btn primary" onClick=${() => go('questoes', 'simulado', d.aberto.id)}>Continuar</button></div>`}
-    <div class="grid mode-grid">${modes.map(([ic, t, desc, fn, tag]) => html`<button class="card mode" onClick=${fn}>${tag}<span class="ic">${ic}</span><h3>${t}</h3><p class="small muted">${desc}</p></button>`)}</div>
-    <section><h2 class="mb">Praticar por matéria</h2>
-      <div class="row wrap">${d.cat.subjects.filter(s => d.cat.bank.some(q => q.subject_id === s.id)).map(s => html`<button class="chip" style="padding:7px 14px;font-size:14px" onClick=${() => go('questoes', 'materia', s.id)}>${subjectIcon(s.name)} ${s.name}</button>`)}</div></section>
+  return html`<div class="col fade-in" style="gap:28px">
+    <${PageHead} eyebrow="Praticar" title="Treinos" actions=${html`<button class="btn primary" onClick=${() => app.setModal(html`<${SimuladoModal} cat=${d.cat} onClose=${() => app.setModal(null)} />`)}><${Icon} name="plus" size=${16} />Montar simulado</button>`}>Escolha como quer treinar hoje. Tudo conta para o seu nível, o plano do dia e o progresso.</${PageHead}>
+    ${d.aberto && html`<button class="card continue" onClick=${() => go('questoes', 'simulado', d.aberto.id)}><span class="ic"><${Icon} name="pause" /></span><span class="grow"><span class="tiny faint">Simulado em andamento</span><b style="display:block;font-size:15px">${d.aberto.title}</b></span><span class="btn primary sm">Continuar</span></button>`}
+    <div class="mode-list">${modes.map(([ic, t, desc, fn, tag]) => html`<button class="card mode" onClick=${fn}><div class="row"><span class="ic"><${Icon} name=${ic} size=${20} /></span>${tag}</div><h3>${t}</h3><p class="small muted">${desc}</p></button>`)}</div>
+    <section><div class="section-head"><h2>Praticar por matéria</h2></div>
+      <div class="subject-chips">${d.cat.subjects.filter(s => d.cat.bank.some(q => q.subject_id === s.id)).map(s => html`<button onClick=${() => go('questoes', 'materia', s.id)}>${subjectIcon(s.name)}${s.name}</button>`)}</div></section>
   </div>`;
 }

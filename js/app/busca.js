@@ -1,5 +1,5 @@
 // Busca rápida (Ctrl+K ou /): telas, matérias, questões, aulas e anotações.
-import { html, useState, useEffect, useRef, useMemo, go, subjectIcon } from './ui.js';
+import { html, useState, useEffect, useRef, useMemo, go, subjectIcon, Icon } from './ui.js';
 import { norm, plainText } from '../core/util.js';
 import { catalog } from '../core/conteudo.js';
 import * as store from '../core/store.js';
@@ -69,7 +69,7 @@ export function Busca({ onClose }) {
     <div class="modal palette" role="dialog" aria-modal="true" aria-label="Busca rápida">
       <input ref=${inp} class="input" placeholder="Buscar telas, matérias, conteúdos, código de questão, aulas…" value=${q} onInput=${e => setQ(e.target.value)} onKeyDown=${key} aria-label="Buscar" />
       <div class="palette-list">
-        ${results.map(([g, items]) => html`<div class="palette-group">${g}</div>${items.map(it => { i++; const me = i; return html`<button class=${'palette-item' + (me === sel ? ' on' : '')} onMouseEnter=${() => setSel(me)} onClick=${() => run(it)}><span class="ic">${it.ic}</span><span class="grow"><div class="ellipsis">${it.n}</div><div class="tiny muted ellipsis">${it.d}</div></span></button>`; })}`)}
+        ${results.map(([g, items]) => html`<div class="palette-group">${g}</div>${items.map(it => { i++; const me = i; return html`<button class=${'palette-item' + (me === sel ? ' on' : '')} onMouseEnter=${() => setSel(me)} onClick=${() => run(it)}><span class="ic">${typeof it.ic === "string" ? html`<${Icon} name=${it.ic} size=${16} />` : it.ic}</span><span class="grow"><div class="ellipsis">${it.n}</div><div class="tiny muted ellipsis">${it.d}</div></span></button>`; })}`)}
         ${!flat.length && html`<div class="empty small">Nada encontrado para “${q}”.</div>`}
       </div>
       <div class="modal-foot" style="justify-content:space-between"><span class="tiny muted"><span class="kbd">↑</span> <span class="kbd">↓</span> navegar · <span class="kbd">Enter</span> abrir</span><span class="tiny muted"><span class="kbd">Esc</span> fechar</span></div>

@@ -1,6 +1,6 @@
 // Trilhas do ensino médio: matéria → módulos (mapa de conteúdos) → resumo, mapa mental e questões.
 // Inspirado na organização das grandes plataformas de estudo: tudo de um conteúdo num lugar só.
-import { html, useState, useData, useMedia, go, PageHead, Empty, Bar, Seg, toast } from '../ui.js';
+import { html, useState, useData, useMedia, go, PageHead, Empty, Bar, Seg, toast, Icon, subjectIcon } from '../ui.js';
 import * as store from '../../core/store.js';
 import * as aparencia from '../../core/aparencia.js';
 import { catalog } from '../../core/conteudo.js';
@@ -107,11 +107,11 @@ function Resumo({ id, d }) {
   return html`<div class="col fade-in" style="gap:18px">
     <div class="row wrap small"><button class="btn ghost sm" onClick=${() => go('trilhas', r.disc)}>← ${disc.icone} ${disc.nome}</button></div>
     <${PageHead} eyebrow=${html`${disc.nome} · <span class=${'chip ' + p[2]}>${p[0]} ${p[1]}</span>`} title=${r.titulo}
-      actions=${html`<button class=${'btn ' + (lido ? 'ok' : '')} onClick=${marcar}>${lido ? '✓ Revisado' : 'Marcar como revisado'}</button>${alvo && html`<button class="btn primary" onClick=${() => praticar(alvo)}>✏️ ${alvo.n.toLocaleString('pt-BR')} questões</button>`}`}>${r.ideia}</${PageHead}>
+      actions=${html`<button class=${'btn ' + (lido ? 'ok' : '')} onClick=${marcar}>${lido ? '✓ Revisado' : 'Marcar como revisado'}</button>${alvo && html`<button class="btn primary" onClick=${() => praticar(alvo)}><${Icon} name="pen" size=${16} />${alvo.n.toLocaleString('pt-BR')} questões</button>`}`}>${r.ideia}</${PageHead}>
     <${Seg} value=${aba} onChange=${setAba} items=${[['resumo', '📄 Resumo'], ['mapa', '🧠 Mapa mental']]} />
     ${aba === 'mapa' ? html`<div class="card pad"><${MapaMental} r=${r} estreito=${estreito} /><p class="tiny faint mt">Dica: tente redesenhar o mapa de memória no caderno. Depois compare.</p></div>`
       : html`<div class="grid g2">${r.ramos.map(([t, itens], k) => html`<div class="card pad resumo-ramo" style=${{ borderTop: `4px solid ${CORES[k % CORES.length]}` }}><h3 class="mb">${t}</h3><ul class="resumo-lista">${itens.map(x => html`<li>${x}</li>`)}</ul></div>`)}</div>`}
-    <div class="card pad row wrap" style="gap:12px;align-items:flex-start"><span style="font-size:26px">🎯</span><div class="grow"><b>Como cai na prova</b><p class="small muted" style="margin:4px 0 0">${r.cai}</p></div>
+    <div class="card pad row wrap" style="gap:12px;align-items:flex-start"><span style="font-size:26px"><${Icon} name="target" size=${16} /></span><div class="grow"><b>Como cai na prova</b><p class="small muted" style="margin:4px 0 0">${r.cai}</p></div>
       ${alvo && html`<button class="btn" onClick=${() => praticar(alvo)}>Treinar ${alvo.nome}</button>`}</div>
     <div class="row between wrap">
       ${i > 0 ? html`<button class="btn ghost" onClick=${() => go('resumo', irmaos[i - 1].id)}>← ${irmaos[i - 1].titulo}</button>` : html`<span></span>`}
@@ -134,7 +134,7 @@ function Materia({ disc, d }) {
   const lidos = resumos.filter(r => d.lidos.has(r.id)).length;
   return html`<div class="col fade-in" style="gap:20px">
     <div class="row wrap small"><button class="btn ghost sm" onClick=${() => go('trilhas')}>← Trilhas</button></div>
-    <${PageHead} eyebrow="Trilha do ensino médio" title=${`${D.icone} ${D.nome}`} actions=${s && html`<button class="btn primary" onClick=${() => go('questoes', 'materia', s.id)}>✏️ Praticar ${D.nome}</button>`}>
+    <${PageHead} eyebrow="Trilha do ensino médio" title=${`${D.icone} ${D.nome}`} actions=${s && html`<button class="btn primary" onClick=${() => go('questoes', 'materia', s.id)}><${Icon} name="pen" size=${16} />Praticar ${D.nome}</button>`}>
       ${(CURRICULO[disc] || []).length ? `${(CURRICULO[disc] || []).length} módulos no mapa de conteúdos e ` : ''}${resumos.length} resumos com mapa mental. Comece pelos que têm 🔥: são os que mais caem.</${PageHead}>
     <section><div class="row between wrap mb"><h2>Resumos e mapas mentais</h2><span class="small muted">${lidos} de ${resumos.length} revisados</span></div>
       <div class="grid g3">${resumos.map(r => { const p = PRIO[r.prioridade]; return html`<button class="card qitem resumo-card" onClick=${() => go('resumo', r.id)}>
@@ -156,18 +156,18 @@ function Hub({ d }) {
   const total = RESUMOS.length, lidos = RESUMOS.filter(r => d.lidos.has(r.id)).length;
   const top = RESUMOS.filter(r => r.prioridade === 3 && !d.lidos.has(r.id)).slice(0, 6);
   return html`<div class="col fade-in" style="gap:22px">
-    <${PageHead} eyebrow="Ensino médio completo" title="Trilhas, resumos e mapas mentais" actions=${html`<button class="btn" onClick=${() => go('objetivo')}>🎯 ${meta?.prova || meta?.curso ? 'Meu plano' : 'Definir objetivo'}</button>`}>
+    <${PageHead} eyebrow="Ensino médio completo" title="Trilhas, resumos e mapas mentais" actions=${html`<button class="btn" onClick=${() => go('objetivo')}><${Icon} name="target" size=${16} />${meta?.prova || meta?.curso ? 'Meu plano' : 'Definir objetivo'}</button>`}>
       Cada matéria tem o mapa de conteúdos do ensino médio, com o que mais cai no ENEM e nos vestibulares, resumos para revisar, mapas mentais e questões.</${PageHead}>
     <div class="card pad row wrap" style="gap:18px"><div class="grow"><b>Sua revisão</b><div class="small muted">${lidos} de ${total} resumos revisados</div><div class="mt"><${Bar} value=${lidos / total * 100} /></div></div>
       ${top[0] && html`<button class="btn primary" onClick=${() => go('resumo', top[0].id)}>Próximo: ${top[0].titulo}</button>`}</div>
-    <div class="grid tables-grid">${DISCIPLINAS.map(D => {
+    <div class="subject-grid">${DISCIPLINAS.map(D => {
       const rs = RESUMOS.filter(r => r.disc === D.id), l = rs.filter(r => d.lidos.has(r.id)).length, mods = (CURRICULO[D.id] || []).length;
       const s = d.cat.subjects.find(x => x.name === D.materia), nq = s ? d.cat.bank.filter(q => q.subject_id === s.id).length : 0;
-      return html`<button class="card tcard" onClick=${() => go('trilhas', D.id)}>
-        <div class="tcover" style=${{ background: `linear-gradient(135deg, ${s?.color || '#6d28d9'}, color-mix(in srgb, ${s?.color || '#6d28d9'} 45%, #000))` }}><span class="emo">${D.icone}</span><div class="chips">${mods > 0 && html`<span class="chip">${mods} módulos</span>`}<span class="chip">${rs.length} resumos</span></div></div>
-        <div class="tbody"><h3>${D.nome}</h3><div class="small muted">${nq.toLocaleString('pt-BR')} questões · ${l}/${rs.length} revisados</div><${Bar} value=${rs.length ? l / rs.length * 100 : 0} /></div></button>`;
+      return html`<button class="card subject" onClick=${() => go('trilhas', D.id)}>
+        <div class="top"><span class="ic">${subjectIcon(D.materia || D.nome)}</span><div class="grow"><h3>${D.nome}</h3><div class="tiny faint">${mods > 0 ? mods + ' módulos · ' : ''}${rs.length} resumos · ${nq.toLocaleString('pt-BR')} questões</div></div><${Icon} name="chevronRight" size=${16} cls="faint" /></div>
+        <${Bar} value=${rs.length ? l / rs.length * 100 : 0} /><div class="meta"><span>${l} de ${rs.length} resumos revisados</span></div></button>`;
     })}</div>
-    ${top.length > 0 && html`<section><h2 class="mb">🔥 Os que mais caem e você ainda não revisou</h2><div class="grid g3">${top.map(r => html`<button class="card qitem resumo-card" onClick=${() => go('resumo', r.id)}><span class="small muted">${DISCIPLINAS.find(x => x.id === r.disc).nome}</span><b>${r.titulo}</b><span class="small muted">${r.ideia}</span></button>`)}</div></section>`}
+    ${top.length > 0 && html`<section><div class="section-head"><h2>Os que mais caem e você ainda não revisou</h2></div><div class="grid g3">${top.map(r => html`<button class="card qitem resumo-card" onClick=${() => go('resumo', r.id)}><span class="small muted">${DISCIPLINAS.find(x => x.id === r.disc).nome}</span><b>${r.titulo}</b><span class="small muted">${r.ideia}</span></button>`)}</div></section>`}
   </div>`;
 }
 

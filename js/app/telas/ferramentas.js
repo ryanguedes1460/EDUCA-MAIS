@@ -1,7 +1,7 @@
 // Ferramentas do professor: montar PDF com questões (do banco da plataforma ou do próprio banco)
 // e pesquisar na internet sem sair da plataforma (Wikipédia + atalhos para buscadores).
 // A administração pode ligar ou desligar cada ferramenta por professor (prof_pdf, prof_pesquisa).
-import { html, useState, useEffect, useMemo, useApp, go, PageHead, Field, Select, Tabs, Empty, Loading, toast, subjectIcon } from '../ui.js';
+import { html, useState, useEffect, useMemo, useApp, go, PageHead, Field, Select, Tabs, Empty, Loading, toast, subjectIcon, Icon } from '../ui.js';
 import * as auth from '../../core/auth.js';
 import * as controles from '../../core/controles.js';
 import { sb, configured } from '../../core/backend.js';
@@ -96,7 +96,7 @@ function GerarPDF({ cat }) {
         <${Field} label="Palavra-chave"><input class="input" type="search" value=${f.q} placeholder="Ex.: porcentagem, Balaiada, fotossíntese" onInput=${e => set('q', e.target.value)} /></${Field}>
         <div class="row wrap"><span class="small"><b>${res.length.toLocaleString('pt-BR')}</b> questões encontradas</span>
           <input class="input" type="number" min="1" max="100" value=${qtd} onInput=${e => setQtd(e.target.value)} style="width:80px" aria-label="Quantidade" />
-          <button class="btn" disabled=${!res.length} onClick=${sortear}>🎲 Sortear</button></div>
+          <button class="btn" disabled=${!res.length} onClick=${sortear}><${Icon} name="dice" size=${16} />Sortear</button></div>
         <div class="pick-list">${res.slice(0, 60).map(q => html`<label class=${'pick' + (selIds.has(q.id) ? ' on' : '')}><input type="checkbox" checked=${selIds.has(q.id)} onChange=${() => toggle(q)} />
           <span><span class="tiny faint">${q.code} · ${referencia(q, cat)} · ${cat.subject(q.subject_id)?.name || ''}</span><br />${(t => t.length > 160 ? t.slice(0, 160) + '…' : t)(plainText(q.statement))}</span></label>`)}
           ${res.length > 60 && html`<p class="tiny faint">Mostrando 60 de ${res.length}. Use os filtros ou o sorteio.</p>`}
@@ -112,7 +112,7 @@ function GerarPDF({ cat }) {
           <button class="btn ghost sm" title="Subir" disabled=${!i} onClick=${() => setSel(s => { const a = [...s]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; return a; })}>↑</button>
           <button class="btn ghost sm" title="Tirar" onClick=${() => toggle(q)}>✕</button></li>`)}</ol>
           <button class="btn ghost sm" onClick=${() => setSel([])}>Limpar seleção</button>` : html`<p class="small muted">Marque questões na lista ou use o sorteio.</p>`}
-        <button class="btn primary lg mt" disabled=${!sel.length} onClick=${gerar}>📄 Gerar PDF</button>
+        <button class="btn primary lg mt" disabled=${!sel.length} onClick=${gerar}><${Icon} name="folder" size=${16} />Gerar PDF</button>
         <p class="tiny faint">Na janela que abrir, escolha "Salvar como PDF" (ou a impressora). No celular: Compartilhar › Imprimir › Salvar PDF.</p>
       </section>
     </div></div>`;
@@ -169,7 +169,7 @@ function Pesquisa({ cat }) {
     ${res?.itens && html`<div class="grid-2">
       <section class="card pad col" style="gap:8px"><h3>Wikipédia</h3>${res.itens.length ? res.itens.map(x => html`<button class=${'pick' + (aberto?.title === x.title ? ' on' : '')} onClick=${() => abrir(x.title)} style="text-align:left"><span><b>${x.title}</b><br /><span class="small muted">${x.snippet}…</span></span></button>`) : html`<p class="small muted">Nada encontrado.</p>`}</section>
       <section class="card pad col" style="gap:8px">${aberto ? html`<h3>${aberto.title}</h3>${aberto.loading ? html`<${Loading} />` : html`<p class="small pre" style="max-height:420px;overflow:auto">${aberto.texto}</p>
-        <div class="row wrap">${aberto.url && html`<a class="btn ghost sm" href=${aberto.url} target="_blank" rel="noopener noreferrer">Abrir artigo ↗</a>`}<button class="btn ghost sm" onClick=${() => copiar(aberto)}>📋 Copiar com a fonte</button><button class="btn sm" onClick=${() => criarQuestao(aberto)}>✏️ Criar questão com este texto</button></div>`}`
+        <div class="row wrap">${aberto.url && html`<a class="btn ghost sm" href=${aberto.url} target="_blank" rel="noopener noreferrer">Abrir artigo ↗</a>`}<button class="btn ghost sm" onClick=${() => copiar(aberto)}><${Icon} name="clipboard" size=${16} />Copiar com a fonte</button><button class="btn sm" onClick=${() => criarQuestao(aberto)}><${Icon} name="pen" size=${16} />Criar questão com este texto</button></div>`}`
         : html`<${Empty} icon="📖" title="Escolha um resultado">O resumo aparece aqui, com a fonte para citar.</${Empty}>`}</section></div>`}
     ${doBanco.length > 0 && html`<section class="card pad col" style="gap:8px"><h3>No banco de questões da plataforma</h3>${doBanco.map(q => html`<button class="pick" onClick=${() => go('questoes', 'codigos', q.code)} style="text-align:left"><span><span class="tiny faint">${q.code} · ${referencia(q, cat)}</span><br />${plainText(q.statement).slice(0, 180)}…</span></button>`)}</section>`}
   </div>`;

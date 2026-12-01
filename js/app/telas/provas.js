@@ -1,6 +1,6 @@
 // Provas: todas as provas e estilos de prova do banco, separados em ENEM, vestibulares e concursos.
 // Cada cartão leva às questões daquela prova. Oficial é só o ENEM (INEP); o resto é autoral, no estilo da banca.
-import { html, useState, useData, go, PageHead, Seg, Empty } from '../ui.js';
+import { html, useState, useData, go, PageHead, Seg, Empty, Icon } from '../ui.js';
 import { catalog } from '../../core/conteudo.js';
 import { norm } from '../../core/util.js';
 
@@ -28,9 +28,9 @@ export default function Provas({ params = [] }) {
     <${Seg} value=${aba} onChange=${setAba} items=${GRUPOS} />
     <p class="small muted" style="margin:-6px 0 0">${TEXTO[aba]}</p>
     <div class="grid feature-grid">${boards.map(b => html`<button class="card feature" onClick=${() => go('questoes', 'banca', b.id)}>
-      <div class="ic">${b.id === 2 ? '✅' : aba === 'concursos' ? '🏢' : aba === 'enem' ? '🎓' : '🏛️'}</div>
+      <div class="ic"><${Icon} name=${b.id === 2 ? 'checkCircle' : aba === 'concursos' ? 'building' : aba === 'enem' ? 'graduation' : 'landmark'} /></div>
       <div class="grow"><div class="bold">${nome(b)}</div><div class="small muted">${cont.get(b.id).toLocaleString('pt-BR')} questões · ${b.id === 2 ? 'oficiais' : b.id === 1 ? 'autorais' : 'autorais no estilo'}</div></div></button>`)}</div>
     ${!boards.length && html`<div class="card"><${Empty} icon="🔎" title="Nenhuma prova com esse nome" /></div>`}
-    ${aba !== 'concursos' && html`<div class="card pad row wrap between"><div><b>🧠 Revise antes de treinar</b><div class="small muted">Resumos e mapas mentais de todo o ensino médio, do que mais cai ao resto.</div></div><button class="btn" onClick=${() => go('trilhas')}>Abrir trilhas</button></div>`}
+    ${aba !== 'concursos' && html`<div class="card pad row wrap between"><div><b><${Icon} name="brain" size=${16} />Revise antes de treinar</b><div class="small muted">Resumos e mapas mentais de todo o ensino médio, do que mais cai ao resto.</div></div><button class="btn" onClick=${() => go('trilhas')}>Abrir trilhas</button></div>`}
   </div>`;
 }
