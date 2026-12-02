@@ -23,9 +23,10 @@ PostgreSQL no Supabase. A estrutura está em `supabase/migrations/` (em ordem) e
 **Conteúdo** (leitura para todos, escrita só com `content.manage`)
 - `areas` → `subjects` (disciplinas) → `topics` (assuntos, com `parent_id` para subassuntos).
 - `exam_boards` (bancas).
-- `questions`: código, disciplina, assunto, nível (fundamental/médio/enem/concurso), dificuldade 1–5, banca, ano, tipo (múltipla escolha, certo/errado), tema, enunciado, imagem, explicação, dica, fonte, situação (rascunho/publicada/arquivada), busca por texto (`search`, sem acento).
+- `questions`: código, disciplina, assunto, nível (fundamental/médio/enem/concurso/cnh), dificuldade 1–5, banca, ano, tipo (múltipla escolha, certo/errado), tema, enunciado, imagem, explicação, dica, fonte, situação (rascunho/publicada/arquivada), busca por texto (`search`, sem acento).
 - `question_options`: alternativas, com exatamente 1 correta (verificado ao final da transação).
 - `question_comments`, `materials`, `material_access_log`, `app_settings`.
+- `driver_materials` (3.1): resumos, aulas e regras por estado da Formação de Condutores (tipo, assunto, UF, texto, fundamento legal, link oficial, data de conferência, ordem, situação). Lê quem está ativo e não tem a parte `condutores` bloqueada; grava `content.manage`. Ver [FORMACAO_CONDUTORES.md](FORMACAO_CONDUTORES.md).
 
 **Professores e turmas** (1.1)
 - `questions` ganhou `owner_id` (dono; vazio = plataforma), `visibility` (`private`, `pending_public`, `public`) e `updated_by`.
@@ -68,6 +69,14 @@ Na versão 1.2 a rotina de backup do repositório (`backup.yml`) e o "baixar/res
 - Se um aluno pedir uma cópia dos próprios dados, a administração pode consultar as tabelas dele no painel do Supabase.
 - No plano Pro, o Supabase faz cópia diária e permite voltar no tempo pelo painel (Database > Backups).
 - O arquivo `supabase/pos-restauracao.sql` continua no repositório para o caso de restaurar uma cópia feita pelo painel.
+
+## Instalação leve (arquivos pequenos)
+Para instalar por uma ferramenta que precisa mandar o SQL inteiro de uma vez (conector, assistente), use `supabase/instalacao-leve/`, gerada por `node scripts/gerar-sql-leve.mjs`. Rode os arquivos na ordem dos números:
+- `01` a `15`: uma migração por arquivo (estrutura, segurança, funções, catálogo e materiais), cada uma com no máximo 80 KB.
+- `16` a `24`: questões. Cada arquivo tem cerca de 3 KB. O próprio banco baixa um arquivo `conteudo/*.json` do GitHub, sempre de um commit fixo, confere o MD5 e grava até 4.000 questões, com os mesmos ids e textos que o app usa offline. O resultado é igual ao dos arquivos de `banco-de-questoes/`, o que foi conferido campo a campo num Postgres local. O primeiro arquivo liga a extensão `http` do Supabase e o último a desliga.
+- `25`: `bootstrap_admin`, que só funciona depois que a pessoa se cadastrou no site.
+
+As questões continuam no banco (e não só nos arquivos JSON) porque as respostas apontam para elas e a correção é feita pelo servidor.
 
 ## Instalar num projeto Supabase novo (1.2)
 No SQL Editor do projeto novo, rode nesta ordem:

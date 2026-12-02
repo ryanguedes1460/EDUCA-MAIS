@@ -1,5 +1,5 @@
 // Cronograma da semana (com geração automática que se ajusta ao seu desempenho) e metas.
-import { html, useState, useApp, useData, go, PageHead, Tabs, Modal, Field, Select, Ring, Empty, toast, confirmar, Icon } from '../ui.js';
+import { html, useState, useEffect, useApp, useData, go, PageHead, Tabs, Modal, Field, Select, Ring, Empty, toast, confirmar, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import { catalog } from '../../core/conteudo.js';
 import { goalProgress, GOAL_KINDS, accuracy } from '../../lib/stats.js';
@@ -29,8 +29,8 @@ function TaskForm({ task, onClose }) {
   </${Modal}>`;
 }
 
-function GerarForm({ onClose }) {
-  const [obj, setObj] = useState({ fundamental: 'fundamental', medio: 'medio', concurso: 'concurso' }[auth.state.profile?.study_profile] || 'enem');
+function GerarForm({ onClose, inicial }) {
+  const [obj, setObj] = useState(OBJETIVOS[inicial] ? inicial : { fundamental: 'fundamental', medio: 'medio', concurso: 'concurso', cnh: 'cnh' }[auth.state.profile?.study_profile] || 'enem');
   const [edital, setEdital] = useState('');
   const [dias, setDias] = useState([0, 1, 2, 3, 4, 5]);
   const [inicio, setInicio] = useState('19:00');
@@ -75,6 +75,8 @@ export default function Cronograma({ params = [] }) {
   const app = useApp();
   const [tab, setTab] = useState(params[0] === 'metas' ? 'metas' : 'semana');
   const [d] = useData(async () => { const [tasks, goals, sessions, answers, reviews] = await Promise.all(['plan_tasks', 'goals', 'study_sessions', 'answers', 'flashcard_reviews'].map(t => store.all(t))); return { tasks, goals, sessions, answers, reviews }; }, [], ['plan_tasks', 'goals', 'study_sessions', 'answers', 'flashcard_reviews']);
+  // #cronograma/gerar/<objetivo>: abre o gerador já no objetivo (ex.: Formação de Condutores)
+  useEffect(() => { if (params[0] === 'gerar') { app.setModal(html`<${GerarForm} inicial=${params[1]} onClose=${() => app.setModal(null)} />`); history.replaceState(null, '', '#cronograma'); } }, []);
   if (!d) return html`<div class="skeleton" style="height:240px"></div>`;
   const close = () => app.setModal(null);
   const today = weekdayIdx();

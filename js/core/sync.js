@@ -142,6 +142,12 @@ export async function pullContent() {
   const local = await store.allRaw('questions');
   const gone = local.filter(q => !ids.has(q.id)).map(q => q.id);
   if (gone.length) await store.deleteRaw('questions', gone);
+  // Resumos, aulas e regras da Formação de Condutores (servidor sem a migração 15: mantém o que veio no arquivo)
+  try {
+    const { data, error } = await sb.from('driver_materials').select('id, kind, subject_id, uf, title, summary, body, video_url, legal_basis, source_url, reviewed_at, duration_min, position, status, updated_at').eq('status', 'published').limit(3000);
+    if (error) throw error;
+    await store.clearRaw('driver_materials'); await store.putRaw('driver_materials', data);
+  } catch (e) { console.warn('materiais da Formação de Condutores', e); }
   const { data: settings } = await sb.from('app_settings').select('key, value');
   if (settings) await store.meta.set('app_settings', Object.fromEntries(settings.map(s => [s.key, s.value])));
   await store.meta.set('content_synced_at', new Date().toISOString());

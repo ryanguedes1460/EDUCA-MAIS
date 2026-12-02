@@ -7,8 +7,9 @@ import * as auth from '../core/auth.js';
 import { editQuestion, STATUS_Q, VISIBILITY } from '../lib/editor-questao.js';
 import { columns, percentBars } from '../lib/graficos.js';
 import { views as viewsAlunos } from './admin-alunos.js';
+import { views as viewsCondutores } from './admin-condutores.js';
 
-const TABS = [['visao', 'Visão geral', 'stats.view'], ['alunos', 'Alunos e liberação', 'users.manage'], ['aulas', 'Aulas', 'content.manage'], ['grupos', 'Grupos', 'users.manage'], ['duvidas', 'Mensagens e erros', 'users.manage'], ['atividade', 'Atividade e aparelhos', 'users.view'], ['usuarios', 'Usuários', 'users.view'], ['questoes', 'Questões', 'content.manage'], ['professores', 'Professores', 'users.manage'], ['correcoes', 'Pedidos de correção', 'content.manage'], ['catalogo', 'Matérias e categorias', 'content.manage'],
+const TABS = [['visao', 'Visão geral', 'stats.view'], ['alunos', 'Alunos e liberação', 'users.manage'], ['aulas', 'Aulas', 'content.manage'], ['grupos', 'Grupos', 'users.manage'], ['duvidas', 'Mensagens e erros', 'users.manage'], ['atividade', 'Atividade e aparelhos', 'users.view'], ['usuarios', 'Usuários', 'users.view'], ['questoes', 'Questões', 'content.manage'], ['condutores', 'Formação de Condutores', 'content.manage'], ['professores', 'Professores', 'users.manage'], ['correcoes', 'Pedidos de correção', 'content.manage'], ['catalogo', 'Matérias e categorias', 'content.manage'],
   ['materiais', 'Materiais', 'content.manage'], ['comentarios', 'Comentários', 'content.manage'], ['config', 'Configurações', 'settings.manage'], ['permissoes', 'Permissões', 'roles.manage'], ['auditoria', 'Auditoria', 'audit.view']];
 const PERMS = { 'admin.access': 'Acessar a administração', 'users.view': 'Ver usuários', 'users.manage': 'Bloquear e desbloquear contas', 'roles.manage': 'Gerenciar categorias e permissões', 'content.manage': 'Gerenciar questões, matérias e materiais', 'stats.view': 'Ver estatísticas gerais', 'audit.view': 'Consultar auditoria e segurança', 'settings.manage': 'Alterar configurações globais', 'teacher.area': 'Área do professor (banco próprio, turmas e listas)' };
 
@@ -30,7 +31,7 @@ export default {
       setHTML(el, html`<div class="stack" style="gap:var(--gap)"><div class="head"><div><span class="eyebrow">Somente administração</span><h1>Administração</h1><p>Olá, ${auth.state.profile?.display_name}. Todas as ações são verificadas no servidor e registradas na auditoria.</p></div></div>
         <div class="tabs" role="tablist">${tabs.map(([k, n]) => html`<a href="#admin/${k}" role="tab" aria-selected="${tab === k}">${n}</a>`)}</div><div id="adm"></div></div>`);
       const box = $('#adm', el);
-      try { if (!cat) { await loadCat(); Object.assign(views, viewsAlunos(cat)); } await views[tab](box, params.slice(1)); }
+      try { if (!cat) { await loadCat(); Object.assign(views, viewsAlunos(cat), viewsCondutores(cat)); } await views[tab](box, params.slice(1)); }
       catch (e) { console.error(e); setHTML(box, html`<p class="err">${friendlyError(e)}</p>`); }
     };
 

@@ -3,7 +3,7 @@ import { html, useState, useEffect, useRef, useApp, useData, go, PageHead, Modal
 import * as store from '../../core/store.js';
 import { catalog } from '../../core/conteudo.js';
 import { schedule, isDue, describeInterval, stage, RATINGS } from '../../lib/srs.js';
-import { nowISO, norm, plainText } from '../../core/util.js';
+import { nowISO, norm, plainText, richText } from '../../core/util.js';
 
 const novo = () => ({ is_favorite: false, ease: 2.5, interval_days: 0, repetitions: 0, lapses: 0, due_at: nowISO(), last_reviewed_at: null });
 
@@ -77,7 +77,7 @@ function Revisao({ cards, title, onDone }) {
     <div class="row between"><button class="btn ghost sm" onClick=${onDone}>✕ Sair</button><b>${title}</b><span class="chip num">${done}/${total}</span></div>
     <${Bar} value=${done} max=${total} />
     <div class=${'flip' + (flip ? ' on' : '')} onClick=${() => setFlip(!flip)} role="button" tabindex="0" aria-label="Virar cartão">
-      <div class="flip-in"><div class="card face"><small>Pergunta</small><div>${c.front}</div><span class="tiny faint">Toque ou aperte espaço para virar</span></div><div class="card face back"><small>Resposta</small><div>${c.back}</div></div></div></div>
+      <div class="flip-in"><div class="card face"><small>Pergunta</small><div class="fc-text" dangerouslySetInnerHTML=${{ __html: richText(c.front) }}></div><span class="tiny faint">Toque ou aperte espaço para virar</span></div><div class="card face back"><small>Resposta</small><div class="fc-text" dangerouslySetInnerHTML=${{ __html: richText(c.back) }}></div></div></div></div>
     ${flip ? html`<div class="rate">${RATINGS.map((r, i) => html`<button class=${'btn r' + i} onClick=${() => rate(i)}>${r}<small>${describeInterval(c, i)}</small></button>`)}</div>`
       : html`<button class="btn primary lg" onClick=${() => setFlip(true)}>Mostrar resposta</button>`}
     <p class="tiny faint center">Atalhos: espaço vira, 1 a 4 avaliam.</p>
@@ -118,7 +118,7 @@ export default function Flashcards({ params = [] }) {
       <div class="row wrap between"><h3>${deck ? deck.name : sel.startsWith('m:') ? cat.subject(+sel.slice(2))?.name : 'Todos os cartões'} <span class="muted small">(${lista.length})</span></h3>
         <div class="row wrap"><button class="btn sm" disabled=${!lista.length} onClick=${() => setRev({ cards: lista.slice().sort(() => Math.random() - 0.5), title: 'Treino livre' })}><${Icon} name="shuffle" size=${16} />Treinar todos</button>
           ${deck && deck.kind !== 'errors' && html`<button class="btn sm ghost" onClick=${async () => { if (await confirmar(app.setModal, { title: 'Excluir coleção', text: `Excluir "${deck.name}" e os ${lista.length} cartões?`, ok: 'Excluir', danger: true })) { for (const c of lista) await store.remove('flashcards', c.id); await store.remove('decks', deck.id); setSel('all'); toast('Coleção excluída'); } }}><${Icon} name="trash" size=${16} />Excluir coleção</button>`}</div></div>
-      ${lista.slice(0, 60).map(c => html`<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0"><span class=${'chip ' + (isDue(c) ? 'accent' : '')}>${{ novo: '🌱', aprendendo: '🔁', dominado: '🏆' }[stage(c)]}</span><span class="grow small ellipsis">${c.front}</span>
+      ${lista.slice(0, 60).map(c => html`<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0"><span class=${'chip ' + (isDue(c) ? 'accent' : '')}>${{ novo: '🌱', aprendendo: '🔁', dominado: '🏆' }[stage(c)]}</span><span class="grow small ellipsis">${plainText(c.front)}</span>
         <button class="btn ghost xs" onClick=${() => modal(html`<${CardForm} cat=${cat} decks=${decks} card=${c} onClose=${close} />`)}>Editar</button><button class="btn ghost xs" onClick=${async () => { await store.remove('flashcards', c.id); toast('Cartão excluído'); }}>✕</button></div>`)}
       ${lista.length > 60 && html`<p class="tiny muted">Mostrando 60 de ${lista.length}.</p>`}
     </section>`}

@@ -23,6 +23,7 @@ Regras combinadas: a `main` só muda com autorização expressa; nada é instala
 | [SISTEMA_ADMINISTRATIVO.md](SISTEMA_ADMINISTRATIVO.md) | Painel do Ryan e acesso aos bancos dos professores |
 | [MANUTENCAO.md](MANUTENCAO.md) | Rotina de cuidados e atualizações |
 | [TESTES.md](TESTES.md) | Testes automáticos e o último resultado |
+| [FORMACAO_CONDUTORES.md](FORMACAO_CONDUTORES.md) | Área de Habilitação (CNH): conteúdo, origem das questões, regras, administração e instalação |
 | [HISTORICO_DE_ALTERACOES.md](HISTORICO_DE_ALTERACOES.md) | O que mudou em cada versão |
 
 ## O que está pronto e testado (no Supabase local)

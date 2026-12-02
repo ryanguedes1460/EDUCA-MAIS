@@ -6,7 +6,7 @@ import * as store from './store.js';
 import { emit } from './bus.js';
 
 let blocked = new Set(), pending = false, requested = 'student';
-export const FEATURES = { questoes: 'Questões', flashcards: 'Flashcards', plano: 'Cronograma e metas', foco: 'Foco', anotacoes: 'Anotações', desempenho: 'Desempenho', resultados: 'Resultados', redacao: 'Temas de redação', aulas: 'Aulas', materiais: 'Materiais', turmas: 'Minhas turmas', duvidas: 'Dúvidas' };
+export const FEATURES = { questoes: 'Questões', flashcards: 'Flashcards', plano: 'Cronograma e metas', foco: 'Foco', anotacoes: 'Anotações', desempenho: 'Desempenho', resultados: 'Resultados', redacao: 'Temas de redação', aulas: 'Aulas', materiais: 'Materiais', turmas: 'Minhas turmas', duvidas: 'Dúvidas', condutores: 'Formação de Condutores (CNH)' };
 /** Ferramentas do professor que a administração pode ligar ou desligar para cada professor. */
 export const PROF_FEATURES = { prof_banco: 'Banco de questões próprio', prof_banco_geral: 'Usar o banco geral da plataforma', prof_listas: 'Listas e simulados', prof_turmas: 'Turmas', prof_pdf: 'Gerar PDF com questões', prof_pesquisa: 'Pesquisa na internet' };
 export const isPending = () => pending && !auth.can('admin.access');
