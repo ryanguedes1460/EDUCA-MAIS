@@ -1,7 +1,8 @@
 // Testes de unidade da lógica pura (rodam sem navegador e sem servidor).
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { schedule, isDue, stage, fmtDays, describeInterval } from '../../js/lib/srs.js';
 import { streak, accuracy, weakTopics, goalProgress, minutesByDay, lastDays } from '../../js/lib/stats.js';
 import { mergeRemote, toRemote, fromRemote, USER_TABLES, PUSH_ORDER } from '../../js/core/tabelas.js';
@@ -423,5 +424,35 @@ describe('Formação de Condutores (CNH)', () => {
     assert.ok(validarMaterial({ ...ok, source_url: 'http://detran.gov.br' }));
     assert.ok(validarMaterial({ ...ok, video_url: 'javascript:alert(1)' }));
     assert.equal(validarMaterial({ ...ok, uf: 'MA', source_url: 'https://www.detran.ma.gov.br/' }), null);
+  });
+});
+
+// ---------------- Instalação leve (arquivos pequenos para conectores) ----------------
+describe('instalação leve do banco (supabase/instalacao-leve)', () => {
+  const dir = new URL('../../supabase/instalacao-leve/', import.meta.url);
+  const arqs = readdirSync(dir).filter(f => f.endsWith('.sql')).sort();
+  const migs = readdirSync(new URL('../../supabase/migrations/', import.meta.url)).filter(f => f.endsWith('.sql')).sort();
+  test('todos os arquivos têm até 80 KB e trazem cada migração inteira, na ordem (rode node scripts/gerar-sql-leve.mjs)', () => {
+    for (const f of arqs) assert.ok(statSync(new URL(f, dir)).size <= 80 * 1024, f);
+    const est = arqs.filter(f => /-estrutura\.sql$/.test(f));
+    assert.equal(est.length, migs.length);
+    est.forEach((f, i) => assert.ok(rfs(new URL(f, dir), 'utf8').endsWith(rfs(new URL('../../supabase/migrations/' + migs[i], import.meta.url), 'utf8')), 'desatualizado: ' + f));
+  });
+  test('as cargas cobrem todas as questões dos arquivos, com commit fixo e MD5 de cada arquivo', () => {
+    for (const nome of ['banco', 'provas', 'colecao', 'condutores']) {
+      const buf = rfs(new URL(`../../conteudo/${nome}.json`, import.meta.url));
+      const md5 = createHash('md5').update(buf).digest('hex');
+      const total = JSON.parse(buf).q.length;
+      const cargas = arqs.filter(f => f.includes(`-questoes-${nome}-`)).map(f => rfs(new URL(f, dir), 'utf8'));
+      assert.ok(cargas.length, 'sem carga de ' + nome);
+      let prox = 1;
+      for (const c of cargas) {
+        assert.ok(c.includes(`v_md5  text := '${md5}'`), `MD5 de ${nome}.json desatualizado: rode node scripts/gerar-sql-leve.mjs`);
+        assert.match(c, /raw\.githubusercontent\.com\/ryanguedes1460\/EDUCA-MAIS\/[0-9a-f]{40}\/conteudo\//);
+        const de = +c.match(/v_de {3}int := (\d+)/)[1], ate = +c.match(/v_ate {2}int := (\d+)/)[1];
+        assert.equal(de, prox); prox = ate + 1;
+      }
+      assert.equal(prox - 1, total, 'faltam questões de ' + nome);
+    }
   });
 });

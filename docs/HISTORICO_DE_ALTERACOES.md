@@ -6,6 +6,7 @@
 - 351 questões autorais de CNH (nível `cnh`), cada uma com explicação e fundamento legal, marcadas como não oficiais.
 - Administração > Formação de Condutores: questões, materiais (criar, editar, ordenar, publicar, arquivar e excluir), regras da prova e códigos das placas.
 - Flashcards e correção dos simulados mostram imagens (placas).
+- **Instalação leve** do banco (`supabase/instalacao-leve/`, `scripts/gerar-sql-leve.mjs`): 25 arquivos pequenos. As questões são baixadas pelo próprio banco a partir dos arquivos JSON do GitHub, com MD5 conferido.
 - Banco: migração `20261202001500_formacao_condutores.sql` (tabela `driver_materials`, nível `cnh`, `cnh_regras`) e `banco-de-questoes/condutores-01.sql`.
 
 ## 2.3.0 (em desenvolvimento, branch do PR #3)

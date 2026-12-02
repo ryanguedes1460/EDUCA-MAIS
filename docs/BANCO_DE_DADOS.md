@@ -70,6 +70,14 @@ Na versão 1.2 a rotina de backup do repositório (`backup.yml`) e o "baixar/res
 - No plano Pro, o Supabase faz cópia diária e permite voltar no tempo pelo painel (Database > Backups).
 - O arquivo `supabase/pos-restauracao.sql` continua no repositório para o caso de restaurar uma cópia feita pelo painel.
 
+## Instalação leve (arquivos pequenos)
+Para instalar por uma ferramenta que precisa mandar o SQL inteiro de uma vez (conector, assistente), use `supabase/instalacao-leve/`, gerada por `node scripts/gerar-sql-leve.mjs`. Rode os arquivos na ordem dos números:
+- `01` a `15`: uma migração por arquivo (estrutura, segurança, funções, catálogo e materiais), cada uma com no máximo 80 KB.
+- `16` a `24`: questões. Cada arquivo tem cerca de 3 KB. O próprio banco baixa um arquivo `conteudo/*.json` do GitHub, sempre de um commit fixo, confere o MD5 e grava até 4.000 questões, com os mesmos ids e textos que o app usa offline. O resultado é igual ao dos arquivos de `banco-de-questoes/`, o que foi conferido campo a campo num Postgres local. O primeiro arquivo liga a extensão `http` do Supabase e o último a desliga.
+- `25`: `bootstrap_admin`, que só funciona depois que a pessoa se cadastrou no site.
+
+As questões continuam no banco (e não só nos arquivos JSON) porque as respostas apontam para elas e a correção é feita pelo servidor.
+
 ## Instalar num projeto Supabase novo (1.2)
 No SQL Editor do projeto novo, rode nesta ordem:
 1. `supabase/instalar.sql` (todas as tabelas, regras e funções).
