@@ -5,8 +5,8 @@
 // NUNCA coloque aqui a chave "service_role" ou "secret".
 // Deixando vazio, o app funciona em "modo local" (dados só no aparelho, sem login).
 window.EDUCA_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://aisordjzjqxomwoenymj.supabase.co',
+  supabaseAnonKey: 'sb_publishable_XMLAS5NLoNym3FmFf25smw_k5xlfmuE',
   // Opcional: chave pública do Cloudflare Turnstile (anti-robô no login). Veja docs/CONFIGURACAO.md
   turnstileSiteKey: ''
 };
