@@ -12,6 +12,7 @@ import { dailyQuestions, wrongNow, XP } from '../jogo.js';
 import { SimuladoModal } from './praticar.js';
 import { registrar } from '../../core/atividade.js';
 import { aprovado as aprovadoCnh } from '../../lib/condutores.js';
+import { resolucao } from '../../core/resolucoes.js';
 
 const PAGE = 20;
 const EMPTY = { origem: '', area: '', subject: '', topic: '', level: '', difficulty: '', board: '', year: '', qtype: '', situacao: '', q: '' };
@@ -169,9 +170,37 @@ function Comentarios({ q }) {
       <textarea class="input" rows="2" maxlength="2000" placeholder="Escreva um comentário" value=${body} onInput=${e => setBody(e.target.value)}></textarea><div><button class="btn sm" onClick=${send}>Comentar</button></div></div></details>`;
 }
 
+/** Explicação do professor: um passo de cada vez, com "explicar mais devagar" e o porquê de cada alternativa. */
+function Explicacao({ q, r, marcada, cat }) {
+  const [ate, setAte] = useState(0);
+  const [devagar, setDevagar] = useState(new Set());
+  useEffect(() => { setAte(0); setDevagar(new Set()); }, [q.id]);
+  const n = r.passos.length, tudo = ate >= n;
+  const tg = i => { const d = new Set(devagar); d.has(i) ? d.delete(i) : d.add(i); setDevagar(d); };
+  const duvida = i => '#duvidas/nova/questao/' + q.id + (i != null ? '/passo-' + (i + 1) : '');
+  const tp = cat.topic(q.topic_id);
+  return html`<section class="prof mt" aria-label="Explicação do professor">
+    <h4 class="row"><${Icon} name="lightbulb" size=${16} />Explicação do professor</h4>
+    ${r.pede && html`<div class="prof-bloco"><b>O que a questão pede</b><p dangerouslySetInnerHTML=${{ __html: richText(r.pede) }}></p></div>`}
+    ${r.saber && html`<div class="prof-bloco"><b>O que você precisa saber</b><p dangerouslySetInnerHTML=${{ __html: richText(r.saber) }}></p></div>`}
+    <ol class="prof-passos">${r.passos.slice(0, Math.max(1, ate + 1)).map((p, i) => html`<li class="fade-in">
+      <b>${p.t}</b><p dangerouslySetInnerHTML=${{ __html: richText(p.d) }}></p>
+      ${devagar.has(i) && p.devagar && html`<p class="prof-devagar" dangerouslySetInnerHTML=${{ __html: richText(p.devagar) }}></p>`}
+      <div class="row wrap small" style="gap:12px">${p.devagar && html`<button class="linkbtn" onClick=${() => tg(i)}>${devagar.has(i) ? 'Ok, entendi' : 'Não entendi, explique mais devagar'}</button>`}
+        ${auth.isLogged() && html`<a href=${duvida(i)}>Perguntar à professora sobre este passo</a>`}</div></li>`)}</ol>
+    ${!tudo && n > 1 && html`<div class="row" style="gap:8px">${ate + 1 < n ? html`<button class="btn sm primary" onClick=${() => setAte(ate + 1)}>Próximo passo (${ate + 2} de ${n})</button><button class="btn sm ghost" onClick=${() => setAte(n)}>Mostrar tudo</button>` : html`<button class="btn sm primary" onClick=${() => setAte(n)}>Ver por que cada alternativa está certa ou errada</button>`}</div>`}
+    ${(tudo || n <= 1) && r.alternativas && html`<div class="prof-bloco fade-in"><b>Alternativa por alternativa</b>
+      <ul class="prof-alts">${q.options.map((o, i) => { const L = LETRAS[i], txt = r.alternativas[L]; return txt && html`<li class=${(o.is_correct ? 'ok' : '') + (marcada === o.id ? ' sua' : '')}><span class="L">${L}</span><span>${marcada === o.id && !o.is_correct ? html`<b>Você marcou esta. </b>` : ''}<span dangerouslySetInnerHTML=${{ __html: richText(txt) }}></span></span></li>`; })}</ul></div>`}
+    ${(tudo || n <= 1) && r.resumo && html`<div class="prof-bloco prof-resumo fade-in"><b>Para levar para a prova</b><p dangerouslySetInnerHTML=${{ __html: richText(r.resumo) }}></p></div>`}
+    ${(tudo || n <= 1) && html`<div class="row wrap small" style="gap:14px">${tp && html`<a href=${'#questoes/conteudo/' + tp.id}>Treinar mais questões de ${tp.name} →</a>`}${auth.isLogged() && html`<a href=${duvida(null)}>Ainda com dúvida? Pergunte à professora →</a>`}</div>`}
+  </section>`;
+}
+
 function Resolver({ run, setRun, cat, onFinish, onQuit }) {
   const q = run.qs[run.i];
   const exam = run.mode === 'simulado';
+  const [resol, setResol] = useState(null);
+  useEffect(() => { let vivo = true; setResol(null); resolucao(q.code).then(r => vivo && setResol(r)); return () => { vivo = false; }; }, [q.id]);
   const answered = run.res[run.i] !== undefined;
   const [sel, setSel] = useState(run.chosen[run.i] || null);
   const [cut, setCut] = useState(new Set());
@@ -238,8 +267,8 @@ function Resolver({ run, setRun, cat, onFinish, onQuit }) {
           ${!show && q.options.length > 2 && html`<button class="btn ghost icon" style="height:auto" title="Riscar esta alternativa" aria-label="Riscar alternativa" onClick=${() => { const c = new Set(cut); c.has(o.id) ? c.delete(o.id) : c.add(o.id); setCut(c); }}><${Icon} name="scissors" size=${16} /></button>`}</div>`;
       })}</div>
       ${hint && html`<div class="explain mt"><${Icon} name="lightbulb" size=${16} /><b>Dica:</b> ${q.hint}</div>`}
-      ${answered && !exam && html`<div class="explain mt" id="qExp" aria-live="polite"><b style=${{ color: run.res[run.i] ? 'var(--ok)' : 'var(--danger)' }}>${run.res[run.i] ? '✓ Correto!' : '✗ Resposta incorreta.'}</b>${!run.res[run.i] && right ? html` A certa é a <b>${LETRAS[q.options.indexOf(right)]}</b>.` : ''} ${q.explanation}
-        ${auth.isLogged() && html`<div class="mt small"><a href=${'#duvidas/nova/questao/' + q.id}>Ainda com dúvida? Pergunte ao professor →</a></div>`}</div>`}
+      ${answered && !exam && html`<div class="explain mt" id="qExp" aria-live="polite"><b style=${{ color: run.res[run.i] ? 'var(--ok)' : 'var(--danger)' }}>${run.res[run.i] ? '✓ Correto!' : '✗ Resposta incorreta.'}</b>${!run.res[run.i] && right ? html` A certa é a <b>${LETRAS[q.options.indexOf(right)]}</b>.` : ''} ${resol?.passos?.length ? '' : q.explanation}
+        ${resol?.passos?.length ? html`<${Explicacao} q=${q} r=${resol} marcada=${run.chosen[run.i]} cat=${cat} />` : auth.isLogged() && html`<div class="mt small"><a href=${'#duvidas/nova/questao/' + q.id}>Ainda com dúvida? Pergunte ao professor →</a></div>`}</div>`}
       <${RefBox} q=${q} cat=${cat} />
     </article>
     <div class="row wrap between">

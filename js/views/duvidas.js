@@ -19,6 +19,7 @@ export default {
   async render(el, params) {
     const cat = await catalog();
     const ctxTipo = params[0] === 'nova' ? params[1] : null, ctxId = params[2] || null;
+    const passo = /^passo-(\d+)$/.exec(params[3] || '')?.[1];   // vindo da explicação do professor
     const soDev = controles.isBlocked('duvidas');   // dúvidas desligadas: ainda pode relatar erro ao desenvolvedor
     let para = params[0] === 'erro' || soDev ? 'desenvolvedor' : 'professor', tipo = params[0] === 'erro' ? 'erro' : 'duvida';
     const paginaErro = params[0] === 'erro' ? decodeURIComponent(params.slice(1).join('/')).slice(0, 200) : '';
@@ -46,7 +47,7 @@ export default {
           <div class="form-grid">
             <label class="f">Matéria<select class="input" name="subject"><option value="">Escolha (opcional)</option>${cat.subjects.map(s => html`<option value="${s.id}" ${ligado?.subject_id === s.id ? 'selected' : ''}>${s.name}</option>`)}</select></label>
           </div>
-          <label class="f">Mensagem<textarea class="input" name="body" rows="5" minlength="5" maxlength="4000" required placeholder="${para === 'desenvolvedor' ? 'Ex.: Na tela de Questões, ao tocar em Confirmar, nada acontece. Uso celular Android.' : 'Ex.: Na questão de juros compostos, não entendi por que multiplica 1,1 duas vezes…'}"></textarea></label>
+          <label class="f">Mensagem<textarea class="input" name="body" rows="5" minlength="5" maxlength="4000" required placeholder="${para === 'desenvolvedor' ? 'Ex.: Na tela de Questões, ao tocar em Confirmar, nada acontece. Uso celular Android.' : 'Ex.: Na questão de juros compostos, não entendi por que multiplica 1,1 duas vezes…'}">${passo && ctxTipo === 'questao' ? `Não entendi o passo ${passo} da explicação desta questão. Minha dúvida: ` : ''}</textarea></label>
           <div id="assist" class="stack" aria-live="polite"></div>
           <div class="row"><button class="btn ghost" type="button" data-action="buscar">Procurar explicação agora</button><button class="btn" type="submit">Enviar</button></div>
         </form>

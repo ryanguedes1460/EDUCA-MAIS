@@ -893,3 +893,19 @@ summary > .ico { color: var(--accent); }
 .opt-mini .q-img { max-height: 70px; margin: 0; display: inline-block; vertical-align: middle; }
 .q-img[src*="conteudo/placas/"] { max-width: 180px !important; width: 180px; border: 0 !important; background: none !important; }
 .opt-body .q-img[src*="conteudo/placas/"] { width: 92px; max-height: 92px; }
+
+/* Explicação do professor (resolução comentada passo a passo) */
+.prof { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.prof h4 { margin: 0; font-size: 16px; }
+.prof-bloco > b { display: block; margin-bottom: 2px; }
+.prof-bloco p, .prof-passos p { margin: 2px 0 6px; }
+.prof-passos { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
+.prof-passos li::marker { font-weight: 800; color: var(--accent); }
+.prof-devagar { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--panel); border: 1px dashed var(--line2); }
+.prof-alts { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.prof-alts li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.prof-alts li .L { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--panel2); }
+.prof-alts li.ok { border-color: var(--ok); }
+.prof-alts li.ok .L { background: var(--ok); color: #fff; }
+.prof-alts li.sua:not(.ok) { border-color: var(--danger); }
+.prof-resumo { padding: 10px 12px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--ok) 10%, transparent); }
