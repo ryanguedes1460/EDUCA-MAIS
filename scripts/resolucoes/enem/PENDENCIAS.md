@@ -11,3 +11,9 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 | ENEM-2011-163 | Enunciado incompleto: falta a recomendação médica sobre a temperatura. |
 | ENEM-2011-175 | Enunciado incompleto: falta o número total de internautas da enquete. |
 | ENEM-2011-178 | Enunciado incompleto: falta a frase que diz como a resistência depende de b e d. |
+| ENEM-2012-138 | Enunciado incompleto: falta o começo do problema das laranjas. |
+| ENEM-2012-143 | Enunciado incompleto: falta a frase que diz como a resistência depende de b, d e x. |
+| ENEM-2012-156 | Enunciado incompleto: faltam as regras do salário. |
+| ENEM-2012-157 | Conferir gabarito: o banco diz 88 viagens (C), mas a conta dá 89. |
+| ENEM-2012-159 | Enunciado incompleto: faltam as informações das unidades A e B. |
+| ENEM-2012-160 | Enunciado incompleto: falta a medida do lado do vitral (1 m na prova original). |

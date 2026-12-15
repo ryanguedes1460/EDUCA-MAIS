@@ -1,0 +1,980 @@
+{
+ "ENEM-2012-136": {
+  "pede": "A escala entre a pista de 60 cm do professor e o percurso do atleta.",
+  "saber": "O atleta correu **dez vezes** 42 km. Escala = desenho : real, na mesma unidade. 1 km = 100.000 cm.",
+  "passos": [
+   {
+    "t": "Distância do atleta.",
+    "d": "10 × 42 = **420 km** = 42.000.000 cm."
+   },
+   {
+    "t": "Divida pelo desenho.",
+    "d": "42.000.000 ÷ 60 = **700.000**. Escala 1 : 700.000.",
+    "devagar": "Corte os zeros: 42.000.000 ÷ 60 = 4.200.000 ÷ 6 = 700.000."
+   }
+  ],
+  "alternativas": {
+   "A": "Faltaram zeros na conversão de km para cm.",
+   "B": "Faltaram zeros na conversão.",
+   "C": "Usou 42 km em vez de 420 km.",
+   "D": "Correta. 42.000.000 cm ÷ 60 cm = 700.000.",
+   "E": "Um zero a mais."
+  },
+  "resumo": "Leia o texto com atenção (dez vezes mais) e converta tudo para cm antes da escala."
+ },
+ "ENEM-2012-137": {
+  "pede": "Quanto aumentou o perímetro do losango.",
+  "saber": "Duas circunferências tangentes (que se encostam) têm os centros separados pela **soma dos raios**. Os lados do losango ligam esses centros.",
+  "passos": [
+   {
+    "t": "Figura 1.",
+    "d": "Todas com raio r: cada lado = r + r = 2r. Perímetro = **8r**."
+   },
+   {
+    "t": "Figura 2.",
+    "d": "Duas passam a ter raio 2r: cada lado = r + 2r = 3r. Perímetro = **12r**.",
+    "devagar": "Cada lado do losango liga uma circunferência pequena a uma grande. A distância entre os centros é r (da pequena) + 2r (da grande) = 3r."
+   },
+   {
+    "t": "Aumento.",
+    "d": "De 8r para 12r: aumentou 4r, que é metade de 8r: **50%**."
+   }
+  ],
+  "alternativas": {
+   "A": "300% seria o perímetro ficar 4 vezes maior.",
+   "B": "200% seria triplicar.",
+   "C": "150% seria multiplicar por 2,5.",
+   "D": "100% seria dobrar. Mas só metade dos raios dobrou.",
+   "E": "Correta. De 8r para 12r: 50% a mais."
+  },
+  "resumo": "Tangentes: distância entre centros = soma dos raios."
+ },
+ "ENEM-2012-139": {
+  "pede": "A chance de uma pessoa que opinou ter achado o conto chato.",
+  "saber": "O sorteio é **só entre quem opinou**. Então o total não é 100%, e sim 100% menos os que não opinaram.",
+  "passos": [
+   {
+    "t": "Total de quem opinou.",
+    "d": "100% − 21% = **79%**."
+   },
+   {
+    "t": "Quem achou chato.",
+    "d": "**12%**."
+   },
+   {
+    "t": "Divida.",
+    "d": "12 ÷ 79 ≈ **0,15**.",
+    "devagar": "12 ÷ 80 = 0,15. Como 79 é quase 80, o resultado fica muito perto de 0,15."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece com conta errada.",
+   "B": "0,12 usa todos os visitantes, incluindo quem não opinou.",
+   "C": "Aparece arredondando errado.",
+   "D": "Correta. 12% ÷ 79% ≈ 0,15.",
+   "E": "Aparece dividindo pelo total errado."
+  },
+  "resumo": "Em probabilidade com condição, o total muda para o grupo da condição."
+ },
+ "ENEM-2012-140": {
+  "pede": "Qual forma de pagamento é a melhor, sabendo que o dinheiro pode render 10% por semestre.",
+  "saber": "Dinheiro no futuro vale menos que hoje. Para comparar, traga cada pagamento para hoje: **dividindo por 1,1** a cada semestre (6 meses: ÷ 1,1; 12 meses: ÷ 1,21).",
+  "passos": [
+   {
+    "t": "Opção 1.",
+    "d": "R$ 55.000 hoje."
+   },
+   {
+    "t": "Opções 2 e 3.",
+    "d": "2: 30.000 + 26.000 ÷ 1,1 ≈ 53.636. 3: 20.000 + 20.000 ÷ 1,1 + 18.000 ÷ 1,21 ≈ 53.058."
+   },
+   {
+    "t": "Opções 4 e 5.",
+    "d": "4: 15.000 + 39.000 ÷ 1,21 ≈ **47.231**. 5: 60.000 ÷ 1,21 ≈ 49.587.",
+    "devagar": "Quanto Arthur precisa guardar hoje para ter R$ 39.000 em um ano? Aplicando x, ele terá x × 1,1 × 1,1 = 1,21x. Então x = 39.000 ÷ 1,21 ≈ 32.231. Somando a entrada de 15.000: cerca de 47.231 hoje."
+   },
+   {
+    "t": "Escolha.",
+    "d": "A opção **4** exige menos dinheiro hoje."
+   }
+  ],
+  "alternativas": {
+   "A": "À vista custa R$ 55.000 hoje, mais que as outras trazidas para hoje.",
+   "B": "Vale cerca de R$ 53.636 hoje.",
+   "C": "Vale cerca de R$ 53.058 hoje.",
+   "D": "Correta. Vale cerca de R$ 47.231 hoje, a menor.",
+   "E": "Vale cerca de R$ 49.587 hoje, mais que a opção 4."
+  },
+  "resumo": "Compare pagamentos em datas diferentes trazendo todos para a mesma data."
+ },
+ "ENEM-2012-141": {
+  "pede": "A expressão da área perdida pelo forro depois da lavagem.",
+  "saber": "Área perdida = **área antes − área depois**. O forro encolheu x no comprimento e y na largura.",
+  "passos": [
+   {
+    "t": "Área antes.",
+    "d": "5 × 3 = **15**."
+   },
+   {
+    "t": "Área depois.",
+    "d": "(5 − x)(3 − y) = 15 − 5y − 3x + xy."
+   },
+   {
+    "t": "Subtraia.",
+    "d": "15 − (15 − 5y − 3x + xy) = **5y + 3x − xy**.",
+    "devagar": "Quando se tira um parêntese com sinal de menos na frente, todos os sinais de dentro trocam: −15 vira... o 15 se cancela, −5y vira +5y, −3x vira +3x e +xy vira −xy."
+   }
+  ],
+  "alternativas": {
+   "A": "2xy não vem de nenhuma conta da área.",
+   "B": "Considerou só a perda no comprimento.",
+   "C": "Considerou só a perda na largura.",
+   "D": "Sinais trocados: área perdida é positiva.",
+   "E": "Correta. 15 − (5 − x)(3 − y) = 5y + 3x − xy."
+  },
+  "resumo": "Retângulo que encolhe: perda = área antiga − área nova. O canto xy não pode ser contado duas vezes."
+ },
+ "ENEM-2012-142": {
+  "pede": "A capacidade mínima do ar-condicionado.",
+  "saber": "Siga as três regras: 600 por m² (até 2 pessoas), mais 600 por pessoa extra, mais 600 por aparelho ligado.",
+  "passos": [
+   {
+    "t": "Pela área.",
+    "d": "4 × 5 = 20 m² × 600 = **12.000**."
+   },
+   {
+    "t": "Pessoas extras.",
+    "d": "4 pessoas − 2 = 2 extras × 600 = **1.200**.",
+    "devagar": "As primeiras 2 pessoas já estão incluídas no cálculo da área. Só as outras 2 somam."
+   },
+   {
+    "t": "Televisão.",
+    "d": "**600**."
+   },
+   {
+    "t": "Total.",
+    "d": "12.000 + 1.200 + 600 = **13.800 BTU/h**."
+   }
+  ],
+  "alternativas": {
+   "A": "Só a área: faltaram pessoas e televisão.",
+   "B": "Faltou uma das pessoas extras e a TV, ou só somou a TV.",
+   "C": "Só as pessoas extras, sem a TV.",
+   "D": "Correta. 12.000 + 1.200 + 600 = 13.800.",
+   "E": "Contou as 4 pessoas como extras."
+  },
+  "resumo": "Com regras somadas, faça uma linha para cada regra e some no fim."
+ },
+ "ENEM-2012-144": {
+  "pede": "Por que o diretor sabe que alguém vai acertar.",
+  "saber": "Cada resposta é uma combinação de **objeto, personagem e cômodo**. Pelo princípio multiplicativo, o total é o produto.",
+  "passos": [
+   {
+    "t": "Conte as respostas possíveis.",
+    "d": "5 × 6 × 9 = **270**."
+   },
+   {
+    "t": "Compare com os alunos.",
+    "d": "280 alunos e só 270 respostas diferentes: há **10 alunos a mais**.",
+    "devagar": "Como as respostas não se repetem, depois de 270 alunos todas as possibilidades já foram ditas. Uma delas é a certa. Então alguém acerta antes de acabarem os alunos."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 280 − 270 = 10.",
+   "B": "Errou a conta das respostas.",
+   "C": "Somou 5 + 6 + 9 = 20 e tirou de outro número: o total é produto, não soma.",
+   "D": "260 = 280 − 20: somou em vez de multiplicar.",
+   "E": "270 é o número de respostas, não a diferença."
+  },
+  "resumo": "Escolhas independentes se multiplicam."
+ },
+ "ENEM-2012-145": {
+  "pede": "Qual árvore é a mais alta de verdade.",
+  "saber": "Na escala a:b, cada unidade do desenho vale **b ÷ a** na realidade. Altura real = altura no desenho × (b ÷ a).",
+  "passos": [
+   {
+    "t": "Meça no quadriculado.",
+    "d": "I e II têm cerca de 9 quadrinhos; III, 6; IV e V, 4,5."
+   },
+   {
+    "t": "Multiplique pela escala.",
+    "d": "I: 9 × 100 = 900. II: 9 × 50 = 450. III: 6 × 150 = 900. IV: 4,5 × 300 = **1.350**. V: 4,5 × 150 = 675.",
+    "devagar": "Escala 2:300 quer dizer que 2 no desenho são 300 de verdade: cada 1 vale 150. Escala 1:300: cada 1 vale 300."
+   },
+   {
+    "t": "Escolha.",
+    "d": "A **IV** é a mais alta, embora pareça pequena no desenho."
+   }
+  ],
+  "alternativas": {
+   "A": "Parece grande no desenho, mas a escala 1:100 é pequena.",
+   "B": "Escala 2:100: cada unidade vale só 50.",
+   "C": "Dá 900, menos que a IV.",
+   "D": "Correta. 4,5 × 300 = 1.350, a maior.",
+   "E": "Mesma altura no desenho que a IV, mas escala 2:300 (metade)."
+  },
+  "resumo": "Desenho pequeno com escala grande pode ser maior na realidade. Calcule sempre."
+ },
+ "ENEM-2012-146": {
+  "pede": "Qual cor dá mais chance de ganhar.",
+  "saber": "A bola que vem da urna 1 só aumenta um pouco a chance da sua cor. A urna 2 fica com 11 bolas no fim.",
+  "passos": [
+   {
+    "t": "Veja a urna 2.",
+    "d": "Tem 10 bolas: 0 amarela, 1 azul, 2 brancas, 3 verdes, **4 vermelhas**."
+   },
+   {
+    "t": "Considere a bola que chega.",
+    "d": "Vem da urna 1, que não tem vermelha. Vermelha continua com **4 de 11**. Verde fica com 3 ou 4 (só 10% de chance de chegar uma verde).",
+    "devagar": "Para o verde empatar com o vermelho, a bola tirada da urna 1 teria que ser verde. Mas só há 1 verde em 10 bolas. Na média, o verde fica com 3,1 de 11, e o vermelho com 4 de 11."
+   },
+   {
+    "t": "Escolha.",
+    "d": "**Vermelha**: 4/11, a maior chance."
+   }
+  ],
+  "alternativas": {
+   "A": "Azul fica com cerca de 1,3 de 11.",
+   "B": "Amarela não existe na urna 2; só entra se vier da urna 1.",
+   "C": "Branca fica com cerca de 2,2 de 11.",
+   "D": "Verde fica com cerca de 3,1 de 11, menos que vermelha.",
+   "E": "Correta. Vermelha tem 4 de 11, sempre."
+  },
+  "resumo": "Veja onde estão a maioria das bolas e quanto a etapa intermediária muda isso."
+ },
+ "ENEM-2012-147": {
+  "pede": "O consumo total registrado no hidrômetro, em litros.",
+  "saber": "1 m³ = 1.000 litros. Cada parte do hidrômetro tem um valor: m³, centenas, dezenas, litros e décimos de litro.",
+  "passos": [
+   {
+    "t": "Metros cúbicos.",
+    "d": "Os 4 primeiros números: **3.534 m³ = 3.534.000 L**."
+   },
+   {
+    "t": "Centenas e dezenas.",
+    "d": "8 centenas = 800 L; 5 dezenas = 50 L."
+   },
+   {
+    "t": "Relógios.",
+    "d": "Litros: 9. Décimos: 3,5 = 0,35 L.",
+    "devagar": "O ponteiro dos litros está no 9. O dos décimos está entre 3 e 4, na metade: 3,5 décimos = 0,35 L."
+   },
+   {
+    "t": "Some.",
+    "d": "3.534.000 + 800 + 50 + 9 + 0,35 = **3.534.859,35 L**."
+   }
+  ],
+  "alternativas": {
+   "A": "Leu em m³, não em litros.",
+   "B": "Somou partes sem converter.",
+   "C": "Faltaram os litros e os décimos dos relógios.",
+   "D": "Correta. 3.534.859,35 litros.",
+   "E": "Leu os relógios de forma errada (0,39 nos centavos)."
+  },
+  "resumo": "Em mostradores com várias partes, escreva o valor de cada uma e some."
+ },
+ "ENEM-2012-148": {
+  "pede": "O mês de maior venda e o de menor venda em 2011.",
+  "saber": "Maior venda = ponto mais alto do gráfico. Menor = ponto mais baixo.",
+  "passos": [
+   {
+    "t": "Ponto mais alto.",
+    "d": "**Junho**."
+   },
+   {
+    "t": "Ponto mais baixo.",
+    "d": "**Agosto**."
+   }
+  ],
+  "alternativas": {
+   "A": "Março é alto, mas não o maior; abril não é o menor.",
+   "B": "Março não é o maior.",
+   "C": "Agosto é o menor, mas setembro não é o maior.",
+   "D": "Junho é o maior, mas setembro não é o menor.",
+   "E": "Correta. Junho é o pico e agosto, o vale."
+  },
+  "resumo": "Em gráfico de linha, maior e menor são o ponto mais alto e o mais baixo."
+ },
+ "ENEM-2012-149": {
+  "pede": "Que sólidos se formam com as três planificações.",
+  "saber": "Olhe as bases. Dois círculos + retângulo = **cilindro**. Dois polígonos iguais + retângulos = **prisma**. Triângulos que se juntam num ponto = **pirâmide**.",
+  "passos": [
+   {
+    "t": "1ª planificação.",
+    "d": "Dois círculos e um retângulo: **cilindro**."
+   },
+   {
+    "t": "2ª.",
+    "d": "Dois pentágonos e cinco retângulos: **prisma de base pentagonal**."
+   },
+   {
+    "t": "3ª.",
+    "d": "Quatro triângulos: **pirâmide** de base triangular.",
+    "devagar": "Dobre os três triângulos de fora para cima, em volta do triângulo do meio. As pontas se encontram num ponto só: é uma pirâmide."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. Cilindro, prisma pentagonal e pirâmide.",
+   "B": "Cone tem um círculo só e um setor curvo, não dois círculos.",
+   "C": "Tronco de pirâmide teria duas bases de tamanhos diferentes.",
+   "D": "A 2ª é prisma (bases iguais), não tronco.",
+   "E": "A 3ª não tem círculo: não é tronco de cone."
+  },
+  "resumo": "Bases iguais e paralelas: prisma/cilindro. Faces se encontrando num ponto: pirâmide/cone."
+ },
+ "ENEM-2012-150": {
+  "pede": "Quantas cartas sobram no monte.",
+  "saber": "As colunas têm 1, 2, 3, ..., 7 cartas. Some e tire de 52.",
+  "passos": [
+   {
+    "t": "Some as colunas.",
+    "d": "1 + 2 + 3 + 4 + 5 + 6 + 7 = **28**.",
+    "devagar": "Truque: junte as pontas. 1 + 7 = 8, 2 + 6 = 8, 3 + 5 = 8, e sobra o 4. 8 + 8 + 8 + 4 = 28."
+   },
+   {
+    "t": "Monte.",
+    "d": "52 − 28 = **24**."
+   }
+  ],
+  "alternativas": {
+   "A": "21 é a soma até 6, sem a 7ª coluna.",
+   "B": "Correta. 52 − 28 = 24.",
+   "C": "Erro na soma.",
+   "D": "28 é o número de cartas nas colunas, não no monte.",
+   "E": "31 = 52 − 21: esqueceu a 7ª coluna."
+  },
+  "resumo": "Soma de 1 até n = n(n + 1)/2."
+ },
+ "ENEM-2012-151": {
+  "pede": "Em que ano houve maior aquecimento global, segundo o gráfico.",
+  "saber": "Mais calor derrete mais gelo. Então o ano com **menos gelo** marítimo indica **mais aquecimento**.",
+  "passos": [
+   {
+    "t": "Compare as curvas.",
+    "d": "A curva mais baixa é a de **2007**."
+   },
+   {
+    "t": "Conclua.",
+    "d": "Menos gelo ⇒ mais aquecimento: **2007**."
+   }
+  ],
+  "alternativas": {
+   "A": "1995 tem a curva mais alta: mais gelo, menos aquecimento.",
+   "B": "1998 tem mais gelo que 2007.",
+   "C": "2000 tem mais gelo que 2007.",
+   "D": "2005 tem mais gelo que 2007.",
+   "E": "Correta. 2007 tem a menor extensão de gelo."
+  },
+  "resumo": "Ligue o dado do gráfico ao fenômeno: aqui, menos gelo = mais aquecimento."
+ },
+ "ENEM-2012-152": {
+  "pede": "A relação entre o raio R da plataforma e o lado L da base quadrada.",
+  "saber": "O quadrado cabe inteiro no círculo quando a **diagonal** do quadrado cabe no **diâmetro**. A diagonal de um quadrado de lado L é **L√2**.",
+  "passos": [
+   {
+    "t": "Diagonal do quadrado.",
+    "d": "L√2."
+   },
+   {
+    "t": "Condição.",
+    "d": "2R ≥ L√2 ⇒ R ≥ L√2/2 = **L/√2**.",
+    "devagar": "L√2 ÷ 2 é o mesmo que L ÷ √2, porque √2 × √2 = 2. Pode escrever das duas formas."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 2R ≥ L√2, ou seja, R ≥ L/√2.",
+   "B": "Compara perímetros, mas o que importa é a diagonal caber.",
+   "C": "Compara áreas (πR² ≥ L²): ter área maior não garante que o quadrado caiba.",
+   "D": "R ≥ L/2 só garante que o lado caiba, não as pontas.",
+   "E": "Esse raio é ainda menor: as pontas ficariam para fora."
+  },
+  "resumo": "Quadrado dentro do círculo: a diagonal manda. Diagonal = L√2."
+ },
+ "ENEM-2012-153": {
+  "pede": "A sombra (imagem no chão) do trajeto do motoqueiro, com a luz no ponto B.",
+  "saber": "A luz sai de B. O trajeto é uma circunferência que **passa por B** e está num plano vertical. Os raios de luz que saem de B e passam pela circunferência ficam todos **nesse mesmo plano vertical**.",
+  "passos": [
+   {
+    "t": "Veja o plano.",
+    "d": "A circunferência passa por A e B, então está num plano vertical que contém a luz."
+   },
+   {
+    "t": "Projete.",
+    "d": "Todos os raios de luz ficam nesse plano. Ele corta o chão numa **linha reta**.",
+    "devagar": "Imagine uma folha de papel em pé, com o desenho do círculo e a lanterna na borda de cima. Toda a luz que passa pelo círculo continua na folha. No chão, a folha deixa só uma linha."
+   }
+  ],
+  "alternativas": {
+   "A": "Um círculo apareceria se a luz estivesse fora do plano da circunferência.",
+   "B": "Um arco não aparece, pois tudo se projeta numa reta.",
+   "C": "Formato de olho não aparece numa projeção a partir de um ponto do próprio plano.",
+   "D": "Um disco cheio seria a sombra de uma bola, não de um trajeto.",
+   "E": "Correta. Tudo fica no plano vertical, que toca o chão numa linha."
+  },
+  "resumo": "Se a luz está no mesmo plano da figura, a sombra no chão é uma reta."
+ },
+ "ENEM-2012-154": {
+  "pede": "As alturas de tomadas e interruptores que servem para o comprador cadeirante.",
+  "saber": "Pela figura, uma pessoa em cadeira de rodas alcança de **0,40 m** (mínimo) até **1,35 m** (máximo).",
+  "passos": [
+   {
+    "t": "Tomadas.",
+    "d": "Precisam estar a pelo menos 0,40 m do chão."
+   },
+   {
+    "t": "Interruptores.",
+    "d": "Precisam estar a no máximo 1,35 m."
+   },
+   {
+    "t": "Teste as alternativas.",
+    "d": "Só a **E** (0,45 m e 1,20 m) respeita os dois limites.",
+    "devagar": "Todas as outras colocam a tomada a 0,20 m ou 0,25 m, abaixo do mínimo de 0,40 m."
+   }
+  ],
+  "alternativas": {
+   "A": "0,20 m é baixo demais, e 1,45 m passa do máximo.",
+   "B": "0,20 m é baixo demais, e 1,40 m passa do máximo.",
+   "C": "0,25 m é baixo demais.",
+   "D": "0,25 m é baixo demais.",
+   "E": "Correta. 0,45 m ≥ 0,40 m e 1,20 m ≤ 1,35 m."
+  },
+  "resumo": "Para limites mínimo e máximo, teste cada valor contra os dois."
+ },
+ "ENEM-2012-155": {
+  "pede": "Quantas horas por semana um jovem gasta com atividades escolares.",
+  "saber": "A tabela dá horas **por dia**. A semana tem 5 dias úteis e 2 de fim de semana.",
+  "passos": [
+   {
+    "t": "Dias úteis.",
+    "d": "5 horas × 5 dias = **25 h**."
+   },
+   {
+    "t": "Fim de semana.",
+    "d": "1 hora × 2 dias = **2 h**."
+   },
+   {
+    "t": "Total.",
+    "d": "25 + 2 = **27 horas**."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece contando só 4 dias úteis.",
+   "B": "Aparece com erro de dias.",
+   "C": "Aparece contando poucos dias úteis.",
+   "D": "25 h são só os dias úteis.",
+   "E": "Correta. 25 + 2 = 27 horas."
+  },
+  "resumo": "Valores por dia: multiplique pelos dias de cada tipo antes de somar."
+ },
+ "ENEM-2012-158": {
+  "pede": "O que acontece com o nível da água ao colocar um objeto de 2.400 cm³.",
+  "saber": "O objeto empurra a água para cima. O volume que sobe é igual ao volume do objeto: **subida = volume ÷ área da base**.",
+  "passos": [
+   {
+    "t": "Área da base.",
+    "d": "40 × 30 = **1.200 cm²**."
+   },
+   {
+    "t": "Subida.",
+    "d": "2.400 ÷ 1.200 = **2 cm**."
+   },
+   {
+    "t": "Novo nível.",
+    "d": "A água estava a 25 − 5 = 20 cm. Agora: **22 cm**, sem transbordar.",
+    "devagar": "O tanque tem 25 cm de altura e faltavam 5 cm para encher. Subindo 2 cm, ainda faltam 3 cm."
+   }
+  ],
+  "alternativas": {
+   "A": "0,2 cm: erro de vírgula na divisão.",
+   "B": "1 cm: dividiu por 2.400 ou errou a área.",
+   "C": "Correta. 2.400 ÷ 1.200 = 2 cm; nível 22 cm.",
+   "D": "8 cm aparece dividindo por 300 (só uma das medidas).",
+   "E": "20 cm é o nível antes, não a subida."
+  },
+  "resumo": "Objeto mergulhado: subida da água = volume do objeto ÷ área da base."
+ },
+ "ENEM-2012-161": {
+  "pede": "Que posição ocupa o algarismo que João não entendeu.",
+  "saber": "As posições, da direita para a esquerda: unidade, dezena, centena, unidade de milhar, dezena de milhar, **centena de milhar**, milhão, dezena de milhão.",
+  "passos": [
+   {
+    "t": "Conte da direita.",
+    "d": "7 (unidade), 0 (dezena), 2 (centena), 8 (unidade de milhar), 9 (dezena de milhar), _ (**centena de milhar**).",
+    "devagar": "Escreva o número com pontos: 13._98.207. Os três da direita são unidade, dezena e centena. Os três do meio são o milhar: 9 e 8 são dezena e unidade de milhar, e o espaço é a centena de milhar."
+   }
+  ],
+  "alternativas": {
+   "A": "Centena é o 2.",
+   "B": "Dezena de milhar é o 9.",
+   "C": "Correta. É a 6ª posição da direita: centena de milhar.",
+   "D": "Milhão é o 3.",
+   "E": "O número não chega à centena de milhão."
+  },
+  "resumo": "Conte as posições sempre da direita para a esquerda, em grupos de três."
+ },
+ "ENEM-2012-162": {
+  "pede": "Qual investidor ganhou mais comprando e vendendo a ação.",
+  "saber": "Ganho = **preço na venda − preço na compra**. Leia o gráfico em cada horário.",
+  "passos": [
+   {
+    "t": "Leia os preços.",
+    "d": "10h: 150. 13h: 380. 15h: 460. 16h: 100. 17h: 200."
+   },
+   {
+    "t": "Calcule os ganhos.",
+    "d": "1: 460 − 150 = **310**. 2: 200 − 150 = 50. 3: 460 − 380 = 80. 4: 100 − 460 = −360. 5: 200 − 100 = 100.",
+    "devagar": "O investidor 4 comprou no pico (460) e vendeu no fundo (100): perdeu muito."
+   },
+   {
+    "t": "Escolha.",
+    "d": "**Investidor 1**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. Comprou a 150 e vendeu a 460: ganhou 310.",
+   "B": "Ganhou só 50.",
+   "C": "Ganhou 80.",
+   "D": "Perdeu 360.",
+   "E": "Ganhou 100."
+  },
+  "resumo": "Melhor negócio: comprar no ponto mais baixo e vender no mais alto, dentro do horário de cada um."
+ },
+ "ENEM-2012-163": {
+  "pede": "Em que dias as reclamações resolvidas passaram das recebidas.",
+  "saber": "Pela legenda da prova, a **linha contínua** são as resolvidas e a **tracejada**, as recebidas. Procure os dias em que a contínua está **acima**.",
+  "passos": [
+   {
+    "t": "Compare dia a dia.",
+    "d": "Terça: contínua ≈ 26, tracejada 20. Quarta: contínua ≈ 9, tracejada ≈ 5. Nos outros dias, a contínua está abaixo ou igual."
+   },
+   {
+    "t": "Conclua.",
+    "d": "**Terça e quarta**."
+   }
+  ],
+  "alternativas": {
+   "A": "Na segunda, as resolvidas (≈ 2) ficaram bem abaixo das recebidas (≈ 14).",
+   "B": "Correta. Terça e quarta.",
+   "C": "Na quinta, as resolvidas ficaram abaixo.",
+   "D": "Sábado e domingo ficaram iguais (zero), e quinta abaixo.",
+   "E": "Segunda, quinta e sexta ficaram abaixo."
+  },
+  "resumo": "Em gráficos com duas linhas, confira a legenda e compare ponto a ponto."
+ },
+ "ENEM-2012-164": {
+  "pede": "A massa da criança que toma 30 gotas.",
+  "saber": "5 gotas para cada 2 kg: é uma proporção direta.",
+  "passos": [
+   {
+    "t": "Quantos grupos de 5 gotas.",
+    "d": "30 ÷ 5 = **6** grupos."
+   },
+   {
+    "t": "Massa.",
+    "d": "6 × 2 kg = **12 kg**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 30 gotas = 6 × 5; massa = 6 × 2 = 12 kg.",
+   "B": "Erro de proporção.",
+   "C": "24 kg seria para 60 gotas.",
+   "D": "36 kg seria para 90 gotas: não segue a proporção de 5 gotas para 2 kg.",
+   "E": "75 kg = 30 × 5 ÷ 2: inverteu a proporção."
+  },
+  "resumo": "Regra de três direta: ache quantas vezes a dose cabe e multiplique a massa."
+ },
+ "ENEM-2012-165": {
+  "pede": "O desenho do caminho A → E → M → C visto de cima.",
+  "saber": "Visto de cima, o topo E da pirâmide fica no **centro** do quadrado da base. M é o ponto médio de BC.",
+  "passos": [
+   {
+    "t": "A → E.",
+    "d": "Vira uma linha de A até o **centro** do quadrado (meia diagonal)."
+   },
+   {
+    "t": "E → M.",
+    "d": "Do centro até o meio do lado BC: uma linha reta **paralela a AB**."
+   },
+   {
+    "t": "M → C.",
+    "d": "Sobe pelo lado BC até C. Esse é o desenho **E**.",
+    "devagar": "Imagine olhar a pirâmide de cima, como um drone. A ponta fica no meio. O caminho vai do canto A até o meio, depois até o meio do lado direito, e sobe até o canto C."
+   }
+  ],
+  "alternativas": {
+   "A": "Esse caminho anda pelos lados, sem passar pelo centro.",
+   "B": "Não passa pelo centro do quadrado.",
+   "C": "Seria A direto até C.",
+   "D": "A primeira parte está certa, mas depois vai para o lado errado.",
+   "E": "Correta. A até o centro, centro até M, M até C."
+  },
+  "resumo": "Vista de cima: o vértice de uma pirâmide regular cai no centro da base."
+ },
+ "ENEM-2012-166": {
+  "pede": "O preço de equilíbrio, quando oferta e demanda são iguais.",
+  "saber": "Equilíbrio é quando **Q_O = Q_D**. Iguale as duas expressões e isole P.",
+  "passos": [
+   {
+    "t": "Iguale.",
+    "d": "−20 + 4P = 46 − 2P."
+   },
+   {
+    "t": "Resolva.",
+    "d": "4P + 2P = 46 + 20 ⇒ 6P = 66 ⇒ **P = 11**.",
+    "devagar": "Leve os P para um lado e os números para o outro, trocando o sinal de quem muda de lado."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece com erro de sinal.",
+   "B": "Correta. 6P = 66 ⇒ P = 11.",
+   "C": "Aparece com erro de sinal.",
+   "D": "23 é a metade de 46: usou só a demanda.",
+   "E": "Aparece com erro de sinal."
+  },
+  "resumo": "Equilíbrio: iguale as duas fórmulas."
+ },
+ "ENEM-2012-167": {
+  "pede": "Quanto se gasta em créditos para juntar 9.200 tíquetes.",
+  "saber": "Cada período custa R$ 3,00 e dá 20 tíquetes.",
+  "passos": [
+   {
+    "t": "Quantos períodos.",
+    "d": "9.200 ÷ 20 = **460** períodos."
+   },
+   {
+    "t": "Custo.",
+    "d": "460 × 3 = **R$ 1.380**."
+   }
+  ],
+  "alternativas": {
+   "A": "153 = 460 ÷ 3: dividiu em vez de multiplicar.",
+   "B": "460 é o número de períodos, não o valor.",
+   "C": "Aparece com erro de conta.",
+   "D": "Correta. 460 períodos × R$ 3 = R$ 1.380.",
+   "E": "3.066 = 9.200 ÷ 3: esqueceu os 20 tíquetes por período."
+  },
+  "resumo": "Ache quantas vezes precisa repetir e multiplique pelo custo de cada vez."
+ },
+ "ENEM-2012-168": {
+  "pede": "Por quanto a área da pele é multiplicada quando a massa é multiplicada por 8.",
+  "saber": "A = k·m^(2/3). Se m vira 8m, A vira k·(8m)^(2/3) = **8^(2/3)** × A.",
+  "passos": [
+   {
+    "t": "Calcule 8^(2/3).",
+    "d": "Primeiro a raiz cúbica: ∛8 = 2. Depois o quadrado: 2² = **4**.",
+    "devagar": "Expoente 2/3 quer dizer: raiz de índice 3 e depois elevar ao quadrado. A raiz cúbica de 8 é 2, porque 2 × 2 × 2 = 8."
+   }
+  ],
+  "alternativas": {
+   "A": "∛16 não é 8^(2/3).",
+   "B": "Correta. 8^(2/3) = 4.",
+   "C": "√24 não sai da fórmula.",
+   "D": "8 seria se a área fosse proporcional à massa.",
+   "E": "64 = 8²: esqueceu a raiz cúbica."
+  },
+  "resumo": "Expoente fracionário a/b: raiz de índice b, depois potência a."
+ },
+ "ENEM-2012-169": {
+  "pede": "Por qual matriz multiplicar a tabela de notas para obter a média de cada matéria.",
+  "saber": "A tabela é uma matriz 4 × 4 (matérias × bimestres). Para fazer a média de cada linha, multiplica-se por uma **coluna** com 1/4 em cada posição.",
+  "passos": [
+   {
+    "t": "O que a multiplicação faz.",
+    "d": "Linha × coluna = soma de cada nota vezes o número da coluna."
+   },
+   {
+    "t": "Escolha a coluna.",
+    "d": "Com 1/4 em cada posição: (n₁ + n₂ + n₃ + n₄) ÷ 4 = **média**. Alternativa **E**.",
+    "devagar": "Matemática: 5,9 × 1/4 + 6,2 × 1/4 + 4,5 × 1/4 + 5,5 × 1/4 = (5,9 + 6,2 + 4,5 + 5,5) ÷ 4. É a média."
+   }
+  ],
+  "alternativas": {
+   "A": "Matriz linha não pode multiplicar à direita de uma 4 × 4. E 1/2 daria o dobro da média.",
+   "B": "É linha, não coluna: a multiplicação não fica definida desse jeito.",
+   "C": "Coluna de 1 dá a soma, não a média.",
+   "D": "Coluna de 1/2 dá o dobro da média.",
+   "E": "Correta. Coluna de 1/4: soma ÷ 4 em cada linha."
+  },
+  "resumo": "Média de 4 valores com matriz: multiplique pela coluna (1/4, 1/4, 1/4, 1/4)."
+ },
+ "ENEM-2012-170": {
+  "pede": "O gráfico da energia E em função da corrente i.",
+  "saber": "P = R·i² e E é proporcional a P. Então **E = c·i²**: é uma **parábola** que começa na origem e sobe cada vez mais rápido.",
+  "passos": [
+   {
+    "t": "Monte a relação.",
+    "d": "E = constante × i²."
+   },
+   {
+    "t": "Reconheça o gráfico.",
+    "d": "Curva que sai do zero e vai ficando mais inclinada: gráfico **D**.",
+    "devagar": "Se a corrente dobra, a energia fica 4 vezes maior; se triplica, 9 vezes. Por isso a curva vai ficando cada vez mais em pé."
+   }
+  ],
+  "alternativas": {
+   "A": "Reta: seria E proporcional a i, sem o quadrado.",
+   "B": "Curva que desce: E diminuiria com i.",
+   "C": "Horizontal: E não dependeria de i.",
+   "D": "Correta. Parábola começando na origem.",
+   "E": "Reta que desce: relação inversa e linear."
+  },
+  "resumo": "y = k·x² com k positivo: curva que sai da origem e sobe cada vez mais rápido."
+ },
+ "ENEM-2012-171": {
+  "pede": "A longitude 124° 3' 0'' em forma decimal.",
+  "saber": "1° = 60'. Então **1' = 1/60 de grau**.",
+  "passos": [
+   {
+    "t": "Converta os minutos.",
+    "d": "3' = 3/60 = **0,05°**.",
+    "devagar": "3 ÷ 60 = 1 ÷ 20 = 0,05."
+   },
+   {
+    "t": "Some.",
+    "d": "124 + 0,05 = **124,05°**."
+   }
+  ],
+  "alternativas": {
+   "A": "0,02 não corresponde a 3 minutos.",
+   "B": "Correta. 3/60 = 0,05.",
+   "C": "0,20 aparece dividindo 3 por 15.",
+   "D": "0,30 escreve os minutos como se fossem décimos.",
+   "E": "0,50 seria 30 minutos."
+  },
+  "resumo": "Minutos de grau não são decimais: divida por 60."
+ },
+ "ENEM-2012-172": {
+  "pede": "A menor distância do asteroide até a Terra, em notação científica.",
+  "saber": "Notação científica: um número entre 1 e 10 vezes uma potência de 10. 1 mil = 10³.",
+  "passos": [
+   {
+    "t": "Leia o dado.",
+    "d": "325 mil km = 325.000 km."
+   },
+   {
+    "t": "Escreva em notação científica.",
+    "d": "325.000 = 3,25 × 100.000 = **3,25 × 10⁵ km**.",
+    "devagar": "Ande com a vírgula até ficar um só algarismo antes dela: 3,25. Você andou 5 casas, então a potência é 10⁵."
+   }
+  ],
+  "alternativas": {
+   "A": "10² seria 325 km.",
+   "B": "10³ seria 3.250 km.",
+   "C": "10⁴ seria 32.500 km.",
+   "D": "Correta. 325.000 = 3,25 × 10⁵.",
+   "E": "10⁶ seria 3.250.000 km."
+  },
+  "resumo": "Conte as casas que a vírgula andou: esse é o expoente."
+ },
+ "ENEM-2012-173": {
+  "pede": "Quanta água se economiza por dia trocando a bacia.",
+  "saber": "Descubra quantas descargas são dadas por dia e calcule o gasto com a bacia ecológica.",
+  "passos": [
+   {
+    "t": "Número de descargas.",
+    "d": "60 L ÷ 15 L = **4 descargas** por dia."
+   },
+   {
+    "t": "Gasto com a ecológica.",
+    "d": "4 × 6 = **24 L**."
+   },
+   {
+    "t": "Economia.",
+    "d": "60 − 24 = **36 L**."
+   }
+  ],
+  "alternativas": {
+   "A": "24 L é o gasto da ecológica, não a economia.",
+   "B": "Correta. 60 − 24 = 36 L.",
+   "C": "Aparece com conta errada de descargas.",
+   "D": "Aparece com conta errada.",
+   "E": "Aparece com conta errada."
+  },
+  "resumo": "Economia = gasto antigo − gasto novo, com o mesmo uso."
+ },
+ "ENEM-2012-174": {
+  "pede": "As duas empresas com maior média de receita de 2009 a 2011.",
+  "saber": "Média = soma dos três anos ÷ 3.",
+  "passos": [
+   {
+    "t": "Calcule as médias.",
+    "d": "V: 660 ÷ 3 = 220. W: 630 ÷ 3 = 210. X: 675 ÷ 3 = **225**. Y: 690 ÷ 3 = **230**. Z: 615 ÷ 3 = 205."
+   },
+   {
+    "t": "Escolha as duas maiores.",
+    "d": "**Pizzaria Y (230) e Chocolates X (225)**.",
+    "devagar": "Como todas dividem por 3, basta comparar as somas: Y 690 e X 675 são as maiores."
+   }
+  ],
+  "alternativas": {
+   "A": "Balas W tem média 210.",
+   "B": "Tecelagem Z tem média 205, a menor.",
+   "C": "Alfinetes V (220) perde para Chocolates X (225).",
+   "D": "Correta. Y (230) e X (225).",
+   "E": "Z e V têm médias menores."
+  },
+  "resumo": "Médias com o mesmo número de anos: compare as somas."
+ },
+ "ENEM-2012-175": {
+  "pede": "A categoria do paciente depois das duas reduções.",
+  "saber": "Reduções em sequência: cada uma é sobre o valor **já reduzido**. Reduzir 30% é multiplicar por 0,7; reduzir 10%, por 0,9.",
+  "passos": [
+   {
+    "t": "Primeira etapa.",
+    "d": "300 × 0,7 = **210**."
+   },
+   {
+    "t": "Segunda etapa.",
+    "d": "210 × 0,9 = **189 mg/dL**.",
+    "devagar": "10% de 210 é 21. 210 − 21 = 189. Não é 10% de 300!"
+   },
+   {
+    "t": "Classifique.",
+    "d": "189 está entre 125 e 250: **diabetes melito**."
+   }
+  ],
+  "alternativas": {
+   "A": "Hipoglicemia é até 70.",
+   "B": "Normal é de 70 a 100.",
+   "C": "Pré-diabetes é de 100 a 125.",
+   "D": "Correta. 189 mg/dL fica entre 125 e 250.",
+   "E": "Hiperglicemia é acima de 250."
+  },
+  "resumo": "Porcentagens seguidas se multiplicam: 0,7 × 0,9 = 0,63. Não some 30% + 10%."
+ },
+ "ENEM-2012-176": {
+  "pede": "A variância das produções em (sacas por hectare)².",
+  "saber": "Variância = **desvio padrão²**. Converta o desvio para sacas/hectare antes de elevar ao quadrado.",
+  "passos": [
+   {
+    "t": "Passe para sacas.",
+    "d": "90 kg ÷ 60 kg = **1,5 saca** por talhão."
+   },
+   {
+    "t": "Passe para hectare.",
+    "d": "Talhão = 30.000 m² = 3 hectares. 1,5 ÷ 3 = **0,5 saca/hectare**.",
+    "devagar": "Se 3 hectares têm desvio de 1,5 saca, cada hectare corresponde a 1,5 ÷ 3 = 0,5."
+   },
+   {
+    "t": "Variância.",
+    "d": "0,5² = **0,25**."
+   }
+  ],
+  "alternativas": {
+   "A": "20,25 = 4,5²: errou a conversão de área.",
+   "B": "4,50 não é variância das unidades pedidas.",
+   "C": "Aparece com raiz em vez de quadrado.",
+   "D": "0,50 é o desvio padrão, não a variância.",
+   "E": "Correta. 0,5² = 0,25."
+  },
+  "resumo": "Variância = desvio². Converta as unidades primeiro."
+ },
+ "ENEM-2012-177": {
+  "pede": "Quantas cores o sistema consegue representar.",
+  "saber": "Conte por etapas: cores primárias, secundárias (pares de primárias), cada uma podendo ser normal, clara ou escura, e ainda o preto e o branco.",
+  "passos": [
+   {
+    "t": "Primárias e secundárias.",
+    "d": "3 primárias + 3 secundárias (pares de primárias: C(3,2) = 3) = **6 cores**."
+   },
+   {
+    "t": "Claro e escuro.",
+    "d": "Cada uma pode ser normal, clara ou escura: 6 × 3 = **18**.",
+    "devagar": "Azul, azul claro e azul escuro já são 3. O mesmo vale para as outras 5 cores."
+   },
+   {
+    "t": "Preto e branco.",
+    "d": "18 + 2 = **20**."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece contando só claro e escuro, sem a versão normal.",
+   "B": "18 esqueceu o preto e o branco.",
+   "C": "Correta. 18 + 2 = 20.",
+   "D": "Aparece contando a mesma cor duas vezes.",
+   "E": "Aparece contando a mesma cor mais de uma vez."
+  },
+  "resumo": "Em contagens com várias regras, organize por etapas e confira se não esqueceu nenhum grupo."
+ },
+ "ENEM-2012-178": {
+  "pede": "Quem tem mais chance de acertar a soma dos dois dados.",
+  "saber": "Com dois dados, há 36 resultados (6 × 6). Conte os pares **ordenados** que dão cada soma: (1,6) e (6,1) são diferentes.",
+  "passos": [
+   {
+    "t": "Soma 7 (José).",
+    "d": "(1,6), (2,5), (3,4), (4,3), (5,2), (6,1): **6**."
+   },
+   {
+    "t": "Soma 4 (Paulo).",
+    "d": "(1,3), (2,2), (3,1): **3**."
+   },
+   {
+    "t": "Soma 8 (Antônio).",
+    "d": "(2,6), (3,5), (4,4), (5,3), (6,2): **5**.",
+    "devagar": "(4,4) só conta uma vez, porque trocar os dados dá o mesmo resultado."
+   },
+   {
+    "t": "Conclua.",
+    "d": "**José**, com 6 de 36."
+   }
+  ],
+  "alternativas": {
+   "A": "Soma maior não quer dizer mais chances.",
+   "B": "Antônio tem 5 possibilidades, não 6.",
+   "C": "Contou só pares sem ordem, o que não dá a mesma chance a cada um.",
+   "D": "Correta. 6 para José, 5 para Antônio, 3 para Paulo.",
+   "E": "Soma 4 tem só 3 jeitos."
+  },
+  "resumo": "Com dois dados, a soma 7 é a mais provável. Conte pares ordenados."
+ },
+ "ENEM-2012-179": {
+  "pede": "A parte inteira da mediana dos empregos formais de janeiro a outubro.",
+  "saber": "Mediana: coloque os 10 valores em ordem e faça a média dos dois do meio (5º e 6º).",
+  "passos": [
+   {
+    "t": "Ordene.",
+    "d": "181.419; 181.796; 204.804; 209.425; **212.952**; **246.875**; 266.415; 298.041; 299.415; 305.068."
+   },
+   {
+    "t": "Média dos do meio.",
+    "d": "(212.952 + 246.875) ÷ 2 = 229.913,5. Parte inteira: **229.913**.",
+    "devagar": "212.952 + 246.875 = 459.827. Metade: 229.913,5. A parte inteira é o que vem antes da vírgula."
+   }
+  ],
+  "alternativas": {
+   "A": "212.952 é só o 5º valor.",
+   "B": "Correta. Média do 5º e do 6º: 229.913.",
+   "C": "Aparece sem ordenar os valores.",
+   "D": "Aparece pegando os do meio na ordem dos meses.",
+   "E": "298.041 é o valor de maio, sem ordenar."
+  },
+  "resumo": "Mediana de quantidade par: média dos dois centrais, depois de ordenar."
+ },
+ "ENEM-2012-180": {
+  "pede": "Quanto o volume da travessa diminui com a contração de 20% em cada medida.",
+  "saber": "Se cada aresta fica com **80%** (0,8a), o volume fica (0,8a)³ = **0,512a³**.",
+  "passos": [
+   {
+    "t": "Nova aresta.",
+    "d": "a − 20% = 0,8a."
+   },
+   {
+    "t": "Novo volume.",
+    "d": "(0,8)³ = 0,512 ⇒ 51,2% do volume original.",
+    "devagar": "0,8 × 0,8 = 0,64; 0,64 × 0,8 = 0,512."
+   },
+   {
+    "t": "Diminuição.",
+    "d": "100% − 51,2% = **48,8%**."
+   }
+  ],
+  "alternativas": {
+   "A": "O volume não diminui na mesma porcentagem do lado: são três medidas encolhendo.",
+   "B": "36% é a diminuição da área (duas medidas), não do volume.",
+   "C": "Correta. (0,8a)³ = 0,512a³: 48,8% menor.",
+   "D": "51,2% é quanto sobra, não quanto diminui.",
+   "E": "Somou 20% três vezes; porcentagens se multiplicam."
+  },
+  "resumo": "Medidas × k ⇒ volume × k³. Diminuição = 1 − k³."
+ }
+}
