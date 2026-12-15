@@ -1,0 +1,391 @@
+{
+ "ENEM-2016-139": {
+  "pede": "A vazão da segunda bomba, que começou a funcionar no início da segunda hora.",
+  "saber": "Vazão = quanto o volume muda ÷ tempo. Na 1ª hora só a primeira bomba funciona. Depois, as duas juntas.",
+  "passos": [
+   {
+    "t": "1ª hora (A até B).",
+    "d": "De 6 000 L para 5 000 L em 1 h: a primeira bomba tira **1 000 L/h**."
+   },
+   {
+    "t": "Da 1ª à 3ª hora (B até C).",
+    "d": "De 5 000 L para 0 em 2 h: as duas juntas tiram 5 000 ÷ 2 = **2 500 L/h**."
+   },
+   {
+    "t": "Separe a segunda bomba.",
+    "d": "2 500 − 1 000 = **1 500 L/h**.",
+    "devagar": "A primeira bomba continua ligada. Por isso, a vazão das duas juntas menos a da primeira dá a da segunda."
+   }
+  ],
+  "alternativas": {
+   "A": "1 000 L/h é a vazão da primeira bomba.",
+   "B": "Não sai das contas do gráfico.",
+   "C": "Correta. 2 500 − 1 000 = 1 500 L/h.",
+   "D": "Aparece ao dividir 6 000 por 3 horas, como se a vazão fosse igual o tempo todo.",
+   "E": "2 500 L/h é a das duas bombas juntas."
+  },
+  "resumo": "Em gráfico de volume por tempo, a inclinação é a vazão. Quando duas bombas trabalham juntas, as vazões se somam."
+ },
+ "ENEM-2016-142": {
+  "pede": "A esquina que fica à mesma distância, andando pelas ruas, dos três lugares.",
+  "saber": "Na cidade em grade, a distância é contada em **quarteirões**: quantas ruas na horizontal mais quantas na vertical.",
+  "passos": [
+   {
+    "t": "Marque os três lugares.",
+    "d": "Mãe: rua 6 com E. Pai: rua 2 com E. Escola: rua 4 com A."
+   },
+   {
+    "t": "Mãe e pai estão na mesma rua E.",
+    "d": "O ponto do meio entre a rua 2 e a rua 6 é a **rua 4**. Então a casa deve estar na rua 4.",
+    "devagar": "Se a casa estiver na rua 4, ela fica a 2 quarteirões de lado até a rua 2 e 2 até a rua 6. Isso iguala a mãe e o pai."
+   },
+   {
+    "t": "Teste as letras na rua 4.",
+    "d": "Em 4 e D: mãe 2 + 1 = 3, pai 2 + 1 = 3, escola 0 + 3 = 3. **Todos iguais a 3.**"
+   }
+  ],
+  "alternativas": {
+   "A": "Na rua 3, a distância até a mãe e até o pai fica diferente.",
+   "B": "Em 4 e C: mãe e pai a 4, escola a 2. Não iguala.",
+   "C": "Correta. Em 4 e D, os três ficam a 3 quarteirões.",
+   "D": "Em 4 e E: mãe e pai a 2, escola a 4. Não iguala.",
+   "E": "Na rua 5, a distância até a mãe e até o pai fica diferente."
+  },
+  "resumo": "Em ruas em grade, some os quarteirões na horizontal e na vertical, e teste cada opção."
+ },
+ "ENEM-2016-144": {
+  "pede": "O mês cujo lucro ficou mais perto da média dos sete meses.",
+  "saber": "Média = soma ÷ quantidade.",
+  "passos": [
+   {
+    "t": "Some os lucros.",
+    "d": "37 + 33 + 35 + 22 + 30 + 35 + 25 = **217**."
+   },
+   {
+    "t": "Divida por 7.",
+    "d": "217 ÷ 7 = **31** milhões."
+   },
+   {
+    "t": "Ache o mais perto.",
+    "d": "Distâncias até 31: I 6, II 2, III 4, IV 9, **V 1**, VI 4, VII 6. O mais perto é o mês **V** (30).",
+    "devagar": "Não precisa ser igual à média. Basta ser o que tem a menor diferença."
+   }
+  ],
+  "alternativas": {
+   "A": "O mês I (37) fica 6 acima da média.",
+   "B": "O mês II (33) fica 2 acima, mas o V fica só 1 abaixo.",
+   "C": "O mês IV (22) é o mais distante.",
+   "D": "Correta. 30 está a 1 da média 31.",
+   "E": "O mês VII (25) fica 6 abaixo."
+  },
+  "resumo": "Calcule a média e compare a diferença de cada valor até ela."
+ },
+ "ENEM-2016-145": {
+  "pede": "Quantas pessoas reabilitadas ou com deficiência a empresa precisa contratar, no mínimo.",
+  "saber": "Com mais de 1 000 empregados, a cota é **5%**. Atenção: cada contratação também aumenta o total de empregados.",
+  "passos": [
+   {
+    "t": "Monte a condição.",
+    "d": "Contratando x pessoas, o total vira 1 200 + x, e as pessoas da cota viram 10 + x. Precisa: 10 + x ≥ 5% de (1 200 + x)."
+   },
+   {
+    "t": "Resolva.",
+    "d": "10 + x ≥ 60 + 0,05x → 0,95x ≥ 50 → x ≥ 52,6.",
+    "devagar": "Se você fizer só 60 − 10 = 50, esquece que, com 50 novas pessoas, a empresa passa a ter 1 250 empregados, e 5% de 1 250 é 62,5."
+   },
+   {
+    "t": "Arredonde para cima.",
+    "d": "Não dá para contratar parte de uma pessoa: **53**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai da conta certa.",
+   "B": "Não sai da conta certa.",
+   "C": "Não sai da conta certa.",
+   "D": "60 é a cota de 5% sobre 1 200, sem descontar os 10 que já existem.",
+   "E": "Correta. Com 53 contratações, a cota é cumprida."
+  },
+  "resumo": "Quando quem você contrata entra no total, a porcentagem também muda. Monte a desigualdade com o total novo."
+ },
+ "ENEM-2016-148": {
+  "pede": "O número mostrado no ábaco, com as hastes fora da ordem de costume.",
+  "saber": "Cada haste tem uma ordem escrita embaixo (U, D, C, M, DM, CM). O número de argolas é o algarismo daquela ordem.",
+  "passos": [
+   {
+    "t": "Conte as argolas de cada haste.",
+    "d": "U: 1. CM: 4. D: 7. M: 0. C: 1. DM: 6."
+   },
+   {
+    "t": "Coloque na ordem certa.",
+    "d": "CM, DM, M, C, D, U = 4, 6, 0, 1, 7, 1 → **460 171**.",
+    "devagar": "Leia a etiqueta de cada haste, não a posição dela. A haste M está vazia, então esse algarismo é 0."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece a centena de milhar.",
+   "B": "Lê as hastes na ordem em que aparecem, não pela etiqueta.",
+   "C": "Troca a posição de vários algarismos.",
+   "D": "Correta. 4 CM, 6 DM, 0 M, 1 C, 7 D, 1 U.",
+   "E": "Lê da direita para a esquerda sem olhar as etiquetas."
+  },
+  "resumo": "No sistema posicional, o que vale é a ordem (unidade, dezena...), não a posição desenhada."
+ },
+ "ENEM-2016-153": {
+  "pede": "Quantos funcionários contratar, seguindo as regras de 10 e de 7 por região.",
+  "saber": "Primeiro calcule a **média** dos casos. Depois separe as regiões acima e as regiões até a média.",
+  "passos": [
+   {
+    "t": "Média.",
+    "d": "237 + 262 + 158 + 159 + 160 + 278 + 300 + 278 = 1 832. 1 832 ÷ 8 = **229**."
+   },
+   {
+    "t": "Separe as regiões.",
+    "d": "Acima de 229: Oeste, Centro, Leste, Centro-Oeste, Centro-Sul = **5**. Até 229: Norte, Sul, Noroeste = **3**."
+   },
+   {
+    "t": "Calcule.",
+    "d": "5 × 10 + 3 × 7 = 50 + 21 = **71**.",
+    "devagar": "Regiões acima da média recebem 10 cada; as outras, 7 cada."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece invertendo as regras (5 × 7 + 3 × 10 = 65) ou errando a contagem.",
+   "B": "É 5 × 7 + 3 × 10: trocou 10 e 7.",
+   "C": "Aparece contando uma região a menos acima da média.",
+   "D": "Correta. 50 + 21 = 71.",
+   "E": "É 8 × 10: deu 10 para todas as regiões."
+  },
+  "resumo": "Regras com \"acima da média\": calcule a média antes, depois conte quem fica de cada lado."
+ },
+ "ENEM-2016-154": {
+  "pede": "O pão com a maior concentração de fibras.",
+  "saber": "Concentração = gramas de fibra ÷ gramas de pão. Só assim dá para comparar porções de tamanhos diferentes.",
+  "passos": [
+   {
+    "t": "Calcule cada uma.",
+    "d": "A: 2 ÷ 50 = 4%. B: 5 ÷ 40 = **12,5%**. C: 5 ÷ 100 = 5%. D: 6 ÷ 90 ≈ 6,7%. E: 7 ÷ 70 = 10%."
+   },
+   {
+    "t": "Escolha a maior.",
+    "d": "A marca **B**, com 12,5%.",
+    "devagar": "A marca E tem mais fibra (7 g), mas em mais pão. O que importa é a fibra por grama de pão."
+   }
+  ],
+  "alternativas": {
+   "A": "Só 4% de fibras.",
+   "B": "Correta. 12,5% de fibras.",
+   "C": "Só 5%.",
+   "D": "Cerca de 6,7%.",
+   "E": "Tem mais gramas de fibra, mas a concentração é 10%."
+  },
+  "resumo": "Para comparar porções diferentes, divida e compare as razões."
+ },
+ "ENEM-2016-158": {
+  "pede": "Em quanto tempo, depois do 6º mês, o reservatório chega a zero, se continuar caindo do mesmo jeito.",
+  "saber": "O gráfico é uma reta: o nível cai **o mesmo tanto a cada mês**.",
+  "passos": [
+   {
+    "t": "Quanto cai por mês.",
+    "d": "Do mês 1 (30%) ao mês 6 (10%): caiu 20% em 5 meses = **4% por mês**."
+   },
+   {
+    "t": "Quanto falta.",
+    "d": "No mês 6 o nível é **10%**."
+   },
+   {
+    "t": "Divida.",
+    "d": "10 ÷ 4 = **2,5 meses** = 2 meses e meio.",
+    "devagar": "A cada mês somem 4%. Em 2 meses somem 8% e sobram 2%; mais meio mês tira esses 2%."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 10% ÷ 4% por mês = 2,5 meses.",
+   "B": "Não sai das contas do gráfico.",
+   "C": "Não sai das contas do gráfico.",
+   "D": "Seria uma queda de 2,5% por mês.",
+   "E": "Seria uma queda de 10% por mês."
+  },
+  "resumo": "Reta = taxa constante. Ache quanto muda por unidade de tempo e divida o que falta por essa taxa."
+ },
+ "ENEM-2016-166": {
+  "pede": "O menor tempo para construir a galeria de F até B.",
+  "saber": "Há dois caminhos no desenho: a **reta** F–O–B e a **meia-circunferência**. Cada um tem um tempo por metro diferente.",
+  "passos": [
+   {
+    "t": "Caminho reto.",
+    "d": "De F(−1, 1) até B(1, −1): distância = √(2² + 2²) = 2√2 ≈ 2,8 km = 2 800 m. Tempo: 2 800 × 1,0 = **2 800 h**."
+   },
+   {
+    "t": "Caminho curvo.",
+    "d": "O diâmetro é FB = 2√2 km, então o raio é √2 ≈ 1,4 km. Meia volta: π × r ≈ 3 × 1,4 = 4,2 km = 4 200 m. Tempo: 4 200 × 0,6 = **2 520 h**.",
+    "devagar": "Meia-circunferência = metade de 2πr, ou seja, π·r."
+   },
+   {
+    "t": "Escolha o menor.",
+    "d": "2 520 h < 2 800 h: a curva, apesar de mais longa, é **mais rápida**."
+   }
+  ],
+  "alternativas": {
+   "A": "É a metade de 2 520.",
+   "B": "Correta. A semicircunferência leva 2 520 h.",
+   "C": "É o tempo do caminho reto, que é maior.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Caminho mais curto nem sempre é o mais rápido. Calcule o tempo de cada um."
+ },
+ "ENEM-2016-168": {
+  "pede": "Quantas senhas de 4 caracteres existem com 2 algarismos e 2 letras.",
+  "saber": "Há 10 algarismos e 52 letras (26 maiúsculas + 26 minúsculas). Também é preciso escolher **onde** ficam as letras.",
+  "passos": [
+   {
+    "t": "Escolha os algarismos e as letras.",
+    "d": "Algarismos: 10 × 10 = 10². Letras: 52 × 52 = 52²."
+   },
+   {
+    "t": "Escolha as posições.",
+    "d": "Das 4 posições, 2 são de letras: 4! ÷ (2! · 2!) = **6** jeitos.",
+    "devagar": "Por exemplo: LLAA, LALA, LAAL, ALLA, ALAL, AALL. São 6."
+   },
+   {
+    "t": "Multiplique.",
+    "d": "**10² · 52² · 4!/(2! · 2!)**."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece as minúsculas e as posições.",
+   "B": "Esquece que letras e algarismos podem trocar de lugar.",
+   "C": "Divide só por um 2!: conta posições demais.",
+   "D": "Esquece que maiúscula e minúscula são diferentes (usa 26).",
+   "E": "Correta. 10² · 52² · 6."
+  },
+  "resumo": "Em senhas com tipos misturados: escolha os símbolos e depois as posições de cada tipo."
+ },
+ "ENEM-2016-169": {
+  "pede": "Que parte do salário total os 10% mais bem pagos devem receber para o índice de Gini ser 0,3.",
+  "saber": "A + B é o triângulo abaixo da diagonal: 100 × 100 ÷ 2 = **5 000**. Gini = A ÷ 5 000.",
+  "passos": [
+   {
+    "t": "Ache A e B.",
+    "d": "A ÷ 5 000 = 0,3 → A = 1 500. Então B = 5 000 − 1 500 = **3 500**."
+   },
+   {
+    "t": "Escreva B com a altura y de P.",
+    "d": "B = triângulo de 0 a 90 (90 · y ÷ 2 = 45y) + trapézio de 90 a 100 ((y + 100) · 10 ÷ 2 = 5y + 500). Total: 50y + 500."
+   },
+   {
+    "t": "Resolva.",
+    "d": "50y + 500 = 3 500 → y = **60**. Os 90% de baixo recebem 60%, então os 10% de cima recebem **40%**.",
+    "devagar": "O ponto P mostra quanto do salário fica com os 90% que ganham menos. O resto, até 100%, fica com os 10% que ganham mais."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. Os 10% de maior salário devem ficar com 40%.",
+   "B": "Daria um Gini menor que 0,3.",
+   "C": "60% é a parte dos outros 90%.",
+   "D": "Daria um Gini diferente de 0,3.",
+   "E": "Daria um Gini maior que 0,3."
+  },
+  "resumo": "Divida a região em triângulos e trapézios e escreva a área em função do valor desconhecido."
+ },
+ "ENEM-2016-170": {
+  "pede": "A moda do número de pessoas no elevador durante a subida.",
+  "saber": "Em cada andar: pessoas dentro = as que já estavam − as que saem + as que entram. **Moda** é o número que mais aparece.",
+  "passos": [
+   {
+    "t": "Siga andar por andar.",
+    "d": "Saindo do térreo: 4. Saindo do 1º: 4 − 3 + 4 = 5. Do 2º: 5 − 1 + 1 = 5. Do 3º: 5 − 2 + 2 = 5. Do 4º: 5 − 0 + 2 = 7.",
+    "devagar": "No 5º andar saem 6 e o elevador para de subir, então ele não conta como trecho de subida."
+   },
+   {
+    "t": "Ache a moda.",
+    "d": "Lista: 4, 5, 5, 5, 7. O que mais aparece é **5**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não aparece na lista da subida.",
+   "B": "Não aparece na lista da subida.",
+   "C": "4 aparece só uma vez.",
+   "D": "Correta. 5 aparece três vezes.",
+   "E": "Não aparece na lista da subida."
+  },
+  "resumo": "Acompanhe quem entra e quem sai, monte a lista e conte qual número se repete mais."
+ },
+ "ENEM-2016-171": {
+  "pede": "Em quantos por cento aumentou a população das capitais do Nordeste de 1940 a 2000.",
+  "saber": "Aumento percentual = (novo − antigo) ÷ antigo × 100.",
+  "passos": [
+   {
+    "t": "Pegue os números certos.",
+    "d": "Coluna **Capital**, linha Nordeste: 1 270 729 (1940) e 10 162 346 (2000)."
+   },
+   {
+    "t": "Quantas vezes cresceu.",
+    "d": "10 162 346 ÷ 1 270 729 ≈ **8**."
+   },
+   {
+    "t": "Passe para aumento.",
+    "d": "Ficou 8 vezes maior: aumento de 8 − 1 = 7, ou seja, **700%**.",
+    "devagar": "Dobrar (2 vezes) é aumentar 100%. Então 8 vezes é aumentar 700%, não 800%."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece usando outras colunas, como o interior ou o total.",
+   "B": "É o aumento do total do Nordeste (cerca de 231%).",
+   "C": "O total do Nordeste ficou 3,31 vezes maior; 331% confunde \"vezes\" com aumento.",
+   "D": "Correta. Cresceu 8 vezes: aumento de 700%.",
+   "E": "800% confunde \"8 vezes\" com \"aumento de 800%\"."
+  },
+  "resumo": "Se algo fica k vezes maior, o aumento é (k − 1) × 100%."
+ },
+ "ENEM-2016-176": {
+  "pede": "O intervalo em que o reservatório enche com vazão constante.",
+  "saber": "Vazão de enchimento = o que a **torneira** coloca − o que o **ralo** tira.",
+  "passos": [
+   {
+    "t": "De 0 a 5 min.",
+    "d": "Torneira 20, ralo subindo de 0 a 5: a diferença muda."
+   },
+   {
+    "t": "De 5 a 10 min.",
+    "d": "Torneira 20, ralo 5: **15 L/min** o tempo todo. Constante!"
+   },
+   {
+    "t": "Depois de 10 min.",
+    "d": "A torneira começa a cair (10 a 15), e depois o ralo sobe (15 a 20): a diferença muda de novo.",
+    "devagar": "As duas coisas precisam estar paradas ao mesmo tempo, ou mudando juntas do mesmo jeito, para a diferença ficar igual."
+   }
+  ],
+  "alternativas": {
+   "A": "De 0 a 5 o ralo está aumentando.",
+   "B": "Correta. De 5 a 10: 20 − 5 = 15 L/min.",
+   "C": "De 10 a 15 a torneira diminui.",
+   "D": "Nesse trecho o reservatório chega a esvaziar (ralo maior que a torneira).",
+   "E": "Inclui vários trechos que mudam."
+  },
+  "resumo": "Vazão líquida = entrada − saída. Procure o trecho em que as duas estão constantes."
+ },
+ "ENEM-2016-177": {
+  "pede": "Qual bairro tem o maior índice LIRAa, ou seja, a maior porcentagem de imóveis com foco.",
+  "saber": "LIRAa = imóveis com foco ÷ imóveis visitados × 100.",
+  "passos": [
+   {
+    "t": "Calcule cada bairro.",
+    "d": "I: 14 ÷ 400 = **3,5%**. II: 6 ÷ 500 = 1,2%. III: 13 ÷ 520 = 2,5%. IV: 9 ÷ 360 = 2,5%. V: 15 ÷ 500 = 3,0%."
+   },
+   {
+    "t": "Escolha o maior.",
+    "d": "O bairro **I**, com 3,5%.",
+    "devagar": "O bairro V tem mais focos (15), mas também mais imóveis. Comparamos a porcentagem, não o número de focos."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 3,5% é o maior índice.",
+   "B": "É o menor índice (1,2%).",
+   "C": "2,5%.",
+   "D": "2,5%.",
+   "E": "Tem mais focos, mas o índice é 3,0%."
+  },
+  "resumo": "Quando os grupos têm tamanhos diferentes, compare porcentagens, não quantidades."
+ }
+}
