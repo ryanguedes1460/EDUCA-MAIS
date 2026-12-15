@@ -27,7 +27,7 @@ export function montar(q, { pede, saber, passos, alts = {}, certa, resumo }) {
     if (i === q.correct) alternativas[L[i]] = 'Correta. ' + (certa || '');
     else if (alts[o]) alternativas[L[i]] = alts[o];
   });
-  const out = { pede, saber, passos: passos.map(p => (Array.isArray(p) ? { t: p[0], d: p[1], ...(p[2] ? { devagar: p[2] } : {}) } : p)), alternativas, resumo };
+  const out = { pede, saber, passos: passos.filter(Boolean).map(p => (Array.isArray(p) ? { t: p[0], d: p[1], ...(p[2] ? { devagar: p[2] } : {}) } : p)), alternativas, resumo };
   for (const k of Object.keys(out)) if (out[k] == null) delete out[k];
   return out;
 }

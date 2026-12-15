@@ -431,6 +431,18 @@ export default [
     const o = opcoes(r, num(r2(mp)), [num(r2(ms)), num(r2(mp + 0.5)), num(r2(mp - 0.5)), num(r2(notas.reduce((s, n, i) => s + n * pesos[i], 0) / 3)), num(Math.max(...notas))]);
     return o && { ...o, statement: `Em uma escola, a média final é ponderada: prova 1 tem peso ${pesos[0]}, prova 2 tem peso ${pesos[1]} e o trabalho tem peso ${pesos[2]}. ${r.pick(NOMES)} tirou ${num(notas[0])}, ${num(notas[1])} e ${num(notas[2])}, nessa ordem. Qual foi a média final?`,
       explanation: `Média ponderada = (${notas.map((n, i) => `${num(n)}·${pesos[i]}`).join(' + ')})/(${pesos.join(' + ')}) = ${num(notas.reduce((s, n, i) => s + n * pesos[i], 0))}/${sp} = ${num(r2(mp))}.`,
+      res: {
+        pede: 'A média final, levando em conta que cada avaliação tem um peso diferente.',
+        saber: 'Na **média ponderada**, cada nota "vale" tantas vezes quanto o seu peso. Multiplique cada nota pelo peso, some tudo e divida pela **soma dos pesos** (e não pela quantidade de notas).',
+        passos: [
+          ['Multiplique cada nota pelo peso.', notas.map((n, i) => `${num(n)} × ${pesos[i]} = ${num(n * pesos[i])}`).join('; ') + '.', `É como se a nota de peso ${pesos[2]} fosse escrita ${pesos[2]} vezes na lista.`],
+          ['Some os resultados.', `${num(notas.reduce((s, n, i) => s + n * pesos[i], 0))}.`],
+          ['Divida pela soma dos pesos.', `${num(notas.reduce((s, n, i) => s + n * pesos[i], 0))} ÷ ${sp} = **${num(r2(mp))}**.`]
+        ],
+        alts: { [num(r2(ms))]: 'Essa é a média **simples**, que ignora os pesos.', [num(r2(notas.reduce((s, n, i) => s + n * pesos[i], 0) / 3))]: 'Dividiu por 3 (número de notas). Na ponderada, divide-se pela soma dos pesos.', [num(Math.max(...notas))]: 'Essa é só a maior nota.' },
+        certa: `Média = ${num(notas.reduce((s, n, i) => s + n * pesos[i], 0))}/${sp} = ${num(r2(mp))}.`,
+        resumo: 'Média ponderada = Σ(nota × peso) ÷ Σ(pesos). É assim que muitos vestibulares e o SISU calculam notas.'
+      },
       hint: 'Multiplique cada nota pelo seu peso, some e divida pela soma dos pesos.' };
   }),
   fam(M, ['Polinômios', 'Teorema do resto'], 'medio', 4, 120, r => {
@@ -441,6 +453,17 @@ export default [
     const o = opcoes(r, num(v), [num(P(-a)), num(c[3]), num(v + a), num(c.reduce((x, y) => x + y)), num(-v || 4), num(v * 2 || 6)]);
     return o && { ...o, statement: `Qual é o resto da divisão do polinômio P(x) = ${pol} por (x ${a < 0 ? '+ ' + Math.abs(a) : '− ' + a})?`,
       explanation: `Pelo teorema do resto, o resto é P(${num(a)}) = ${num(c[0])}·(${num(a)})³${sinal(c[1])}·(${num(a)})²${sinal(c[2])}·(${num(a)})${sinal(c[3])} = ${num(v)}.`,
+      res: {
+        pede: 'O resto da divisão do polinômio por (x − a), sem fazer a divisão inteira.',
+        saber: '**Teorema do resto:** o resto da divisão de P(x) por (x − a) é **P(a)**. Basta trocar x pelo número que zera o divisor.',
+        passos: [
+          ['Ache o número que zera o divisor.', `x ${a < 0 ? '+ ' + Math.abs(a) : '− ' + a} = 0 ⇒ x = ${num(a)}.`, 'Cuidado com o sinal: (x + 2) zera em x = −2; (x − 2) zera em x = 2.'],
+          ['Calcule P nesse número.', `P(${num(a)}) = ${num(c[0])}·(${num(a)})³${sinal(c[1])}·(${num(a)})²${sinal(c[2])}·(${num(a)})${sinal(c[3])} = **${num(v)}**.`, `Calcule potência por potência: (${num(a)})³ = ${num(a ** 3)} e (${num(a)})² = ${num(a ** 2)}. Depois multiplique pelos coeficientes e some.`]
+        ],
+        alts: { [num(P(-a))]: `Usou x = ${num(-a)}: o sinal do número foi trocado.`, [num(c[3])]: 'Esse é só o termo independente, que seria P(0).', [num(c.reduce((x, y) => x + y))]: 'Essa é a soma dos coeficientes, que é P(1).' },
+        certa: `Resto = P(${num(a)}) = ${num(v)}.`,
+        resumo: 'Resto da divisão por (x − a) = P(a). Se P(a) = 0, então a é raiz e a divisão é exata.'
+      },
       hint: 'O resto da divisão de P(x) por (x − a) é P(a).' };
   }),
   fam(M, ['Polinômios', 'Relações de Girard'], 'medio', 5, 100, r => {
@@ -450,6 +473,17 @@ export default [
     const o = opcoes(r, v, [frac(b, a), frac(d, a), frac(-c, a), frac(-b, a), frac(-d, a), frac(c, a), frac(-b - d, a), frac(b + 1, a)]);
     return o && { ...o, statement: `Sejam r₁, r₂ e r₃ as raízes (reais ou complexas) da equação ${pol} = 0. Qual é a ${pede} das raízes?`,
       explanation: `Pelas relações de Girard para ax³ + bx² + cx + d = 0: soma = −b/a, soma dos produtos dois a dois = c/a, produto = −d/a. Aqui a = ${a}, b = ${b}, c = ${c}, d = ${d}, então a ${pede} é ${v}.`,
+      res: {
+        pede: `A ${pede} das três raízes, sem precisar descobrir cada raiz.`,
+        saber: '**Relações de Girard** (ax³ + bx² + cx + d = 0): soma das raízes = −b/a; soma dos produtos dois a dois = c/a; produto das raízes = −d/a. Os sinais alternam: −, +, −.',
+        passos: [
+          ['Identifique os coeficientes.', `a = ${a}, b = ${b}, c = ${c}, d = ${d}.`],
+          ['Use a relação certa.', pede === 'soma' ? `Soma = −b/a = ${num(-b)}/${a} = **${v}**.` : pede === 'produto' ? `Produto = −d/a = ${num(-d)}/${a} = **${v}**.` : `Soma dos produtos dois a dois = c/a = ${c}/${a} = **${v}**.`, 'Para lembrar dos sinais: começa com menos e vai alternando (− para soma, + para dois a dois, − para o produto, no grau 3).']
+        ],
+        alts: { [frac(b, a)]: pede === 'soma' ? 'Esqueceu o sinal de menos: soma = −b/a.' : 'Usou b no lugar do coeficiente certo.', [frac(d, a)]: pede === 'produto' ? 'Esqueceu o sinal de menos: no grau 3, produto = −d/a.' : 'Usou d no lugar do coeficiente certo.' },
+        certa: `A ${pede} das raízes é ${v}.`,
+        resumo: 'Grau 3: soma = −b/a; dois a dois = c/a; produto = −d/a.'
+      },
       hint: 'Girard: r₁ + r₂ + r₃ = −b/a; r₁r₂ + r₁r₃ + r₂r₃ = c/a; r₁r₂r₃ = −d/a.' };
   }),
   fam(M, ['Geometria analítica', 'Área de triângulo'], 'medio', 4, 100, r => {
@@ -461,6 +495,17 @@ export default [
     const o = opcoes(r, num(A), [num(Math.abs(D)), num(A + 1), num(A * 4), num(Math.abs(A - 2) || 9), num(A / 2)]);
     return o && { ...o, statement: `Qual é a área do triângulo de vértices A${P(p[0])}, B${P(p[1])} e C${P(p[2])}?`,
       explanation: `A área é |D|/2, onde D é o determinante com as coordenadas: D = ${num(D)}. Área = ${Math.abs(D)}/2 = ${num(A)}.`,
+      res: {
+        pede: 'A área do triângulo, conhecendo só as coordenadas dos vértices.',
+        saber: 'A área do triângulo com vértices (x₁, y₁), (x₂, y₂), (x₃, y₃) é |D| ÷ 2, em que D = x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂). É o determinante das coordenadas.',
+        passos: [
+          ['Calcule D.', `D = ${num(p[0][0])}·(${num(p[1][1])} − ${pp(p[2][1])}) + ${num(p[1][0])}·(${num(p[2][1])} − ${pp(p[0][1])}) + ${num(p[2][0])}·(${num(p[0][1])} − ${pp(p[1][1])}) = ${num(D)}.`, 'Cada x é multiplicado pela diferença entre os y dos outros dois pontos, seguindo a ordem A, B, C. Use parênteses nos negativos.'],
+          ['Tire o módulo e divida por 2.', `Área = |${num(D)}| ÷ 2 = **${num(A)}**.`, 'O módulo tira o sinal (área não pode ser negativa). O ÷ 2 aparece porque o determinante dá a área de um paralelogramo, que é o dobro do triângulo.']
+        ],
+        alts: { [num(Math.abs(D))]: 'Esqueceu de dividir por 2.', [num(A * 4)]: 'Quatro vezes o certo: erro no cálculo de D.', [num(A / 2)]: 'Dividiu por 2 duas vezes.' },
+        certa: `Área = |${num(D)}|/2 = ${num(A)}.`,
+        resumo: 'Área do triângulo por coordenadas = |D|/2. Se D = 0, os três pontos estão alinhados.'
+      },
       hint: 'Monte o determinante com x, y e 1 de cada vértice; a área é metade do módulo.' };
   }),
   fam(M, ['Matemática financeira', 'Lucro e prejuízo'], 'enem', 2, 100, r => {
@@ -468,7 +513,18 @@ export default [
     const item = r.pick(['um bolo de pote', 'uma camiseta estampada', 'um vaso de planta', 'uma capinha de celular', 'um kit de maquiagem']);
     const o = opcoes(r, brl(venda), [brl(custo + p), brl(r2(custo * p / 100)), brl(r2(custo / (1 - p / 100))), brl(r2(custo * (1 + p / 1000))), brl(r2(venda + 10))]);
     return o && { ...o, statement: `${r.pick(NOMES)} gasta ${brl(custo)} para produzir ${item} e quer ter lucro de ${p}% sobre o custo. Por quanto deve vender cada unidade?`,
-      explanation: `Lucro: ${p}% de ${brl(custo)} = ${brl(r2(custo * p / 100))}. Preço de venda: ${brl(custo)} × ${num(1 + p / 100)} = ${brl(venda)}.`, hint: 'Preço = custo × (1 + taxa de lucro).' };
+      explanation: `Lucro: ${p}% de ${brl(custo)} = ${brl(r2(custo * p / 100))}. Preço de venda: ${brl(custo)} × ${num(1 + p / 100)} = ${brl(venda)}.`, res: {
+        pede: `O preço de venda que dá lucro de ${p}% sobre o custo.`,
+        saber: 'Lucro sobre o custo: preço de venda = custo + lucro = custo × (1 + taxa). Se o lucro é de x%, o preço é (100 + x)% do custo.',
+        passos: [
+          ['Calcule o lucro em reais.', `${p}% de ${brl(custo)} = ${brl(r2(custo * p / 100))}.`],
+          ['Some ao custo.', `${brl(custo)} + ${brl(r2(custo * p / 100))} = **${brl(venda)}**.`, `Atalho: ${brl(custo)} × ${num(1 + p / 100)} dá o mesmo resultado direto.`]
+        ],
+        alts: { [brl(custo + p)]: `Somou ${p} reais, e não ${p}%.`, [brl(r2(custo * p / 100))]: 'Esse é só o lucro, não o preço de venda.', [brl(r2(custo / (1 - p / 100)))]: 'Calculou como se o lucro fosse sobre o preço de venda. A questão diz "sobre o custo".' },
+        certa: `${brl(custo)} × ${num(1 + p / 100)} = ${brl(venda)}.`,
+        resumo: 'Lucro sobre o custo: venda = custo × (1 + x/100). Sempre veja se a porcentagem é sobre o custo ou sobre a venda.'
+      },
+        hint: 'Preço = custo × (1 + taxa de lucro).' };
   }),
   fam(M, ['Geometria', 'Polígonos'], 'fundamental', 2, 40, r => {
     const n = r.int(5, 20), pedeCada = r.chance(0.5);
@@ -477,7 +533,18 @@ export default [
     const certo = pedeCada ? cada : S;
     const o = opcoes(r, `${num(certo)}°`, [n * 180, (n - 1) * 180, 360 / n, (n - 3) * 180, r2(S / (n - 1)), 360].map(x => `${num(r2(x))}°`));
     return o && { ...o, statement: pedeCada ? `Quanto mede cada ângulo interno de um ${nome} regular?` : `Qual é a soma dos ângulos internos de um ${nome}?`,
-      explanation: `Sᵢ = (n − 2)·180° = (${n} − 2)·180° = ${num(S)}°.${pedeCada ? ` Sendo regular, cada ângulo mede ${num(S)}°/${n} = ${num(cada)}°.` : ''}`, hint: 'Use Sᵢ = (n − 2)·180°.' };
+      explanation: `Sᵢ = (n − 2)·180° = (${n} − 2)·180° = ${num(S)}°.${pedeCada ? ` Sendo regular, cada ângulo mede ${num(S)}°/${n} = ${num(cada)}°.` : ''}`, res: {
+        pede: pedeCada ? `Quanto mede cada ângulo interno do ${nome} regular.` : `A soma dos ângulos internos do ${nome}.`,
+        saber: 'De um vértice, dá para dividir qualquer polígono de n lados em **n − 2 triângulos**. Como cada triângulo tem 180°, a soma dos ângulos internos é Sᵢ = (n − 2)·180°. Se o polígono é **regular**, todos os ângulos são iguais: cada um é Sᵢ ÷ n.',
+        passos: [
+          ['Calcule a soma.', `(${n} − 2) × 180° = ${n - 2} × 180° = ${num(S)}°.`, `Desenhe o polígono e ligue um vértice a todos os outros. Formam-se ${n - 2} triângulos, e os ângulos deles juntos formam os ângulos do polígono.`],
+          ...(pedeCada ? [['Divida pelo número de ângulos.', `${num(S)}° ÷ ${n} = **${num(cada)}°**.`]] : [])
+        ],
+        alts: { [`${num(n * 180)}°`]: 'Usou n × 180°. São n − 2 triângulos, não n.', [`${num(360 / n)}°`]: 'Esse é o ângulo **externo** de um polígono regular.', [`${num(360)}°`]: '360° é a soma dos ângulos **externos** de qualquer polígono.', [`${num(r2(S / (n - 1)))}°`]: 'Dividiu pelo número errado: são n ângulos.' },
+        certa: pedeCada ? `${num(S)}° ÷ ${n} = ${num(cada)}°.` : `Sᵢ = ${num(S)}°.`,
+        resumo: 'Sᵢ = (n − 2)·180°. Soma dos externos = 360°. No regular, ângulo interno = Sᵢ/n.'
+      },
+        hint: 'Use Sᵢ = (n − 2)·180°.' };
   }),
   fam(M, ['Estatística', 'Variância e desvio padrão'], 'medio', 4, 100, r => {
     const m = r.int(4, 20), ds = r.pick([[-2, 2, -1, 1], [-3, 3, 0, 0], [-4, 4, -2, 2], [-1, 1, -1, 1], [-3, 1, 2, 0], [-2, -2, 2, 2], [-6, 6, 0, 0, -3, 3]]);
@@ -485,6 +552,18 @@ export default [
     const o = opcoes(r, num(r2(v)), [num(r2(Math.sqrt(v))), num(r2(ds.reduce((s, d) => s + d * d, 0))), num(r2(ds.reduce((s, d) => s + Math.abs(d), 0) / ds.length)), num(r2(v * 2)), num(m)]);
     return o && { ...o, statement: `As notas de um grupo foram: ${xs.join(', ')}. Qual é a variância (populacional) dessas notas?`,
       explanation: `Média = ${m}. Desvios: ${ds.join(', ')}. Quadrados: ${ds.map(d => d * d).join(', ')}. Variância = ${ds.reduce((s, d) => s + d * d, 0)}/${ds.length} = ${num(r2(v))}. (O desvio padrão seria √${num(r2(v))}.)`,
+      res: {
+        pede: 'A variância, que mede o quanto as notas se espalham em torno da média.',
+        saber: '**Variância** = média dos quadrados dos desvios. O desvio é a distância de cada valor até a média. O **desvio padrão** é a raiz quadrada da variância.',
+        passos: [
+          ['Calcule a média.', `Média = ${m}.`],
+          ['Calcule os desvios (valor − média).', `${ds.join(', ')}.`, 'Os desvios positivos e negativos sempre se cancelam na soma (dão zero). Por isso elevamos ao quadrado: para que todos contem.'],
+          ['Eleve ao quadrado e tire a média.', `(${ds.map(d => d * d).join(' + ')}) ÷ ${ds.length} = **${num(r2(v))}**.`]
+        ],
+        alts: { [num(r2(Math.sqrt(v)))]: 'Esse é o **desvio padrão** (a raiz da variância).', [num(r2(ds.reduce((s, d) => s + d * d, 0)))]: 'Somou os quadrados dos desvios, mas esqueceu de dividir pela quantidade.', [num(m)]: 'Essa é a média, não a variância.' },
+        certa: `Variância = ${ds.reduce((s, d) => s + d * d, 0)}/${ds.length} = ${num(r2(v))}.`,
+        resumo: 'Variância = média dos (desvios)². Desvio padrão = √variância. Quanto maior, mais espalhados os dados.'
+      },
       hint: 'Variância = média dos quadrados dos desvios em relação à média.' };
   }),
   fam(M, ['Funções', 'Composição e inversa'], 'medio', 3, 120, r => {
@@ -495,11 +574,34 @@ export default [
     if (comp) {
       const v = f(g(k));
       const o = opcoes(r, num(v), [num(g(f(k))), num(f(k) + g(k)), num(f(k) * g(k)), num(f(g(k + 1))), num(v + 1)]);
-      return o && { ...o, statement: `Dadas as funções ${fx} e ${gx}, o valor de f(g(${num(k)})) é:`, explanation: `Primeiro g(${num(k)}) = ${num(g(k))}. Depois f(${num(g(k))}) = ${num(v)}.`, hint: 'Na composta f(g(x)), calcule primeiro a função de dentro.' };
+      return o && { ...o, statement: `Dadas as funções ${fx} e ${gx}, o valor de f(g(${num(k)})) é:`, explanation: `Primeiro g(${num(k)}) = ${num(g(k))}. Depois f(${num(g(k))}) = ${num(v)}.`, res: {
+        pede: `O valor de f(g(${num(k)})): aplicar g e depois f.`,
+        saber: 'Na **função composta** f(g(x)), resolva **de dentro para fora**: primeiro calcule g(x); o resultado entra em f.',
+        passos: [
+          ['Calcule a função de dentro.', `g(${num(k)}) = ${num(c)}·(${num(k)})${sinal(d)} = ${num(g(k))}.`],
+          ['Use esse resultado na função de fora.', `f(${num(g(k))}) = ${num(a)}·(${num(g(k))})${sinal(b)} = **${num(v)}**.`, 'Pense numa linha de produção: g é a primeira máquina e f é a segunda. O que sai de g entra em f.']
+        ],
+        alts: { [num(g(f(k)))]: 'Calculou na ordem contrária: g(f(x)). Em f(g(x)), g vem primeiro.', [num(f(k) + g(k))]: 'Somou f e g. Compor é colocar uma dentro da outra.', [num(f(k) * g(k))]: 'Multiplicou f e g. Compor não é multiplicar.' },
+        certa: `g(${num(k)}) = ${num(g(k))} e f(${num(g(k))}) = ${num(v)}.`,
+        resumo: 'f(g(x)): resolva de dentro para fora.'
+      },
+        hint: 'Na composta f(g(x)), calcule primeiro a função de dentro.' };
     }
     const y = f(k);
     const o = opcoes(r, num(k), [num(y), num(-k), num(k + 1), num(k - 1), num(a * y + b)]);
-    return o && { ...o, statement: `Sendo ${fx}, qual é o valor de f⁻¹(${num(y)})?`, explanation: `f⁻¹(${num(y)}) é o x tal que f(x) = ${num(y)}: ${num(a)}x ${sinal(b)} = ${num(y)} ⇒ x = ${num(k)}.`, hint: 'f⁻¹(y) é o número que, colocado em f, dá y.' };
+    return o && { ...o, statement: `Sendo ${fx}, qual é o valor de f⁻¹(${num(y)})?`, explanation: `f⁻¹(${num(y)}) é o x tal que f(x) = ${num(y)}: ${num(a)}x ${sinal(b)} = ${num(y)} ⇒ x = ${num(k)}.`, res: {
+        pede: `O número que, colocado em f, dá ${num(y)}.`,
+        saber: 'A **função inversa** desfaz o que a função faz. f⁻¹(y) é o x tal que f(x) = y. Não precisa achar a fórmula da inversa: basta resolver a equação.',
+        passos: [
+          ['Monte a equação f(x) = y.', `${num(a)}x ${sinal(b)} = ${num(y)}.`],
+          ['Resolva.', `${num(a)}x = ${num(y - b)} ⇒ x = **${num(k)}**.`, 'Desfaça as operações na ordem contrária: primeiro tire a soma, depois a multiplicação.'],
+          ['Confira.', `f(${num(k)}) = ${num(y)}. Certo.`]
+        ],
+        alts: { [num(y)]: 'Esse é o próprio valor dado, não o x que o produz.', [num(a * y + b)]: `Calculou f(${num(y)}), que é aplicar a função, e não a inversa.`, [num(-k)]: 'O sinal está trocado.' },
+        certa: `f(${num(k)}) = ${num(y)}, logo f⁻¹(${num(y)}) = ${num(k)}.`,
+        resumo: 'f⁻¹(y) = x ⇔ f(x) = y. A inversa "desfaz" a função.'
+      },
+        hint: 'f⁻¹(y) é o número que, colocado em f, dá y.' };
   }),
   fam(M, ['Aritmética', 'Notação científica'], 'medio', 2, 100, r => {
     const a = r.int(11, 95) / 10, b = r.pick([2, 3, 4, 5, 1.5, 2.5]), p = r.int(-8, 12), q = r.int(-6, 10);
@@ -508,6 +610,18 @@ export default [
     const o = opcoes(r, f(m, e), [f(m, p * q), f(m, e - 1), f(m * 10, e - 2 === e ? e + 3 : e + 1), f(a + b, e), f(m, e + 2)]);
     return o && { ...o, statement: `O resultado de (${f(a, p)}) · (${f(b, q)}), em notação científica, é:`,
       explanation: `Multiplica-se as mantissas e somam-se os expoentes: ${num(a)} · ${num(b)} = ${num(r2(a * b))} e 10${sup(p)} · 10${sup(q)} = 10${sup(p + q)}. Ajustando para mantissa entre 1 e 10: ${f(m, e)}.`,
+      res: {
+        pede: 'O produto escrito em notação científica.',
+        saber: '**Notação científica** é a × 10ⁿ, com 1 ≤ a < 10. Para multiplicar: multiplique os números da frente e **some** os expoentes. Se o número da frente passar de 10, ajuste.',
+        passos: [
+          ['Multiplique os números da frente.', `${num(a)} × ${num(b)} = ${num(r2(a * b))}.`],
+          ['Some os expoentes.', `10${sup(p)} × 10${sup(q)} = 10${sup(p + q)}.`, 'Multiplicar potências de mesma base: conserva a base e soma os expoentes. Exemplo: 10² × 10³ = 100 × 1.000 = 10⁵.'],
+          ['Ajuste se precisar.', a * b >= 10 ? `${num(r2(a * b))} passa de 10: vira ${num(r2(m))} × 10¹, e o expoente sobe 1. Resultado: **${f(m, e)}**.` : `${num(r2(a * b))} já está entre 1 e 10. Resultado: **${f(m, e)}**.`]
+        ],
+        alts: { [f(m, p * q)]: 'Multiplicou os expoentes. Na multiplicação de potências, eles se **somam**.', [f(a + b, e)]: 'Somou os números da frente; eles se multiplicam.' },
+        certa: `${f(m, e)}.`,
+        resumo: '(a·10ᵐ)(b·10ⁿ) = (a·b)·10ᵐ⁺ⁿ. Depois ajuste para o número da frente ficar entre 1 e 10.'
+      },
       hint: 'Multiplique os números da frente e some os expoentes de 10.' };
   }),
   fam(M, ['Funções', 'Equações exponenciais'], 'medio', 3, 100, r => {
@@ -517,7 +631,19 @@ export default [
     const exp = `${termo(p, 'x', true)}${q ? sinal(q) : ''}`;
     const o = opcoes(r, num(x), [num(x + 1), num(x - 1), num(-x || 2), num(m), num(r2((m + q) / p))]);
     return o && { ...o, statement: `Qual é o valor de x que satisfaz ${base}^(${exp}) = ${rhs}?`,
-      explanation: `${rhs} = ${base}${sup(m)}. Igualando os expoentes: ${exp} = ${num(m)} ⇒ x = ${num(x)}.`, hint: 'Escreva os dois lados na mesma base e iguale os expoentes.' };
+      explanation: `${rhs} = ${base}${sup(m)}. Igualando os expoentes: ${exp} = ${num(m)} ⇒ x = ${num(x)}.`, res: {
+        pede: 'O valor de x que torna a igualdade verdadeira.',
+        saber: 'Em **equações exponenciais**, escreva os dois lados como potências da **mesma base**. Se as bases são iguais, os expoentes também têm que ser iguais.',
+        passos: [
+          ['Escreva o lado direito na mesma base.', `${rhs} = ${base}${sup(m)}.`, m < 0 ? `Fração com 1 em cima vira expoente negativo: 1/${pot} = ${base}${sup(m)}.` : `${pot} é ${base} multiplicado por ele mesmo ${m} vez${m === 1 ? '' : 'es'}.`],
+          ['Iguale os expoentes.', `${exp} = ${num(m)}.`],
+          ['Resolva.', `x = **${num(x)}**.`]
+        ],
+        alts: { [num(m)]: `Esse é o expoente ${num(m)}, e não o x. Faltou resolver ${exp} = ${num(m)}.` },
+        certa: `${exp} = ${num(m)} ⇒ x = ${num(x)}.`,
+        resumo: 'Mesma base nos dois lados ⇒ iguale os expoentes. 1/aⁿ = a⁻ⁿ.'
+      },
+        hint: 'Escreva os dois lados na mesma base e iguale os expoentes.' };
   }),
 
   // ================= FÍSICA =================
@@ -525,13 +651,35 @@ export default [
     const v0 = r.int(0, 20), a = r.int(1, 6), t = r.int(2, 12), v = v0 + a * t;
     const o = opcoes(r, `${v} m/s`, [v0 + a, a * t, v0 * t + a, v + a, Math.round(v * 3.6)].map(x => `${x} m/s`));
     return o && { ...o, statement: `Um ${r.pick(['carro', 'trem', 'skate elétrico', 'ônibus', 'patinete'])} parte com velocidade de ${v0} m/s e acelera uniformemente a ${a} m/s². Qual é sua velocidade após ${t} s?`,
-      explanation: `v = v₀ + a·t = ${v0} + ${a}·${t} = ${v} m/s.`, hint: 'No MUV, a velocidade muda a cada segundo o valor da aceleração.' };
+      explanation: `v = v₀ + a·t = ${v0} + ${a}·${t} = ${v} m/s.`, res: {
+        pede: `A velocidade depois de ${t} segundos acelerando.`,
+        saber: 'No **movimento uniformemente variado** (MUV), a velocidade muda sempre o mesmo tanto por segundo, e esse tanto é a aceleração. v = v₀ + a·t.',
+        passos: [
+          ['Veja quanto a velocidade aumenta por segundo.', `a = ${a} m/s²: ganha ${a} m/s a cada segundo.`, `"${a} m/s²" quer dizer "${a} m/s a mais em cada segundo".`],
+          ['Some o ganho total à velocidade inicial.', `${v0} + ${a} × ${t} = **${v} m/s**.`]
+        ],
+        alts: { [`${v0 + a} m/s`]: 'Essa é a velocidade depois de só 1 segundo.', [`${a * t} m/s`]: 'Esqueceu a velocidade inicial.', [`${Math.round(v * 3.6)} m/s`]: 'Esse número é a velocidade em km/h, mas escrito como m/s.' },
+        certa: `v = ${v0} + ${a}·${t} = ${v} m/s.`,
+        resumo: 'MUV: v = v₀ + a·t. Sem o tempo, use Torricelli: v² = v₀² + 2aΔs.'
+      },
+        hint: 'No MUV, a velocidade muda a cada segundo o valor da aceleração.' };
   }),
   fam(F, ['Cinemática', 'Equação de Torricelli'], 'enem', 3, 100, r => {
     const v0 = r.pick([10, 15, 20, 25, 30]), a = r.pick([2, 4, 5, 8, 10]), d = v0 * v0 / (2 * a);
     const o = opcoes(r, `${num(d)} m`, [v0 * v0 / a, v0 / a, v0 * a, d / 2, d * 2 + 1].map(x => `${num(r2(x))} m`));
     return o && { ...o, statement: `Um motorista dirige a ${num(v0 * 3.6)} km/h (${v0} m/s) quando freia, com desaceleração constante de ${a} m/s², até parar. Qual é a distância percorrida durante a frenagem?`,
-      explanation: `Torricelli: v² = v₀² − 2·a·d ⇒ 0 = ${v0}² − 2·${a}·d ⇒ d = ${v0 * v0}/${2 * a} = ${num(d)} m.`, hint: 'Sem o tempo, use v² = v₀² + 2aΔs.' };
+      explanation: `Torricelli: v² = v₀² − 2·a·d ⇒ 0 = ${v0}² − 2·${a}·d ⇒ d = ${v0 * v0}/${2 * a} = ${num(d)} m.`, res: {
+        pede: 'A distância que o carro percorre do começo da freada até parar.',
+        saber: 'A **equação de Torricelli** liga velocidades e distância sem usar o tempo: v² = v₀² + 2·a·Δs. Na freada a aceleração é negativa e, quando para, v = 0.',
+        passos: [
+          ['Monte a equação.', `0² = ${v0}² − 2·${a}·d.`, 'A velocidade final é zero (o carro para) e a aceleração entra negativa porque o carro está freando.'],
+          ['Isole d.', `2·${a}·d = ${v0 * v0} ⇒ d = ${v0 * v0} ÷ ${2 * a} = **${num(d)} m**.`]
+        ],
+        alts: { [`${num(r2(v0 * v0 / a))} m`]: 'Esqueceu o 2 da fórmula (2·a·d).', [`${num(r2(v0 / a))} m`]: 'Esse é o **tempo** de frenagem (em segundos), e não a distância.', [`${num(r2(d / 2))} m`]: 'Metade do certo: o 2 foi usado duas vezes.' },
+        certa: `d = ${v0}²/(2·${a}) = ${num(d)} m.`,
+        resumo: 'Torricelli: v² = v₀² + 2aΔs. Repare: dobrar a velocidade quadruplica a distância de frenagem.'
+      },
+        hint: 'Sem o tempo, use v² = v₀² + 2aΔs.' };
   }),
   fam(F, ['Cinemática', 'Queda livre'], 'medio', 2, 60, r => {
     const t = r.int(1, 8), h = 5 * t * t, pede = r.pick(['tempo', 'velocidade']);
@@ -539,27 +687,72 @@ export default [
     const ds = pede === 'tempo' ? [h / 10, Math.round(h / 5), t * 2, t + 1, Math.round(Math.sqrt(h))].map(x => `${num(r2(x))} s`) : [5 * t, h / t * 2 + 10, 10 * t * t, 20 * t, h].map(x => `${num(r2(x))} m/s`);
     const o = opcoes(r, certo, ds);
     return o && { ...o, statement: `Um objeto é abandonado do repouso de uma altura de ${h} m. Desprezando a resistência do ar e usando g = 10 m/s², ${pede === 'tempo' ? 'quanto tempo ele leva para chegar ao chão?' : 'com que velocidade ele chega ao chão?'}`,
-      explanation: `h = g·t²/2 ⇒ ${h} = 5t² ⇒ t = ${t} s. Velocidade final: v = g·t = ${10 * t} m/s.`, hint: 'Queda livre: h = 5t² e v = 10t (com g = 10 m/s²).' };
+      explanation: `h = g·t²/2 ⇒ ${h} = 5t² ⇒ t = ${t} s. Velocidade final: v = g·t = ${10 * t} m/s.`, res: {
+        pede: pede === 'tempo' ? 'Quanto tempo o objeto leva para cair.' : 'A velocidade com que o objeto chega ao chão.',
+        saber: 'Na **queda livre** (sem ar), o objeto parte do repouso e ganha 10 m/s a cada segundo (g = 10 m/s²). Altura caída: h = 5t². Velocidade: v = 10t.',
+        passos: [
+          ['Ache o tempo pela altura.', `${h} = 5t² ⇒ t² = ${t * t} ⇒ t = ${t} s.`, `Divida a altura por 5 e tire a raiz: ${h} ÷ 5 = ${t * t}, e √${t * t} = ${t}.`],
+          ...(pede === 'tempo' ? [] : [['Calcule a velocidade.', `v = 10 × ${t} = **${10 * t} m/s**.`]])
+        ],
+        alts: pede === 'tempo' ? { [`${num(r2(h / 10))} s`]: 'Dividiu a altura por g, como se a velocidade fosse constante.', [`${num(Math.round(h / 5))} s`]: 'Esse é t², faltou tirar a raiz.' } : { [`${5 * t} m/s`]: 'Usou 5t em vez de 10t (confundiu com a fórmula da altura).', [`${h} m/s`]: 'Essa é a altura, não a velocidade.' },
+        certa: pede === 'tempo' ? `t = ${t} s.` : `v = 10 × ${t} = ${10 * t} m/s.`,
+        resumo: 'Queda livre (g = 10): h = 5t² e v = 10t. Sem ar, objetos leves e pesados caem juntos.'
+      },
+        hint: 'Queda livre: h = 5t² e v = 10t (com g = 10 m/s²).' };
   }),
   fam(F, ['Cinemática', 'Lançamento horizontal'], 'medio', 4, 100, r => {
     const t = r.int(1, 5), v = r.int(2, 25), h = 5 * t * t, x = v * t;
     const o = opcoes(r, `${x} m`, [v * h, Math.round(v * Math.sqrt(h)), 2 * x, x + h, v * t * t].map(y => `${y} m`));
     return o && { ...o, statement: `Uma bolinha rola sobre uma mesa a ${v} m/s e cai de uma altura de ${h} m. Desprezando o ar e usando g = 10 m/s², a que distância horizontal da borda ela toca o chão?`,
-      explanation: `Tempo de queda: ${h} = 5t² ⇒ t = ${t} s. Na horizontal o movimento é uniforme: x = v·t = ${v}·${t} = ${x} m.`, hint: 'Separe: na vertical é queda livre (dá o tempo); na horizontal, velocidade constante.' };
+      explanation: `Tempo de queda: ${h} = 5t² ⇒ t = ${t} s. Na horizontal o movimento é uniforme: x = v·t = ${v}·${t} = ${x} m.`, res: {
+        pede: 'A que distância da mesa a bolinha toca o chão.',
+        saber: 'No **lançamento horizontal**, dois movimentos acontecem ao mesmo tempo e não se atrapalham: na **vertical**, queda livre (h = 5t²); na **horizontal**, velocidade constante (x = v·t).',
+        passos: [
+          ['Descubra o tempo de queda (vertical).', `${h} = 5t² ⇒ t = ${t} s.`, 'O tempo que a bolinha fica no ar depende só da altura, não da velocidade com que sai da mesa.'],
+          ['Use esse tempo na horizontal.', `x = ${v} × ${t} = **${x} m**.`, `Durante os ${t} s no ar, ela continua andando para frente a ${v} m/s.`]
+        ],
+        alts: { [`${v * h} m`]: 'Multiplicou a velocidade pela altura. O que se usa é o **tempo** de queda.', [`${2 * x} m`]: 'O dobro do certo.', [`${x + h} m`]: 'Somou a altura à distância horizontal.' },
+        certa: `x = ${v} × ${t} = ${x} m.`,
+        resumo: 'Lançamento horizontal: a altura dá o tempo (h = 5t²); o tempo dá o alcance (x = v·t).'
+      },
+        hint: 'Separe: na vertical é queda livre (dá o tempo); na horizontal, velocidade constante.' };
   }),
   fam(F, ['Energia', 'Trabalho e potência'], 'enem', 3, 100, r => {
     const m = r.int(2, 20) * 10, h = r.int(2, 15), t = r.pick([5, 10, 20, 25, 40, 50]), W = m * 10 * h, P = W / t;
     if (!Number.isInteger(P)) return null;
     const o = opcoes(r, `${num(P)} W`, [W, m * h / t, P * 10, W * t, P / 2].map(x => `${num(r2(x))} W`));
     return o && { ...o, statement: `Um guindaste ergue, com velocidade constante, uma carga de ${m} kg a uma altura de ${h} m em ${t} s. Usando g = 10 m/s², qual a potência média desenvolvida?`,
-      explanation: `Trabalho = m·g·h = ${m}·10·${h} = ${num(W)} J. Potência = trabalho/tempo = ${num(W)}/${t} = ${num(P)} W.`, hint: 'Potência é energia por tempo: P = m·g·h/t.' };
+      explanation: `Trabalho = m·g·h = ${m}·10·${h} = ${num(W)} J. Potência = trabalho/tempo = ${num(W)}/${t} = ${num(P)} W.`, res: {
+        pede: 'A potência média do guindaste, ou seja, quanta energia ele gasta por segundo.',
+        saber: 'Para erguer uma carga, o **trabalho** (energia) é m·g·h. **Potência** é trabalho dividido pelo tempo: P = W ÷ t, em watts (W = J/s).',
+        passos: [
+          ['Calcule o trabalho.', `W = ${m} × 10 × ${h} = ${num(W)} J.`, `${m} × 10 = ${m * 10} N é o peso da carga. Levantar esse peso por ${h} m exige ${num(W)} J.`],
+          ['Divida pelo tempo.', `P = ${num(W)} ÷ ${t} = **${num(P)} W**.`]
+        ],
+        alts: { [`${num(W)} W`]: 'Esse é o trabalho em joules. Faltou dividir pelo tempo.', [`${num(r2(m * h / t))} W`]: 'Esqueceu a gravidade (g = 10).', [`${num(W * t)} W`]: 'Multiplicou pelo tempo em vez de dividir.' },
+        certa: `P = ${num(W)}/${t} = ${num(P)} W.`,
+        resumo: 'Trabalho para erguer: m·g·h. Potência = trabalho ÷ tempo. 1 W = 1 J por segundo.'
+      },
+        hint: 'Potência é energia por tempo: P = m·g·h/t.' };
   }),
   fam(F, ['Dinâmica', 'Quantidade de movimento'], 'medio', 4, 100, r => {
     const m1 = r.int(1, 10) * 100, m2 = r.int(1, 10) * 100, v1 = r.int(2, 20), vf = m1 * v1 / (m1 + m2);
     if (Math.abs(vf * 100 - Math.round(vf * 100)) > 1e-9) return null;
     const o = opcoes(r, `${num(vf)} m/s`, [v1 / 2, v1, m2 * v1 / (m1 + m2), r2(Math.sqrt(m1 / (m1 + m2)) * v1), v1 * m1 / m2].map(x => `${num(r2(x))} m/s`));
     return o && { ...o, statement: `Um carrinho de ${m1} kg, a ${v1} m/s, colide com outro de ${m2} kg, parado. Após a colisão, eles seguem juntos. Desprezando atritos, qual a velocidade do conjunto logo após a batida?`,
-      explanation: `Conservação da quantidade de movimento: ${m1}·${v1} = (${m1} + ${m2})·v ⇒ v = ${m1 * v1}/${m1 + m2} = ${num(vf)} m/s.`, hint: 'Numa colisão, a quantidade de movimento total (m·v) se conserva.' };
+      explanation: `Conservação da quantidade de movimento: ${m1}·${v1} = (${m1} + ${m2})·v ⇒ v = ${m1 * v1}/${m1 + m2} = ${num(vf)} m/s.`, res: {
+        pede: 'A velocidade dos dois carrinhos juntos logo depois da batida.',
+        saber: '**Quantidade de movimento** é Q = m·v. Numa colisão sem forças externas, a quantidade de movimento **total** antes é igual à total depois. Se eles grudam, seguem com a mesma velocidade.',
+        passos: [
+          ['Calcule Q antes.', `${m1} × ${v1} + ${m2} × 0 = ${m1 * v1} kg·m/s.`, 'O segundo carrinho está parado, então sua quantidade de movimento é zero.'],
+          ['Iguale com Q depois.', `(${m1} + ${m2})·v = ${m1 * v1}.`, `Depois da batida, a massa que se move é a soma das duas (${m1 + m2} kg). Como a massa aumentou e Q é o mesmo, a velocidade diminui.`],
+          ['Isole v.', `v = ${m1 * v1} ÷ ${m1 + m2} = **${num(vf)} m/s**.`]
+        ],
+        alts: { [`${num(r2(v1))} m/s`]: 'A velocidade não pode continuar igual: a massa em movimento aumentou.', [`${num(r2(v1 / 2))} m/s`]: 'Metade da velocidade só seria certo se as massas fossem iguais.', [`${num(r2(m2 * v1 / (m1 + m2)))} m/s`]: 'Usou a massa do carrinho parado no numerador.' },
+        certa: `v = ${m1 * v1}/${m1 + m2} = ${num(vf)} m/s.`,
+        resumo: 'Colisões: Q antes = Q depois (Q = m·v). Se grudam: m₁v₁ + m₂v₂ = (m₁ + m₂)·v.'
+      },
+        hint: 'Numa colisão, a quantidade de movimento total (m·v) se conserva.' };
   }),
   fam(F, ['Dinâmica', 'Lei de Hooke'], 'medio', 2, 100, r => {
     const k = r.int(1, 40) * 50, x = r.int(1, 20), pedeF = r.chance(0.5), Fz = k * x / 100;
@@ -567,7 +760,18 @@ export default [
     const ds = pedeF ? [k * x, k / x, Fz * 10, Fz / 2, k].map(v => `${num(r2(v))} N`) : [x * 10, Math.round(Fz), x + 2, x * 2, Math.round(k / Fz) / 10].map(v => `${num(v)} cm`);
     const o = opcoes(r, certo, ds);
     return o && { ...o, statement: pedeF ? `Uma mola de constante elástica ${num(k)} N/m é esticada em ${x} cm. Qual é a força elástica?` : `Uma mola de constante ${num(k)} N/m sustenta um peso de ${num(Fz)} N em equilíbrio. Quanto ela se deforma?`,
-      explanation: `Lei de Hooke: F = k·x, com x em metros. ${x} cm = ${num(x / 100)} m; F = ${num(k)}·${num(x / 100)} = ${num(Fz)} N.`, hint: 'F = k·x, sempre com x em metros.' };
+      explanation: `Lei de Hooke: F = k·x, com x em metros. ${x} cm = ${num(x / 100)} m; F = ${num(k)}·${num(x / 100)} = ${num(Fz)} N.`, res: {
+        pede: pedeF ? 'A força que a mola faz quando esticada.' : 'Quanto a mola estica para segurar o peso.',
+        saber: '**Lei de Hooke:** F = k·x. k (constante elástica, em N/m) diz quão "dura" é a mola; x é a deformação, **em metros**.',
+        passos: [
+          ['Passe a deformação para metros.', `${x} cm = ${num(x / 100)} m.`, 'k está em N/m, então x precisa estar em metros. Para ir de cm para m, divida por 100.'],
+          pedeF ? ['Multiplique.', `F = ${num(k)} × ${num(x / 100)} = **${num(Fz)} N**.`] : ['Isole x.', `x = F ÷ k = ${num(Fz)} ÷ ${num(k)} = ${num(x / 100)} m = **${x} cm**.`]
+        ],
+        alts: pedeF ? { [`${num(k * x)} N`]: 'Usou x em centímetros. Precisa ser em metros.', [`${num(r2(k / x))} N`]: 'Dividiu k por x em vez de multiplicar.' } : { [`${x * 10} cm`]: 'Erro na conversão de metros para centímetros.' },
+        certa: pedeF ? `F = ${num(k)} × ${num(x / 100)} = ${num(Fz)} N.` : `x = ${num(x / 100)} m = ${x} cm.`,
+        resumo: 'F = k·x, com x em metros. Mola mais dura (k maior) estica menos para a mesma força.'
+      },
+        hint: 'F = k·x, sempre com x em metros.' };
   }),
   fam(F, ['Eletricidade', 'Associação de resistores'], 'medio', 3, 120, r => {
     const pares = [[2, 2], [3, 6], [4, 4], [4, 12], [6, 12], [10, 10], [10, 40], [12, 24], [20, 30], [6, 3], [15, 10], [20, 20], [8, 24], [30, 60], [12, 4]];
@@ -575,7 +779,18 @@ export default [
     const txt = Rs ? `um resistor de ${Rs} Ω em série com uma associação em paralelo de ${a} Ω e ${b} Ω` : `dois resistores de ${a} Ω e ${b} Ω associados em paralelo`;
     const o = opcoes(r, `${num(Req)} Ω`, [Rs + a + b, Rs + (a + b) / 2, Rs + Math.min(a, b), Rs ? Rp : a + b + 1, Rs + a * b / 10].map(x => `${num(r2(x))} Ω`));
     return o && { ...o, statement: `Qual é a resistência equivalente de um circuito formado por ${txt}?`,
-      explanation: `Paralelo: R = (${a}·${b})/(${a} + ${b}) = ${num(Rp)} Ω.${Rs ? ` Somando o resistor em série: ${Rs} + ${num(Rp)} = ${num(Req)} Ω.` : ''}`, hint: 'Em paralelo, para dois resistores: produto sobre soma. Em série, some.' };
+      explanation: `Paralelo: R = (${a}·${b})/(${a} + ${b}) = ${num(Rp)} Ω.${Rs ? ` Somando o resistor em série: ${Rs} + ${num(Rp)} = ${num(Req)} Ω.` : ''}`, res: {
+        pede: 'A resistência equivalente, ou seja, uma única resistência que faria o mesmo efeito no circuito.',
+        saber: 'Em **série** (um depois do outro), as resistências **somam**. Em **paralelo** (lado a lado), a resistência total fica **menor** que a menor delas; para dois resistores: R = produto ÷ soma.',
+        passos: [
+          ['Resolva o paralelo.', `(${a} × ${b}) ÷ (${a} + ${b}) = ${a * b} ÷ ${a + b} = ${num(Rp)} Ω.`, 'Em paralelo, a corrente tem mais de um caminho para passar, como abrir mais faixas numa estrada. Por isso a resistência total diminui.'],
+          ...(Rs ? [['Some o resistor em série.', `${Rs} + ${num(Rp)} = **${num(Req)} Ω**.`]] : [])
+        ],
+        alts: { [`${num(Rs + a + b)} Ω`]: 'Somou os resistores do paralelo como se estivessem em série.', [`${num(r2(Rs + (a + b) / 2))} Ω`]: 'Tirou a média dos resistores do paralelo. Isso só funciona quando são iguais... e mesmo assim dá a metade, não a média.', [`${num(Rs + Math.min(a, b))} Ω`]: 'Em paralelo, o total é **menor** que o menor resistor.' },
+        certa: `Req = ${num(Req)} Ω.`,
+        resumo: 'Série: some. Paralelo de dois: produto ÷ soma. Dois iguais em paralelo: metade de um.'
+      },
+        hint: 'Em paralelo, para dois resistores: produto sobre soma. Em série, some.' };
   }),
   fam(F, ['Eletricidade', 'Potência elétrica'], 'enem', 2, 100, r => {
     const U = r.pick([110, 127, 220]);
@@ -583,7 +798,18 @@ export default [
     if (Math.abs(i * 10 - Math.round(i * 10)) > 1e-9) return null;
     const o = opcoes(r, `${num(i)} A`, [P * U, U / P * 100, i * 2, i / 2, P / 100].map(x => `${num(r2(x))} A`));
     return o && { ...o, statement: `Um ${ap} de ${num(P)} W é ligado numa tomada de ${U} V. Qual é a corrente elétrica que passa por ele?`,
-      explanation: `P = U·i ⇒ i = P/U = ${num(P)}/${U} = ${num(i)} A. É por isso que aparelhos potentes pedem fios mais grossos e disjuntor adequado.`, hint: 'Use P = U·i.' };
+      explanation: `P = U·i ⇒ i = P/U = ${num(P)}/${U} = ${num(i)} A. É por isso que aparelhos potentes pedem fios mais grossos e disjuntor adequado.`, res: {
+        pede: 'A corrente elétrica que passa pelo aparelho.',
+        saber: '**Potência elétrica:** P = U · i (potência = tensão × corrente). Então a corrente é i = P ÷ U.',
+        passos: [
+          ['Isole a corrente.', 'i = P ÷ U.'],
+          ['Substitua.', `i = ${num(P)} ÷ ${U} = **${num(i)} A**.`, `Aparelhos de aquecimento (chuveiro, forno) têm potência alta e por isso puxam muita corrente. Ligados em ${U === 220 ? '220 V' : 'tensão menor'}, a corrente ${U === 220 ? 'é menor do que seria em 127 V' : 'fica maior do que em 220 V'}.`]
+        ],
+        alts: { [`${num(P * U)} A`]: 'Multiplicou potência e tensão. A corrente é a divisão P ÷ U.', [`${num(r2(i * 2))} A`]: 'O dobro do certo.', [`${num(r2(P / 100))} A`]: 'Dividiu por 100 em vez de dividir pela tensão.' },
+        certa: `i = ${num(P)}/${U} = ${num(i)} A.`,
+        resumo: 'P = U·i. Também valem P = R·i² e P = U²/R.'
+      },
+        hint: 'Use P = U·i.' };
   }),
   fam(F, ['Termologia', 'Gases ideais'], 'medio', 4, 120, r => {
     const T1c = r.pick([27, 127, 77, -73, 177, 227, 0]), T1 = T1c + 273;
@@ -591,28 +817,74 @@ export default [
     const T2 = p2 * V2 * T1 / (p1 * V1); if (!Number.isInteger(T2) || T2 < 100) return null;
     const o = opcoes(r, `${T2 - 273} °C`, [T2, Math.round(p2 * V2 * T1c / (p1 * V1)), T2 - 200, T1c, Math.round((T2 - 273) / 2)].map(x => `${x} °C`));
     return o && { ...o, statement: `Um gás ideal está a ${p1} atm, ocupa ${V1} L e tem temperatura de ${T1c} °C. Ele passa a ${p2} atm e ${V2} L. Qual é a nova temperatura, em °C?`,
-      explanation: `p₁V₁/T₁ = p₂V₂/T₂, com T em kelvin. T₁ = ${T1c} + 273 = ${T1} K. T₂ = ${p2}·${V2}·${T1}/(${p1}·${V1}) = ${T2} K = ${T2 - 273} °C.`, hint: 'Na lei geral dos gases, use sempre temperatura em kelvin (°C + 273).' };
+      explanation: `p₁V₁/T₁ = p₂V₂/T₂, com T em kelvin. T₁ = ${T1c} + 273 = ${T1} K. T₂ = ${p2}·${V2}·${T1}/(${p1}·${V1}) = ${T2} K = ${T2 - 273} °C.`, res: {
+        pede: 'A nova temperatura do gás, em graus Celsius.',
+        saber: '**Lei geral dos gases:** p₁V₁/T₁ = p₂V₂/T₂. A temperatura **sempre em kelvin**: K = °C + 273.',
+        passos: [
+          ['Passe a temperatura para kelvin.', `T₁ = ${T1c} + 273 = ${T1} K.`, 'Em kelvin, zero é a menor temperatura possível. As fórmulas dos gases só funcionam com essa escala, porque usam proporções.'],
+          ['Isole T₂.', `T₂ = p₂·V₂·T₁ ÷ (p₁·V₁) = ${p2}·${V2}·${T1} ÷ (${p1}·${V1}) = ${T2} K.`],
+          ['Volte para Celsius.', `${T2} − 273 = **${T2 - 273} °C**.`]
+        ],
+        alts: { [`${T2} °C`]: 'Esse é o valor em kelvin. Faltou subtrair 273.', [`${Math.round(p2 * V2 * T1c / (p1 * V1))} °C`]: 'Fez a conta com a temperatura em °C. Precisa estar em kelvin.', [`${T1c} °C`]: 'Essa é a temperatura inicial.' },
+        certa: `T₂ = ${T2} K = ${T2 - 273} °C.`,
+        resumo: 'Gases: pV/T = constante, com T em kelvin (°C + 273).'
+      },
+        hint: 'Na lei geral dos gases, use sempre temperatura em kelvin (°C + 273).' };
   }),
   fam(F, ['Termologia', 'Dilatação térmica'], 'medio', 3, 100, r => {
     const L0 = r.int(1, 20) * 10, a = r.pick([[1.2, 'aço'], [2.4, 'alumínio'], [1.7, 'cobre'], [1.9, 'latão']]), dT = r.int(2, 10) * 10;
     const dL = L0 * a[0] * 1e-5 * dT * 1000;
     const o = opcoes(r, `${num(r2(dL))} mm`, [dL * 10, dL / 10, L0 * a[0] * dT / 100, dL * 2, dL + L0].map(x => `${num(r2(x))} mm`));
     return o && { ...o, statement: `Um trilho de ${a[1]} tem ${L0} m a 20 °C. Sendo o coeficiente de dilatação linear ${num(a[0])} × 10⁻⁵ °C⁻¹, quanto ele aumenta se a temperatura subir ${dT} °C?`,
-      explanation: `ΔL = L₀·α·ΔT = ${L0} m · ${num(a[0])}×10⁻⁵ °C⁻¹ · ${dT} °C = ${num(r2(dL))} mm (1 m = 1.000 mm). Por isso os trilhos têm pequenas folgas.`, hint: 'ΔL = L₀·α·ΔT; depois converta metros para milímetros.' };
+      explanation: `ΔL = L₀·α·ΔT = ${L0} m · ${num(a[0])}×10⁻⁵ °C⁻¹ · ${dT} °C = ${num(r2(dL))} mm (1 m = 1.000 mm). Por isso os trilhos têm pequenas folgas.`, res: {
+        pede: 'Quanto o trilho aumenta de comprimento com o calor.',
+        saber: '**Dilatação linear:** ΔL = L₀ · α · ΔT. L₀ é o comprimento inicial, α é o coeficiente do material e ΔT é quanto a temperatura subiu.',
+        passos: [
+          ['Multiplique os três.', `ΔL = ${L0} × ${num(a[0])}×10⁻⁵ × ${dT} = ${num(r2(dL / 1000))} m.`, `×10⁻⁵ quer dizer dividir por 100.000. Faça ${L0} × ${num(a[0])} × ${dT} = ${num(L0 * a[0] * dT)} e depois divida por 100.000.`],
+          ['Converta para milímetros.', `${num(r2(dL / 1000))} m × 1.000 = **${num(r2(dL))} mm**.`]
+        ],
+        alts: { [`${num(r2(dL * 10))} mm`]: 'Dez vezes maior: erro com a potência de 10.', [`${num(r2(dL / 10))} mm`]: 'Dez vezes menor: erro com a potência de 10.', [`${num(r2(dL + L0))} mm`]: 'Somou o comprimento inicial ao aumento.' },
+        certa: `ΔL = ${num(r2(dL))} mm.`,
+        resumo: 'ΔL = L₀·α·ΔT. Dilatação superficial usa 2α; volumétrica usa 3α.'
+      },
+        hint: 'ΔL = L₀·α·ΔT; depois converta metros para milímetros.' };
   }),
   fam(F, ['Óptica', 'Lentes e espelhos esféricos'], 'medio', 4, 100, r => {
     const trios = []; for (let p = 6; p <= 120; p++) for (let f = 2; f < p - 2; f++) { const q = f * p / (p - f); if (Number.isInteger(q) && q <= 200) trios.push([f, p, q]); }
     const [f, p, q] = r.pick(trios), A = r2(-q / p);
     const o = opcoes(r, `${q} cm`, [p - f, p + f, f * p, Math.round(p * f / (p + f)), q * 2].map(x => `${num(r2(x))} cm`));
     return o && { ...o, statement: `Um objeto é colocado a ${p} cm de uma lente convergente de distância focal ${f} cm. A que distância da lente se forma a imagem nítida?`,
-      explanation: `Equação de Gauss: 1/f = 1/p + 1/p' ⇒ 1/p' = 1/${f} − 1/${p} ⇒ p' = ${q} cm. Aumento: A = −p'/p = ${num(A)} (imagem real e invertida).`, hint: 'Use 1/f = 1/p + 1/p\'.' };
+      explanation: `Equação de Gauss: 1/f = 1/p + 1/p' ⇒ 1/p' = 1/${f} − 1/${p} ⇒ p' = ${q} cm. Aumento: A = −p'/p = ${num(A)} (imagem real e invertida).`, res: {
+        pede: 'A distância entre a lente e a imagem formada.',
+        saber: '**Equação de Gauss:** 1/f = 1/p + 1/p\'. f é a distância focal, p é a distância do objeto e p\' a da imagem. Para lente convergente, f é positivo.',
+        passos: [
+          ['Isole 1/p\'.', `1/p' = 1/${f} − 1/${p}.`],
+          ['Faça a conta das frações.', `1/p' = (${p} − ${f})/(${f}·${p}) = ${p - f}/${f * p}.`, 'Para subtrair frações, use o mesmo denominador: multiplique os de baixo (ou use o MMC).'],
+          ['Inverta.', `p' = ${f * p}/${p - f} = **${q} cm**.`, `Atalho útil: p' = f·p/(p − f). Como deu positivo, a imagem é real (se forma do outro lado da lente).`]
+        ],
+        alts: { [`${p - f} cm`]: 'Subtraiu as distâncias direto. A equação usa os **inversos**.', [`${p + f} cm`]: 'Somou as distâncias. A equação usa os inversos.', [`${num(Math.round(p * f / (p + f)))} cm`]: 'Somou 1/f + 1/p em vez de subtrair.' },
+        certa: `p' = ${f}·${p}/(${p} − ${f}) = ${q} cm.`,
+        resumo: "Gauss: 1/f = 1/p + 1/p'. Aumento: A = −p'/p. p' positivo = imagem real."
+      },
+        hint: 'Use 1/f = 1/p + 1/p\'.' };
   }),
   fam(F, ['Hidrostática', 'Pressão hidrostática'], 'enem', 3, 60, r => {
     const h = r.int(1, 12) * 5, p = 1 + h / 10;
     const quem = r.pick(['Um mergulhador', 'Um submarino de pesquisa', 'Uma câmera subaquática', 'Uma mergulhadora']);
     const o = opcoes(r, `${num(p)} atm`, [h / 10, h, 1 + h, p * 2, 1 + h / 5].map(x => `${num(r2(x))} atm`));
     return o && { ...o, statement: `${quem} está a ${h} m de profundidade no mar. Considerando que cada 10 m de água acrescentam cerca de 1 atm e que a pressão na superfície é 1 atm, qual é a pressão total nesse ponto?`,
-      explanation: `Pressão da água: ${h}/10 = ${num(h / 10)} atm. Total = pressão atmosférica + hidrostática = 1 + ${num(h / 10)} = ${num(p)} atm.`, hint: 'Não esqueça de somar a pressão do ar na superfície (1 atm).' };
+      explanation: `Pressão da água: ${h}/10 = ${num(h / 10)} atm. Total = pressão atmosférica + hidrostática = 1 + ${num(h / 10)} = ${num(p)} atm.`, res: {
+        pede: `A pressão total a ${h} m de profundidade.`,
+        saber: 'Debaixo d\'água, a pressão total é a do **ar** (1 atm na superfície) **mais** a da **coluna de água**. No mar, cada 10 m de água somam cerca de 1 atm.',
+        passos: [
+          ['Pressão da água.', `${h} m ÷ 10 = ${num(h / 10)} atm.`, `A cada 10 m, o peso da água acima equivale a mais 1 atm. Em ${h} m, são ${num(h / 10)} blocos de 10 m.`],
+          ['Some a pressão do ar.', `1 + ${num(h / 10)} = **${num(p)} atm**.`]
+        ],
+        alts: { [`${num(r2(h / 10))} atm`]: 'Esqueceu a pressão do ar (1 atm) que já existe na superfície.', [`${num(h)} atm`]: 'Considerou 1 atm por metro. São 10 m para cada atm.', [`${num(r2(p * 2))} atm`]: 'O dobro do certo.' },
+        certa: `1 + ${num(h / 10)} = ${num(p)} atm.`,
+        resumo: 'Pressão no fundo = pressão do ar + pressão da coluna de líquido (p = d·g·h).'
+      },
+        hint: 'Não esqueça de somar a pressão do ar na superfície (1 atm).' };
   }),
   fam(F, ['Dinâmica', 'Movimento circular'], 'medio', 3, 100, r => {
     const v = r.int(2, 30), R = r.pick([1, 2, 4, 5, 8, 10, 20, 25, 50, 100]), a = v * v / R;
@@ -622,7 +894,18 @@ export default [
     const ds = pedeF ? [m * v / R, m * v * v, m * a / 10, m * a * 2, m * R / v].map(x => `${num(r2(x))} N`) : [v / R, v * R, v * v * R, 2 * v / R, a * 2].map(x => `${num(r2(x))} m/s²`);
     const o = opcoes(r, certo, ds);
     return o && { ...o, statement: `Um ${pedeF ? `carro de ${m} kg` : 'carro'} faz uma curva circular de raio ${R} m com velocidade constante de ${v} m/s. ${pedeF ? 'Qual a intensidade da força centrípeta sobre ele?' : 'Qual é a sua aceleração centrípeta?'}`,
-      explanation: `a꜀ = v²/R = ${v}²/${R} = ${num(r2(a))} m/s².${pedeF ? ` F꜀ = m·a꜀ = ${m}·${num(r2(a))} = ${num(r2(m * a))} N.` : ''}`, hint: 'Aceleração centrípeta: v²/R. Força: massa vezes essa aceleração.' };
+      explanation: `a꜀ = v²/R = ${v}²/${R} = ${num(r2(a))} m/s².${pedeF ? ` F꜀ = m·a꜀ = ${m}·${num(r2(a))} = ${num(r2(m * a))} N.` : ''}`, res: {
+        pede: pedeF ? 'A força centrípeta sobre o carro na curva.' : 'A aceleração centrípeta do carro na curva.',
+        saber: 'Numa curva, mesmo com velocidade constante, a **direção** muda. Isso exige uma aceleração apontando para o centro: **a꜀ = v²/R**. A força que causa isso é F꜀ = m·a꜀.',
+        passos: [
+          ['Calcule a aceleração centrípeta.', `a꜀ = ${v}² ÷ ${R} = ${v * v} ÷ ${R} = ${num(r2(a))} m/s².`, 'A velocidade entra ao quadrado: dobrar a velocidade na curva exige 4 vezes mais aceleração. Por isso curvas em alta velocidade são perigosas.'],
+          ...(pedeF ? [['Multiplique pela massa.', `F꜀ = ${m} × ${num(r2(a))} = **${num(r2(m * a))} N**.`]] : [])
+        ],
+        alts: pedeF ? { [`${num(r2(m * v / R))} N`]: 'Esqueceu de elevar a velocidade ao quadrado.', [`${num(r2(m * v * v))} N`]: 'Esqueceu de dividir pelo raio.' } : { [`${num(r2(v / R))} m/s²`]: 'Esqueceu de elevar a velocidade ao quadrado.', [`${num(r2(v * R))} m/s²`]: 'Multiplicou pelo raio em vez de dividir.' },
+        certa: pedeF ? `F꜀ = ${m} × ${num(r2(a))} = ${num(r2(m * a))} N.` : `a꜀ = ${num(r2(a))} m/s².`,
+        resumo: 'Curvas: a꜀ = v²/R e F꜀ = m·v²/R.'
+      },
+        hint: 'Aceleração centrípeta: v²/R. Força: massa vezes essa aceleração.' };
   }),
   fam(F, ['Cinemática', 'Movimento circular uniforme'], 'medio', 2, 60, r => {
     const rpm = r.pick([30, 60, 90, 120, 180, 240, 300, 600, 1200, 1800, 3000, 3600]), f = rpm / 60, T = 1 / f;
@@ -631,7 +914,18 @@ export default [
     const ds = pedeT ? [f, rpm, 60 / f / 10, T * 2, 1 / rpm].map(x => `${num(r2(x))} s`).filter(x => x !== '0 s') : [rpm, rpm / 6, 1 / f, f * 2, rpm / 100].map(x => `${num(r2(x))} Hz`);
     const o = opcoes(r, certo, ds.concat(pedeT ? ['60 s', '1 s', '0,5 s'] : ['1 Hz', '100 Hz']));
     return o && { ...o, statement: `${r.pick(['O tambor de uma máquina de lavar', 'Um ventilador', 'Uma roda-gigante de brinquedo', 'O motor de uma furadeira', 'Um disco de vinil'])} gira a ${rpm} rotações por minuto. ${pedeT ? 'Qual é o período do movimento?' : 'Qual é a frequência, em hertz?'}`,
-      explanation: `f = ${rpm} rpm ÷ 60 = ${num(f)} Hz. T = 1/f = ${num(r2(T))} s.`, hint: 'Para passar de rpm para Hz, divida por 60. O período é o inverso da frequência.' };
+      explanation: `f = ${rpm} rpm ÷ 60 = ${num(f)} Hz. T = 1/f = ${num(r2(T))} s.`, res: {
+        pede: pedeT ? 'O período: o tempo de uma volta completa.' : 'A frequência em hertz: quantas voltas por segundo.',
+        saber: '**Frequência** (f) é quantas voltas por segundo (hertz, Hz). **Período** (T) é o tempo de uma volta. Um é o inverso do outro: T = 1/f. E rpm ÷ 60 = Hz.',
+        passos: [
+          ['Converta rpm para Hz.', `${rpm} ÷ 60 = ${num(f)} Hz.`, 'rpm é rotações por **minuto**. Um minuto tem 60 segundos, então por segundo são 60 vezes menos voltas.'],
+          ...(pedeT ? [['Inverta para achar o período.', `T = 1 ÷ ${num(f)} = **${num(r2(T))} s**.`]] : [])
+        ],
+        alts: pedeT ? {} : { [`${num(rpm)} Hz`]: 'Esse é o valor em rpm. Faltou dividir por 60.' },
+        certa: pedeT ? `T = 1/${num(f)} = ${num(r2(T))} s.` : `f = ${num(f)} Hz.`,
+        resumo: 'Hz = rpm ÷ 60. T = 1/f.'
+      },
+        hint: 'Para passar de rpm para Hz, divida por 60. O período é o inverso da frequência.' };
   }),
   fam(F, ['Energia', 'Rendimento'], 'enem', 2, 80, r => {
     const tot = r.int(2, 50) * 100, util = r.int(1, 19) * tot / 20;
@@ -639,13 +933,36 @@ export default [
     const eta = util / tot * 100;
     const o = opcoes(r, pct(eta), [100 - eta, eta / 10, tot / util, eta + 10, util / 100].map(x => pct(r2(x))));
     return o && { ...o, statement: `${maq} recebe ${num(tot)} J de energia e transforma ${num(util)} J em energia útil. Qual é o seu rendimento?`,
-      explanation: `Rendimento = útil/total = ${num(util)}/${num(tot)} = ${num(r2(util / tot))} = ${pct(eta)}. O restante (${pct(100 - eta)}) é dissipado, principalmente como calor.`, hint: 'η = energia útil ÷ energia total.' };
+      explanation: `Rendimento = útil/total = ${num(util)}/${num(tot)} = ${num(r2(util / tot))} = ${pct(eta)}. O restante (${pct(100 - eta)}) é dissipado, principalmente como calor.`, res: {
+        pede: 'Que porcentagem da energia recebida vira energia útil.',
+        saber: '**Rendimento** (η) = energia útil ÷ energia total. Nenhuma máquina real tem 100%: parte da energia sempre se perde, geralmente como calor.',
+        passos: [
+          ['Divida a útil pela total.', `${num(util)} ÷ ${num(tot)} = ${num(r2(util / tot))}.`],
+          ['Passe para porcentagem.', `${num(r2(util / tot))} × 100 = **${pct(eta)}**.`, 'Multiplicar por 100 transforma o número decimal em porcentagem: 0,25 = 25%.']
+        ],
+        alts: { [pct(r2(100 - eta))]: 'Essa é a porcentagem **perdida**, não a útil.', [pct(r2(eta / 10))]: 'Erro ao passar para porcentagem.' },
+        certa: `η = ${pct(eta)}.`,
+        resumo: 'η = útil ÷ total. Perdas = 100% − η.'
+      },
+        hint: 'η = energia útil ÷ energia total.' };
   }),
   fam(F, ['Termologia', 'Mudanças de estado'], 'medio', 4, 100, r => {
     const m = r.int(1, 20) * 10, Tf = r.int(1, 8) * 10, Q1 = m * 80, Q2 = m * 1 * Tf, Qt = Q1 + Q2;
     const o = opcoes(r, `${num(Qt)} cal`, [Q1, Q2, m * Tf * 80, Qt + m * 80, m * (80 - Tf)].map(x => `${num(x)} cal`));
     return o && { ...o, statement: `Quanto calor é preciso para transformar ${m} g de gelo a 0 °C em água a ${Tf} °C? Use calor latente de fusão do gelo = 80 cal/g e calor específico da água = 1 cal/g·°C.`,
-      explanation: `Derreter: Q = m·L = ${m}·80 = ${num(Q1)} cal. Aquecer a água: Q = m·c·ΔT = ${m}·1·${Tf} = ${num(Q2)} cal. Total: ${num(Qt)} cal.`, hint: 'São duas etapas: mudança de estado (m·L) e aquecimento (m·c·ΔT).' };
+      explanation: `Derreter: Q = m·L = ${m}·80 = ${num(Q1)} cal. Aquecer a água: Q = m·c·ΔT = ${m}·1·${Tf} = ${num(Q2)} cal. Total: ${num(Qt)} cal.`, res: {
+        pede: 'O calor total para derreter o gelo e depois esquentar a água.',
+        saber: 'Há dois tipos de calor: **latente** (muda o estado, sem mudar a temperatura): Q = m·L; e **sensível** (muda a temperatura): Q = m·c·ΔT. Aqui acontecem os dois, um depois do outro.',
+        passos: [
+          ['Derreta o gelo (calor latente).', `Q₁ = ${m} × 80 = ${num(Q1)} cal.`, 'Enquanto o gelo derrete, a temperatura fica parada em 0 °C. Toda a energia vai para quebrar a estrutura do gelo.'],
+          ['Aqueça a água (calor sensível).', `Q₂ = ${m} × 1 × ${Tf} = ${num(Q2)} cal.`],
+          ['Some.', `${num(Q1)} + ${num(Q2)} = **${num(Qt)} cal**.`]
+        ],
+        alts: { [`${num(Q1)} cal`]: 'Só derreteu o gelo; faltou aquecer a água.', [`${num(Q2)} cal`]: 'Só aqueceu a água; faltou derreter o gelo.', [`${num(m * Tf * 80)} cal`]: 'Misturou as duas fórmulas numa só.' },
+        certa: `${num(Q1)} + ${num(Q2)} = ${num(Qt)} cal.`,
+        resumo: 'Mudança de estado: Q = m·L. Mudança de temperatura: Q = m·c·ΔT. Some as etapas.'
+      },
+        hint: 'São duas etapas: mudança de estado (m·L) e aquecimento (m·c·ΔT).' };
   }),
   fam(F, ['Eletrostática', 'Lei de Coulomb'], 'medio', 3, 100, r => {
     const a = r.pick([1, 2, 3, 4]), b = r.pick([1, 2, 3]), d = r.pick([2, 3, 1 / 2]);
@@ -655,20 +972,54 @@ export default [
     if (fator === 1) return null;
     const o = opcoes(r, f(fator), [f(a * b / d), f(a * b * d * d), f(a + b), f(a * b), f(d * d / (a * b))]);
     return o && { ...o, statement: `Duas cargas puntiformes se atraem com força F. Uma das cargas é multiplicada por ${a}, a outra por ${b}, e a distância entre elas é ${dtxt}. A nova força passa a ser:`,
-      explanation: `F = k·q₁·q₂/d². Fator = (${a}·${b})/(${d === 0.5 ? '1/2' : d})² = ${num(r2(fator))}. A força fica ${f(fator)}.`, hint: 'A força é proporcional ao produto das cargas e inversamente proporcional ao quadrado da distância.' };
+      explanation: `F = k·q₁·q₂/d². Fator = (${a}·${b})/(${d === 0.5 ? '1/2' : d})² = ${num(r2(fator))}. A força fica ${f(fator)}.`, res: {
+        pede: 'Quantas vezes a força muda com as novas cargas e a nova distância.',
+        saber: '**Lei de Coulomb:** F = k·q₁·q₂/d². A força é proporcional ao **produto das cargas** e inversamente proporcional ao **quadrado da distância**.',
+        passos: [
+          ['Efeito das cargas.', `As cargas multiplicam a força por ${a} × ${b} = ${a * b}.`],
+          ['Efeito da distância.', `A distância ${dtxt} divide a força por ${d === 0.5 ? '(1/2)² = 1/4, ou seja, multiplica por 4' : `${d}² = ${d * d}`}.`, 'Como a distância vai ao quadrado no denominador: dobrar a distância divide a força por 4; reduzir à metade multiplica por 4.'],
+          ['Junte os efeitos.', `Fator = ${a * b} ÷ ${d === 0.5 ? '1/4' : d * d} = ${num(r2(fator))}. A força fica **${f(fator)}**.`]
+        ],
+        alts: { [f(a * b / d)]: 'Esqueceu de elevar a distância ao quadrado.', [f(a * b * d * d)]: 'Multiplicou pelo quadrado da distância; o certo é dividir.', [f(a * b)]: 'Esqueceu o efeito da distância.' },
+        certa: `Fator = ${num(r2(fator))}.`,
+        resumo: 'F ∝ q₁·q₂/d². Distância ao quadrado: 2× mais longe ⇒ força 4× menor.'
+      },
+        hint: 'A força é proporcional ao produto das cargas e inversamente proporcional ao quadrado da distância.' };
   }),
   fam(F, ['Cinemática', 'Velocidade média'], 'medio', 4, 60, r => {
     const pares = [[30, 60], [40, 60], [60, 90], [20, 30], [60, 120], [40, 120], [80, 120], [45, 90], [12, 24], [10, 15]];
     const [v1, v2] = r.shuffle(r.pick(pares)), vm = 2 * v1 * v2 / (v1 + v2);
     const o = opcoes(r, `${num(vm)} km/h`, [(v1 + v2) / 2, v1 + v2, Math.abs(v2 - v1), Math.max(v1, v2), vm + 5].map(x => `${num(r2(x))} km/h`));
     return o && { ...o, statement: `Um viajante percorre metade de um trajeto a ${v1} km/h e a outra metade a ${v2} km/h. Qual é a sua velocidade média no trajeto todo?`,
-      explanation: `Com distâncias iguais d, o tempo total é d/${v1} + d/${v2}. v = 2d/(d/${v1} + d/${v2}) = 2·${v1}·${v2}/(${v1} + ${v2}) = ${num(vm)} km/h. Não é a média simples (${num((v1 + v2) / 2)}).`, hint: 'Velocidade média = distância total ÷ tempo total. Com metades de distância, use a média harmônica.' };
+      explanation: `Com distâncias iguais d, o tempo total é d/${v1} + d/${v2}. v = 2d/(d/${v1} + d/${v2}) = 2·${v1}·${v2}/(${v1} + ${v2}) = ${num(vm)} km/h. Não é a média simples (${num((v1 + v2) / 2)}).`, res: {
+        pede: 'A velocidade média na viagem inteira.',
+        saber: 'Velocidade média é **distância total ÷ tempo total**, nunca a média das velocidades. Quando as **distâncias** são iguais, o trecho lento dura mais e "pesa" mais.',
+        passos: [
+          ['Invente uma distância fácil.', `Suponha que cada metade tenha ${v1 * v2 / gcd(v1, v2)} km.`, 'Escolher um número que seja divisível pelas duas velocidades deixa as contas inteiras. O resultado final não depende desse número.'],
+          ['Calcule os tempos.', `${v1 * v2 / gcd(v1, v2)}/${v1} = ${v2 / gcd(v1, v2)} h e ${v1 * v2 / gcd(v1, v2)}/${v2} = ${v1 / gcd(v1, v2)} h.`],
+          ['Divida distância total por tempo total.', `${2 * v1 * v2 / gcd(v1, v2)} ÷ ${(v1 + v2) / gcd(v1, v2)} = **${num(vm)} km/h**.`]
+        ],
+        alts: { [`${num(r2((v1 + v2) / 2))} km/h`]: 'Essa é a média simples das velocidades. Ela só valeria se os **tempos** fossem iguais, não as distâncias.', [`${num(v1 + v2)} km/h`]: 'Somou as velocidades.', [`${num(Math.max(v1, v2))} km/h`]: 'Essa é só a maior velocidade.' },
+        certa: `vₘ = 2·${v1}·${v2}/(${v1} + ${v2}) = ${num(vm)} km/h.`,
+        resumo: 'vₘ = distância total ÷ tempo total. Metades de distância: 2v₁v₂/(v₁ + v₂), sempre menor que a média simples.'
+      },
+        hint: 'Velocidade média = distância total ÷ tempo total. Com metades de distância, use a média harmônica.' };
   }),
   fam(F, ['Hidrostática', 'Pressão'], 'fundamental', 2, 60, r => {
     const Fz = r.int(1, 30) * 100, A = r.pick([0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 2]), p = Fz / A;
     const o = opcoes(r, `${num(p)} Pa`, [Fz * A, Fz, p / 10, p * 2, Fz / (A * 100)].map(x => `${num(r2(x))} Pa`));
     return o && { ...o, statement: `Uma caixa que pesa ${num(Fz)} N está apoiada sobre uma base de ${num(A)} m². Qual é a pressão que ela exerce no chão?`,
-      explanation: `p = F/A = ${num(Fz)}/${num(A)} = ${num(p)} Pa. Quanto menor a área de apoio, maior a pressão.`, hint: 'Pressão = força ÷ área.' };
+      explanation: `p = F/A = ${num(Fz)}/${num(A)} = ${num(p)} Pa. Quanto menor a área de apoio, maior a pressão.`, res: {
+        pede: 'A pressão que a caixa faz no chão.',
+        saber: '**Pressão** é força dividida pela área onde ela se apoia: p = F/A. Em N e m², o resultado sai em pascal (Pa).',
+        passos: [
+          ['Divida a força pela área.', `p = ${num(Fz)} ÷ ${num(A)} = **${num(p)} Pa**.`, 'Dividir por um número menor que 1 aumenta o resultado. É por isso que um salto fino afunda na areia e um tênis largo não: área pequena, pressão grande.']
+        ],
+        alts: { [`${num(r2(Fz * A))} Pa`]: 'Multiplicou força e área. Pressão é divisão.', [`${num(Fz)} Pa`]: 'Esse é o peso; faltou dividir pela área.' },
+        certa: `p = ${num(Fz)}/${num(A)} = ${num(p)} Pa.`,
+        resumo: 'p = F/A. Menor área, maior pressão.'
+      },
+        hint: 'Pressão = força ÷ área.' };
   }),
 
   // ================= QUÍMICA =================
@@ -678,32 +1029,89 @@ export default [
       fam(Q, ['Química geral', 'Quantidade de matéria (mol)'], 'medio', 2, 100, r => {
         const [s, Mm] = r.pick(SUBST), n = r.pick([0.1, 0.2, 0.25, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 10]), m = r2(Mm * n);
         const o = opcoes(r, `${num(n)} mol`, [m * Mm, Mm / m, n * 2, n / 2, n * 6].map(x => `${num(r2(x))} mol`));
-        return o && { ...o, statement: `Quantos mols existem em ${num(m)} g de ${s}? (Massa molar: ${num(Mm)} g/mol.)`, explanation: `n = m/M = ${num(m)}/${num(Mm)} = ${num(n)} mol.`, hint: 'Número de mols = massa ÷ massa molar.' };
+        return o && { ...o, statement: `Quantos mols existem em ${num(m)} g de ${s}? (Massa molar: ${num(Mm)} g/mol.)`, explanation: `n = m/M = ${num(m)}/${num(Mm)} = ${num(n)} mol.`, res: {
+        pede: `Quantos mols há em ${num(m)} g de ${s}.`,
+        saber: '**Massa molar** (M) é a massa de 1 mol. O número de mols é quantas "porções de 1 mol" cabem na massa dada: n = m ÷ M.',
+        passos: [
+          ['Divida a massa pela massa molar.', `n = ${num(m)} ÷ ${num(Mm)} = **${num(n)} mol**.`, `Se 1 mol pesa ${num(Mm)} g, quantas vezes ${num(Mm)} g cabem em ${num(m)} g? Isso é uma divisão.`]
+        ],
+        alts: { [`${num(r2(m * Mm))} mol`]: 'Multiplicou massa e massa molar; o certo é dividir.', [`${num(r2(Mm / m))} mol`]: 'Dividiu ao contrário (M ÷ m).' },
+        certa: `n = ${num(m)}/${num(Mm)} = ${num(n)} mol.`,
+        resumo: 'n = m/M. Gramas ÷ (g/mol) = mol.'
+      },
+        hint: 'Número de mols = massa ÷ massa molar.' };
       }),
       fam(Q, ['Química geral', 'Constante de Avogadro'], 'medio', 2, 60, r => {
         const [s, Mm] = r.pick(SUBST), n = r.pick([0.5, 1, 2, 3, 4, 5, 0.1, 0.2, 10]), m = r2(Mm * n);
         const part = n * 6, e = part >= 10 ? 24 : 23, man = part >= 10 ? part / 10 : part;
         const f = (x, y) => `${num(r2(x))} × 10${sup(y)} moléculas`;
         const o = opcoes(r, f(man, e), [f(man, e - 1), f(man, e + 1), f(6, 23), f(m * 6 >= 10 ? m * 0.6 : m * 6, 23), f(man * 2, e)]);
-        return o && { ...o, statement: `Quantas moléculas existem em ${num(m)} g de ${s}? (M = ${num(Mm)} g/mol; constante de Avogadro = 6 × 10²³ mol⁻¹.)`, explanation: `n = ${num(m)}/${num(Mm)} = ${num(n)} mol. Moléculas = ${num(n)} × 6 × 10²³ = ${f(man, e).replace(' moléculas', '')}.`, hint: 'Primeiro ache os mols; depois multiplique por 6 × 10²³.' };
+        return o && { ...o, statement: `Quantas moléculas existem em ${num(m)} g de ${s}? (M = ${num(Mm)} g/mol; constante de Avogadro = 6 × 10²³ mol⁻¹.)`, explanation: `n = ${num(m)}/${num(Mm)} = ${num(n)} mol. Moléculas = ${num(n)} × 6 × 10²³ = ${f(man, e).replace(' moléculas', '')}.`, res: {
+        pede: `Quantas moléculas há em ${num(m)} g de ${s}.`,
+        saber: '1 mol de qualquer substância tem **6 × 10²³** partículas (constante de Avogadro). Então: massa → mols (÷ massa molar) → moléculas (× 6 × 10²³).',
+        passos: [
+          ['Ache os mols.', `n = ${num(m)} ÷ ${num(Mm)} = ${num(n)} mol.`],
+          ['Multiplique por 6 × 10²³.', `${num(n)} × 6 × 10²³ = ${num(n * 6)} × 10²³ = **${f(man, e).replace(' moléculas', '')}** moléculas.`, `Em notação científica, o número da frente precisa ficar entre 1 e 10. ${n * 6 >= 10 ? `${num(n * 6)} passa de 10, então vira ${num(man)} e o expoente sobe para 24.` : ''}`]
+        ],
+        alts: { [f(6, 23)]: 'Esse é o número de moléculas em **1 mol**.', [f(man, e - 1)]: 'Errou a potência de 10 ao ajustar a notação científica.', [f(man, e + 1)]: 'Errou a potência de 10 ao ajustar a notação científica.' },
+        certa: `${num(n)} mol × 6 × 10²³ = ${f(man, e)}.`,
+        resumo: 'massa ÷ M = mols; mols × 6 × 10²³ = partículas.'
+      },
+        hint: 'Primeiro ache os mols; depois multiplique por 6 × 10²³.' };
       }),
       fam(Q, ['Soluções', 'Concentração em mol/L'], 'enem', 3, 100, r => {
         const [s, Mm] = r.pick(SUBST.filter(x => !/gás/.test(x[0]))), n = r.pick([0.05, 0.1, 0.2, 0.25, 0.5, 1, 2]), V = r.pick([0.1, 0.25, 0.5, 1, 2, 0.2]), m = r2(n * Mm), Cm = r2(n / V);
         if (!Cm || Cm > 5) return null;
         const o = opcoes(r, `${num(Cm)} mol/L`, [m / V, n * V, Cm * 2, Cm / 10, m / Mm].map(x => `${num(r2(x))} mol/L`));
-        return o && { ...o, statement: `Dissolvem-se ${num(m)} g de ${s} em água até completar ${num(V * 1000)} mL de solução. Qual é a concentração em mol/L? (M = ${num(Mm)} g/mol.)`, explanation: `n = ${num(m)}/${num(Mm)} = ${num(n)} mol. Volume = ${num(V)} L. Concentração = ${num(n)}/${num(V)} = ${num(Cm)} mol/L.`, hint: 'Ache os mols do soluto e divida pelo volume em litros.' };
+        return o && { ...o, statement: `Dissolvem-se ${num(m)} g de ${s} em água até completar ${num(V * 1000)} mL de solução. Qual é a concentração em mol/L? (M = ${num(Mm)} g/mol.)`, explanation: `n = ${num(m)}/${num(Mm)} = ${num(n)} mol. Volume = ${num(V)} L. Concentração = ${num(n)}/${num(V)} = ${num(Cm)} mol/L.`, res: {
+        pede: 'A concentração da solução em mol por litro.',
+        saber: '**Concentração em quantidade de matéria** (molaridade): C = mols de soluto ÷ volume da solução em **litros**.',
+        passos: [
+          ['Ache os mols do soluto.', `n = ${num(m)} ÷ ${num(Mm)} = ${num(n)} mol.`],
+          ['Passe o volume para litros.', `${num(V * 1000)} mL = ${num(V)} L.`, 'Para ir de mL para L, divida por 1.000.'],
+          ['Divida.', `C = ${num(n)} ÷ ${num(V)} = **${num(Cm)} mol/L**.`]
+        ],
+        alts: { [`${num(r2(m / V))} mol/L`]: 'Usou a massa em gramas, não os mols. Isso daria g/L.', [`${num(r2(n * V))} mol/L`]: 'Multiplicou pelo volume em vez de dividir.' },
+        certa: `C = ${num(n)}/${num(V)} = ${num(Cm)} mol/L.`,
+        resumo: 'mol/L = (massa ÷ massa molar) ÷ volume em L.'
+      },
+        hint: 'Ache os mols do soluto e divida pelo volume em litros.' };
       }),
       fam(Q, ['Gases', 'Volume molar'], 'medio', 3, 60, r => {
         const gs = SUBST.filter(x => /gás|metano|amônia/.test(x[0])), [s, Mm] = r.pick(gs), n = r.pick([0.25, 0.5, 1, 1.5, 2, 3, 5, 10]), m = r2(n * Mm), V = r2(n * 22.4);
         const o = opcoes(r, `${num(V)} L`, [m * 22.4, 22.4, V / 2, n * 25, Mm / 22.4].map(x => `${num(r2(x))} L`));
-        return o && { ...o, statement: `Qual volume ocupam ${num(m)} g de ${s} nas CNTP? (M = ${num(Mm)} g/mol; volume molar = 22,4 L/mol.)`, explanation: `n = ${num(m)}/${num(Mm)} = ${num(n)} mol. V = ${num(n)} × 22,4 = ${num(V)} L.`, hint: 'Nas CNTP, 1 mol de qualquer gás ocupa 22,4 L.' };
+        return o && { ...o, statement: `Qual volume ocupam ${num(m)} g de ${s} nas CNTP? (M = ${num(Mm)} g/mol; volume molar = 22,4 L/mol.)`, explanation: `n = ${num(m)}/${num(Mm)} = ${num(n)} mol. V = ${num(n)} × 22,4 = ${num(V)} L.`, res: {
+        pede: 'O volume do gás nas condições normais (CNTP).',
+        saber: 'Nas **CNTP** (0 °C e 1 atm), **1 mol de qualquer gás ocupa 22,4 L**. Então: massa → mols → volume.',
+        passos: [
+          ['Ache os mols.', `n = ${num(m)} ÷ ${num(Mm)} = ${num(n)} mol.`],
+          ['Multiplique por 22,4 L.', `${num(n)} × 22,4 = **${num(V)} L**.`, 'Curioso: o volume não depende de qual gás é, só de quantos mols. Um mol de hidrogênio e um de gás carbônico ocupam o mesmo espaço nas CNTP.']
+        ],
+        alts: { [`${num(r2(m * 22.4))} L`]: 'Multiplicou a massa em gramas por 22,4. Primeiro é preciso achar os mols.', [`${num(22.4)} L`]: 'Esse é o volume de 1 mol.' },
+        certa: `${num(n)} × 22,4 = ${num(V)} L.`,
+        resumo: 'CNTP: 1 mol de gás = 22,4 L.'
+      },
+        hint: 'Nas CNTP, 1 mol de qualquer gás ocupa 22,4 L.' };
       }),
       fam(Q, ['Físico-química', 'pH e pOH'], 'enem', 4, 40, r => {
         const k = r.int(1, 13), base = r.chance(0.5), pH = base ? 14 - k : k;
         const ion = base ? `[OH⁻] = 10⁻${sup(k).replace('⁻', '')} mol/L` : `[H⁺] = 10⁻${sup(k)} mol/L`;
         const o = opcoes(r, num(pH), [num(base ? k : 14 - k), num(k + 1), num(-k), num(7), num(Math.abs(pH - 1))]);
         const car = pH < 7 ? 'ácida' : pH > 7 ? 'básica' : 'neutra';
-        return o && { ...o, statement: `Uma solução aquosa, a 25 °C, tem ${ion}. Qual é o seu pH?`, explanation: base ? `pOH = ${k}; como pH + pOH = 14, pH = ${pH} (solução ${car}).` : `pH = −log[H⁺] = ${k} (solução ${car}).`, hint: 'pH = −log[H⁺] e pH + pOH = 14 a 25 °C.' };
+        return o && { ...o, statement: `Uma solução aquosa, a 25 °C, tem ${ion}. Qual é o seu pH?`, explanation: base ? `pOH = ${k}; como pH + pOH = 14, pH = ${pH} (solução ${car}).` : `pH = −log[H⁺] = ${k} (solução ${car}).`, res: {
+        pede: 'O pH da solução.',
+        saber: 'pH = −log[H⁺] e pOH = −log[OH⁻]. A 25 °C, **pH + pOH = 14**. Quando a questão dá [OH⁻], calcule o pOH e depois faça 14 − pOH.',
+        passos: base ? [
+          ['Calcule o pOH.', `[OH⁻] = 10⁻${k} ⇒ pOH = ${k}.`],
+          ['Use pH + pOH = 14.', `pH = 14 − ${k} = **${pH}**.`, 'Muitas soluções básicas são dadas pela concentração de OH⁻. Mas a pergunta é o pH, então falta esse último passo.']
+        ] : [
+          ['Leia o expoente.', `[H⁺] = 10⁻${k} ⇒ pH = **${k}**.`]
+        ],
+        alts: base ? { [num(k)]: 'Esse é o **pOH**, não o pH. Faltou fazer 14 − pOH.' } : { [num(14 - k)]: 'Esse seria o pOH.' },
+        certa: `pH = ${pH} (solução ${car}).`,
+        resumo: 'pH + pOH = 14 (25 °C). pH < 7 ácido; > 7 básico.'
+      },
+        hint: 'pH = −log[H⁺] e pH + pOH = 14 a 25 °C.' };
       }),
       fam(Q, ['Estequiometria', 'Cálculo estequiométrico'], 'enem', 4, 120, r => {
         const R = r.pick([
@@ -722,6 +1130,18 @@ export default [
         const o = opcoes(r, f(mb), [mols * R.b[1], ma * R.b[1] / R.a[1] * (R.b[2] === 1 ? 2 : 0.5), ma, mb * 2 === mb ? mb + 1 : mb / 2, ma + mb].map(f));
         return o && { ...o, statement: `Considere a reação balanceada: ${R.eq}. Partindo de ${f(ma)} de ${R.a[0]} (M = ${num(R.a[1])} g/mol), qual massa de ${R.b[0]} (M = ${num(R.b[1])} g/mol) se forma, com rendimento total?`,
           explanation: `${f(ma)} de ${R.a[0]} = ${num(r2(ma / R.a[1]))} mol. Pela proporção ${R.a[2]} : ${R.b[2]}, formam-se ${num(r2(ma / R.a[1] * R.b[2] / R.a[2]))} mol de ${R.b[0]}, ou seja, ${num(r2(ma / R.a[1] * R.b[2] / R.a[2]))} × ${num(R.b[1])} = ${f(mb)}.`,
+          res: {
+          pede: `A massa de ${R.b[0]} produzida a partir de ${f(ma)} de ${R.a[0]}.`,
+          saber: 'No **cálculo estequiométrico**, os coeficientes da equação balanceada dão a proporção em **mols**. O caminho é sempre: massa → mols → proporção da equação → mols → massa.',
+          passos: [
+            ['Massa do reagente → mols.', `${f(ma)} ÷ ${num(R.a[1])} g/mol = ${num(r2(ma / R.a[1]))} mol de ${R.a[0]}.`, u === 'kg' ? 'Atenção: 1 kg = 1.000 g. Faça a conta em gramas.' : 'Dividir pela massa molar diz quantas "porções de 1 mol" existem.'],
+            ['Use a proporção da equação.', `${R.a[2]} mol de ${R.a[0]} : ${R.b[2]} mol de ${R.b[0]} ⇒ ${num(r2(ma / R.a[1] * R.b[2] / R.a[2]))} mol de ${R.b[0]}.`, `Os números na frente das fórmulas (coeficientes) dizem em que proporção as substâncias reagem e se formam. Em ${R.eq}, para cada ${R.a[2]} de ${R.a[0]} formam-se ${R.b[2]} de ${R.b[0]}.`],
+            ['Mols do produto → massa.', `${num(r2(ma / R.a[1] * R.b[2] / R.a[2]))} × ${num(R.b[1])} = **${f(mb)}**.`]
+          ],
+          alts: { [f(ma)]: `Essa é a massa de ${R.a[0]} (o reagente), não do produto.`, [f(ma + mb)]: 'Somou as massas de reagente e produto.', [f(mols * R.b[1])]: R.a[2] === R.b[2] ? 'Valor perto do certo, com erro na proporção.' : 'Ignorou a proporção entre os coeficientes da equação.' },
+          certa: `${f(mb)} de ${R.b[0]}.`,
+          resumo: 'Estequiometria: massa → mol → proporção dos coeficientes → mol → massa.'
+        },
           hint: 'Massa → mols → proporção da equação → mols do produto → massa.' };
       }),
       fam(Q, ['Soluções', 'Mistura de soluções'], 'medio', 4, 100, r => {
@@ -730,26 +1150,71 @@ export default [
         const Cf = (C1 * V1 + C2 * V2) / (V1 + V2); if (Math.abs(Cf * 100 - Math.round(Cf * 100)) > 1e-9) return null;
         const o = opcoes(r, `${num(Cf)} mol/L`, [(C1 + C2) / 2, C1 + C2, (C1 * V1 + C2 * V2) / 1000, Math.max(C1, C2), Cf * 2].map(x => `${num(r2(x))} mol/L`));
         return o && { ...o, statement: `Misturam-se ${V1} mL de uma solução de NaCl a ${num(C1)} mol/L com ${V2} mL de outra solução de NaCl a ${num(C2)} mol/L. Qual é a concentração da mistura?`,
-          explanation: `C·V total = ${num(C1)}·${V1} + ${num(C2)}·${V2} = ${num(r2(C1 * V1 + C2 * V2))}. Volume final = ${V1 + V2} mL. C = ${num(r2(C1 * V1 + C2 * V2))}/${V1 + V2} = ${num(Cf)} mol/L.`, hint: 'Na mistura do mesmo soluto, C₁V₁ + C₂V₂ = C_f·(V₁ + V₂).' };
+          explanation: `C·V total = ${num(C1)}·${V1} + ${num(C2)}·${V2} = ${num(r2(C1 * V1 + C2 * V2))}. Volume final = ${V1 + V2} mL. C = ${num(r2(C1 * V1 + C2 * V2))}/${V1 + V2} = ${num(Cf)} mol/L.`, res: {
+          pede: 'A concentração final depois de misturar duas soluções do mesmo sal.',
+          saber: 'Ao misturar soluções do **mesmo soluto**, os mols se somam e os volumes se somam. A concentração final é a média **ponderada pelos volumes**: C_f = (C₁V₁ + C₂V₂)/(V₁ + V₂).',
+          passos: [
+            ['Some a "quantidade de soluto" (C·V).', `${num(C1)}·${V1} + ${num(C2)}·${V2} = ${num(r2(C1 * V1 + C2 * V2))}.`, 'C × V dá a quantidade de mols (em mmol, já que o volume está em mL). É o que cada solução leva para a mistura.'],
+            ['Some os volumes.', `${V1} + ${V2} = ${V1 + V2} mL.`],
+            ['Divida.', `${num(r2(C1 * V1 + C2 * V2))} ÷ ${V1 + V2} = **${num(Cf)} mol/L**.`]
+          ],
+          alts: { [`${num(r2((C1 + C2) / 2))} mol/L`]: 'Essa é a média simples. Só valeria se os volumes fossem iguais.', [`${num(r2(C1 + C2))} mol/L`]: 'Somou as concentrações. Misturar não soma concentrações.', [`${num(Math.max(C1, C2))} mol/L`]: 'A mistura tem que ficar **entre** as duas concentrações.' },
+          certa: `C_f = ${num(Cf)} mol/L.`,
+          resumo: 'Mistura do mesmo soluto: C_f = (C₁V₁ + C₂V₂)/(V₁ + V₂). O resultado fica entre C₁ e C₂.'
+        },
+        hint: 'Na mistura do mesmo soluto, C₁V₁ + C₂V₂ = C_f·(V₁ + V₂).' };
       }),
       fam(Q, ['Química geral', 'Rendimento de reação'], 'enem', 4, 60, r => {
         const teo = r.int(2, 60) * 10, p = r.pick([50, 60, 70, 75, 80, 85, 90, 95]), real = r2(teo * p / 100);
         const prod = r.pick(['ferro', 'etanol', 'amônia', 'cal virgem', 'sabão', 'biodiesel']);
         const o = opcoes(r, `${num(real)} kg`, [teo, teo - p, teo * (100 - p) / 100, teo * p / 1000, real + 10].map(x => `${num(r2(x))} kg`));
-        return o && { ...o, statement: `Uma indústria calculou que, com a matéria-prima disponível, poderia obter no máximo ${teo} kg de ${prod}. Se o rendimento real do processo é de ${p}%, quanto ${prod} é efetivamente produzido?`, explanation: `Massa real = ${teo} × ${num(p / 100)} = ${num(real)} kg.`, hint: 'Massa obtida = massa teórica × rendimento.' };
+        return o && { ...o, statement: `Uma indústria calculou que, com a matéria-prima disponível, poderia obter no máximo ${teo} kg de ${prod}. Se o rendimento real do processo é de ${p}%, quanto ${prod} é efetivamente produzido?`, explanation: `Massa real = ${teo} × ${num(p / 100)} = ${num(real)} kg.`, res: {
+          pede: `Quanto ${prod} sai de verdade, com rendimento de ${p}%.`,
+          saber: '**Rendimento** é a porcentagem do máximo teórico que realmente se obtém. Massa real = massa teórica × rendimento.',
+          passos: [
+            ['Transforme o rendimento em decimal.', `${p}% = ${num(p / 100)}.`],
+            ['Multiplique.', `${teo} × ${num(p / 100)} = **${num(real)} kg**.`, `Se o máximo seria ${teo} kg e só ${p}% disso se forma, a produção real é ${p}% de ${teo}.`]
+          ],
+          alts: { [`${num(teo)} kg`]: 'Esse é o máximo teórico (100%).', [`${num(teo - p)} kg`]: `Tirou ${p} kg, e não ${p}%.`, [`${num(r2(teo * (100 - p) / 100))} kg`]: 'Essa é a parte **perdida**.' },
+          certa: `${teo} × ${num(p / 100)} = ${num(real)} kg.`,
+          resumo: 'Real = teórico × rendimento. Perdas = teórico − real.'
+        },
+        hint: 'Massa obtida = massa teórica × rendimento.' };
       }),
       fam(Q, ['Química analítica', 'Titulação'], 'medio', 4, 80, r => {
         const ac = r.pick([['HCl', 1], ['H₂SO₄', 2]]), Cb = r.pick([0.1, 0.2, 0.5, 1]), Vb = r.int(5, 50), Va = r.pick([10, 20, 25, 50]);
         const raw = Cb * Vb / (ac[1] * Va); if (Math.abs(raw * 100 - Math.round(raw * 100)) > 1e-9) return null; const Ca = r2(raw); if (!Ca) return null;
         const o = opcoes(r, `${num(Ca)} mol/L`, [Cb * Vb / Va, Cb * Va / Vb, Ca * 2, Cb, Ca / 2].map(x => `${num(r2(x))} mol/L`));
         return o && { ...o, statement: `Na titulação de ${Va} mL de uma solução de ${ac[0]}, gastaram-se ${Vb} mL de NaOH a ${num(Cb)} mol/L até a neutralização completa. Qual é a concentração do ácido?`,
-          explanation: `Mols de NaOH = ${num(Cb)} × ${Vb}/1000. ${ac[1] === 2 ? 'Cada H₂SO₄ neutraliza 2 NaOH, então mols de ácido = metade. ' : 'A proporção HCl : NaOH é 1 : 1. '}C = ${num(Cb)}·${Vb}/(${ac[1]}·${Va}) = ${num(Ca)} mol/L.`, hint: 'No ponto de equivalência, mols de H⁺ = mols de OH⁻.' };
+          explanation: `Mols de NaOH = ${num(Cb)} × ${Vb}/1000. ${ac[1] === 2 ? 'Cada H₂SO₄ neutraliza 2 NaOH, então mols de ácido = metade. ' : 'A proporção HCl : NaOH é 1 : 1. '}C = ${num(Cb)}·${Vb}/(${ac[1]}·${Va}) = ${num(Ca)} mol/L.`, res: {
+          pede: 'A concentração da solução de ácido.',
+          saber: 'Na **titulação**, adiciona-se a base até neutralizar todo o ácido. No ponto final, **mols de H⁺ = mols de OH⁻**. Cada HCl tem 1 H⁺; cada H₂SO₄ tem 2.',
+          passos: [
+            ['Calcule os mols de NaOH gastos.', `${num(Cb)} mol/L × ${num(Vb / 1000)} L = ${num(r2(Cb * Vb / 1000 * 1000) / 1000)} mol.`],
+            ['Ache os mols de ácido.', ac[1] === 2 ? 'Cada H₂SO₄ neutraliza 2 NaOH: mols de ácido = metade dos mols de NaOH.' : 'HCl e NaOH reagem 1 para 1: mesmos mols.', ac[1] === 2 ? 'H₂SO₄ libera dois H⁺. Então uma molécula de ácido "consome" duas de base.' : undefined],
+            ['Divida pelo volume de ácido.', `C = ${num(Cb)}·${Vb} ÷ (${ac[1]}·${Va}) = **${num(Ca)} mol/L**.`]
+          ],
+          alts: { [`${num(r2(Cb * Vb / Va))} mol/L`]: ac[1] === 2 ? 'Esqueceu que o H₂SO₄ tem 2 H⁺.' : 'Valor perto do certo, com erro na proporção.', [`${num(r2(Cb * Va / Vb))} mol/L`]: 'Inverteu os volumes de ácido e de base.', [`${num(Cb)} mol/L`]: 'Essa é a concentração da base.' },
+          certa: `C = ${num(Ca)} mol/L.`,
+          resumo: 'Titulação: n(H⁺) = n(OH⁻). C_ácido·V_ácido·(nº de H⁺) = C_base·V_base·(nº de OH⁻).'
+        },
+        hint: 'No ponto de equivalência, mols de H⁺ = mols de OH⁻.' };
       }),
       fam(Q, ['Química ambiental', 'Partes por milhão (ppm)'], 'enem', 3, 60, r => {
         const mg = r.int(1, 50) * r.pick([1, 2, 5]) / 10, L = r.pick([1, 2, 5, 10, 0.5]), ppm = r2(mg / L);
         const sub = r.pick(['flúor', 'cloro', 'chumbo', 'nitrato', 'mercúrio']);
         const o = opcoes(r, `${num(ppm)} ppm`, [mg * L, ppm * 1000, ppm / 1000, mg, ppm * 10].map(x => `${num(r2(x))} ppm`));
-        return o && { ...o, statement: `Uma amostra de ${num(L)} L de água contém ${num(mg)} mg de ${sub}. Qual é a concentração desse elemento em ppm (considerando 1 L de água ≈ 1 kg)?`, explanation: `ppm = mg de soluto por kg (≈ por litro de água): ${num(mg)} mg/${num(L)} L = ${num(ppm)} ppm.`, hint: 'Em água, 1 ppm ≈ 1 mg por litro.' };
+        return o && { ...o, statement: `Uma amostra de ${num(L)} L de água contém ${num(mg)} mg de ${sub}. Qual é a concentração desse elemento em ppm (considerando 1 L de água ≈ 1 kg)?`, explanation: `ppm = mg de soluto por kg (≈ por litro de água): ${num(mg)} mg/${num(L)} L = ${num(ppm)} ppm.`, res: {
+          pede: `A concentração de ${sub} na água, em ppm.`,
+          saber: '**ppm** (partes por milhão) quer dizer 1 parte em 1.000.000. Como 1 kg = 1.000.000 mg, **1 ppm = 1 mg por kg**. Na água, 1 L ≈ 1 kg, então 1 ppm ≈ 1 mg por litro.',
+          passos: [
+            ['Divida a massa (mg) pelo volume (L).', `${num(mg)} mg ÷ ${num(L)} L = **${num(ppm)} ppm**.`, `Cada litro tem ${num(ppm)} mg da substância. Como um litro de água pesa cerca de 1 kg (1 milhão de mg), isso é ${num(ppm)} partes por milhão.`]
+          ],
+          alts: { [`${num(r2(mg * L))} ppm`]: 'Multiplicou pelo volume em vez de dividir.', [`${num(r2(ppm * 1000))} ppm`]: 'Mil vezes maior: erro na conversão de unidades.', [`${num(r2(ppm / 1000))} ppm`]: 'Mil vezes menor: erro na conversão de unidades.' },
+          certa: `${num(mg)}/${num(L)} = ${num(ppm)} ppm.`,
+          resumo: 'Em água: ppm ≈ mg/L.'
+        },
+        hint: 'Em água, 1 ppm ≈ 1 mg por litro.' };
       })
     ];
   })(),
@@ -766,13 +1231,37 @@ export default [
         const o = opcoes(r, num(v), [num(A), num(A - Z), num(Z), num(Z + carga), num(Z - carga), num(A + Z), num(v + 1)].filter(x => x !== num(v)));
         return o && { ...o, statement: `O ${carga ? 'íon' : 'átomo'} ${ion} (${nome}) tem número atômico Z = ${Z} e número de massa A = ${A}. Quantos ${pede} ele possui?`,
           explanation: `Prótons = Z = ${Z}. Nêutrons = A − Z = ${A - Z}. Elétrons = Z ${carga ? `− (${carga > 0 ? '+' : ''}${carga})` : ''} = ${Z - carga}${carga ? (carga > 0 ? ' (cátion perde elétrons)' : ' (ânion ganha elétrons)') : ''}.`,
+          res: {
+          pede: `Quantos ${pede} tem o ${carga ? 'íon' : 'átomo'} ${ion}.`,
+          saber: '**Z** (número atômico) = número de prótons. **A** (número de massa) = prótons + nêutrons, então nêutrons = A − Z. Elétrons: no átomo neutro, iguais aos prótons; **cátion (+)** perdeu elétrons; **ânion (−)** ganhou.',
+          passos: pede === 'prótons' ? [
+            ['Leia o Z.', `Prótons = Z = **${Z}**.`, 'Os prótons definem o elemento e nunca mudam quando o átomo vira íon. Só os elétrons mudam.']
+          ] : pede === 'nêutrons' ? [
+            ['Subtraia A − Z.', `${A} − ${Z} = **${A - Z}**.`, 'O núcleo tem prótons e nêutrons. A conta o total (A); tirando os prótons (Z), sobram os nêutrons.']
+          ] : [
+            ['Comece pelos prótons.', `Z = ${Z}: o átomo neutro teria ${Z} elétrons.`],
+            ['Ajuste pela carga.', carga ? `Carga ${carga > 0 ? '+' : '−'}${Math.abs(carga)}: ${carga > 0 ? `perdeu ${carga}` : `ganhou ${-carga}`} elétron(s). ${Z} ${carga > 0 ? '−' : '+'} ${Math.abs(carga)} = **${Z - carga}**.` : `Sem carga: **${Z}** elétrons.`, 'Elétrons são negativos. Se o íon ficou positivo, é porque perdeu elétrons; se ficou negativo, ganhou.']
+          ],
+          alts: { [num(A)]: 'Esse é o número de massa (prótons + nêutrons).', [num(A + Z)]: 'Somou A e Z, o que não tem significado.', [num(Z + carga)]: 'Aplicou a carga ao contrário: cátion **perde** elétrons.' },
+          certa: `${pede[0].toUpperCase() + pede.slice(1)}: ${v}.`,
+          resumo: 'Prótons = Z; nêutrons = A − Z; elétrons = Z − carga.'
+        },
           hint: 'Z = prótons; A = prótons + nêutrons; a carga mostra quantos elétrons foram perdidos ou ganhos.' };
       }),
       fam(Q, ['Tabela periódica', 'Símbolos dos elementos'], 'fundamental', 1, 72, (() => { let k = 0; return r => {
         const i = k % EL.length, v = Math.floor(k++ / EL.length) % 2, [sym, nome] = EL[i];
         const outros = r.shuffle(EL.filter((_, j) => j !== i));
         const o = v ? opcoes(r, nome[0].toUpperCase() + nome.slice(1), outros.map(e => e[1][0].toUpperCase() + e[1].slice(1))) : opcoes(r, sym, outros.map(e => e[0]));
-        return o && { ...o, statement: v ? `Qual elemento químico tem o símbolo ${sym}?` : `Qual é o símbolo do elemento ${nome}?`, explanation: `${nome[0].toUpperCase() + nome.slice(1)}: ${sym}.${/^(Na|K|Fe|Cu|Ag|Au|Hg|Pb|Sn)$/.test(sym) ? ' O símbolo vem do nome em latim.' : ''}`, hint: 'Muitos símbolos vêm do nome em latim (Na = natrium, Fe = ferrum, Au = aurum).' };
+        return o && { ...o, statement: v ? `Qual elemento químico tem o símbolo ${sym}?` : `Qual é o símbolo do elemento ${nome}?`, explanation: `${nome[0].toUpperCase() + nome.slice(1)}: ${sym}.${/^(Na|K|Fe|Cu|Ag|Au|Hg|Pb|Sn)$/.test(sym) ? ' O símbolo vem do nome em latim.' : ''}`, res: {
+          pede: v ? `Qual elemento tem o símbolo ${sym}.` : `O símbolo do ${nome}.`,
+          saber: 'Cada elemento tem um **símbolo** de uma ou duas letras (a primeira maiúscula). Muitos vêm do nome em **latim**: Na (natrium, sódio), K (kalium, potássio), Fe (ferrum, ferro), Cu (cuprum, cobre), Ag (argentum, prata), Au (aurum, ouro), Hg (hydrargyrum, mercúrio), Pb (plumbum, chumbo), Sn (stannum, estanho).',
+          passos: [
+            ['Responda.', `${nome[0].toUpperCase() + nome.slice(1)} = **${sym}**.`, /^(Na|K|Fe|Cu|Ag|Au|Hg|Pb|Sn)$/.test(sym) ? 'Esse é um dos símbolos que vêm do latim, por isso não lembra o nome em português.' : 'Aqui o símbolo vem das primeiras letras do nome (em português ou latim/grego).']
+          ],
+          certa: `${nome}: ${sym}.`,
+          resumo: 'Decore os símbolos "estranhos" do latim: Na, K, Fe, Cu, Ag, Au, Hg, Pb, Sn.'
+        },
+        hint: 'Muitos símbolos vêm do nome em latim (Na = natrium, Fe = ferrum, Au = aurum).' };
       }; })()),
       fam(Q, ['Tabela periódica', 'Distribuição eletrônica e família'], 'medio', 3, 36, (() => { let k = 0; return r => {
         const els = EL.filter(e => e[2] <= 20 && e[2] > 2), [sym, nome, Z] = els[k % els.length], v = Math.floor(k++ / els.length) % 2;
@@ -782,6 +1271,17 @@ export default [
         const o = v ? opcoes(r, String(val), ['1', '2', '3', '4', '5', '6', '7', '8'].filter(x => x !== String(val))) : opcoes(r, fam, r.shuffle(fams.filter(f => f !== fam)));
         return o && { ...o, statement: v ? `O ${nome} (Z = ${Z}) tem quantos elétrons na camada de valência?` : `Pela distribuição eletrônica, o ${nome} (${sym}, Z = ${Z}) pertence a qual grupo da tabela periódica?`,
           explanation: `Distribuição por camadas: ${cs.map((c, i) => `${'KLMN'[i]} = ${c}`).join(', ')}. ${Z === 1 ? 'O hidrogênio fica na coluna 1, mas não é metal alcalino.' : Z === 2 ? 'O hélio tem a camada K completa: é gás nobre.' : `Com ${val} elétron(s) de valência: ${fam}.`}`,
+          res: {
+          pede: v ? `Quantos elétrons o ${nome} tem na última camada.` : `Em que grupo da tabela fica o ${nome}.`,
+          saber: 'Os elétrons ficam em **camadas** (K, L, M, N...). Até Z = 20, a ordem simplificada é K = 2, L = 8, M = 8, N = 2. A **última camada** (de valência) define a **família**: 1 elétron = família 1, 2 = família 2, 3 a 8 = famílias 13 a 18.',
+          passos: [
+            ['Distribua os elétrons.', `Z = ${Z}: ${cs.map((c, i) => `${'KLMN'[i]} = ${c}`).join(', ')}.`, 'Encha cada camada até o limite antes de passar para a próxima: K aceita 2, L aceita 8, e para os primeiros 20 elementos a M fica com até 8.'],
+            ['Olhe a última camada.', `Valência: **${val}** elétron(s).`],
+            ...(v ? [] : [['Ache a família.', Z === 1 ? 'Hidrogênio: coluna 1, mas não é metal alcalino.' : Z === 2 ? 'Hélio: gás nobre (camada K completa).' : `${val} elétron(s) de valência: **${fam}**.`]])
+          ],
+          certa: v ? `${val} elétron(s) de valência.` : `${fam}.`,
+          resumo: 'Família (grupos 1, 2 e 13 a 18) = número de elétrons na última camada. 8 elétrons = gás nobre (estável).'
+        },
           hint: 'Distribua os elétrons nas camadas K, L, M, N; os da última camada definem a família (nos elementos representativos).' };
       }; })())
     ];

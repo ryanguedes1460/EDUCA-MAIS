@@ -69,7 +69,7 @@ for (const fam of familias) {
     if (!q) { seguidas++; continue; }
     if (q.options.length !== 5 || q.correct < 0 || new Set(q.options).size !== 5) throw new Error('Questão mal formada em ' + fam.subject + ' / ' + fam.topic[1]);
     const certa = q.options[q.correct];
-    if (q.res && ruim.test(JSON.stringify(q.res))) throw new Error('Resolução com texto ruim em ' + fam.subject + ' / ' + fam.topic[1] + ': ' + JSON.stringify(q.res).match(ruim)[0]);
+    if (q.res) { q.res = montar(q, q.res); if (ruim.test(JSON.stringify(q.res))) throw new Error('Resolução com texto ruim em ' + fam.subject + ' / ' + fam.topic[1] + ': ' + JSON.stringify(q.res).match(ruim)[0]); }
     if (ruim.test(q.statement + q.explanation + q.options.join('|')) || (!zeroComUnidade.test(certa) && q.options.some(o => zeroComUnidade.test(o)))) { descartadas++; seguidas++; continue; }
     // Duas questões com o mesmo enunciado não entram, mesmo com alternativas diferentes
     if (vistos.has(q.statement)) { seguidas++; continue; }
@@ -113,7 +113,7 @@ writeFileSync(new URL('conteudo/banco.json', root), JSON.stringify(app));
 
 // 1b) Resoluções comentadas (explicação do professor), em blocos lidos pelo app
 const resol = {};
-questoes.forEach((q, i) => { if (q.res) resol[finais[i].code] = montar(q, q.res); });
+questoes.forEach((q, i) => { if (q.res) resol[finais[i].code] = q.res; });
 const nBlocos = gravarBlocos(resol, /^EM-[A-Z]{3}-\d+\.json$/);
 console.log(`resoluções comentadas: ${Object.keys(resol).length} questões em ${nBlocos} blocos`);
 
