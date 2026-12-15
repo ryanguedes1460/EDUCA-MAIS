@@ -17,3 +17,5 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 | ENEM-2012-157 | Conferir gabarito: o banco diz 88 viagens (C), mas a conta dá 89. |
 | ENEM-2012-159 | Enunciado incompleto: faltam as informações das unidades A e B. |
 | ENEM-2012-160 | Enunciado incompleto: falta a medida do lado do vitral (1 m na prova original). |
+| ENEM-2013-136, 138, 139, 140, 143, 147, 157, 161, 162, 164, 165, 166, 168, 171, 178 | Enunciado incompleto: falta o texto de apoio que vinha antes da imagem ou da pergunta (dados ou regras necessários para resolver). |
+| ENEM-2013-145 | Alternativa A aparece como 17/10, mas a contagem dá 17/70 (17 reservadas de 70). Conferir texto da alternativa. |
