@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "conteudo": "node scripts/gerar-conteudo.mjs",
+    "resolucoes:enem": "node scripts/gerar-resolucoes-enem.mjs",
     "build": "node scripts/build.mjs",
     "servir": "node scripts/servidor.mjs",
     "test": "node --test tests/unidade/*.test.mjs",

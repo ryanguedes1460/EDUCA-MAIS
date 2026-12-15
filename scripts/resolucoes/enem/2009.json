@@ -1,0 +1,1321 @@
+{
+ "ENEM-2009-006": {
+  "pede": "A questão pergunta o que acontece no ciclo do carbono **quando queimamos combustíveis fósseis** (petróleo, carvão, gás natural).",
+  "saber": "O carbono fica guardado em vários lugares (reservatórios): nas rochas e no subsolo (petróleo e carvão), nos seres vivos, nos oceanos e no ar, como gás carbônico (CO₂). O **ciclo do carbono** é o caminho que ele faz passando de um reservatório para outro. A fotossíntese tira CO₂ do ar; a respiração e a **queima (combustão)** devolvem CO₂ ao ar.",
+  "passos": [
+   {
+    "t": "Lembre de onde vem o combustível fóssil.",
+    "d": "Petróleo e carvão são restos de seres vivos que ficaram milhões de anos enterrados. Esse carbono estava **fora do ciclo**, guardado no subsolo.",
+    "devagar": "Imagine uma poupança que ficou trancada por milhões de anos. O carbono do petróleo é como esse dinheiro guardado: ele não circulava. Quando extraímos e queimamos, abrimos essa poupança e jogamos o carbono de volta para circular."
+   },
+   {
+    "t": "Veja o que a queima produz.",
+    "d": "Na combustão, o carbono do combustível reage com o oxigênio e vira **CO₂**, que vai para a **atmosfera**.",
+    "devagar": "Toda vez que um carro anda a gasolina ou uma usina queima carvão, sai fumaça com gás carbônico pelo escapamento ou pela chaminé. Esse gás sobe e fica no ar. Por isso a queima é uma das saídas do carbono para a atmosfera."
+   },
+   {
+    "t": "Compare entrada e saída.",
+    "d": "A queima coloca no ar um carbono que estava guardado havia milhões de anos, mais rápido do que plantas e oceanos conseguem retirar. Resultado: **aumenta a quantidade de carbono na atmosfera**. Alternativa D.",
+    "devagar": "Pense numa pia: a torneira (queima) está jogando água mais rápido do que o ralo (fotossíntese e oceanos) consegue escoar. O nível da água sobe. Com o carbono no ar acontece o mesmo, e é isso que intensifica o efeito estufa."
+   }
+  ],
+  "alternativas": {
+   "A": "Ao contrário: tiramos carbono do subsolo e mandamos para o ar. O carbono guardado na Terra **diminui**, não aumenta.",
+   "B": "Mais CO₂ no ar não reduz a fotossíntese; o CO₂ é justamente a matéria-prima dela. Não é esse o efeito da queima.",
+   "C": "A queima não produz carboidratos. Mesmo que as plantas aproveitem um pouco do CO₂ extra, isso não é a interferência que a questão descreve.",
+   "D": "Correta. A combustão transforma o carbono dos fósseis em CO₂ e aumenta o carbono na atmosfera.",
+   "E": "Os oceanos absorvem parte do CO₂ a mais, então o carbono neles tende a **aumentar** (e a água fica mais ácida), não diminuir."
+  },
+  "resumo": "Combustível fóssil queimado = carbono que estava preso no subsolo indo para o ar como CO₂. Mais CO₂ no ar = efeito estufa mais forte. Essa ideia cai muito no ENEM junto com aquecimento global e biocombustíveis."
+ },
+ "ENEM-2009-136": {
+  "pede": "Quantos passageiros foram transportados no mês de outubro de 2008.",
+  "saber": "O gráfico mostra um **índice**: passageiros por veículo. Se a frota (o número de veículos) é a mesma em duas datas, o total de passageiros cresce ou cai **na mesma proporção** que o índice.",
+  "passos": [
+   {
+    "t": "Leia o gráfico nas duas datas.",
+    "d": "Abril de 2001: índice 400. Outubro de 2008: índice 441.",
+    "devagar": "Procure no eixo de baixo as marcas Abr/01 e Out/08. Os números escritos ao lado dos pontos são 400 e 441."
+   },
+   {
+    "t": "Use o dado do texto.",
+    "d": "Em abril de 2001 foram 321,9 milhões de passageiros no mês."
+   },
+   {
+    "t": "Monte a proporção.",
+    "d": "321,9 está para 400 assim como x está para 441: x = 321,9 × 441 ÷ 400 ≈ **355 milhões**.",
+    "devagar": "Como a frota não mudou, quando o índice sobe de 400 para 441, o total de passageiros sobe na mesma razão, 441/400 ≈ 1,10 (10% a mais). 321,9 × 1,10 ≈ 354,9, ou seja, cerca de 355 milhões."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 321,9 × 441 ÷ 400 ≈ 355 milhões.",
+   "B": "400 é o índice de abril de 2001, não um número de passageiros.",
+   "C": "Esse valor não sai da proporção entre os índices. Refaça: 321,9 × 441 ÷ 400.",
+   "D": "441 é o índice de outubro de 2008 lido no gráfico, e não o total de passageiros.",
+   "E": "476,7 milhões era o total de 1995. Usar o ano errado leva a esse valor."
+  },
+  "resumo": "Índice = total ÷ frota. Com a frota igual, o total varia na mesma proporção do índice."
+ },
+ "ENEM-2009-137": {
+  "pede": "O tempo, em minutos, que o ônibus leva de X até Y respeitando o sentido das ruas.",
+  "saber": "Velocidade = distância ÷ tempo. Para achar o tempo: **tempo = distância ÷ velocidade**. E 40 km/h quer dizer 40 km em 60 minutos.",
+  "passos": [
+   {
+    "t": "Encontre o caminho permitido mais curto.",
+    "d": "Seguindo as setas, o menor caminho de X até Y passa por **5 lados de quadra**.",
+    "devagar": "Ponha o dedo em X e só ande no sentido das setas. O caminho em linha reta não é permitido porque algumas ruas têm mão contrária. Tente os caminhos possíveis e conte quantos lados de quadra cada um usa. O mais curto usa 5."
+   },
+   {
+    "t": "Transforme em distância.",
+    "d": "5 × 200 m = 1.000 m = **1 km**."
+   },
+   {
+    "t": "Calcule o tempo.",
+    "d": "40 km em 60 min ⇒ 1 km em 60 ÷ 40 = **1,5 min**.",
+    "devagar": "Se em 60 minutos o ônibus anda 40 km, para andar só 1 km ele leva a quadragésima parte do tempo: 60 ÷ 40 = 1,5 minuto (1 minuto e 30 segundos)."
+   }
+  ],
+  "alternativas": {
+   "A": "25 min seria um caminho de mais de 16 km. Algum erro na conversão de unidades.",
+   "B": "15 min é 10 vezes o tempo certo: houve erro de vírgula na conversão.",
+   "C": "2,5 min corresponderia a um caminho de cerca de 1,7 km, maior que o mais curto permitido.",
+   "D": "Correta. 1 km a 40 km/h leva 1,5 minuto.",
+   "E": "0,15 min é 10 vezes menos que o certo: erro de vírgula."
+  },
+  "resumo": "Em problemas de mapa, primeiro ache o caminho que as regras permitem, depois some as distâncias e só então use tempo = distância ÷ velocidade."
+ },
+ "ENEM-2009-138": {
+  "pede": "Entre quais valores estará, em 2030, a população com 60 anos ou mais nos países em desenvolvimento, segundo o modelo y = 363·e^(0,03x).",
+  "saber": "No modelo, x conta os anos a partir de 2000. E uma potência de potência se resolve multiplicando expoentes: e^0,9 = (e^0,3)³.",
+  "passos": [
+   {
+    "t": "Ache o x de 2030.",
+    "d": "2030 − 2000 = **30**, então x = 30."
+   },
+   {
+    "t": "Substitua no modelo.",
+    "d": "y = 363·e^(0,03·30) = 363·e^0,9."
+   },
+   {
+    "t": "Use o valor dado.",
+    "d": "e^0,9 = (e^0,3)³ = 1,35³ ≈ 2,46.",
+    "devagar": "A questão só deu e^0,3. Como 0,9 = 3 × 0,3, e^0,9 é e^0,3 multiplicado por ele mesmo 3 vezes: 1,35 × 1,35 = 1,8225, e 1,8225 × 1,35 ≈ 2,46."
+   },
+   {
+    "t": "Termine a conta.",
+    "d": "y ≈ 363 × 2,46 ≈ **893 milhões**, que fica entre 870 e 910."
+   }
+  ],
+  "alternativas": {
+   "A": "490 milhões é o valor do gráfico para 2010, e não o do modelo em 2030.",
+   "B": "Esse intervalo aparece quando se usa e^0,3 só uma ou duas vezes. Em 2030, o expoente é 0,9.",
+   "C": "Valor abaixo do resultado: confira 1,35³ ≈ 2,46.",
+   "D": "Próximo, mas 363 × 2,46 ≈ 893, que passa de 860.",
+   "E": "Correta. 363 × 1,35³ ≈ 893 milhões."
+  },
+  "resumo": "Em modelos exponenciais, primeiro descubra o x certo pela data. Depois transforme o expoente usando o valor que a questão deu."
+ },
+ "ENEM-2009-139": {
+  "pede": "A chance de, escolhendo ao acaso uma pessoa nos países desenvolvidos em 2050, ela ter 60 anos ou mais.",
+  "saber": "Probabilidade = casos que interessam ÷ total. Aqui o gráfico já dá a **porcentagem** da população com 60 anos ou mais. Basta transformar a porcentagem em fração.",
+  "passos": [
+   {
+    "t": "Leia o gráfico.",
+    "d": "Em 2050, a linha dos países desenvolvidos termina perto de **32%** (eixo da direita).",
+    "devagar": "Os números grandes nos balões (como 461) são milhões de pessoas. A porcentagem está no eixo da direita. A linha cheia, dos desenvolvidos, chega em 2050 um pouco acima de 30%, por volta de 32%."
+   },
+   {
+    "t": "Transforme as alternativas em porcentagem.",
+    "d": "1/2 = 50%; 7/20 = 35%; 8/25 = 32%; 1/5 = 20%; 3/25 = 12%.",
+    "devagar": "Para virar porcentagem, deixe o denominador 100: 8/25 = 32/100 = 32%. 7/20 = 35/100 = 35%."
+   },
+   {
+    "t": "Escolha a mais próxima.",
+    "d": "32% ⇒ **8/25**."
+   }
+  ],
+  "alternativas": {
+   "A": "50% é bem acima do que o gráfico mostra para 2050.",
+   "B": "7/20 = 35%: a linha não chega a 35% no gráfico.",
+   "C": "Correta. 8/25 = 32%, o valor que o gráfico mostra em 2050.",
+   "D": "1/5 = 20% é o valor dos países em desenvolvimento em 2050, a outra linha.",
+   "E": "3/25 = 12% é próximo do valor dos desenvolvidos em 1950, não em 2050."
+  },
+  "resumo": "Quando o gráfico dá porcentagem, a probabilidade é essa porcentagem. Transforme frações em porcentagem para comparar."
+ },
+ "ENEM-2009-140": {
+  "pede": "O que Antônio deve fazer com o quadrado para que a área construída fique exatamente no limite permitido.",
+  "saber": "Se no mínimo 94% deve ser preservado, então no máximo **6%** pode ser construído. Lembre também: aumentar o lado de um quadrado k vezes aumenta a área k² vezes.",
+  "passos": [
+   {
+    "t": "Dê um valor ao lado AB.",
+    "d": "Chame AB = a. Então BC = 2a e o terreno tem área a × 2a = **2a²**.",
+    "devagar": "AB = BC/2 quer dizer que BC é o dobro de AB. Se AB = a, BC = 2a. A área do retângulo é base × altura."
+   },
+   {
+    "t": "Calcule a área do quadrado.",
+    "d": "Lado AE = a/5 ⇒ área = a²/25."
+   },
+   {
+    "t": "Veja que porcentagem isso é.",
+    "d": "(a²/25) ÷ (2a²) = 1/50 = **2%** do terreno.",
+    "devagar": "Os a² se cancelam: 1/25 dividido por 2 dá 1/50. E 1/50 = 2/100 = 2%."
+   },
+   {
+    "t": "Compare com o limite.",
+    "d": "O limite é 6% = 3 × 2%. Ele precisa **triplicar a área** do quadrado."
+   }
+  ],
+  "alternativas": {
+   "A": "Duplicar o lado multiplica a área por 4: daria 8%, acima do limite.",
+   "B": "Triplicar o lado multiplica a área por 9: daria 18%.",
+   "C": "Correta. A área passa de 2% para 6%, exatamente o limite.",
+   "D": "Aumentar o lado em 4% aumenta a área só uns 8%: ficaria perto de 2,16%.",
+   "E": "Aumentar a área em 4% leva a 2,08%, longe dos 6%. Confundiu 4% com 4 pontos percentuais."
+  },
+  "resumo": "Lado × k ⇒ área × k². Para mudar a área por um fator, pense na área e não no lado."
+ },
+ "ENEM-2009-141": {
+  "pede": "Quantos litros de biodiesel seriam usados se a mistura tivesse 3% de biodiesel, mantendo o mesmo volume total.",
+  "saber": "Se 4% da mistura são 925 milhões de litros, dá para descobrir a mistura toda. Ou, mais rápido: com o mesmo total, a quantidade de biodiesel é **proporcional à porcentagem**.",
+  "passos": [
+   {
+    "t": "Ache quanto vale 1%.",
+    "d": "4% ↔ 925 milhões ⇒ 1% ↔ 925 ÷ 4 = 231,25 milhões."
+   },
+   {
+    "t": "Calcule 3%.",
+    "d": "3 × 231,25 = **693,75 milhões de litros**.",
+    "devagar": "Outra forma: 3% é 3/4 de 4%. Então o biodiesel também cai para 3/4: 925 × 3/4 = 693,75."
+   }
+  ],
+  "alternativas": {
+   "A": "27,75 é 3% de 925. Mas 925 já é o biodiesel, não a mistura total.",
+   "B": "37 é 4% de 925: o mesmo engano de tomar 925 como total.",
+   "C": "231,25 milhões é só 1% da mistura.",
+   "D": "Correta. 3/4 de 925 = 693,75 milhões de litros.",
+   "E": "888 é 925 menos 4% de 925. Não é isso que a questão pede."
+  },
+  "resumo": "Cuidado com qual valor é a parte e qual é o todo. Aqui 925 milhões é a parte (os 4%)."
+ },
+ "ENEM-2009-142": {
+  "pede": "Qual afirmação descreve corretamente a relação mostrada no gráfico.",
+  "saber": "Duas grandezas são **diretamente proporcionais** quando, dobrando uma, a outra dobra (a razão entre elas é sempre a mesma). Se uma aumenta junto com a outra mas sem essa regra fixa, elas estão relacionadas, mas **não são proporcionais**.",
+  "passos": [
+   {
+    "t": "Olhe o formato do gráfico.",
+    "d": "É uma **escada**: de 1 a 14 cigarros fica em cerca de 22 casos; de 15 em diante, cerca de 54.",
+    "devagar": "Se fosse proporcional, o gráfico seria uma reta subindo a partir do zero. Aqui ele sobe de repente e depois fica parado."
+   },
+   {
+    "t": "Teste a proporção.",
+    "d": "1 cigarro ↔ 22 casos; 10 cigarros ↔ 22 casos. Multiplicar por 10 os cigarros não multiplicou os casos."
+   },
+   {
+    "t": "Conclua.",
+    "d": "Mais cigarros ⇒ mais casos (há relação), mas **sem proporcionalidade**."
+   }
+  ],
+  "alternativas": {
+   "A": "Inversamente seria: mais cigarros, menos casos. O gráfico mostra o contrário.",
+   "B": "Elas se relacionam, sim: com mais cigarros, os casos sobem.",
+   "C": "Não é proporcional: de 1 para 14 cigarros, os casos não mudam.",
+   "D": "O gráfico mostra casos mesmo com zero cigarros. Não fumar diminui o risco, mas não o zera.",
+   "E": "Correta. Há relação (sobe junto), mas em degraus, sem proporção fixa."
+  },
+  "resumo": "Proporcional direto = reta que passa pela origem. Subir junto não basta."
+ },
+ "ENEM-2009-143": {
+  "pede": "O número de pessoas economicamente ativas em junho de 2009, se crescer 4% em relação a maio de 2009.",
+  "saber": "O gráfico está **em mil pessoas**: 23.020 quer dizer 23.020.000 pessoas. Aumentar 4% é multiplicar por 1,04.",
+  "passos": [
+   {
+    "t": "Leia maio de 2009.",
+    "d": "23.020 mil = **23.020.000 pessoas**.",
+    "devagar": "O título diz em mil pessoas. Então cada número do gráfico deve ser multiplicado por 1.000."
+   },
+   {
+    "t": "Aplique o aumento.",
+    "d": "23.020.000 × 1,04 = **23.940.800**.",
+    "devagar": "4% de 23.020.000 é 920.800. Somando: 23.020.000 + 920.800 = 23.940.800."
+   }
+  ],
+  "alternativas": {
+   "A": "23.940 é o resultado em mil pessoas. Faltou multiplicar por 1.000.",
+   "B": "32.228 sai de aumentar 40% (× 1,4), e não 4%. E também está em mil.",
+   "C": "920.800 é só o aumento (os 4%), não o total.",
+   "D": "Correta. 23.020.000 × 1,04 = 23.940.800.",
+   "E": "Usou 40% em vez de 4%."
+  },
+  "resumo": "Leia sempre a unidade do gráfico (em mil, em milhões). Aumento de p%: multiplique por (1 + p/100)."
+ },
+ "ENEM-2009-144": {
+  "pede": "Qual combinação de notas preenche exatamente 8 compassos de 3/4.",
+  "saber": "Cada figura tem um valor (semibreve 1, mínima 1/2, semínima 1/4, colcheia 1/8, semicolcheia 1/16, fusa 1/32). As notas de um trecho precisam **somar** o total do trecho.",
+  "passos": [
+   {
+    "t": "Calcule o total do trecho.",
+    "d": "8 compassos × 3/4 = **6**.",
+    "devagar": "Cada compasso vale 3/4. Oito compassos: 8 × 3/4 = 24/4 = 6."
+   },
+   {
+    "t": "Some cada alternativa.",
+    "d": "D: 24 colcheias = 24 × 1/8 = 3; 12 semínimas = 12 × 1/4 = 3. Total **6**.",
+    "devagar": "Teste uma por uma. Quando o total der 6, achou."
+   }
+  ],
+  "alternativas": {
+   "A": "24 fusas = 24/32 = 3/4. Isso enche só 1 compasso.",
+   "B": "3 semínimas = 3/4: também só 1 compasso.",
+   "C": "8 semínimas = 2. Faltam 4.",
+   "D": "Correta. 3 + 3 = 6, exatamente 8 compassos de 3/4.",
+   "E": "16 semínimas = 4 e 8 semicolcheias = 1/2. Total 4,5, menos que 6."
+  },
+  "resumo": "Transforme tudo em fração do mesmo todo e some. Compare com o total pedido."
+ },
+ "ENEM-2009-145": {
+  "pede": "A probabilidade de, entre 4 celulares, exatamente 2 terem defeito.",
+  "saber": "Quando se repete a mesma tentativa várias vezes (cada celular pode ter defeito ou não), a chance de exatamente k sucessos é: **(número de jeitos) × p^k × (1 − p)^(n − k)**.",
+  "passos": [
+   {
+    "t": "Separe as chances.",
+    "d": "Defeito: 0,2%. Sem defeito: 100% − 0,2% = 99,8%."
+   },
+   {
+    "t": "Calcule uma ordem.",
+    "d": "Por exemplo, os 2 primeiros com defeito e os 2 últimos bons: (0,2%)² × (99,8%)²."
+   },
+   {
+    "t": "Conte as ordens possíveis.",
+    "d": "Escolher 2 dos 4 celulares para ter defeito: C(4,2) = **6**.",
+    "devagar": "Chame os celulares de 1, 2, 3 e 4. Os pares com defeito podem ser: 1-2, 1-3, 1-4, 2-3, 2-4, 3-4. São 6 jeitos, e cada um tem a mesma chance."
+   },
+   {
+    "t": "Junte tudo.",
+    "d": "**6 × (0,2%)² × (99,8%)²**."
+   }
+  ],
+  "alternativas": {
+   "A": "Isso seria todos os 4 com defeito, e o 2 não faz sentido ali.",
+   "B": "Faltou a chance de os outros 2 serem bons (99,8%)². E o número de jeitos é 6, não 4.",
+   "C": "Correta. 6 jeitos × (defeito)² × (bom)².",
+   "D": "Isso não é nem a chance de um único defeito em ordem certa.",
+   "E": "Os expoentes estão errados: são 2 com defeito e 2 bons, então os dois termos vão ao quadrado."
+  },
+  "resumo": "Exatamente k em n: C(n,k) × p^k × (1 − p)^(n − k). Não esqueça os que não deram certo."
+ },
+ "ENEM-2009-146": {
+  "pede": "Quanto o casal economiza ficando 8 dias na promoção, em vez de 7 dias sem promoção.",
+  "saber": "Taxa média de variação de R$ 20,00 por dia, negativa, quer dizer que **a cada dia a diária cai R$ 20,00**.",
+  "passos": [
+   {
+    "t": "Calcule os 7 dias sem promoção.",
+    "d": "7 × 150 = **R$ 1.050,00**."
+   },
+   {
+    "t": "Liste as diárias da promoção.",
+    "d": "Dias 1 a 3: 150, 150, 150. Dias 4 a 6: 130, 110, 90. Dias 7 e 8: 90, 90.",
+    "devagar": "Nos três primeiros dias não muda nada. Depois cai 20 por dia: 150 − 20 = 130, menos 20 = 110, menos 20 = 90. Nos dois últimos dias fica o preço do 6º dia, 90."
+   },
+   {
+    "t": "Some a promoção.",
+    "d": "450 + 330 + 180 = **R$ 960,00**."
+   },
+   {
+    "t": "Ache a economia.",
+    "d": "1.050 − 960 = **R$ 90,00**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 1.050 − 960 = 90.",
+   "B": "Aparece se alguma diária for contada errada, por exemplo começando a queda já no 3º dia.",
+   "C": "Erro na lista das diárias. Refaça: 150, 150, 150, 130, 110, 90, 90, 90.",
+   "D": "R$ 150 é o valor de uma diária, não a economia.",
+   "E": "Aparece ao comparar com outro número de dias. A questão compara 7 dias sem promoção com 8 na promoção."
+  },
+  "resumo": "Monte uma lista dia por dia antes de somar. Evita pular ou repetir um dia."
+ },
+ "ENEM-2009-147": {
+  "pede": "Qual peça da figura B, e com que giro, completa o espaço indicado pela seta.",
+  "saber": "Para girar uma peça mentalmente, escolha **um detalhe** dela (uma flor, um meio-círculo) e acompanhe para onde ele vai. Girar 90° anti-horário leva o que estava em cima para a esquerda.",
+  "passos": [
+   {
+    "t": "Veja o que o espaço precisa.",
+    "d": "Olhe as peças vizinhas ao espaço da seta: os desenhos das bordas precisam continuar na peça nova.",
+    "devagar": "Cada borda que encosta numa vizinha tem que completar o desenho dela, como num azulejo."
+   },
+   {
+    "t": "Compare as peças 1 e 2.",
+    "d": "Só a **peça 2** tem o desenho que completa as vizinhas."
+   },
+   {
+    "t": "Gire a peça 2.",
+    "d": "Girando a peça 2 **90° no sentido anti-horário**, os detalhes ficam nos lados certos.",
+    "devagar": "Imagine a peça 2 na mão. Vire uma vez para a esquerda (como o ponteiro do relógio voltando). O detalhe que estava em cima vai para a esquerda, e o da direita vai para cima. Compare com o que o espaço pede."
+   }
+  ],
+  "alternativas": {
+   "A": "A peça 1 não tem o desenho que completa as vizinhas desse espaço.",
+   "B": "A peça 1 não serve, gire como girar.",
+   "C": "Correta. Peça 2 girada 90° anti-horário encaixa no desenho.",
+   "D": "A peça certa é a 2, mas girar 180° deixa o desenho de cabeça para baixo em relação ao necessário.",
+   "E": "Girar 270° anti-horário é o mesmo que 90° horário: o desenho fica virado para o lado oposto do necessário."
+  },
+  "resumo": "Em questões de giro, acompanhe um único detalhe da peça. E lembre: 270° num sentido = 90° no outro."
+ },
+ "ENEM-2009-148": {
+  "pede": "A taxa média de variação da emissão de CO₂ em relação à produção.",
+  "saber": "Taxa média de variação = **quanto y mudou ÷ quanto x mudou**, entre o primeiro e o último ponto.",
+  "passos": [
+   {
+    "t": "Pegue o primeiro e o último ponto.",
+    "d": "Produção de 1,1 para 2,0 t. Emissão de 2,14 para 4,00 ppm."
+   },
+   {
+    "t": "Calcule as variações.",
+    "d": "Δy = 4,00 − 2,14 = 1,86. Δx = 2,0 − 1,1 = 0,9."
+   },
+   {
+    "t": "Divida.",
+    "d": "1,86 ÷ 0,9 ≈ **2,07**, que fica entre 1,50 e 2,80.",
+    "devagar": "1,86 ÷ 0,9 é o mesmo que 18,6 ÷ 9. 9 × 2 = 18, e sobra 0,6, que dividido por 9 dá cerca de 0,07. Total ≈ 2,07."
+   }
+  ],
+  "alternativas": {
+   "A": "Menor que 0,18 seria uma variação quase nula. A emissão quase dobrou.",
+   "B": "Aparece se dividir ao contrário (0,9 ÷ 1,86 ≈ 0,48).",
+   "C": "Valor baixo demais: confira 1,86 ÷ 0,9.",
+   "D": "Correta. A taxa média é cerca de 2,07.",
+   "E": "Maior que 2,80 aparece se usar só uma parte da tabela, onde a emissão sobe mais rápido."
+  },
+  "resumo": "Taxa média = Δy ÷ Δx. Use o primeiro e o último ponto, e divida na ordem certa (o que o enunciado pede por cada unidade do outro)."
+ },
+ "ENEM-2009-149": {
+  "pede": "Qual esboço mostra os anéis de Borromeo como na foto.",
+  "saber": "Nos anéis de Borromeo, **nenhum par de anéis está preso sozinho**, mas os três juntos não se separam. Na foto, cada anel passa **por cima** de um vizinho e **por baixo** do outro.",
+  "passos": [
+   {
+    "t": "Olhe os cruzamentos na foto.",
+    "d": "Em cada ponto onde dois anéis se cruzam, um passa por cima e o outro por baixo.",
+    "devagar": "Escolha um anel e percorra ele com o dedo. Anote em cada cruzamento se ele passa por cima ou por baixo. Depois faça o mesmo nos esboços."
+   },
+   {
+    "t": "Compare com os esboços.",
+    "d": "O esboço certo repete exatamente o padrão de cima e de baixo da foto. Esse é o **E**."
+   }
+  ],
+  "alternativas": {
+   "A": "Os cruzamentos não seguem o padrão da foto: compare cruzamento por cruzamento.",
+   "B": "Os cruzamentos não seguem o padrão da foto.",
+   "C": "Os cruzamentos não seguem o padrão da foto.",
+   "D": "Os cruzamentos não seguem o padrão da foto.",
+   "E": "Correta. O padrão de por cima e por baixo é igual ao da foto."
+  },
+  "resumo": "Para comparar figuras entrelaçadas, percorra um elemento de cada vez e anote cada cruzamento."
+ },
+ "ENEM-2009-150": {
+  "pede": "Quanto a média dos investimentos da França no Brasil supera a média dos investimentos do Brasil na França.",
+  "saber": "Média = soma dos valores ÷ quantidade de valores. Aqui são 5 anos.",
+  "passos": [
+   {
+    "t": "Média da França no Brasil.",
+    "d": "825 + 485 + 1.458 + 744 + 1.214 = 4.726. Média = 4.726 ÷ 5 ≈ **945,2**."
+   },
+   {
+    "t": "Média do Brasil na França.",
+    "d": "367 + 357 + 354 + 539 + 280 = 1.897. Média = 1.897 ÷ 5 ≈ **379,4**."
+   },
+   {
+    "t": "Faça a diferença.",
+    "d": "945,2 − 379,4 ≈ **565,8 milhões**, entre 500 e 600.",
+    "devagar": "Atalho: a diferença das médias é a diferença das somas dividida por 5: (4.726 − 1.897) ÷ 5 = 2.829 ÷ 5 ≈ 565,8."
+   }
+  ],
+  "alternativas": {
+   "A": "Bem abaixo da diferença real. Confira as somas.",
+   "B": "379,4 é a média do Brasil na França, não a diferença.",
+   "C": "Valor baixo: confira a soma 4.726.",
+   "D": "Correta. A diferença das médias é cerca de 565,8 milhões.",
+   "E": "Acima do valor real. Pode ter faltado dividir por 5 em algum ponto."
+  },
+  "resumo": "Diferença das médias = diferença das somas ÷ quantidade. Economiza conta."
+ },
+ "ENEM-2009-151": {
+  "pede": "O valor final que cada uma das 55 pessoas pagou.",
+  "saber": "Dá para montar uma equação com o total da festa contado de dois jeitos. Chame de x a cota final.",
+  "passos": [
+   {
+    "t": "Total pelo acerto final.",
+    "d": "55 pessoas pagando x: total = **55x**."
+   },
+   {
+    "t": "Total pelo orçamento.",
+    "d": "Cada um dos 50 tinha pago x − 7 (porque depois pagou mais 7). Faltavam 510: total = 50(x − 7) + 510.",
+    "devagar": "Se no fim cada um dos 50 pagou mais R$ 7 para chegar em x, então antes tinha pago x − 7. O dinheiro inicial era 50 × (x − 7), e faltavam 510 para fechar a conta."
+   },
+   {
+    "t": "Iguale e resolva.",
+    "d": "55x = 50x − 350 + 510 ⇒ 5x = 160 ⇒ **x = 32**."
+   }
+  ],
+  "alternativas": {
+   "A": "R$ 14 é o dobro do acréscimo de 7, sem relação com o total.",
+   "B": "R$ 17 não fecha as contas: 55 × 17 = 935, mas 50 × 10 + 510 = 1.010.",
+   "C": "R$ 22 não fecha: 55 × 22 = 1.210, mas 50 × 15 + 510 = 1.260.",
+   "D": "Correta. 55 × 32 = 1.760 e 50 × 25 + 510 = 1.760.",
+   "E": "R$ 57 não fecha as contas: teste 55 × 57 e 50 × 50 + 510."
+  },
+  "resumo": "Conte o mesmo total de dois jeitos e iguale. Depois teste o resultado nas duas contas."
+ },
+ "ENEM-2009-152": {
+  "pede": "Quantas vezes a capacidade do aquífero é maior que a do reservatório.",
+  "saber": "Para comparar, as duas medidas precisam estar na **mesma unidade**. 1 m³ = 1.000 L e 1 km³ = 1.000.000.000 m³ (10⁹ m³).",
+  "passos": [
+   {
+    "t": "Passe o aquífero para litros.",
+    "d": "30.000 km³ = 3 × 10⁴ × 10⁹ m³ = 3 × 10¹³ m³ = **3 × 10¹⁶ L**.",
+    "devagar": "1 km = 1.000 m. Um cubo de 1 km de lado tem 1.000 × 1.000 × 1.000 = 10⁹ m³. E cada m³ tem 1.000 L = 10³ L. Então 1 km³ = 10¹² L."
+   },
+   {
+    "t": "Escreva o reservatório.",
+    "d": "20 milhões de litros = **2 × 10⁷ L**."
+   },
+   {
+    "t": "Divida.",
+    "d": "(3 × 10¹⁶) ÷ (2 × 10⁷) = **1,5 × 10⁹**.",
+    "devagar": "Divida os números da frente (3 ÷ 2 = 1,5) e subtraia os expoentes (16 − 7 = 9)."
+   }
+  ],
+  "alternativas": {
+   "A": "Expoente pequeno demais: faltou converter km³ para m³ e litros.",
+   "B": "Faltou parte da conversão de unidades.",
+   "C": "Aparece quando se esquece de passar m³ para litros (fator 10³).",
+   "D": "Ainda falta um fator 10 na conversão.",
+   "E": "Correta. 3 × 10¹⁶ L ÷ 2 × 10⁷ L = 1,5 × 10⁹."
+  },
+  "resumo": "1 km³ = 10⁹ m³ = 10¹² L. Converta tudo para a mesma unidade antes de dividir."
+ },
+ "ENEM-2009-153": {
+  "pede": "Que figuras aparecem quando um plano paralelo à face α passa pelo ponto P e corta a escultura.",
+  "saber": "Cortar um **prisma reto** por um plano paralelo à sua base dá uma figura **igual à base**. Aqui as bases são triângulos, todos congruentes (do mesmo tamanho e forma).",
+  "passos": [
+   {
+    "t": "Veja o que é a face α.",
+    "d": "α é a base triangular do prisma I."
+   },
+   {
+    "t": "Descubra o que o plano corta.",
+    "d": "O plano paralelo a α, passando por P, corta o poliedro II e o prisma III, que estão na mesma direção do prisma I.",
+    "devagar": "Os prismas I e III são perpendiculares ao IV e ao II. Isso faz o plano que passa por P ficar paralelo às bases desses sólidos, cortando-os atravessado, como uma fatia de pão."
+   },
+   {
+    "t": "Conclua.",
+    "d": "Cada corte paralelo à base dá um triângulo igual à base: **dois triângulos congruentes com lados paralelos**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. O corte paralelo à base de prismas triangulares dá triângulos iguais à base.",
+   "B": "Retângulos aparecem num corte paralelo às faces laterais, não à base.",
+   "C": "Trapézios só aparecem em cortes inclinados. E lados paralelos não podem ser perpendiculares ao mesmo tempo.",
+   "D": "Paralelogramos aparecem em cortes que atravessam as faces laterais, não paralelos à base.",
+   "E": "Quadriláteros não saem de um corte paralelo a uma base triangular."
+  },
+  "resumo": "Corte paralelo à base de um prisma = cópia da base."
+ },
+ "ENEM-2009-154": {
+  "pede": "O paciente já andou 3,2 m e quer chegar ao topo. A questão pede **quanto falta andar**, e não o tamanho total da rampa.",
+  "saber": "Uma rampa reta forma um **triângulo retângulo**: o chão, a altura e a própria rampa. Qualquer ponto no meio da rampa forma um triângulo menor com o mesmo formato. Triângulos com o mesmo formato são **semelhantes**, e neles as medidas crescem na mesma proporção.",
+  "passos": [
+   {
+    "t": "Desenhe os dois triângulos.",
+    "d": "Triângulo pequeno: andou 3,2 m e subiu 0,8 m. Triângulo grande (rampa toda): comprimento L e altura 2,2 m.",
+    "devagar": "Faça um rabisco: uma linha inclinada subindo. Marque um ponto no meio dela, onde o paciente está. Desse ponto, desça uma linha reta até o chão: ela mede 0,8 m. No topo, a linha até o chão mede 2,2 m. Os dois triângulos têm a mesma inclinação, só que um é maior."
+   },
+   {
+    "t": "Monte a proporção.",
+    "d": "altura ÷ caminho é igual nos dois: 0,8 / 3,2 = 2,2 / L.",
+    "devagar": "Como os triângulos têm o mesmo formato, a razão entre a altura e o quanto se andou é sempre a mesma. No pequeno: 0,8 ÷ 3,2 = 0,25, ou seja, a cada 1 m andado, sobe-se 0,25 m (um quarto). Isso vale para a rampa inteira também."
+   },
+   {
+    "t": "Ache o comprimento total da rampa.",
+    "d": "L = 2,2 × 3,2 ÷ 0,8 = 7,04 ÷ 0,8 = **8,8 m**.",
+    "devagar": "Se a cada metro andado se sobe um quarto de metro, para subir 2,2 m é preciso andar 4 vezes 2,2: 4 × 2,2 = 8,8 m. É o mesmo resultado da conta cruzada, só que pensando de outro jeito."
+   },
+   {
+    "t": "Tire o que ele já andou.",
+    "d": "Falta: 8,8 − 3,2 = **5,6 m**. Alternativa D.",
+    "devagar": "A rampa toda tem 8,8 m. Ele já percorreu 3,2 m. O que falta é a diferença: 8,8 − 3,2 = 5,6 m. Muita gente para no 8,8 e marca errado, por isso releia o que a pergunta pede antes de marcar."
+   }
+  ],
+  "alternativas": {
+   "A": "1,16 m é pouco demais. Ele subiu só 0,8 dos 2,2 m (pouco mais de um terço) andando 3,2 m. Ainda falta subir 1,4 m, então ainda falta andar bem mais que 3,2 m.",
+   "B": "3,0 m daria a ideia de que falta andar quase o mesmo que já andou. Mas falta subir 1,4 m, que é mais do que os 0,8 m já subidos, então o caminho que falta é maior que 3,2 m.",
+   "C": "5,4 m é um valor próximo, que aparece com erro de conta. Refaça: 2,2 × 3,2 = 7,04 e 7,04 ÷ 0,8 = 8,8; depois 8,8 − 3,2 = 5,6.",
+   "D": "Correta. A rampa tem 8,8 m e ele já andou 3,2 m: faltam 5,6 m.",
+   "E": "7,04 é só a multiplicação 2,2 × 3,2. Faltou dividir por 0,8 e depois descontar o que ele já andou."
+  },
+  "resumo": "Rampas, sombras e escadas apoiadas na parede quase sempre se resolvem por semelhança de triângulos: mesma inclinação, mesma proporção. E sempre confira se a pergunta pede o total ou o que falta."
+ },
+ "ENEM-2009-155": {
+  "pede": "A fórmula do valor arrecadado V, em reais, em função do desconto x, em centavos.",
+  "saber": "Arrecadação = **preço por litro × litros vendidos**. Cuidado: x está em centavos e V em reais.",
+  "passos": [
+   {
+    "t": "Escreva o preço com desconto.",
+    "d": "Em centavos: 150 − x. Em reais: (150 − x)/100."
+   },
+   {
+    "t": "Escreva os litros vendidos.",
+    "d": "10.000 + 100x (cada centavo de desconto vende 100 litros a mais)."
+   },
+   {
+    "t": "Multiplique.",
+    "d": "V = (150 − x)/100 × (10.000 + 100x) = (150 − x)(100 + x).",
+    "devagar": "Dividir por 100 o segundo parêntese: (10.000 + 100x) ÷ 100 = 100 + x. Fica (150 − x) × (100 + x)."
+   },
+   {
+    "t": "Desenvolva.",
+    "d": "150·100 + 150x − 100x − x² = **15.000 + 50x − x²**."
+   }
+  ],
+  "alternativas": {
+   "A": "Começou com 10.000, que é a quantidade de litros, e não o valor arrecadado (15.000 reais).",
+   "B": "Começa com 10.000 e o x² está com sinal errado.",
+   "C": "O termo 50x tem que ser positivo: 150x − 100x = +50x.",
+   "D": "Correta. (150 − x)(100 + x) = 15.000 + 50x − x².",
+   "E": "Sinais trocados: confira a distributiva."
+  },
+  "resumo": "Valor = preço × quantidade. Escreva cada um em função de x e só depois multiplique."
+ },
+ "ENEM-2009-156": {
+  "pede": "Os dígitos verificadores d1 e d2 do CPF que começa com 123.456.789.",
+  "saber": "É só seguir a receita do enunciado com calma. O resto da divisão por 11 é o que sobra depois de tirar o maior múltiplo de 11 possível.",
+  "passos": [
+   {
+    "t": "Calcule a soma para d1.",
+    "d": "1·10 + 2·9 + 3·8 + 4·7 + 5·6 + 6·5 + 7·4 + 8·3 + 9·2 = 10 + 18 + 24 + 28 + 30 + 30 + 28 + 24 + 18 = **210**."
+   },
+   {
+    "t": "Ache o resto e d1.",
+    "d": "210 = 11 × 19 + 1. Resto 1 ⇒ **d1 = 0**.",
+    "devagar": "11 × 19 = 209, e sobra 1. A regra diz: se o resto for 0 ou 1, o dígito é zero."
+   },
+   {
+    "t": "Calcule a soma para d2.",
+    "d": "Agora a partir do 2º algarismo, com d1 no fim: 2·10 + 3·9 + 4·8 + 5·7 + 6·6 + 7·5 + 8·4 + 9·3 + 0·2 = **244**."
+   },
+   {
+    "t": "Ache o resto e d2.",
+    "d": "244 = 11 × 22 + 2. Resto 2 ⇒ d2 = 11 − 2 = **9**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. d1 = 0 e d2 = 9.",
+   "B": "d1 = 1 confunde o resto com o dígito. Com resto 1, o dígito é 0.",
+   "C": "Mesmo erro em d1, e d2 também fica errado.",
+   "D": "Inverteu a ordem: d1 vem primeiro.",
+   "E": "d2 = 1 aparece se usar o resto direto, sem fazer 11 − resto."
+  },
+  "resumo": "Em questões de algoritmo, siga a receita passo a passo, anotando cada resultado."
+ },
+ "ENEM-2009-157": {
+  "pede": "Quantas esferas de raio 6 cm cabem, no máximo, na caixa cúbica.",
+  "saber": "Uma esfera de raio 6 cm tem **diâmetro 12 cm**. O volume do cubo é aresta³.",
+  "passos": [
+   {
+    "t": "Ache a aresta do cubo.",
+    "d": "aresta³ = 13.824 ⇒ aresta = **24 cm**.",
+    "devagar": "Tente números: 20³ = 8.000 (pouco), 25³ = 15.625 (muito). Como 13.824 termina em 4, teste 24: 24 × 24 = 576, 576 × 24 = 13.824."
+   },
+   {
+    "t": "Veja quantas cabem por aresta.",
+    "d": "24 ÷ 12 = **2** esferas em cada direção."
+   },
+   {
+    "t": "Conte o total.",
+    "d": "2 × 2 × 2 = **8** esferas."
+   }
+  ],
+  "alternativas": {
+   "A": "4 é só uma camada (2 × 2). Cabem duas camadas.",
+   "B": "Correta. 2 em cada direção: 2 × 2 × 2 = 8.",
+   "C": "Dividir volumes não funciona: entre esferas sobra espaço vazio.",
+   "D": "Também vem de dividir volumes ou usar o raio no lugar do diâmetro.",
+   "E": "Usar o raio (6 cm) em vez do diâmetro faz caber mais do que realmente cabe."
+  },
+  "resumo": "Esferas numa caixa: conte quantas cabem em cada direção usando o diâmetro. Não divida volumes."
+ },
+ "ENEM-2009-158": {
+  "pede": "O tamanho mínimo da folha para desenhar o avião na escala 1:150, com 1 cm de margem em cada borda.",
+  "saber": "Escala 1:150 quer dizer que **1 cm no desenho vale 150 cm de verdade**. Para achar o tamanho no desenho, divida a medida real (em cm) por 150.",
+  "passos": [
+   {
+    "t": "Passe as medidas para cm.",
+    "d": "36 m = 3.600 cm; 28,5 m = 2.850 cm."
+   },
+   {
+    "t": "Divida por 150.",
+    "d": "3.600 ÷ 150 = **24 cm**; 2.850 ÷ 150 = **19 cm**."
+   },
+   {
+    "t": "Some as margens.",
+    "d": "1 cm de cada lado ⇒ +2 cm em cada medida: **21 cm × 26 cm**.",
+    "devagar": "A margem fica dos dois lados da folha: em cima e embaixo, à esquerda e à direita. Por isso soma 2 cm, e não 1."
+   }
+  ],
+  "alternativas": {
+   "A": "Esqueceu de transformar metros em centímetros antes de dividir.",
+   "B": "Mesmo erro de unidade, só que somando a margem.",
+   "C": "Somou a margem de um lado só. A margem vale para as duas bordas.",
+   "D": "Correta. 19 + 2 = 21 e 24 + 2 = 26.",
+   "E": "Multiplicou em vez de dividir pela escala, e de forma errada."
+  },
+  "resumo": "Escala: desenho = real ÷ escala, tudo na mesma unidade. Margem em toda a volta soma duas vezes."
+ },
+ "ENEM-2009-159": {
+  "pede": "A fórmula do nível da água y em função do número de bolas x.",
+  "saber": "Se a cada 5 bolas o nível sobe sempre o mesmo, a relação é uma **função do 1º grau**: y = a·x + b, em que a é quanto sobe por bola e b é o nível sem nenhuma bola.",
+  "passos": [
+   {
+    "t": "Ache quanto sobe por bola.",
+    "d": "De 5 para 10 bolas: 6,70 − 6,35 = 0,35 cm. Por bola: 0,35 ÷ 5 = **0,07 cm**."
+   },
+   {
+    "t": "Ache o nível inicial.",
+    "d": "Com 5 bolas, o nível é 6,35. Tirando as 5 bolas: 6,35 − 5 × 0,07 = 6,35 − 0,35 = **6 cm**.",
+    "devagar": "Se cada bola sobe 0,07, as 5 bolas juntas subiram 0,35. Antes delas, o copo estava em 6,35 − 0,35 = 6 cm."
+   },
+   {
+    "t": "Monte a fórmula.",
+    "d": "**y = 0,07x + 6**."
+   }
+  ],
+  "alternativas": {
+   "A": "Com 5 bolas daria 150 cm: impossível para um copo.",
+   "B": "Com 5 bolas daria 145,2 cm.",
+   "C": "1,27 = 6,35 ÷ 5. Só funciona para 5 bolas e esquece o nível inicial.",
+   "D": "Com 5 bolas daria 3,5 cm, menos que o nível medido.",
+   "E": "Correta. Teste: 0,07 × 10 + 6 = 6,70. Confere."
+  },
+  "resumo": "Função do 1º grau: a = variação de y ÷ variação de x; b = valor de y quando x = 0. Sempre teste numa linha da tabela."
+ },
+ "ENEM-2009-160": {
+  "pede": "O que a cooperativa deve mudar para colher 180 hectares em 6 dias gastando menos de R$ 25.000,00.",
+  "saber": "Se o ritmo é constante, mais horas por dia significam mais colheita na mesma proporção. E o custo é pago **por dia**, não por hora.",
+  "passos": [
+   {
+    "t": "Veja quanto a proposta colhe.",
+    "d": "20 ha/dia × 6 dias = 120 ha. Faltam 60 ha."
+   },
+   {
+    "t": "Veja o ritmo necessário.",
+    "d": "180 ÷ 6 = 30 ha/dia, ou seja, 1,5 vez o ritmo atual."
+   },
+   {
+    "t": "Ajuste as horas.",
+    "d": "6 h × 1,5 = **9 horas por dia**.",
+    "devagar": "Em 6 horas eles colhem 20 ha. Para colher 30 ha, precisam de 50% mais tempo: 6 + 3 = 9 horas."
+   },
+   {
+    "t": "Confira o custo.",
+    "d": "Por dia: 12 × 10 + 4 × 1.000 = R$ 4.120. Em 6 dias: R$ 24.720, menos que R$ 25.000."
+   }
+  ],
+  "alternativas": {
+   "A": "Mantendo, colhe só 120 ha em 6 dias.",
+   "B": "Com 8 máquinas, o custo diário vai a R$ 8.120 e passa de R$ 48 mil em 6 dias.",
+   "C": "Só mais trabalhadores, sem mais máquinas, não garante o ritmo, e o enunciado liga a colheita ao conjunto de trabalhadores e máquinas.",
+   "D": "Correta. 9 h/dia colhe 30 ha/dia, e o custo fica em R$ 24.720.",
+   "E": "Baixar o preço não aumenta a colheita: continuaria em 120 ha."
+  },
+  "resumo": "Confira as duas exigências: a quantidade e o custo. Uma alternativa só serve se cumprir as duas."
+ },
+ "ENEM-2009-161": {
+  "pede": "O que aconteceria com a equipe Gama se o aluno que faltou tivesse feito a prova.",
+  "saber": "**Mediana** é o valor do meio quando os números estão em ordem. Com 10 notas, é a média da 5ª e da 6ª.",
+  "passos": [
+   {
+    "t": "Ordene as 9 notas que existem.",
+    "d": "6; 6,5; 6,5; 7; 7; 8; 8; 10; 10."
+   },
+   {
+    "t": "Teste uma nota baixa.",
+    "d": "Com nota até 7, a 5ª e a 6ª ficam 7 e 7: mediana **7**."
+   },
+   {
+    "t": "Teste uma nota alta.",
+    "d": "Com nota 8 ou mais, a 5ª e a 6ª ficam 7 e 8: mediana **7,5**.",
+    "devagar": "Coloque o 10 no fim da lista: 6; 6,5; 6,5; 7; 7; 8; 8; 10; 10; 10. As do meio são a 5ª (7) e a 6ª (8). (7 + 8) ÷ 2 = 7,5."
+   },
+   {
+    "t": "Compare.",
+    "d": "O máximo possível é 7,5, menor que os 7,6 da Delta. A Gama **continua em 3º**."
+   }
+  ],
+  "alternativas": {
+   "A": "Com nota 0, a mediana é 7, não 6,5.",
+   "B": "Com nota 10, a mediana é 7,5, menor que 7,8.",
+   "C": "Com nota 8, a mediana é 7,5, menor que os 7,6 da Delta.",
+   "D": "Correta. A mediana fica no máximo em 7,5, sempre atrás da Delta.",
+   "E": "Com nota 9, a mediana é 7,5, longe dos 7,8 da Ômega."
+  },
+  "resumo": "A mediana muda pouco com um valor extremo. Teste o pior e o melhor caso."
+ },
+ "ENEM-2009-162": {
+  "pede": "Quantos quilos de alimento seriam arrecadados nos 30 dias.",
+  "saber": "Ritmo constante quer dizer que **cada aluno, em cada hora, arrecada o mesmo**. Calcule esse ritmo e use nas duas fases.",
+  "passos": [
+   {
+    "t": "Primeira fase.",
+    "d": "10 dias × 12 kg = **120 kg**."
+   },
+   {
+    "t": "Ache o ritmo por aluno por hora.",
+    "d": "20 alunos × 3 h = 60 aluno-horas por dia, arrecadando 12 kg. Ritmo: 12 ÷ 60 = **0,2 kg** por aluno por hora.",
+    "devagar": "Pense: se 60 horas de trabalho somadas dão 12 kg, cada hora de um aluno dá 12 ÷ 60 = 0,2 kg."
+   },
+   {
+    "t": "Segunda fase.",
+    "d": "50 alunos × 4 h = 200 aluno-horas por dia × 0,2 = 40 kg/dia. Em 20 dias: **800 kg**."
+   },
+   {
+    "t": "Some.",
+    "d": "120 + 800 = **920 kg**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 120 kg + 800 kg = 920 kg.",
+   "B": "800 kg é só a segunda fase. Faltou somar os 120 kg dos primeiros 10 dias.",
+   "C": "Aparece se usar só 30 alunos na segunda fase. Os 20 primeiros continuaram.",
+   "D": "Erro no ritmo ou no número de dias da segunda fase (são 20).",
+   "E": "Valor baixo: confira os 50 alunos e as 4 horas da segunda fase."
+  },
+  "resumo": "Regra de três composta: ache quanto rende uma pessoa em uma hora e multiplique pelo novo cenário."
+ },
+ "ENEM-2009-163": {
+  "pede": "O peso mínimo do carro ao sair do box com gasolina para 16 voltas.",
+  "saber": "Peso do carro = peso mínimo (605 kg) + peso da gasolina. Para achar o peso da gasolina: **massa = densidade × volume**.",
+  "passos": [
+   {
+    "t": "Distância a percorrer.",
+    "d": "16 voltas × 7 km = **112 km**."
+   },
+   {
+    "t": "Litros de gasolina.",
+    "d": "75 L a cada 100 km ⇒ 0,75 L por km. 112 × 0,75 = **84 L**."
+   },
+   {
+    "t": "Peso da gasolina.",
+    "d": "84 L × 750 g/L = 63.000 g = **63 kg**.",
+    "devagar": "Cada litro dessa gasolina pesa 750 g, ou seja, 0,75 kg. 84 × 0,75 = 63 kg."
+   },
+   {
+    "t": "Some ao carro.",
+    "d": "605 + 63 = **668 kg**."
+   }
+  ],
+  "alternativas": {
+   "A": "617 kg aparece com erro no número de voltas ou de quilômetros.",
+   "B": "Correta. 605 kg + 63 kg de gasolina = 668 kg.",
+   "C": "680 kg somaria 75 kg, como se fossem 100 km de gasolina, não 112.",
+   "D": "Valor de outra densidade ou outro consumo. Use 750 g/L e 75 L/100 km.",
+   "E": "717 kg soma 112 (os km) aos 605 kg. Km não é kg."
+  },
+  "resumo": "Distância → litros → quilos. Faça a cadeia uma etapa por vez, sempre com a unidade ao lado."
+ },
+ "ENEM-2009-164": {
+  "pede": "Que porcentagem do terreno todo ficou com João.",
+  "saber": "O quarto de círculo tem 90°. Dividir em 3 partes iguais dá **3 ângulos de 30°**. A parte de João é um triângulo retângulo encostado no lado esquerdo do terreno.",
+  "passos": [
+   {
+    "t": "Ache o ângulo da reta de João.",
+    "d": "A reta que separa João de Pedro faz 30° com o lado vertical (60° com o chão)."
+   },
+   {
+    "t": "Ache onde a reta bate no topo.",
+    "d": "Subindo 2 km, ela anda para a direita 2 × tg 30° = 2 × √3/3 ≈ 2 × 0,58 = **1,16 km**.",
+    "devagar": "No triângulo de João, o lado vertical mede 2 km (a altura do terreno). O ângulo no canto de baixo, com o lado vertical, é 30°. A tangente de 30° é o lado oposto (o topo) dividido pelo lado vizinho (2 km): topo = 2 × 0,58 = 1,16 km."
+   },
+   {
+    "t": "Área de João.",
+    "d": "Triângulo: 2 × 1,16 ÷ 2 = **1,16 km²**."
+   },
+   {
+    "t": "Porcentagem.",
+    "d": "Terreno: 3 × 2 = 6 km². 1,16 ÷ 6 ≈ 0,19 = **19%**."
+   }
+  ],
+  "alternativas": {
+   "A": "50% seria metade do terreno. A parte de João é a mais estreita.",
+   "B": "Valor de outra divisão, talvez de Pedro ou José somados de forma errada.",
+   "C": "Aparece com erro no ângulo ou na área do triângulo. Refaça: topo = 2 × 0,58 = 1,16 km.",
+   "D": "33% seria se cada irmão ficasse com 1/3 do terreno. Mas a divisão igual é só da área de ouro.",
+   "E": "Correta. 1,16 km² de 6 km² ≈ 19%."
+  },
+  "resumo": "Divisão igual do ângulo não é divisão igual da área. Desenhe o triângulo e use a tangente."
+ },
+ "ENEM-2009-165": {
+  "pede": "Que tipo de contagem serve para escolher o grupo A e para escolher o jogo de abertura.",
+  "saber": "Quando a **ordem não importa**, é **combinação**. Quando a ordem importa, é **arranjo**. Pergunta-teste: trocar a ordem muda o resultado?",
+  "passos": [
+   {
+    "t": "Grupo A.",
+    "d": "Times 1, 2, 3, 4 ou 4, 3, 2, 1 formam o mesmo grupo. A ordem não importa: **combinação**."
+   },
+   {
+    "t": "Jogo de abertura.",
+    "d": "Time X em casa contra Y é diferente de Y em casa contra X. A ordem importa: **arranjo**.",
+    "devagar": "O primeiro sorteado joga no seu campo. Então sortear Flamengo e depois Vasco não é o mesmo que Vasco e depois Flamengo."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. Grupo: combinação. Abertura com mandante: arranjo.",
+   "B": "Está trocado: o grupo é combinação e a abertura é arranjo.",
+   "C": "Permutação usa todos os elementos. Aqui escolhemos 2 de 4.",
+   "D": "Na abertura a ordem importa (mandante e visitante).",
+   "E": "No grupo a ordem não importa."
+  },
+  "resumo": "Ordem importa ⇒ arranjo. Ordem não importa ⇒ combinação."
+ },
+ "ENEM-2009-166": {
+  "pede": "Em que cidade Carlos fez a conexão e para onde embarcou depois.",
+  "saber": "Ângulos no mapa: 90° é um quarto de volta, 135° é um quarto de volta mais meio quarto. Sentido horário é o dos ponteiros do relógio.",
+  "passos": [
+   {
+    "t": "Direção de referência.",
+    "d": "Brasília → Belém aponta praticamente para o **norte** (para cima no mapa)."
+   },
+   {
+    "t": "Gire 135° no sentido horário.",
+    "d": "Do norte, 90° horário leva ao leste; mais 45° leva ao **sudeste**. Nessa direção, a partir de Brasília, está **Belo Horizonte** (13).",
+    "devagar": "Imagine um ponteiro apontando para cima. Gire para a direita até apontar para a direita (90°). Gire mais metade disso (45°): agora ele aponta para baixo e para a direita, o sudeste."
+   },
+   {
+    "t": "Gire 90° no sentido anti-horário.",
+    "d": "Do sudeste, 90° anti-horário leva ao **nordeste**. Saindo de Belo Horizonte para o nordeste, chega-se a **Salvador** (9)."
+   }
+  ],
+  "alternativas": {
+   "A": "Belo Horizonte está certo, mas Curitiba fica ao sul, e não a nordeste.",
+   "B": "Correta. Sudeste de Brasília: Belo Horizonte. Nordeste de lá: Salvador.",
+   "C": "Boa Vista fica a noroeste de Brasília, não a sudeste.",
+   "D": "Goiânia fica a oeste/sudoeste de Brasília, não a sudeste.",
+   "E": "Goiânia e Manaus não seguem os giros pedidos."
+  },
+  "resumo": "Em questões de direção, transforme os graus em pontos cardeais (N, NE, L, SE...) e gire um passo de cada vez."
+ },
+ "ENEM-2009-167": {
+  "pede": "Quantos campos de futebol cabem na área do Pantanal.",
+  "saber": "Para comparar áreas, use a **mesma unidade**. 1 km² = 1.000 m × 1.000 m = **1.000.000 m²**.",
+  "passos": [
+   {
+    "t": "Área de um campo.",
+    "d": "120 × 90 = **10.800 m²**."
+   },
+   {
+    "t": "Área do Pantanal em m².",
+    "d": "150.355 km² ≈ 150.000 × 1.000.000 = **1,5 × 10¹¹ m²**."
+   },
+   {
+    "t": "Divida.",
+    "d": "150.355.000.000 ÷ 10.800 ≈ **14 milhões** de campos.",
+    "devagar": "Arredonde para facilitar: 150.000.000.000 ÷ 10.000 = 15.000.000. Como 10.800 é um pouco mais que 10.000, o resultado fica um pouco abaixo de 15 milhões: cerca de 14 milhões."
+   }
+  ],
+  "alternativas": {
+   "A": "Erro de conversão: faltaram vários zeros (km² para m²).",
+   "B": "Também faltou converter km² para m² corretamente.",
+   "C": "Ainda faltam zeros na conversão.",
+   "D": "Faltou um fator 10. Confira 1 km² = 1.000.000 m².",
+   "E": "Correta. Cerca de 14 milhões de campos."
+  },
+  "resumo": "1 km² = 10⁶ m². Arredondar os números ajuda a achar a ordem de grandeza certa."
+ },
+ "ENEM-2009-168": {
+  "pede": "A mediana das cotações mensais do ovo.",
+  "saber": "**Mediana** é o valor do meio quando os números estão **em ordem crescente**. Com 7 valores, é o 4º.",
+  "passos": [
+   {
+    "t": "Coloque em ordem.",
+    "d": "73,10; 81,60; 82,00; 83,00; 84,00; 84,60; 85,30.",
+    "devagar": "A tabela está na ordem dos meses, não na ordem dos valores. Primeiro reorganize do menor para o maior."
+   },
+   {
+    "t": "Pegue o do meio.",
+    "d": "São 7 valores: o 4º é **R$ 83,00**."
+   }
+  ],
+  "alternativas": {
+   "A": "R$ 73,10 é o menor valor, não o do meio.",
+   "B": "Esse valor não está na lista. Com 7 valores, a mediana é um deles.",
+   "C": "R$ 82,00 é o valor do meio na ordem dos meses. Faltou ordenar.",
+   "D": "Correta. Em ordem, o 4º valor é R$ 83,00.",
+   "E": "R$ 85,30 é o maior valor."
+  },
+  "resumo": "Mediana: primeiro ordene, depois pegue o meio."
+ },
+ "ENEM-2009-169": {
+  "pede": "A vazão depois da reforma, se a velocidade da água não mudar.",
+  "saber": "A vazão é Q = A × v. A área do trapézio é **(base maior + base menor) × altura ÷ 2**.",
+  "passos": [
+   {
+    "t": "Área antes.",
+    "d": "(30 + 20) × 2,5 ÷ 2 = **62,5 m²**."
+   },
+   {
+    "t": "Velocidade.",
+    "d": "v = 1.050 ÷ 62,5 = **16,8 m/s**."
+   },
+   {
+    "t": "Área depois.",
+    "d": "(49 + 41) × 2 ÷ 2 = **90 m²**."
+   },
+   {
+    "t": "Nova vazão.",
+    "d": "90 × 16,8 = **1.512 m³/s**.",
+    "devagar": "Outro jeito: a área cresceu de 62,5 para 90, ou seja, 90 ÷ 62,5 = 1,44 vez. A vazão cresce igual: 1.050 × 1,44 = 1.512."
+   }
+  ],
+  "alternativas": {
+   "A": "90 é a nova área, em m². Falta multiplicar pela velocidade.",
+   "B": "Aparece ao calcular a área do trapézio sem dividir por 2 em uma das figuras.",
+   "C": "1.050 é a vazão antes da reforma.",
+   "D": "Correta. 90 m² × 16,8 m/s = 1.512 m³/s.",
+   "E": "Esse valor não sai das contas. Confira as áreas dos dois trapézios."
+  },
+  "resumo": "Se uma grandeza é produto de duas e uma fica fixa, a outra muda na mesma proporção."
+ },
+ "ENEM-2009-170": {
+  "pede": "Qual dispositivo guarda as 150 fotos sobrando o menor espaço possível.",
+  "saber": "1 megapixel = 1 milhão de pontos, e cada ponto usa 3 bytes. Comprimir 95% quer dizer que **sobram só 5%**.",
+  "passos": [
+   {
+    "t": "Tamanho de uma foto sem compressão.",
+    "d": "2 milhões × 3 bytes = 6.000.000 bytes = **6 MB**."
+   },
+   {
+    "t": "Com compressão.",
+    "d": "5% de 6 MB = **0,3 MB** por foto.",
+    "devagar": "Comprimir 95% não deixa 95%: tira 95% e deixa 5%. 5% de 6 = 0,05 × 6 = 0,3."
+   },
+   {
+    "t": "150 fotos.",
+    "d": "150 × 0,3 = **45 MB**."
+   },
+   {
+    "t": "Escolha o menor que caiba.",
+    "d": "16 MB não cabe; **64 MB** cabe e sobra o mínimo."
+   }
+  ],
+  "alternativas": {
+   "A": "700 MB cabe, mas sobra muito espaço.",
+   "B": "1 GB = 1.000 MB: sobra muito mais.",
+   "C": "16 GB: sobra muitíssimo.",
+   "D": "16 MB não cabe: as fotos ocupam 45 MB.",
+   "E": "Correta. 45 MB cabem em 64 MB, com a menor sobra."
+  },
+  "resumo": "Comprimir p% deixa (100 − p)%. Depois escolha o menor que caiba."
+ },
+ "ENEM-2009-171": {
+  "pede": "Quantas vezes menor é a chance de acertar a quina com uma aposta de 9 dezenas do que com 84 apostas simples diferentes.",
+  "saber": "Uma aposta de 9 dezenas custa o mesmo que 84 apostas simples (C(9,6) = 84). Para comparar, conte **quantos resultados do sorteio dão quina** em cada caso.",
+  "passos": [
+   {
+    "t": "Quinas de uma aposta simples.",
+    "d": "Acertar 5 das 6 dezenas escolhidas e errar 1: C(6,5) × 54 = 6 × 54 = **324** resultados.",
+    "devagar": "Para dar quina, 5 dos 6 números sorteados têm que estar entre os seus 6 (6 jeitos de escolher quais 5), e o 6º sorteado tem que ser um dos 54 números que você não marcou."
+   },
+   {
+    "t": "84 apostas simples.",
+    "d": "Sem 5 números em comum, as quinas não se repetem: 84 × 324 = **27.216**."
+   },
+   {
+    "t": "Aposta de 9 dezenas.",
+    "d": "5 dos sorteados entre os 9 marcados e 1 fora (51 números): C(9,5) × 51 = 126 × 51 = **6.426**."
+   },
+   {
+    "t": "Compare.",
+    "d": "27.216 ÷ 6.426 ≈ **4,2**: cerca de 4 vezes menor."
+   }
+  ],
+  "alternativas": {
+   "A": "Muito pequena a diferença: as contas mostram cerca de 4 vezes.",
+   "B": "Abaixo do valor real. Confira C(9,5) = 126 e 126 × 51.",
+   "C": "Correta. 27.216 ÷ 6.426 ≈ 4,2.",
+   "D": "9 é o número de dezenas da aposta, não a razão entre as probabilidades.",
+   "E": "Aparece ao usar números errados de dezenas restantes (54 ou 51)."
+  },
+  "resumo": "Para comparar chances com o mesmo total de sorteios possíveis, basta comparar quantos resultados favoráveis cada estratégia tem."
+ },
+ "ENEM-2009-172": {
+  "pede": "A diferença entre o que se gastou importando e o que se ganhou exportando em 2009 inteiro.",
+  "saber": "De janeiro a maio os valores em dólares já foram dados no texto. De junho a dezembro, calcule: **volume × preço por m³**.",
+  "passos": [
+   {
+    "t": "Volumes de junho a dezembro.",
+    "d": "Importação: 7/5 × 9 = 12,6 milhões de m³. Exportação: 7/5 × 11 = 15,4 milhões de m³."
+   },
+   {
+    "t": "Valores de junho a dezembro.",
+    "d": "Importação: 12,6 × 340 = 4.284 milhões. Exportação: 15,4 × 230 = 3.542 milhões."
+   },
+   {
+    "t": "Some com janeiro a maio.",
+    "d": "Gasto: 2.840 + 4.284 = 7.124 milhões. Receita: 2.240 + 3.542 = 5.782 milhões.",
+    "devagar": "Os 2,84 bilhões e 2,24 bilhões do texto viram 2.840 e 2.240 milhões, para ficar tudo na mesma unidade."
+   },
+   {
+    "t": "Diferença.",
+    "d": "7.124 − 5.782 = 1.342 milhões ≈ **1,34 bilhão de dólares**."
+   }
+  ],
+  "alternativas": {
+   "A": "600 milhões é só a diferença de janeiro a maio (2,84 − 2,24).",
+   "B": "840 milhões é 7/5 de 600, só a parte de junho a dezembro calculada de outra forma.",
+   "C": "Correta. 7.124 − 5.782 ≈ 1,34 bilhão.",
+   "D": "1,44 bilhão é 600 + 840 milhões: aplicou 7/5 à diferença em dólares de janeiro a maio. Mas de junho em diante os preços são outros, então é preciso calcular volume × preço.",
+   "E": "Valor alto demais: confira as multiplicações."
+  },
+  "resumo": "Use os dados exatos quando o texto dá, e calcule só o que falta. Junte tudo na mesma unidade."
+ },
+ "ENEM-2009-173": {
+  "pede": "Quanto de parafina a vela usa sem a pirâmide do topo.",
+  "saber": "Volume da pirâmide = **área da base × altura ÷ 3**. Os blocos estão separados por 1 cm, mas os espaços não têm parafina.",
+  "passos": [
+   {
+    "t": "Ache a altura de cada bloco.",
+    "d": "19 cm − 3 espaços de 1 cm = 16 cm de parafina. São 4 blocos iguais: **4 cm** cada.",
+    "devagar": "Entre 4 blocos empilhados há 3 vãos. Tirando esses 3 cm de vão, sobram 16 cm, divididos em 4 blocos de 4 cm."
+   },
+   {
+    "t": "Junte os blocos.",
+    "d": "Sem os vãos, os 4 blocos formam uma pirâmide inteira de base 6 × 6 e altura 16: V = 36 × 16 ÷ 3 = **192 cm³**."
+   },
+   {
+    "t": "Tire a pirâmide do topo.",
+    "d": "Base 1,5 × 1,5 = 2,25 e altura 4: V = 2,25 × 4 ÷ 3 = **3 cm³**."
+   },
+   {
+    "t": "Subtraia.",
+    "d": "192 − 3 = **189 cm³**."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece ao tirar mais do que a pirâmide pequena do topo.",
+   "B": "Correta. 192 − 3 = 189 cm³.",
+   "C": "192 cm³ é a vela inteira, ainda com a pirâmide do topo.",
+   "D": "216 = 36 × 18 ÷ 3: usou altura errada (não descontou os vãos certos).",
+   "E": "540 = 36 × 15: esqueceu de dividir por 3 na fórmula da pirâmide."
+  },
+  "resumo": "Volume de pirâmide tem ÷ 3. Antes de calcular, descubra o que é sólido e o que é vazio."
+ },
+ "ENEM-2009-174": {
+  "pede": "Quanto o ponto Q anda no eixo x quando P anda uma distância d sobre a circunferência.",
+  "saber": "Numa circunferência de raio r, andar um arco d corresponde a girar um ângulo **θ = d/r** (em radianos). A posição horizontal de um ponto no círculo é dada pelo **cosseno** desse ângulo.",
+  "passos": [
+   {
+    "t": "Veja onde P começa.",
+    "d": "P está no ponto mais à esquerda do círculo, a uma distância r do centro."
+   },
+   {
+    "t": "Gire P.",
+    "d": "Andando d no sentido anti-horário, P gira o ângulo d/r em torno do centro e desce, chegando mais perto do centro na horizontal.",
+    "devagar": "Imagine um relógio com P no 9. Girando no sentido anti-horário, P vai para o 8, o 7... Ele se move um pouco para a direita. A distância horizontal de P até o centro passa a ser r·cos(d/r)."
+   },
+   {
+    "t": "Calcule o deslocamento de Q.",
+    "d": "Antes: r à esquerda do centro. Depois: r·cos(d/r) à esquerda. Q andou **r(1 − cos(d/r))**."
+   }
+  ],
+  "alternativas": {
+   "A": "O seno dá o deslocamento vertical, e não o horizontal.",
+   "B": "Correta. Q anda r − r·cos(d/r) = r(1 − cos(d/r)).",
+   "C": "A tangente não dá posição horizontal no círculo.",
+   "D": "O ângulo é d/r, e não r/d. E sem o 1 − não mede deslocamento.",
+   "E": "Ângulo invertido (r/d) e falta a diferença em relação ao início."
+  },
+  "resumo": "Arco ÷ raio = ângulo em radianos. Horizontal usa cosseno; vertical usa seno."
+ },
+ "ENEM-2009-175": {
+  "pede": "O valor de NF (famílias estimadas).",
+  "saber": "Monte equações com o que o texto diz. TC = NV/NF e TA = NA/NV. O índice é a média das duas.",
+  "passos": [
+   {
+    "t": "Primeira equação.",
+    "d": "(TC + TA)/2 = 0,6 ⇒ **TC + TA = 1,2**."
+   },
+   {
+    "t": "Segunda equação.",
+    "d": "Dobrando NF, TC cai pela metade: (TC/2 + TA)/2 = 0,5 ⇒ **TC/2 + TA = 1**.",
+    "devagar": "TC = NV/NF. Se NF dobra, a fração fica NV/(2NF), metade da anterior. TA não depende de NF, então não muda."
+   },
+   {
+    "t": "Resolva.",
+    "d": "Subtraindo: TC/2 = 0,2 ⇒ TC = 0,4 e TA = 0,8."
+   },
+   {
+    "t": "Use NA + NV = 3.600.",
+    "d": "TA = NA/NV = 0,8 ⇒ NA = 0,8NV. Então 1,8NV = 3.600 ⇒ NV = 2.000."
+   },
+   {
+    "t": "Ache NF.",
+    "d": "TC = NV/NF ⇒ 0,4 = 2.000/NF ⇒ **NF = 5.000**."
+   }
+  ],
+  "alternativas": {
+   "A": "10.000 seria o NF já dobrado.",
+   "B": "Não fecha: com NF = 7.500, TC = 2.000/7.500 ≈ 0,27.",
+   "C": "Correta. NF = 2.000 ÷ 0,4 = 5.000.",
+   "D": "Não fecha com TC = 0,4.",
+   "E": "3.000 não fecha: TC daria 0,67."
+  },
+  "resumo": "Traduza cada frase em equação. Duas informações sobre o índice dão duas equações."
+ },
+ "ENEM-2009-176": {
+  "pede": "Se Joana conseguiu cumprir o programa completo entre 10h30 e 11h07.",
+  "saber": "Some todos os tempos do programa e compare com o tempo que ela teve. Atenção ao número de descansos: entre 18 séries há **17 intervalos**.",
+  "passos": [
+   {
+    "t": "Tempo disponível.",
+    "d": "De 10h30 a 11h07: **37 minutos**."
+   },
+   {
+    "t": "Aquecimento.",
+    "d": "10 min de esteira + 1 min de descanso = **11 min**."
+   },
+   {
+    "t": "Exercícios.",
+    "d": "3 séries × 6 aparelhos = 18 séries × 30 s = **9 min**."
+   },
+   {
+    "t": "Descansos entre séries.",
+    "d": "18 séries têm 17 intervalos de 60 s = **17 min**.",
+    "devagar": "Pense em 3 séries: série, descanso, série, descanso, série. São só 2 descansos para 3 séries. Para 18 séries, são 17 descansos."
+   },
+   {
+    "t": "Some.",
+    "d": "11 + 9 + 17 = **37 min**. Exatamente o tempo que ela teve."
+   }
+  ],
+  "alternativas": {
+   "A": "Ela conseguiu fazer tudo, não só a metade.",
+   "B": "Correta. 11 + 9 + 17 = 37 minutos, exatamente o tempo disponível.",
+   "C": "Aparece se contar 18 descansos. São 17, e aí não falta tempo.",
+   "D": "Não sobram 7 minutos: o tempo bate exatamente.",
+   "E": "Ela conseguiu fazer todas as séries com todos os descansos."
+  },
+  "resumo": "Em contagens de intervalos, n atividades seguidas têm n − 1 intervalos entre elas."
+ },
+ "ENEM-2009-177": {
+  "pede": "Qual argumento explica por que um corte numa pirâmide de base quadrada pode ter 5 lados.",
+  "saber": "Quando um plano corta um sólido, cada face cortada vira **um lado** da figura do corte. Uma pirâmide de base quadrada tem **5 faces**: 4 triângulos e o quadrado da base.",
+  "passos": [
+   {
+    "t": "Conte as faces.",
+    "d": "4 faces laterais + 1 base = **5 faces**."
+   },
+   {
+    "t": "Ligue faces e lados.",
+    "d": "Cada face que o plano atravessa deixa um segmento de reta. Se o plano atravessar as 5 faces, o corte terá **5 lados**.",
+    "devagar": "Imagine cortar a pirâmide com uma faca inclinada que pega um pedaço da base e sobe pelos 4 lados. A faca deixa uma marca em cada uma das 5 faces. Juntas, as 5 marcas formam um pentágono."
+   }
+  ],
+  "alternativas": {
+   "A": "Fala de 4 lados. O artesão concluiu que pode haver 5.",
+   "B": "Explica uma divisão das faces, mas não justifica um pentágono.",
+   "C": "Correta. Cada face cortada dá um lado. Cortando as 5 faces, o corte tem 5 lados.",
+   "D": "Diz que todo corte tem 5 lados, o que é falso: um corte paralelo à base dá um quadrado.",
+   "E": "Diz que todo corte tem 4 lados, o que também é falso: há cortes triangulares e pentagonais."
+  },
+  "resumo": "Número de lados do corte = número de faces que o plano atravessa."
+ },
+ "ENEM-2009-178": {
+  "pede": "Qual opção faz João gastar menos no total.",
+  "saber": "Calcule o custo total de cada opção, com calma. O empréstimo de José custa **25% a mais** do valor emprestado (× 1,25).",
+  "passos": [
+   {
+    "t": "Dívidas originais.",
+    "d": "Cheque: 12 × 150 = R$ 1.800. Cartão: 5 × 80 = R$ 400."
+   },
+   {
+    "t": "Quitações à vista.",
+    "d": "Cheque com 2 parcelas de desconto: 10 × 150 = R$ 1.500. Cartão com 25% de desconto: R$ 300."
+   },
+   {
+    "t": "Custo de cada opção.",
+    "d": "A: 18 × 125 = 2.250. B: (1.500 + 300) × 1,25 = 2.250. C: 1.800 + 400 = 2.200. D: 1.500 × 1,25 + 400 = 2.275. E: 300 × 1,25 + 1.800 = **2.175**.",
+    "devagar": "Na opção E, João pega R$ 300 com José, quita o cartão e devolve 300 × 1,25 = 375. O cheque ele paga normalmente: 1.800. Total 375 + 1.800 = 2.175."
+   },
+   {
+    "t": "Escolha a menor.",
+    "d": "**R$ 2.175**, opção E."
+   }
+  ],
+  "alternativas": {
+   "A": "Renegociar custa R$ 2.250.",
+   "B": "Pegar tudo com José custa R$ 2.250.",
+   "C": "Pagar tudo em dia custa R$ 2.200, mais que a opção E.",
+   "D": "Custa R$ 2.275, a mais cara.",
+   "E": "Correta. R$ 375 + R$ 1.800 = R$ 2.175, o menor gasto."
+  },
+  "resumo": "Em questões de qual sai mais barato, calcule o total de cada opção antes de decidir."
+ },
+ "ENEM-2009-179": {
+  "pede": "A área mínima do telhado para encher a cisterna.",
+  "saber": "Siga a receita do texto: volume = demanda diária × dias, mais 10%. Depois, área = volume em litros ÷ chuva em mm.",
+  "passos": [
+   {
+    "t": "Volume sem adicional.",
+    "d": "2.000 L × 15 dias = 30.000 L."
+   },
+   {
+    "t": "Some 10%.",
+    "d": "30.000 × 1,1 = **33.000 L**."
+   },
+   {
+    "t": "Área do telhado.",
+    "d": "33.000 ÷ 110 = **300 m²**: 15 m por 20 m.",
+    "devagar": "Cada mm de chuva em 1 m² dá 1 L. Com 110 mm, cada m² de telhado junta 110 L. Para juntar 33.000 L: 33.000 ÷ 110 = 300 m²."
+   }
+  ],
+  "alternativas": {
+   "A": "30 m² é 10 vezes menos: erro de vírgula na divisão.",
+   "B": "Correta. 33.000 ÷ 110 = 300 m².",
+   "C": "3.000 m² é 10 vezes mais: erro de vírgula.",
+   "D": "Valor sem o adicional de 10% e com erro de vírgula.",
+   "E": "Dividiu por 10 em vez de 110."
+  },
+  "resumo": "Siga a fórmula do texto na ordem. Confira a ordem de grandeza: 15 dias de água para uma casa não pedem um telhado de 3.000 m²."
+ },
+ "ENEM-2009-180": {
+  "pede": "O maior número de doses com risco total de até 35%.",
+  "saber": "É mais fácil calcular a chance de **nada** dar errado e depois tirar de 100%. Se cada dose tem 90% de chance de não dar efeito, n doses têm **0,9ⁿ**.",
+  "passos": [
+   {
+    "t": "Escreva o risco.",
+    "d": "Risco de algum efeito em n doses = 1 − 0,9ⁿ."
+   },
+   {
+    "t": "Teste 3 doses.",
+    "d": "0,9³ = 0,729 ⇒ risco 27,1%."
+   },
+   {
+    "t": "Teste 4 doses.",
+    "d": "0,9⁴ = 0,6561 ⇒ risco **34,4%** (até 35%: serve).",
+    "devagar": "0,729 × 0,9 = 0,6561. Então a chance de nada dar errado é 65,61%, e a de algo dar errado é 100% − 65,61% = 34,39%."
+   },
+   {
+    "t": "Teste 6 doses.",
+    "d": "0,9⁶ ≈ 0,531 ⇒ risco ≈ 46,9%: passa de 35%."
+   }
+  ],
+  "alternativas": {
+   "A": "3 doses servem, mas 4 também servem. A pergunta quer o maior.",
+   "B": "Correta. Com 4 doses o risco é 34,4%, ainda abaixo de 35%.",
+   "C": "6 doses dão cerca de 47% de risco.",
+   "D": "8 doses dão cerca de 57% de risco.",
+   "E": "10 doses dão cerca de 65% de risco. Somar 10% por dose (100%) também está errado."
+  },
+  "resumo": "Chance de pelo menos um: 1 − (chance de nenhum). Não some as porcentagens de cada vez."
+ }
+}

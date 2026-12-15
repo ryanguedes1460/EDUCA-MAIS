@@ -322,6 +322,18 @@ export default [
       return o && { ...o,
         statement: `Uma academia tem ${a1} alunos na primeira semana e, a cada semana, entram ${d} novos alunos, sem desistências. Quantos alunos ela terá na ${n}ª semana?`,
         explanation: `É uma PA com a₁ = ${a1} e razão ${d}: aₙ = a₁ + (n − 1)·r = ${a1} + ${n - 1}·${d} = ${num(an)}.`,
+        res: {
+          pede: `Quantos alunos a academia terá na ${n}ª semana.`,
+          saber: 'Quando a cada etapa se soma sempre a **mesma quantidade**, temos uma **progressão aritmética** (PA). Essa quantidade fixa se chama **razão**.',
+          passos: [
+            ['Identifique o 1º termo e a razão.', `a₁ = ${a1} (alunos da 1ª semana) e r = ${d} (novos alunos por semana).`],
+            ['Conte quantas vezes a razão é somada.', `Da 1ª até a ${n}ª semana, a razão é somada ${n - 1} vezes.`, `Na 1ª semana ainda não entrou ninguém novo. Na 2ª, somou 1 vez; na 3ª, 2 vezes. Na ${n}ª, ${n - 1} vezes.`],
+            ['Calcule o termo pedido.', `a${n} = ${a1} + ${n - 1}·${d} = **${num(an)}**.`]
+          ],
+          alts: { [num(a1 + n * d)]: `Somou a razão ${n} vezes. Na ${n}ª semana ela foi somada só ${n - 1} vezes.`, [num(a1 + (n - 2) * d)]: 'Somou a razão uma vez a menos: esse é o número da semana anterior.', [num(n * d)]: 'Esqueceu os alunos da 1ª semana (o a₁).', [num(an + d * 2)]: 'Passou duas semanas da pedida.', [num(a1 * n)]: 'Multiplicou o 1º termo pelo número de semanas, sem usar a razão.' },
+          certa: `a${n} = ${a1} + (${n} − 1)·${d} = ${num(an)}.`,
+          resumo: 'PA: aₙ = a₁ + (n − 1)·r. A razão é somada uma vez a menos que a posição do termo.'
+        },
         hint: 'Na PA, do 1º ao n-ésimo termo somamos a razão (n − 1) vezes.' };
     }
   },
