@@ -12,6 +12,7 @@ import { ensureSeed, catalog } from './core/conteudo.js';
 import { migrateV02 } from './lib/migrar-v02.js';
 import { on, emit } from './core/bus.js';
 import * as controles from './core/controles.js';
+import * as plano from './core/plano.js';
 import * as protecao from './core/protecao.js';
 import * as atividade from './core/atividade.js';
 import { startWorlds, applyWorld, WORLDS, worldOf, setWorld } from './app/mundos.js';
@@ -38,6 +39,7 @@ export const VIEWS = {
   anotacoes: { load: T('anotacoes'), title: 'Anotações', feature: 'anotacoes' },
   redacao: { load: T('redacao'), title: 'Redação', feature: 'redacao' },
   perfil: { load: T('perfil'), title: 'Perfil' },
+  planos: { load: T('planos'), title: 'Planos e assinatura' },
   // Telas da conta, da professora e da administração (dentro do visual novo)
   entrar: { legacy: L('entrar'), title: 'Entrar', bare: true },
   conta: { legacy: L('conta'), title: 'Minha conta' },
@@ -54,7 +56,7 @@ export const VIEWS = {
   admin: { legacy: L('admin'), title: 'Painel da professora', needs: 'admin.access' }
 };
 // Endereços da versão anterior continuam funcionando
-const ALIAS = { cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', plano: 'cronograma', aparencia: 'perfil', inicio: 'inicio' };
+const ALIAS = { assinatura: 'planos', assinar: 'planos', plano: 'cronograma', cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', aparencia: 'perfil', inicio: 'inicio' };
 
 export function parseHash() {
   const raw = location.hash.slice(1);
@@ -147,6 +149,7 @@ function App() {
       on('sync:status', s => setSst({ ...s })),
       on('auth:profile', () => force(x => x + 1)),
       on('controles:change', () => force(x => x + 1)),
+      on('plano:change', () => force(x => x + 1)),
       on('shell:refresh', () => { force(x => x + 1); setRoute(parseHash()); }),
       on('app:update', () => setUpd(true)),
       on('content:change', () => loadAviso())
@@ -212,6 +215,7 @@ function App() {
         <div class="side-top"><${Brand} /><button class="btn ghost icon only-sm" onClick=${() => setMenu(false)} aria-label="Fechar menu"><${Icon} name="x" /></button></div>
         <nav class="side-nav" id="nav" aria-label="Seções">${grupos.map(([g, items]) => html`<div class="side-group">${g && html`<div class="side-label">${g}</div>`}${items.map(link)}</div>`)}</nav>
         <div class="side-foot">
+          ${configured && auth.isLogged() && !auth.can('admin.access') && html`<a href="#planos" data-v="planos" class=${'side-link plano-link' + (active('planos') ? ' active' : '')} onClick=${() => setMenu(false)}><${Icon} name="star" />${plano.pago() ? `Plano ${plano.plano().name}` : 'Assinar um plano'}</a>`}
           <a href="#duvidas" data-v="duvidas" class=${'side-link' + (active('duvidas') ? ' active' : '')} onClick=${() => setMenu(false)}><${Icon} name="message" />Fale conosco</a>
           <button class="side-user" id="who" onClick=${() => { setMenu(false); go('perfil'); }} aria-label="Perfil"><span class="avatar">${(nome[0] || '★').toUpperCase()}</span><span class="grow ellipsis"><b>${nome.split(/[ @]/)[0] || 'Meu perfil'}</b><span class="tiny faint">Perfil e aparência</span></span><${Icon} name="settings" size=${16} /></button>
         </div>
@@ -281,6 +285,7 @@ async function enterAccount() {
   }
   await aparencia.load(); applyWorld();
   await controles.load().catch(() => {});
+  await plano.load().catch(() => {});
   chooseGuest(false);
   emit('shell:refresh');
   await sync.syncNow({ content: true });
@@ -297,6 +302,7 @@ async function leaveAccount() {
   await ensureSeed();
   await aparencia.load(); applyWorld();
   await controles.load();
+  await plano.load().catch(() => {});
   location.hash = '#entrar';
   emit('shell:refresh');
 }

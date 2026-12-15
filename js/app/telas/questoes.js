@@ -1,5 +1,6 @@
 // Banco de questões, prática com correção na hora, simulado como prova real (correção no fim),
 // desafio do dia, revisão do caderno de erros e listas do professor.
+import * as plano from '../../core/plano.js';
 import { html, useState, useEffect, useRef, useMemo, useApp, go, PageHead, Field, Select, Bar, Empty, Loading, toast, confirmar, subjectIcon, Icon } from '../ui.js';
 import * as store from '../../core/store.js';
 import * as auth from '../../core/auth.js';
@@ -191,6 +192,7 @@ function Resolver({ run, setRun, cat, onFinish, onQuit }) {
   const confirm = async () => {
     if (!sel || answered || run.busy) return;
     run.busy = true;
+    if (!run.assignment && !exam && !(await plano.podeResponder(cat, q))) { run.busy = false; return; }
     const ok = q.options.find(o => o.id === sel)?.is_correct === true;
     const res = [...run.res]; res[run.i] = ok; const chosen = [...run.chosen]; chosen[run.i] = sel;
     setRun({ ...run, res, chosen });
@@ -300,6 +302,7 @@ export default function Questoes({ params = [], modo }) {
 
   const begin = async ({ mode, qs, title, limitMs = 0, attempt, assignment, chosen, res, extra = {} }) => {
     if (!qs.length) return toast('Nenhuma questão para praticar.');
+    if (mode === 'simulado' && !attempt && !assignment && !(await plano.podeSimulado(!!extra.cnh))) return;
     const t = Date.now();
     let att = attempt;
     if (!att && (mode === 'simulado' || mode === 'desafio')) att = await store.put('exam_attempts', { title: (title || 'Simulado').slice(0, 120), filters: { ids: qs.map(q => q.id), limitMs, ...extra }, total: qs.length, correct: 0, started_at: nowISO(), finished_at: null, assignment_id: assignment?.assignment_id || null });
