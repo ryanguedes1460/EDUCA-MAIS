@@ -16,8 +16,9 @@ import * as protecao from './core/protecao.js';
 import * as atividade from './core/atividade.js';
 import { startWorlds, applyWorld, WORLDS, worldOf, setWorld } from './app/mundos.js';
 import { Busca } from './app/busca.js';
+import * as comunidade from './core/comunidade.js';
 
-export const VERSION = '3.1.0-dev';
+export const VERSION = '3.2.0-dev';
 
 // ---------------- Telas ----------------
 // feature = parte que a professora pode liberar ou bloquear para cada aluno (js/core/controles.js)
@@ -50,11 +51,12 @@ export const VIEWS = {
   trilhas: { load: T('trilhas'), title: 'Trilhas e resumos' },
   provas: { load: T('provas'), title: 'Provas e bancas', feature: 'questoes' },
   condutores: { load: T('condutores'), title: 'Formação de Condutores', feature: 'condutores' },
+  comunidade: { load: T('comunidade'), title: 'Comunidade', feature: 'comunidade', needs: 'login' },
   resumo: { load: T('trilhas'), title: 'Resumo', props: { modo: 'resumo' } },
   admin: { legacy: L('admin'), title: 'Painel da professora', needs: 'admin.access' }
 };
 // Endereços da versão anterior continuam funcionando
-const ALIAS = { cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', plano: 'cronograma', aparencia: 'perfil', inicio: 'inicio' };
+const ALIAS = { amigos: 'comunidade', salas: 'comunidade', grupo: 'comunidade', cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', plano: 'cronograma', aparencia: 'perfil', inicio: 'inicio' };
 
 export function parseHash() {
   const raw = location.hash.slice(1);
@@ -71,6 +73,7 @@ const MENU = [
   [null, [['inicio', 'home', 'Início']]],
   ['Estudar', [['estudar', 'bookOpen', 'Matérias'], ['trilhas', 'route', 'Trilhas e resumos'], ['aulas', 'play', 'Aulas'], ['redacao', 'feather', 'Redação'], ['anotacoes', 'note', 'Anotações'], ['materiais', 'folder', 'Materiais']]],
   ['Praticar', [['praticar', 'target', 'Treinos'], ['questoes', 'list', 'Banco de questões'], ['provas', 'landmark', 'Provas e bancas'], ['erros', 'bandage', 'Caderno de erros'], ['flashcards', 'cards', 'Flashcards']]],
+  ['Comunidade', [['comunidade', 'users', 'Salas e amigos']]],
   ['Habilitação', [['condutores', 'car', 'Formação de Condutores']]],
   ['Organizar', [['cronograma', 'calendar', 'Cronograma'], ['progresso', 'chart', 'Progresso'], ['objetivo', 'trophy', 'Meu objetivo'], ['foco', 'timer', 'Sala de foco']]]
 ];
@@ -329,6 +332,7 @@ async function boot() {
   startWorlds();
   protecao.start();
   atividade.iniciar();
+  comunidade.iniciar();
   on('auth:change', async ({ event }) => {
     if (event === 'SIGNED_IN' && auth.state.user && store.currentScope() !== auth.state.user.id) await enterAccount();
     if (event === 'SIGNED_OUT') await leaveAccount();
