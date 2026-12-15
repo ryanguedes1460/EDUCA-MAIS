@@ -20,3 +20,5 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 | ENEM-2013-136, 138, 139, 140, 143, 147, 157, 161, 162, 164, 165, 166, 168, 171, 178 | Enunciado incompleto: falta o texto de apoio que vinha antes da imagem ou da pergunta (dados ou regras necessários para resolver). |
 | ENEM-2013-145 | Alternativa A aparece como 17/10, mas a contagem dá 17/70 (17 reservadas de 70). Conferir texto da alternativa. |
 - ENEM-2014-139, 140, 144, 145, 146, 147, 149, 150, 152, 153, 154, 155, 156, 159, 160, 161, 163, 164, 167, 170, 171, 173, 174, 175, 177, 178, 179, 180: enunciado incompleto (falta texto ou dado de apoio).
+- ENEM-2015-136, 137, 139, 141, 142, 146, 147, 148, 149, 150, 151, 152, 153, 155, 156, 160, 162, 163, 164, 166, 167, 168, 169, 170, 171, 173, 174, 175, 176, 177, 178, 179: enunciado incompleto (falta texto ou dado de apoio).
+- ENEM-2015-180: com P(x) = 8 + 5cos((πx − π)/6), o máximo é em x = 1 (janeiro), mas o gabarito diz D (julho, que é o mínimo). Conferir a fórmula ou o gabarito.
