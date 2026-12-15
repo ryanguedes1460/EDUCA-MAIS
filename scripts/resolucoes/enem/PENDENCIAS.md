@@ -39,3 +39,5 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 - ENEM-2022-157: as alternativas D e E aparecem com "625 + 5q", mas com parcela fixa de 675 o certo é 675 + 5q. Conferir a imagem das alternativas.
 - ENEM-2022-145: mantendo 2 000 gemas para 100 000 moedas, o pacote com 10 000 gemas leva 500 000 moedas (ou 300 000 a mais que dois pacotes básicos); o gabarito diz E (400 000). Conferir o texto.
 - ENEM-2022-147: as contas dão 15 compradores antes e 36 a mais depois (aumento de 240%), fora de todas as faixas; o gabarito diz C (bom). Conferir o enunciado.
+- ENEM-2023-141, 142, 146: enunciado incompleto (falta o texto de apoio antes da pergunta).
+- ENEM-2023-163: figura difícil de descrever (fica para depois).
