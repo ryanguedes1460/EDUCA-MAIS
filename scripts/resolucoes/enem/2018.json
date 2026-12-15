@@ -172,7 +172,7 @@
    "B": "B tem mais massa que A.",
    "C": "C tem a menor força.",
    "D": "C é menor que A.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Compare pares que diferem em uma coisa só."
  },
@@ -264,7 +264,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "Alpha e Beta não empatam.",
    "C": "Alpha e Beta não empatam.",
    "D": "Gama andou menos, não mais.",
@@ -318,7 +318,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "Troca os denominadores.",
    "C": "Inverte as frações.",
    "D": "Não sai das contas certas.",
@@ -427,7 +427,7 @@
   ],
   "alternativas": {
    "A": "Seria o triângulo acima da reta y = x.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Seria o quadrado inteiro.",
    "D": "Seria outro triângulo, abaixo de x + y = 10.",
    "E": "Seria um triângulo maior."
@@ -456,7 +456,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Usa 16² ou outro erro."
   },
   "resumo": "Corda tangente ao círculo de dentro: R² − r² = (metade da corda)²."
@@ -506,7 +506,7 @@
    "B": "Tem um ângulo obtuso.",
    "C": "Tem um ângulo obtuso.",
    "D": "Os remos são iguais, então não é escaleno.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Classifique o triângulo pelos lados e pelos ângulos."
  },
@@ -532,7 +532,7 @@
    "A": "Não é o máximo.",
    "B": "Não é o máximo.",
    "C": "Com 6h21 aparecendo 2 vezes.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não cabe: a moda deixaria de ser 6h21."
   },
   "resumo": "Em perguntas de \"no máximo\", teste os casos e veja qual regra limita."
@@ -552,7 +552,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "Não sai das contas certas.",
    "C": "Erro de uma casa na conversão.",
    "D": "Não sai das contas certas.",
@@ -580,7 +580,7 @@
   ],
   "alternativas": {
    "A": "Usa uma conta errada.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "15% de 160 ha, sem considerar produtividades.",
    "E": "Não sai das contas certas."
@@ -609,7 +609,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não sai das contas certas."
   },
   "resumo": "Em pictogramas, descubra quanto vale cada figura."
@@ -634,7 +634,7 @@
   ],
   "alternativas": {
    "A": "É a distância entre os focos.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
@@ -656,7 +656,7 @@
    "B": "Esquece a final.",
    "C": "Começa contando 128 partidas na 1ª fase.",
    "D": "Conta jogadores, não partidas.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Em eliminatória simples, partidas = participantes − 1."
  },
@@ -675,7 +675,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "O máximo usa 5 anos.",
    "C": "Usa só a redução de 1/3.",
    "D": "Usa 1/6 no mínimo.",
@@ -700,7 +700,7 @@
   "alternativas": {
    "A": "É onde ela entrou.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
   },
@@ -727,7 +727,7 @@
   "alternativas": {
    "A": "Mistura compactos e caminhonetes.",
    "B": "Mistura compactos e caminhonetes.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Arranjo já conta a ordem; multiplicar por 2 × 2 conta duas vezes.",
    "E": "Esquece de distribuir entre os estandes."
   },
@@ -750,7 +750,7 @@
   "alternativas": {
    "A": "É o que falta, sem dividir pelo peso.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
   },
@@ -774,7 +774,7 @@
    "A": "Esquece que o total cresce.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não sai das contas certas."
   },
   "resumo": "Ao acrescentar itens, o total também aumenta."
@@ -790,7 +790,7 @@
   ],
   "alternativas": {
    "A": "Não sai das contas certas.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
@@ -818,7 +818,7 @@
   "alternativas": {
    "A": "Esquece o limite de cima.",
    "B": "Esquece o limite de baixo.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Só o guindaste.",
    "E": "Não sai das contas certas."
   },
@@ -843,7 +843,7 @@
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Transforme direções em ângulos e faça as contas."
  },
@@ -895,7 +895,7 @@
   "alternativas": {
    "A": "Esquece que dobra a cada 2 anos ou usa outra base.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Usa 100 000 sem dividir por 0,25.",
    "E": "Não sai das contas certas."
   },
@@ -921,7 +921,7 @@
   ],
   "alternativas": {
    "A": "Não sai das contas certas.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
@@ -945,7 +945,7 @@
   "alternativas": {
    "A": "Não alcança 141,5.",
    "B": "Não alcança 141,5.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Tem a maior chance, mas 140 não basta.",
    "E": "Basta, mas tem chance menor que T3."
   },
@@ -969,7 +969,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "É a média simples das porcentagens."
   },
   "resumo": "Porcentagem de um grupo todo: total da parte ÷ total geral."
@@ -996,7 +996,7 @@
    "A": "É o número dos que compraram 3.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não sai das contas certas."
   },
   "resumo": "Dê nome às incógnitas e escreva cada frase como equação."
@@ -1021,7 +1021,7 @@
   ],
   "alternativas": {
    "A": "Usa sen ou cos errado.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Usa só uma volta.",
    "D": "Esquece a tangente.",
    "E": "É o comprimento da faixa."

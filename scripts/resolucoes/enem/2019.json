@@ -18,7 +18,7 @@
    "B": "Inclui pH maior que 8.",
    "C": "Confunde x com o pH.",
    "D": "Confunde x com o pH.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Logaritmo com sinal de menos inverte as desigualdades."
  },
@@ -41,7 +41,7 @@
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Some as despesas e veja o que sobra até o limite."
  },
@@ -90,7 +90,7 @@
    "A": "Só 1 casa.",
    "B": "Só 2 casas.",
    "C": "3 casas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "5 casas."
   },
   "resumo": "Conte as casas que a vírgula anda; para a direita, expoente negativo."
@@ -119,7 +119,7 @@
   ],
   "alternativas": {
    "A": "Esquece a constante 2 ou troca os quadrados.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
@@ -149,7 +149,7 @@
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
    "D": "Erra a área antiga.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Área do anel = área de fora − área de dentro."
  },
@@ -169,7 +169,7 @@
   ],
   "alternativas": {
    "A": "2 kcal/min.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Maior total, mas 6 kcal/min.",
    "D": "4 kcal/min.",
    "E": "2,7 kcal/min."
@@ -191,7 +191,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "10 acertos.",
    "C": "10 acertos.",
    "D": "10 acertos.",
@@ -216,7 +216,7 @@
   "alternativas": {
    "A": "Não sai das contas certas.",
    "B": "É a metade de 7.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Não sai das contas certas.",
    "E": "Multiplica em vez de dividir."
   },
@@ -242,7 +242,7 @@
   ],
   "alternativas": {
    "A": "Não sai das contas certas.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
@@ -266,7 +266,7 @@
   "alternativas": {
    "A": "Usa 0,3 m³ como 30 L.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Usa a banheira cheia (300 L).",
    "E": "Não sai das contas certas."
   },
@@ -285,7 +285,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Para em 2016."
   },
   "resumo": "Redução absoluta constante = PA."
@@ -310,7 +310,7 @@
   ],
   "alternativas": {
    "A": "Não sai das contas certas.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
    "E": "É a soma das parcelas, com juros."
@@ -332,7 +332,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "Não sai das contas certas.",
    "C": "Divide igual, ignorando quanto cada um pôs.",
    "D": "Não sai das contas certas.",
@@ -360,7 +360,7 @@
   ],
   "alternativas": {
    "A": "Não sai das contas certas.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "É o da máquina de 2 anos.",
    "E": "É a metade do total."
@@ -386,7 +386,7 @@
    "B": "Não sai das contas certas.",
    "C": "Aplica só os 10%.",
    "D": "Soma 17,2% sobre 1 250.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Aumentos em sequência: multiplique os fatores."
  },
@@ -411,7 +411,7 @@
   "alternativas": {
    "A": "Não sai das contas certas.",
    "B": "De 4,0 a 4,9.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "De 6,0 a 9,9.",
    "E": "Não sai das contas certas."
   },
@@ -436,7 +436,7 @@
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Sequências repetidas: use o resto da divisão pelo tamanho do bloco."
  },
@@ -461,7 +461,7 @@
   "alternativas": {
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Não sai das contas certas.",
    "E": "É o total, sem tirar os proibidos."
   },
@@ -482,7 +482,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "O tetraedro tem 4 faces, não 2.",
    "C": "As faces antigas viram hexágonos.",
    "D": "Não sai das contas certas.",
@@ -507,7 +507,7 @@
   "alternativas": {
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
   },
@@ -535,7 +535,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não sai das contas certas."
   },
   "resumo": "\"Pelo menos um\": 1 − chance de nenhum."
@@ -561,7 +561,7 @@
   "alternativas": {
    "A": "Tira 0,20 da média.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
   },
@@ -583,7 +583,7 @@
   ],
   "alternativas": {
    "A": "Não sai das contas certas.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
@@ -608,7 +608,7 @@
    "A": "Não sai das contas certas.",
    "B": "É o pé em metros.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "É a jarda em polegadas."
   },
   "resumo": "Converta passo a passo usando uma unidade em comum."
@@ -630,7 +630,7 @@
   "alternativas": {
    "A": "X é menor que as raízes.",
    "B": "√X é menor que ∛X.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "X² é menor que X.",
    "E": "X³ é o menor."
   },
@@ -657,7 +657,7 @@
   "alternativas": {
    "A": "Usa 5 em vez de 0,05.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
   },
@@ -678,7 +678,7 @@
    "B": "Inverte a fração.",
    "C": "Troca os números.",
    "D": "Inverte a fração.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Traduza cada frase em uma parte da fórmula."
  },
@@ -700,7 +700,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não sai das contas certas."
   },
   "resumo": "Ache um triângulo retângulo e use Pitágoras."
@@ -722,7 +722,7 @@
   "alternativas": {
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
   },
@@ -742,7 +742,7 @@
    "A": "Usa 80 por semana.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Esquece que X inclui o gerente."
   },
   "resumo": "Separe as partes fixas e as que dependem da quantidade."
@@ -762,7 +762,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "Fica a mais de 2 km de R.",
    "C": "Fica a mais de 2 km de R.",
    "D": "Fica a mais de 2 km de R.",
@@ -785,7 +785,7 @@
   ],
   "alternativas": {
    "A": "É a dose de um dia.",
-   "B": "Correta.",
+   "B": "Correta. É o resultado da conta feita nos passos acima.",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
    "E": "Não sai das contas certas."
@@ -815,7 +815,7 @@
    "B": "Soma em vez de multiplicar.",
    "C": "Não sai das contas certas.",
    "D": "Soma e não tira as posições usadas.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Distribuir cores em posições: combinações em sequência, multiplicadas."
  },
@@ -841,7 +841,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Ainda fica acima de 700.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não sai das contas certas."
   },
   "resumo": "Ache a taxa de queda e vá subtraindo mês a mês."
@@ -869,7 +869,7 @@
    "B": "É P(fraude).",
    "C": "Não sai das contas certas.",
    "D": "Não sai das contas certas.",
-   "E": "Correta."
+   "E": "Correta. É o resultado da conta feita nos passos acima."
   },
   "resumo": "Probabilidade condicional: divida pela chance do que já se sabe."
  },
@@ -886,7 +886,7 @@
   "alternativas": {
    "A": "0,67, um pouco menor.",
    "B": "0,56.",
-   "C": "Correta.",
+   "C": "Correta. É o resultado da conta feita nos passos acima.",
    "D": "Maior urbana, mas 0,64.",
    "E": "0,59."
   },
@@ -914,7 +914,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não sai das contas certas."
   },
   "resumo": "Vasos comunicantes: mesma altura em todos; o volume total não muda."
@@ -944,7 +944,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Não sai das contas certas.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Não sai das contas certas."
   },
   "resumo": "Monte o total novo e isole a parte que falta."
@@ -971,7 +971,7 @@
    "A": "Não sai das contas certas.",
    "B": "Não sai das contas certas.",
    "C": "Chega em 4 s exatos, não antes.",
-   "D": "Correta.",
+   "D": "Correta. É o resultado da conta feita nos passos acima.",
    "E": "Serve, mas não é o menor."
   },
   "resumo": "Resolva a equação trigonométrica e liste as soluções em ordem."
@@ -991,7 +991,7 @@
    }
   ],
   "alternativas": {
-   "A": "Correta.",
+   "A": "Correta. É o resultado da conta feita nos passos acima.",
    "B": "861, um pouco mais.",
    "C": "Passa de R$ 1 000.",
    "D": "989.",
