@@ -14,7 +14,7 @@ const UFS = [
   ['Paraná', 'Curitiba', 'Sul'], ['Rio Grande do Sul', 'Porto Alegre', 'Sul'], ['Santa Catarina', 'Florianópolis', 'Sul']
 ].map(([a, c, reg]) => ({ a, c, reg }));
 const ufsFam = familia({
-  subject: 'Geografia', topic: ['Brasil: território e regiões', 'Estados, capitais e regiões'], level: 'fundamental', difficulty: 1, itens: UFS,
+  subject: 'Geografia', topic: ['Brasil: território e regiões', 'Estados, capitais e regiões'], saber: 'O Brasil tem 26 estados e o Distrito Federal, divididos em 5 regiões: Norte, Nordeste, Centro-Oeste, Sudeste e Sul. Ajuda lembrar as capitais por região.', level: 'fundamental', difficulty: 1, itens: UFS,
   formatos: [
     it => ({ campo: 'c', statement: `Qual é a capital ${/^(Acre|Amapá|Amazonas|Pará|Maranhão|Piauí|Ceará|Rio|Espírito|Mato|Paraná|Tocantins|Distrito)/.test(it.a) ? 'do' : /^(Bahia|Paraíba)/.test(it.a) ? 'da' : 'de'} ${it.a}?` }),
     it => ({ campo: 'a', statement: `${it.c === it.a ? `A cidade de ${it.c}` : it.c} é a capital de qual unidade da federação?` }),
@@ -31,7 +31,7 @@ const CLIMAS = [
   { a: 'Tropical litorâneo (atlântico)', b: 'quente e úmido, com chuvas trazidas pelos ventos do oceano', onde: 'litoral do Nordeste ao Sudeste' }
 ];
 const climasFam = familia({
-  subject: 'Geografia', topic: ['Clima', 'Climas do Brasil'], difficulty: 2, itens: CLIMAS,
+  subject: 'Geografia', topic: ['Clima', 'Climas do Brasil'], saber: 'Principais climas do Brasil: equatorial (quente e úmido, Amazônia), tropical (verão chuvoso e inverno seco), semiárido (pouca chuva, Sertão), tropical de altitude (mais ameno), tropical litorâneo (úmido) e subtropical (Sul, estações bem definidas).', difficulty: 2, itens: CLIMAS,
   formatos: [it => ({ campo: 'a', statement: `Qual tipo climático do Brasil tem esta característica: ${it.b}?` }), it => ({ campo: 'a', statement: `Que clima predomina em: ${it.onde}?` }), it => ({ campo: 'b', statement: `Qual é a característica do clima ${it.a.toLowerCase()}?` })],
   explicar: it => `Clima ${it.a.toLowerCase()} (${it.onde}): ${it.b}.`, dica: 'Relacione latitude, altitude e proximidade do mar.'
 });
@@ -44,7 +44,7 @@ const BACIAS = [
   { a: 'Bacia do Uruguai', b: 'no Sul, com rios usados na irrigação de arroz e em hidrelétricas' }
 ];
 const baciasFam = familia({
-  subject: 'Geografia', topic: ['Hidrografia', 'Bacias hidrográficas do Brasil'], difficulty: 2, itens: BACIAS,
+  subject: 'Geografia', topic: ['Hidrografia', 'Bacias hidrográficas do Brasil'], saber: 'Bacia hidrográfica é a área drenada por um rio principal e seus afluentes. As grandes bacias brasileiras são Amazônica, Tocantins-Araguaia, São Francisco, Paraná, Paraguai, Uruguai e as do Atlântico.', difficulty: 2, itens: BACIAS,
   formatos: [it => ({ campo: 'a', statement: `Qual bacia hidrográfica brasileira é descrita assim: ${it.b}?` }), it => ({ campo: 'b', statement: `Sobre a ${it.a}, é correto afirmar que ela:` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'Lembre-se das grandes hidrelétricas e de onde cada rio corre.'
 });
@@ -61,7 +61,7 @@ const GEO2 = [
   { a: 'Placas tectônicas', b: 'grandes blocos da litosfera que se movem e causam terremotos e vulcões' }, { a: 'Intemperismo', b: 'desgaste e decomposição das rochas pela ação da água, do calor e dos seres vivos' }
 ];
 const geo2Fam = familia({
-  subject: 'Geografia', topic: ['Geografia geral', 'Conceitos de geografia'], difficulty: 2, itens: GEO2,
+  subject: 'Geografia', topic: ['Geografia geral', 'Conceitos de geografia'], saber: 'Conceitos-chave de geografia física e humana: cada termo descreve um fenômeno específico. Leia a definição com atenção e compare com as palavras-chave do enunciado.', difficulty: 2, itens: GEO2,
   formatos: [it => ({ campo: 'a', statement: `Que conceito da geografia corresponde a: ${it.b}?` }), it => ({ campo: 'b', statement: `Em geografia, "${it.a.toLowerCase()}" significa:` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'Associe o conceito ao fenômeno que ele descreve.'
 });
@@ -71,7 +71,18 @@ const vegetativoFam = {
     const nat = r.int(8, 30), mort = r.int(5, Math.min(nat, 14)), cv = nat - mort, pais = r.pick(['um país', 'um estado', 'uma região', 'um município']);
     const o = opcoes(r, `${num(cv / 10)}% ao ano`, [nat + mort, cv, nat / 10, mort / 10, (nat + mort) / 10].map(x => `${num(x)}% ao ano`));
     return o && { ...o, statement: `Em ${pais}, a taxa de natalidade é de ${nat} por mil habitantes e a de mortalidade é de ${mort} por mil. Desconsiderando as migrações, qual é o crescimento vegetativo?`,
-      explanation: `Crescimento vegetativo = natalidade − mortalidade = ${nat}‰ − ${mort}‰ = ${cv}‰, ou seja, ${num(cv / 10)}% ao ano.`, hint: 'Subtraia a mortalidade da natalidade e transforme "por mil" em porcentagem (divida por 10).' };
+      explanation: `Crescimento vegetativo = natalidade − mortalidade = ${nat}‰ − ${mort}‰ = ${cv}‰, ou seja, ${num(cv / 10)}% ao ano.`, res: {
+      pede: 'O crescimento natural da população, sem contar quem chega ou sai.',
+      saber: '**Crescimento vegetativo** (natural) = taxa de natalidade − taxa de mortalidade. As taxas costumam vir "por mil" (‰). Para passar de ‰ para %, divida por 10.',
+      passos: [
+        ['Subtraia.', `${nat}‰ − ${mort}‰ = ${cv}‰.`, `Para cada mil habitantes, nascem ${nat} e morrem ${mort}: sobram ${cv} pessoas a mais por ano.`],
+        ['Passe para porcentagem.', `${cv}‰ = ${cv} ÷ 10 = **${num(cv / 10)}%** ao ano.`]
+      ],
+      alts: { [`${num(nat + mort)}% ao ano`]: 'Somou natalidade e mortalidade; o certo é subtrair.', [`${num(cv)}% ao ano`]: `Esse é o valor por mil (${cv}‰), não em porcentagem.`, [`${num(nat / 10)}% ao ano`]: 'Essa é só a natalidade.', [`${num(mort / 10)}% ao ano`]: 'Essa é só a mortalidade.' },
+      certa: `${num(cv / 10)}% ao ano.`,
+      resumo: 'Crescimento vegetativo = natalidade − mortalidade. ‰ ÷ 10 = %.'
+    },
+        hint: 'Subtraia a mortalidade da natalidade e transforme "por mil" em porcentagem (divida por 10).' };
   }
 };
 const urbanFam = {
@@ -80,7 +91,17 @@ const urbanFam = {
     const tot = r.int(4, 90) * 10000, p = r.pick([45, 50, 60, 64, 72, 75, 80, 84, 88, 90, 92, 95]), urb = tot * p / 100;
     const o = opcoes(r, pct(p), [100 - p, p / 10, Math.round(urb / 10000), Math.min(99, p + 5), Math.max(5, p - 10)].map(pct));
     return o && { ...o, statement: `Um município tem ${num(tot)} habitantes, dos quais ${num(urb)} vivem na área urbana. Qual é a taxa de urbanização desse município?`,
-      explanation: `Taxa de urbanização = população urbana ÷ total = ${num(urb)}/${num(tot)} = ${pct(p)}. No Brasil, a taxa passa de 85%.`, hint: 'Divida a população urbana pela total e multiplique por 100.' };
+      explanation: `Taxa de urbanização = população urbana ÷ total = ${num(urb)}/${num(tot)} = ${pct(p)}. No Brasil, a taxa passa de 85%.`, res: {
+      pede: 'A porcentagem da população que vive na cidade.',
+      saber: '**Taxa de urbanização** = população urbana ÷ população total × 100.',
+      passos: [
+        ['Divida e multiplique por 100.', `${num(urb)} ÷ ${num(tot)} × 100 = **${pct(p)}**.`]
+      ],
+      alts: { [pct(100 - p)]: 'Essa é a porcentagem da população **rural**.' },
+      certa: `${pct(p)}.`,
+      resumo: 'Urbanização = urbana ÷ total × 100. No Brasil, mais de 85% vive em cidades.'
+    },
+        hint: 'Divida a população urbana pela total e multiplique por 100.' };
   }
 };
 
@@ -110,7 +131,7 @@ const HIST_BR2 = [
   { a: 'Impeachment de Fernando Collor', ano: 1992, b: 'afastamento do presidente após denúncias de corrupção e protestos dos "caras-pintadas"' }
 ];
 const histBr2Fam = familia({
-  subject: 'História', topic: ['História do Brasil', 'Revoltas, leis e processos'], difficulty: 3, itens: HIST_BR2,
+  subject: 'História', topic: ['História do Brasil', 'Revoltas, leis e processos'], saber: 'Para revoltas, leis e processos da história do Brasil, lembre **o período**, **quem participou** e **o que se queria**. Exemplos: Lei Áurea (fim da escravidão, 1888), Inconfidência Mineira (contra a cobrança de impostos, 1789).', difficulty: 3, itens: HIST_BR2,
   formatos: [it => ({ campo: 'a', statement: `Qual acontecimento da história do Brasil teve como marca: ${it.b}?` }), it => ({ campo: 'b', statement: `Sobre "${it.a}" (${it.ano}), a descrição correta é:` }), it => ({ campo: 'a', statement: `Por volta de ${it.ano}, ocorreu no Brasil um processo caracterizado por: ${it.b}. Trata-se do(a):` })],
   explicar: it => `${it.a} (${it.ano}): ${it.b}.`, dica: 'Situe o fato no período (Colônia, Império ou República) e no grupo social envolvido.'
 });
@@ -135,7 +156,7 @@ const HIST_G2 = [
   { a: 'Peste Negra', b: 'epidemia do século XIV que matou cerca de um terço da população europeia' }
 ];
 const histG2Fam = familia({
-  subject: 'História', topic: ['História Geral', 'Sistemas, regimes e processos'], difficulty: 3, itens: HIST_G2,
+  subject: 'História', topic: ['História Geral', 'Sistemas, regimes e processos'], saber: 'Regimes e sistemas da história geral (feudalismo, absolutismo, mercantilismo, liberalismo, socialismo, fascismo...) têm características próprias de economia e de poder. Identifique a palavra-chave do enunciado.', difficulty: 3, itens: HIST_G2,
   formatos: [it => ({ campo: 'a', statement: `Qual processo ou regime histórico é caracterizado por: ${it.b}?` }), it => ({ campo: 'b', statement: `Sobre "${it.a}", a característica correta é:` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'Pense no período (Antiguidade, Idade Média, Moderna ou Contemporânea) e em quem detinha o poder.'
 });
@@ -148,7 +169,7 @@ const VITAMINAS = [
   { a: 'Vitamina K', b: 'problemas na coagulação do sangue', f: 'vegetais verde-escuros' }, { a: 'Vitamina E', b: 'danos causados por radicais livres (é antioxidante)', f: 'óleos vegetais e castanhas' }
 ];
 const vitFam = familia({
-  subject: 'Biologia', topic: ['Corpo humano', 'Vitaminas e nutrição'], difficulty: 2, itens: VITAMINAS,
+  subject: 'Biologia', topic: ['Corpo humano', 'Vitaminas e nutrição'], saber: 'Cada vitamina tem uma função e uma doença de carência: vitamina A (visão), C (imunidade; falta causa escorbuto), D (cálcio nos ossos; falta causa raquitismo), K (coagulação), complexo B (metabolismo).', difficulty: 2, itens: VITAMINAS,
   formatos: [it => ({ campo: 'a', statement: `A falta de qual vitamina está associada a ${it.b}?` }), it => ({ campo: 'b', statement: `A carência de ${it.a.split(' (')[0].replace('Vitamina', 'vitamina')} pode causar:` }), it => ({ campo: 'a', statement: `Qual vitamina é encontrada principalmente em ${it.f} e previne ${it.b}?` })],
   explicar: it => `${it.a}: a carência causa ${it.b}. Fontes: ${it.f}.`, dica: 'Associe cada vitamina à doença clássica de sua falta.'
 });
@@ -161,7 +182,7 @@ const HORMONIOS = [
   { a: 'Melatonina', g: 'glândula pineal', b: 'regular o ciclo de sono e vigília' }, { a: 'Paratormônio', g: 'paratireoides', b: 'aumentar o cálcio no sangue' }
 ];
 const hormFam = familia({
-  subject: 'Biologia', topic: ['Corpo humano', 'Sistema endócrino'], difficulty: 3, itens: HORMONIOS,
+  subject: 'Biologia', topic: ['Corpo humano', 'Sistema endócrino'], saber: 'Hormônios são mensageiros químicos produzidos por glândulas: insulina (pâncreas, baixa a glicose), adrenalina (suprarrenais, alerta), tiroxina (tireoide, metabolismo), entre outros.', difficulty: 3, itens: HORMONIOS,
   formatos: [it => ({ campo: 'a', statement: `Qual hormônio tem como função principal ${it.b}?` }), it => ({ campo: 'b', statement: `Qual é a principal função deste hormônio: ${it.a}?` })],
   explicar: it => `${it.a} (${it.g}): ${it.b}.`, dica: 'Pense na glândula que produz o hormônio e no efeito que ele causa.'
 });
@@ -174,7 +195,7 @@ const ORGAOS = [
   { a: 'Bulbo', b: 'controle de funções vitais automáticas, como respiração e batimentos' }, { a: 'Medula óssea vermelha', b: 'produção das células do sangue' }
 ];
 const orgFam = familia({
-  subject: 'Biologia', topic: ['Corpo humano', 'Órgãos e funções'], level: 'fundamental', difficulty: 2, itens: ORGAOS,
+  subject: 'Biologia', topic: ['Corpo humano', 'Órgãos e funções'], saber: 'Cada órgão do corpo tem uma função principal: coração (bombear sangue), pulmões (trocas gasosas), fígado (bile e desintoxicação), rins (filtrar o sangue e formar urina), entre outros.', level: 'fundamental', difficulty: 2, itens: ORGAOS,
   formatos: [it => ({ campo: 'a', statement: `Qual órgão é responsável principalmente por ${it.b}?` }), it => ({ campo: 'b', statement: `A principal função do(a) ${it.a.toLowerCase()} é:` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'Lembre-se de qual sistema do corpo o órgão faz parte.'
 });
@@ -185,7 +206,7 @@ const RELACOES = [
   { a: 'Protocooperação', b: 'as duas espécies se beneficiam, mas podem viver separadas', ex: 'pássaro-palito e crocodilo' }, { a: 'Amensalismo', b: 'uma espécie libera substâncias que inibem o desenvolvimento de outra', ex: 'fungo que produz antibiótico' }
 ];
 const relFam = familia({
-  subject: 'Biologia', topic: ['Ecologia', 'Relações ecológicas'], difficulty: 2, itens: RELACOES,
+  subject: 'Biologia', topic: ['Ecologia', 'Relações ecológicas'], saber: 'Relações ecológicas podem ser **harmônicas** (ninguém sai prejudicado: mutualismo, comensalismo, inquilinismo) ou **desarmônicas** (alguém perde: predação, parasitismo, competição). Veja quem ganha e quem perde.', difficulty: 2, itens: RELACOES,
   formatos: [it => ({ campo: 'a', statement: `No exemplo "${it.ex}", ${it.b}. Que relação ecológica é essa?` }), it => ({ campo: 'b', statement: `Na relação ecológica chamada ${it.a.toLowerCase()}:` })],
   explicar: it => `${it.a}: ${it.b}. Exemplo: ${it.ex}.`, dica: 'Veja quem ganha, quem perde e se a relação é obrigatória.'
 });
@@ -196,7 +217,7 @@ const PLANTAS = [
   { a: 'Angiospermas', b: 'plantas com flores e frutos que protegem as sementes, como o feijão e a mangueira' }
 ];
 const plantasFam = familia({
-  subject: 'Biologia', topic: ['Botânica', 'Grupos de plantas'], difficulty: 2, itens: [...PLANTAS, { a: 'Algas', b: 'seres fotossintetizantes sem raiz, caule e folha verdadeiros, em ambientes aquáticos' }],
+  subject: 'Biologia', topic: ['Botânica', 'Grupos de plantas'], saber: 'Os grupos de plantas evoluíram em etapas: **briófitas** (sem vasos), **pteridófitas** (com vasos, sem sementes), **gimnospermas** (com sementes, sem frutos) e **angiospermas** (com flores e frutos).', difficulty: 2, itens: [...PLANTAS, { a: 'Algas', b: 'seres fotossintetizantes sem raiz, caule e folha verdadeiros, em ambientes aquáticos' }],
   formatos: [it => ({ campo: 'a', statement: `Que grupo de seres fotossintetizantes é formado por ${it.b}?` }), it => ({ campo: 'b', statement: `As ${it.a.toLowerCase()} são caracterizadas como:` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'A sequência evolutiva: sem vasos → com vasos → com sementes → com flores e frutos.'
 });
@@ -208,7 +229,18 @@ const hardyFam = {
     const certo = pede === 'het' ? het : rec;
     const o = opcoes(r, pct(certo), [Math.round(p * q * 100), Math.round(p * p * 100), pede === 'het' ? rec : het, Math.round(q * 100), Math.round(p * 100), 50].map(pct));
     return o && { ...o, statement: `Numa população em equilíbrio de Hardy-Weinberg, a frequência do alelo recessivo a é ${num(q)}. Qual é a porcentagem esperada de indivíduos ${pede === 'het' ? 'heterozigotos (Aa)' : 'homozigotos recessivos (aa)'}?`,
-      explanation: `p = 1 − q = ${num(p)}. AA = p² = ${num(Math.round(p * p * 100) / 100)}; Aa = 2pq = ${num(het / 100)}; aa = q² = ${num(rec / 100)}. Resposta: ${pct(certo)}.`, hint: 'Use p + q = 1 e p² + 2pq + q² = 1.' };
+      explanation: `p = 1 − q = ${num(p)}. AA = p² = ${num(Math.round(p * p * 100) / 100)}; Aa = 2pq = ${num(het / 100)}; aa = q² = ${num(rec / 100)}. Resposta: ${pct(certo)}.`, res: {
+      pede: pede === 'het' ? 'A porcentagem de heterozigotos (Aa).' : 'A porcentagem de homozigotos recessivos (aa).',
+      saber: '**Hardy-Weinberg:** numa população em equilíbrio, com p = frequência de A e q = frequência de a: p + q = 1 e as frequências dos genótipos são **AA = p²**, **Aa = 2pq**, **aa = q²**.',
+      passos: [
+        ['Ache p.', `p = 1 − ${num(q)} = ${num(p)}.`],
+        ['Aplique a fórmula do genótipo.', pede === 'het' ? `Aa = 2pq = 2 × ${num(p)} × ${num(q)} = ${num(het / 100)} = **${pct(het)}**.` : `aa = q² = ${num(q)}² = ${num(rec / 100)} = **${pct(rec)}**.`, pede === 'het' ? 'O 2 aparece porque há dois jeitos de formar Aa: A do pai e a da mãe, ou a do pai e A da mãe.' : 'Para ser aa, o indivíduo precisa receber a de cada lado: q × q.']
+      ],
+      alts: { [pct(Math.round(p * q * 100))]: 'Esqueceu o 2 de 2pq.', [pct(Math.round(q * 100))]: 'Essa é a frequência do **alelo** a, não do genótipo.', [pct(Math.round(p * p * 100))]: 'Essa é a frequência de AA (p²).' },
+      certa: `${pct(certo)}.`,
+      resumo: 'p + q = 1; p² + 2pq + q² = 1.'
+    },
+        hint: 'Use p + q = 1 e p² + 2pq + q² = 1.' };
   }
 };
 const mendelFam = {
@@ -219,7 +251,18 @@ const mendelFam = {
     const fr = cruz === 'AaxAa' ? 1 / 4 : 1 / 2, rec = N * fr;
     const o = opcoes(r, num(rec), [N * 3 / 4, N / 2 === rec ? N / 4 : N / 2, N, N / 8, N * 3 / 8].map(x => num(x)));
     return o && { ...o, statement: `Em ${tr[0]}, ${tr[1]} é dominante sobre ${tr[2]}. Do cruzamento ${cruz === 'AaxAa' ? 'de dois heterozigotos (Aa × Aa)' : 'de um heterozigoto com um recessivo (Aa × aa)'} nasceram ${N} descendentes. Quantos devem ter o fenótipo recessivo (${tr[2]})?`,
-      explanation: `${cruz === 'AaxAa' ? 'Aa × Aa → 1 AA : 2 Aa : 1 aa; 1/4 é recessivo.' : 'Aa × aa → 1 Aa : 1 aa; 1/2 é recessivo.'} Esperado: ${N} × ${cruz === 'AaxAa' ? '1/4' : '1/2'} = ${num(rec)}.`, hint: 'Monte o quadro de Punnett e veja a fração de aa.' };
+      explanation: `${cruz === 'AaxAa' ? 'Aa × Aa → 1 AA : 2 Aa : 1 aa; 1/4 é recessivo.' : 'Aa × aa → 1 Aa : 1 aa; 1/2 é recessivo.'} Esperado: ${N} × ${cruz === 'AaxAa' ? '1/4' : '1/2'} = ${num(rec)}.`, res: {
+      pede: `Quantos dos ${N} descendentes devem ser ${tr[2]} (recessivos).`,
+      saber: 'Pela **1ª lei de Mendel**, cada pai passa um alelo. Aa × Aa dá 1 AA : 2 Aa : 1 aa (1/4 recessivo). Aa × aa dá 1 Aa : 1 aa (1/2 recessivo).',
+      passos: [
+        ['Ache a fração de recessivos.', cruz === 'AaxAa' ? 'Aa × Aa: 1/4 aa.' : 'Aa × aa: 1/2 aa.', 'Monte o quadro de Punnett: conte quantos dos 4 quadradinhos são aa.'],
+        ['Multiplique pelo total.', `${N} × ${cruz === 'AaxAa' ? '1/4' : '1/2'} = **${num(rec)}**.`]
+      ],
+      alts: { [num(N * 3 / 4)]: 'Esses são os de fenótipo **dominante** em Aa × Aa.', [num(N)]: 'Nem todos são recessivos.' },
+      certa: `${num(rec)} descendentes.`,
+      resumo: 'Aa × Aa → 3/4 dominante, 1/4 recessivo. Aa × aa → 1/2 cada.'
+    },
+        hint: 'Monte o quadro de Punnett e veja a fração de aa.' };
   }
 };
 
@@ -232,7 +275,7 @@ const FUNCOES_ORG = [
   { a: 'Hidrocarboneto', b: 'apenas carbono e hidrogênio', ex: 'metano e gasolina' }, { a: 'Amida', b: 'carbonila ligada a nitrogênio (−CONH₂)', ex: 'ureia' }
 ];
 const orgFamQ = familia({
-  subject: 'Química', topic: ['Química orgânica', 'Funções orgânicas'], difficulty: 3, itens: FUNCOES_ORG,
+  subject: 'Química', topic: ['Química orgânica', 'Funções orgânicas'], saber: 'Cada função orgânica tem um grupo funcional característico: álcool (−OH em carbono saturado), ácido carboxílico (−COOH), aldeído (−CHO), cetona (C=O no meio), éster, amina, entre outros.', difficulty: 3, itens: FUNCOES_ORG,
   formatos: [it => ({ campo: 'a', statement: `Qual função orgânica é caracterizada por ${it.b}?` }), it => ({ campo: 'a', statement: `O(A) ${it.ex} é um exemplo de qual função orgânica?` }), it => ({ campo: 'b', statement: `O grupo funcional que identifica a função ${it.a.toLowerCase()} é:` })],
   explicar: it => `${it.a}: ${it.b}. Exemplo: ${it.ex}.`, dica: 'Procure o grupo de átomos (grupo funcional) que dá nome à função.'
 });
@@ -241,7 +284,7 @@ const LIGACOES = [
   { a: 'Metálica', b: 'elétrons livres ("mar de elétrons") entre cátions de metais', ex: 'fio de cobre' }
 ];
 const ligFam = familia({
-  subject: 'Química', topic: ['Ligações químicas', 'Tipos de ligação'], level: 'medio', difficulty: 2, itens: [...LIGACOES, { a: 'Ponte de hidrogênio', b: 'interação forte entre moléculas com H ligado a F, O ou N', ex: 'entre moléculas de água' }, { a: 'Forças de Van der Waals', b: 'interações fracas entre moléculas apolares', ex: 'entre moléculas de metano' }],
+  subject: 'Química', topic: ['Ligações químicas', 'Tipos de ligação'], saber: 'Ligação **iônica**: metal + ametal (transferência de elétrons). **Covalente**: ametal + ametal (compartilhamento). **Metálica**: entre metais (mar de elétrons).', level: 'medio', difficulty: 2, itens: [...LIGACOES, { a: 'Ponte de hidrogênio', b: 'interação forte entre moléculas com H ligado a F, O ou N', ex: 'entre moléculas de água' }, { a: 'Forças de Van der Waals', b: 'interações fracas entre moléculas apolares', ex: 'entre moléculas de metano' }],
   formatos: [it => ({ campo: 'a', statement: `Que tipo de ligação ou interação é caracterizado por ${it.b}?` }), it => ({ campo: 'a', statement: `Em ${it.ex}, predomina que tipo de ligação ou interação?` })],
   explicar: it => `${it.a}: ${it.b} (exemplo: ${it.ex}).`, dica: 'Metal + ametal: iônica; só ametais: covalente; só metais: metálica.'
 });
@@ -258,13 +301,13 @@ const CONJ = [
   ['O time jogou bem; no entanto, perdeu.', 'oposição (adversativa)'], ['Quanto mais estudo, mais aprendo.', 'proporção'], ['Gritou tão alto que ficou rouco.', 'consequência']
 ].map(([e, a]) => ({ e, a }));
 const conjFam = familia({
-  subject: 'Português', topic: ['Gramática', 'Conjunções e relações de sentido'], difficulty: 3, itens: CONJ,
+  subject: 'Português', topic: ['Gramática', 'Conjunções e relações de sentido'], saber: 'Conjunções ligam ideias e indicam a relação entre elas: adição (e, nem), oposição (mas, porém, contudo), conclusão (logo, portanto), explicação (pois, porque), condição (se, caso), concessão (embora, ainda que).', difficulty: 3, itens: CONJ,
   formatos: [it => ({ campo: 'a', statement: `No período "${it.e}", a relação de sentido estabelecida pelo conectivo é de:` }), it => ({ campo: 'a', statement: `Considere a frase: "${it.e}"\n\nO termo que liga as orações expressa ideia de:` })],
   explicar: it => `Em "${it.e}", o conectivo indica ${it.a}.`, dica: 'Troque o conectivo por outro conhecido (mas, porque, se, para que…) e veja se o sentido se mantém.'
 });
 const COLETIVOS = [['alcateia', 'lobos'], ['cardume', 'peixes'], ['enxame', 'abelhas'], ['matilha', 'cães'], ['manada', 'bois ou elefantes'], ['rebanho', 'ovelhas ou gado'], ['constelação', 'estrelas'], ['arquipélago', 'ilhas'], ['biblioteca', 'livros'], ['elenco', 'atores'], ['frota', 'navios ou veículos'], ['banda', 'músicos'], ['cordilheira', 'montanhas'], ['vocabulário', 'palavras'], ['acervo', 'obras de um museu'], ['pinacoteca', 'quadros'], ['réstia', 'cebolas ou alhos'], ['caravana', 'viajantes'], ['esquadrilha', 'aviões'], ['tripulação', 'marinheiros ou aeronautas']].map(([a, b]) => ({ a, b }));
 const coletFam = familia({
-  subject: 'Português', topic: ['Morfologia', 'Substantivos coletivos'], level: 'fundamental', difficulty: 1, itens: COLETIVOS,
+  subject: 'Português', topic: ['Morfologia', 'Substantivos coletivos'], saber: 'Coletivo é o substantivo que, no singular, indica um conjunto de seres da mesma espécie: alcateia (lobos), cardume (peixes), enxame (abelhas), arquipélago (ilhas), constelação (estrelas).', level: 'fundamental', difficulty: 1, itens: COLETIVOS,
   formatos: [it => ({ campo: 'a', statement: `Qual é o substantivo coletivo de ${it.b}?` }), it => ({ campo: 'b', statement: `O substantivo coletivo "${it.a}" indica um conjunto de:` })],
   explicar: it => `"${cap(it.a)}" é o coletivo de ${it.b}.`, dica: 'Coletivo é a palavra no singular que indica um conjunto de seres da mesma espécie.'
 });
@@ -286,7 +329,18 @@ const porqueFam = {
     const it = PORQUES[this._k % PORQUES.length], v = Math.floor(this._k++ / PORQUES.length);
     const maiusc = it.a[0] !== it.a[0].toLowerCase(), formas = ['por que', 'porque', 'por quê', 'porquê', 'porquês'].map(x => maiusc ? cap(x) : x);
     const o = opcoes(r, it.a, r.shuffle(formas.filter(x => x !== it.a)));
-    return o && { ...o, statement: v ? `Qual forma completa corretamente a frase "${it.e}"?` : `Complete de acordo com a norma-padrão:\n\n"${it.e}"`, explanation: it.x, hint: 'Pergunta: por que. Resposta: porque. Fim de frase: por quê. Substantivo: o porquê.' };
+    return o && { ...o, statement: v ? `Qual forma completa corretamente a frase "${it.e}"?` : `Complete de acordo com a norma-padrão:\n\n"${it.e}"`, explanation: it.x, res: {
+      pede: 'A forma correta do "porquê" para a frase.',
+      saber: '**Os quatro porquês:** "por que" (separado, sem acento) em perguntas e quando equivale a "pelo qual"; "porque" (junto, sem acento) em respostas, = "pois"; "por quê" (separado, com acento) no fim da frase; "porquê" (junto, com acento) é substantivo, vem com artigo ("o porquê").',
+      passos: [
+        ['Veja a posição e a função.', 'É pergunta? É resposta ou causa? Está no fim da frase? Vem depois de "o"?'],
+        ['Aplique a regra.', it.x]
+      ],
+      alts: { 'por que': '"Por que" é para perguntas (= por qual motivo) ou "pelo qual".', 'Por que': '"Por que" é para perguntas (= por qual motivo).', 'porque': '"Porque" é para respostas e explicações (= pois).', 'Porque': '"Porque" é para respostas e explicações (= pois).', 'por quê': '"Por quê" com acento só aparece no fim da frase.', 'Por quê': '"Por quê" com acento só aparece no fim da frase.', 'porquê': '"Porquê" é substantivo (o porquê = o motivo).', 'Porquê': '"Porquê" é substantivo (o porquê = o motivo).', 'porquês': '"Porquês" é o plural do substantivo.', 'Porquês': '"Porquês" é o plural do substantivo.' },
+      certa: it.x,
+      resumo: 'Pergunta: por que. Resposta: porque. Fim de frase: por quê. Substantivo: o porquê.'
+    },
+        hint: 'Pergunta: por que. Resposta: porque. Fim de frase: por quê. Substantivo: o porquê.' };
   }
 };
 const GENEROS = [
@@ -298,7 +352,7 @@ const GENEROS = [
   { a: 'Carta aberta', b: 'texto dirigido a uma autoridade ou ao público para reivindicar ou protestar, divulgado publicamente' }, { a: 'Infográfico', b: 'combinação de textos curtos, imagens e gráficos para explicar uma informação' }
 ];
 const generosFam = familia({
-  subject: 'Português', topic: ['Interpretação de texto', 'Gêneros textuais'], difficulty: 2, itens: GENEROS,
+  subject: 'Português', topic: ['Interpretação de texto', 'Gêneros textuais'], saber: 'Gêneros textuais são formas de texto do dia a dia, reconhecidas pela **função** e pelo **formato**: notícia informa um fato, editorial opina em nome do jornal, crônica comenta o cotidiano, artigo de opinião defende um ponto de vista assinado.', difficulty: 2, itens: GENEROS,
   formatos: [it => ({ campo: 'a', statement: `Que gênero textual tem esta característica: ${it.b}?` }), it => ({ campo: 'b', statement: `Uma característica típica do gênero "${it.a.toLowerCase()}" é:` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'Pense na finalidade do texto, onde ele circula e quem o escreve.'
 });
@@ -316,7 +370,7 @@ const OBRAS = [
   ['Os Lusíadas', 'Luís de Camões', 'Classicismo'], ['Auto da Compadecida', 'Ariano Suassuna', 'Modernismo'], ['Fogo Morto', 'José Lins do Rego', 'Modernismo'], ['Menino de Engenho', 'José Lins do Rego', 'Modernismo']
 ].map(([o, a, m]) => ({ o, a, m }));
 const obrasFam = familia({
-  subject: 'Literatura', topic: ['Literatura brasileira', 'Autores e obras'], difficulty: 2, itens: OBRAS,
+  subject: 'Literatura', topic: ['Literatura brasileira', 'Autores e obras'], saber: 'Associe cada autor à sua obra principal e à escola literária: isso costuma ser suficiente para resolver questões de literatura brasileira.', difficulty: 2, itens: OBRAS,
   formatos: [it => ({ campo: 'a', statement: `Quem escreveu "${it.o}"?` }), it => ({ campo: 'm', statement: `A obra "${it.o}", de ${it.a}, pertence a qual escola ou período literário?` })],
   explicar: it => `"${it.o}" é de ${it.a} e pertence ao ${it.m}.`, dica: 'Associe o autor à época em que viveu e ao estilo da obra.'
 });
@@ -324,7 +378,7 @@ const obrasFam = familia({
 // ---------------- INGLÊS ----------------
 const VERBOS = [['be', 'was/were', 'been', 'ser/estar'], ['begin', 'began', 'begun', 'começar'], ['break', 'broke', 'broken', 'quebrar'], ['bring', 'brought', 'brought', 'trazer'], ['buy', 'bought', 'bought', 'comprar'], ['choose', 'chose', 'chosen', 'escolher'], ['come', 'came', 'come', 'vir'], ['do', 'did', 'done', 'fazer'], ['drink', 'drank', 'drunk', 'beber'], ['drive', 'drove', 'driven', 'dirigir'], ['eat', 'ate', 'eaten', 'comer'], ['fall', 'fell', 'fallen', 'cair'], ['feel', 'felt', 'felt', 'sentir'], ['find', 'found', 'found', 'encontrar'], ['fly', 'flew', 'flown', 'voar'], ['forget', 'forgot', 'forgotten', 'esquecer'], ['get', 'got', 'gotten', 'conseguir/obter'], ['give', 'gave', 'given', 'dar'], ['go', 'went', 'gone', 'ir'], ['grow', 'grew', 'grown', 'crescer'], ['have', 'had', 'had', 'ter'], ['hear', 'heard', 'heard', 'ouvir'], ['keep', 'kept', 'kept', 'manter/guardar'], ['know', 'knew', 'known', 'saber/conhecer'], ['leave', 'left', 'left', 'deixar/partir'], ['lose', 'lost', 'lost', 'perder'], ['make', 'made', 'made', 'fazer/fabricar'], ['meet', 'met', 'met', 'encontrar/conhecer alguém'], ['pay', 'paid', 'paid', 'pagar'], ['read', 'read', 'read', 'ler'], ['ride', 'rode', 'ridden', 'andar (de bicicleta, a cavalo)'], ['run', 'ran', 'run', 'correr'], ['say', 'said', 'said', 'dizer'], ['see', 'saw', 'seen', 'ver'], ['sell', 'sold', 'sold', 'vender'], ['send', 'sent', 'sent', 'enviar'], ['sing', 'sang', 'sung', 'cantar'], ['sleep', 'slept', 'slept', 'dormir'], ['speak', 'spoke', 'spoken', 'falar'], ['spend', 'spent', 'spent', 'gastar/passar (tempo)'], ['swim', 'swam', 'swum', 'nadar'], ['take', 'took', 'taken', 'pegar/levar'], ['teach', 'taught', 'taught', 'ensinar'], ['tell', 'told', 'told', 'contar/dizer'], ['think', 'thought', 'thought', 'pensar'], ['understand', 'understood', 'understood', 'entender'], ['wear', 'wore', 'worn', 'vestir/usar'], ['win', 'won', 'won', 'vencer'], ['write', 'wrote', 'written', 'escrever'], ['catch', 'caught', 'caught', 'pegar/apanhar']].map(([v, p, pp, t]) => ({ v, p, pp, t }));
 const verbosFam = familia({
-  subject: 'Inglês', topic: ['Gramática', 'Verbos irregulares'], level: 'medio', difficulty: 2, itens: VERBOS,
+  subject: 'Inglês', topic: ['Gramática', 'Verbos irregulares'], saber: 'Verbos irregulares em inglês não formam o passado com "-ed": cada um tem sua forma de **simple past** e de **past participle** (usado com have/has). Só memorizando, com prática.', level: 'medio', difficulty: 2, itens: VERBOS,
   formatos: [
     it => ({ campo: 'p', statement: `Qual é o passado simples (simple past) do verbo "to ${it.v}" (${it.t})?` }),
     it => ({ campo: 'pp', statement: `Complete com o particípio passado: "I have never ___ (${it.v}) anything like that."` }),
@@ -334,7 +388,7 @@ const verbosFam = familia({
 });
 const CONECT = [['however', 'no entanto (oposição)'], ['therefore', 'portanto (conclusão)'], ['although', 'embora (concessão)'], ['because', 'porque (causa)'], ['moreover', 'além disso (adição)'], ['unless', 'a menos que (condição)'], ['meanwhile', 'enquanto isso (tempo)'], ['instead', 'em vez disso (substituição)'], ['such as', 'como, por exemplo (exemplificação)'], ['whereas', 'ao passo que (contraste)'], ['thus', 'assim, desse modo (conclusão)'], ['despite', 'apesar de (concessão)'], ['furthermore', 'além do mais (adição)'], ['since', 'já que (causa)'], ['so that', 'para que (finalidade)']].map(([a, b]) => ({ a, b }));
 const conectFam = familia({
-  subject: 'Inglês', topic: ['Interpretação de texto', 'Conectivos (linking words)'], difficulty: 3, itens: CONECT,
+  subject: 'Inglês', topic: ['Interpretação de texto', 'Conectivos (linking words)'], saber: 'Linking words em inglês indicam a relação entre ideias: adição (and, moreover), contraste (but, however, although), causa (because, since), consequência (so, therefore), exemplo (for example).', difficulty: 3, itens: CONECT,
   formatos: [it => ({ campo: 'b', statement: `Num texto em inglês, o conectivo "${it.a}" tem o sentido de:` }), it => ({ campo: 'a', statement: `Qual conectivo em inglês corresponde a "${it.b}"?` })],
   explicar: it => `"${it.a}" = ${it.b}.`, dica: 'Os conectivos mostram a relação entre as ideias do texto: oposição, causa, conclusão…'
 });
@@ -351,7 +405,7 @@ const SOC2 = [
   { a: 'Racismo estrutural', b: 'discriminação racial presente no funcionamento normal das instituições e da sociedade', au: 'Silvio Almeida' }, { a: 'Democracia racial (mito)', b: 'ideia de que no Brasil não haveria racismo por causa da miscigenação, criticada por sociólogos', au: 'Florestan Fernandes (crítica)' }
 ];
 const soc2Fam = familia({
-  subject: 'Sociologia', topic: ['Teoria sociológica', 'Conceitos e autores'], difficulty: 3, itens: SOC2,
+  subject: 'Sociologia', topic: ['Teoria sociológica', 'Conceitos e autores'], saber: 'Conceitos sociológicos importantes estão ligados a autores específicos. Ao ler o conceito, procure a palavra-chave que remete ao autor.', difficulty: 3, itens: SOC2,
   formatos: [it => ({ campo: 'a', statement: `Que conceito das ciências sociais corresponde a: ${it.b}?` }), it => ({ campo: 'b', statement: `O conceito de "${it.a.toLowerCase()}" (${it.au}) refere-se a:` })],
   explicar: it => `${it.a} (${it.au}): ${it.b}.`, dica: 'Lembre-se do autor clássico ligado ao conceito.'
 });
@@ -366,7 +420,7 @@ const FIL2 = [
   { a: 'Estoicismo', b: 'viver de acordo com a razão e aceitar com serenidade o que não depende de nós', au: 'Sêneca e Epiteto' }, { a: 'Panóptico', b: 'modelo de vigilância em que todos podem ser vistos sem saber quando, gerando autocontrole', au: 'Michel Foucault' }
 ];
 const fil2Fam = familia({
-  subject: 'Filosofia', topic: ['História da filosofia', 'Conceitos e filósofos'], difficulty: 3, itens: FIL2,
+  subject: 'Filosofia', topic: ['História da filosofia', 'Conceitos e filósofos'], saber: 'Conceitos filosóficos estão ligados a pensadores e épocas. Procure a palavra-chave do conceito e lembre a quem ela pertence.', difficulty: 3, itens: FIL2,
   formatos: [it => ({ campo: 'a', statement: `Que conceito filosófico corresponde a: ${it.b}?` }), it => ({ campo: 'b', statement: `O conceito de "${it.a}", associado a ${it.au}, significa:` }), it => ({ campo: 'a', statement: `Qual conceito, associado a ${it.au}, pode ser descrito como: ${it.b}?` })],
   explicar: it => `${it.a} (${it.au}): ${it.b}.`, dica: 'Associe o conceito ao filósofo e à época dele.'
 });

@@ -9,7 +9,7 @@ import { opcoes } from './util.mjs';
  * formatos: funções (item, r) => { statement, certo, campo } onde campo indica
  *   se as alternativas são 'a' (termos) ou 'b' (descrições).
  */
-export function familia({ subject, topic, level = 'enem', difficulty = 2, itens, formatos, explicar, dica, n }) {
+export function familia({ subject, topic, level = 'enem', difficulty = 2, itens, formatos, explicar, dica, n, saber }) {
   let k = 0;
   return {
     subject, topic, level, difficulty, n: n ?? itens.length * formatos.length,
@@ -21,8 +21,39 @@ export function familia({ subject, topic, level = 'enem', difficulty = 2, itens,
       if (!f) return null;
       const outros = r.shuffle(itens.filter(x => x !== item && x[f.campo] !== item[f.campo] && !(item.nao || []).includes(x.a)));
       const o = opcoes(r, item[f.campo], outros.map(x => x[f.campo]));
-      return o && { ...o, statement: f.statement, explanation: explicar(item, f), hint: typeof dica === 'function' ? dica(item) : dica };
+      const d = typeof dica === 'function' ? dica(item) : dica;
+      return o && { ...o, statement: f.statement, explanation: explicar(item, f), hint: d, res: resolverTabela({ topic, itens, item, f, explicar, dica: d, saber }) };
     }
+  };
+}
+
+/**
+ * Explicação do professor para questões de tabela: a resposta certa explicada e,
+ * para cada alternativa errada, a que item ela corresponde de verdade.
+ */
+function resolverTabela({ topic, itens, item, f, explicar, dica, saber }) {
+  const alts = {};
+  const valor = x => x[f.campo];
+  for (const x of itens) {
+    const v = valor(x);
+    if (v === valor(item) || alts[v] !== undefined) continue;
+    const mesmos = itens.filter(y => valor(y) === v);
+    if (f.campo === 'a') alts[v] = x.b ? `**${x.a}**: ${x.b}. Não é o caso deste enunciado.` : `${explicar(x, f)} Não é o caso deste enunciado.`;
+    else if (x.a == null || item.a == null) alts[v] = mesmos.length === 1 ? `Essa forma é de outro item: ${explicar(x, f)}` : null;
+    else if (mesmos.every(y => y.a === x.a)) alts[v] = `Isso corresponde a **${x.a}**, e não a ${item.a}.`;
+    else alts[v] = null;
+  }
+  for (const k of Object.keys(alts)) if (!alts[k]) delete alts[k];
+  return {
+    pede: `Reconhecer, entre as alternativas, a que combina com o que o enunciado descreve (${topic[1].toLowerCase()}).`,
+    saber: saber || `Em ${topic[1].toLowerCase()}, cada item tem uma marca própria. Conhecer essas marcas permite achar a certa e eliminar as outras.`,
+    passos: [
+      ['Relembre o ponto principal.', explicar(item, f), dica || undefined],
+      ['Elimine as outras alternativas.', 'Cada alternativa errada corresponde a outro item do mesmo assunto. Abaixo está a que cada uma se refere de verdade: comparar ajuda a fixar a diferença.']
+    ],
+    alts,
+    certa: explicar(item, f),
+    resumo: dica || undefined
   };
 }
 
@@ -44,7 +75,7 @@ const FIGURAS = [
   { a: 'Sinestesia', b: 'mistura de sensações de sentidos diferentes', ex: ['Senti um cheiro doce de bolo na cozinha.', 'Ela tem uma voz aveludada.', 'Era um perfume quente e envolvente.', 'Ouvi um grito amargo vindo da rua.'] }
 ];
 const figurasFam = familia({
-  subject: 'Português', topic: ['Semântica e estilística', 'Figuras de linguagem'], difficulty: 2,
+  subject: 'Português', topic: ['Semântica e estilística', 'Figuras de linguagem'], saber: 'Figuras de linguagem são recursos que mudam o sentido comum das palavras para criar efeito. Algumas marcas: **metáfora** compara sem "como"; **comparação** usa "como"; **hipérbole** exagera; **eufemismo** suaviza; **personificação** dá ações humanas a coisas; **antítese** junta opostos; **ironia** diz o contrário do que pensa.', difficulty: 2,
   itens: FIGURAS.flatMap(f => f.ex.map(e => ({ a: f.a, b: f.b, e }))),
   formatos: [
     it => ({ campo: 'a', statement: `Leia a frase: "${it.e}"\n\nQual figura de linguagem predomina nela?` }),
@@ -63,7 +94,7 @@ const FUNCOES = [
   { a: 'Função poética', b: 'valorizar a forma da mensagem: ritmo, som, rima', ex: ['"Minha terra tem palmeiras / Onde canta o sabiá."', 'Navegar é preciso, viver não é preciso.', '"Tecendo a manhã": um galo sozinho não tece uma manhã.'] }
 ];
 const funcoesFam = familia({
-  subject: 'Português', topic: ['Interpretação de texto', 'Funções da linguagem'], difficulty: 3,
+  subject: 'Português', topic: ['Interpretação de texto', 'Funções da linguagem'], saber: 'Cada função da linguagem destaca um elemento da comunicação: **referencial** (o assunto, informar), **emotiva** (quem fala, sentimentos), **conativa** (quem ouve, convencer), **fática** (o canal, testar contato), **metalinguística** (o código falando de si) e **poética** (a forma da mensagem).', difficulty: 3,
   itens: FUNCOES.flatMap(f => f.ex.map(e => ({ a: f.a, b: f.b, e }))),
   formatos: [
     it => ({ campo: 'a', statement: `Considere o trecho: "${it.e}"\n\nA função da linguagem predominante é a:` }),
@@ -97,7 +128,19 @@ const craseFam = {
   make(r) {
     const it = CRASE[this._k % CRASE.length]; const v = Math.floor(this._k++ / CRASE.length);
     const o = opcoes(r, it.c, it.d);
-    return o && { ...o, statement: v ? `Complete a lacuna de acordo com a norma-padrão:\n\n"${it.e}"` : `Qual forma completa corretamente a frase "${it.e}"?`, explanation: it.x, hint: 'Troque a palavra feminina por uma masculina: se aparecer "ao", há crase.' };
+    return o && { ...o, statement: v ? `Complete a lacuna de acordo com a norma-padrão:\n\n"${it.e}"` : `Qual forma completa corretamente a frase "${it.e}"?`, explanation: it.x, res: {
+      pede: 'A forma certa para preencher a lacuna: com crase (à), sem crase (a) ou outra palavra.',
+      saber: '**Crase** é a junção da preposição **a** com o artigo **a** (a + a = à). Só acontece antes de palavra **feminina** que aceita artigo, e quando o verbo ou nome anterior "pede" a preposição a (ir a, chegar a, referir-se a).',
+      passos: [
+        ['Veja se o termo anterior pede a preposição "a".', 'Quem vai, vai **a** algum lugar; quem chega, chega **a** algum lugar; quem se refere, refere-se **a** algo.'],
+        ['Faça o teste do masculino.', 'Troque a palavra feminina por uma masculina parecida. Se aparecer **"ao"**, há crase; se aparecer só **"a"** ou **"o"**, não há.', 'Exemplo: "Vou à farmácia" → "Vou ao mercado" (apareceu "ao", então tem crase). Para cidades, use o teste "volto de / volto da": quem volta **da** Bahia vai **à** Bahia; quem volta **de** Curitiba vai **a** Curitiba.'],
+        ['Conclua.', it.x]
+      ],
+      alts: { 'há': '"Há" é o verbo haver (= existir, ou tempo passado, como em "há dois anos"). Não cabe aqui.', 'á': '"á" com acento agudo não existe como palavra isolada em português.', 'ao': '"Ao" é preposição + artigo **masculino**; a palavra seguinte é feminina.', 'as': '"As" é só artigo no plural, sem a preposição pedida pela frase.', 'na': '"Na" (em + a) indica lugar onde se está, não para onde se vai.', 'à': 'Aqui não há crase: falta o artigo ou a preposição. Faça o teste do masculino.', 'a': 'Aqui há crase: a frase pede preposição e a palavra feminina aceita artigo.' },
+      certa: it.x,
+      resumo: 'Troque por uma palavra masculina: se virar "ao", use "à". Antes de palavra masculina, verbo ou cidade sem artigo, não há crase.'
+    },
+        hint: 'Troque a palavra feminina por uma masculina: se aparecer "ao", há crase.' };
   }
 };
 
@@ -121,10 +164,34 @@ const concFam = {
     const alvoCerto = r.chance(0.5);
     if (alvoCerto) {
       const c = r.pick(certas); const o = opcoes(r, c.e, r.shuffle(erradas).map(x => x.e));
-      return o && { ...o, statement: 'Assinale a frase que está de acordo com a norma-padrão quanto à concordância:', explanation: `"${c.e}" está correta. As outras têm erros de concordância, como "${erradas[0].e}" (correto: "${erradas[0].c}").`, hint: 'Verbos impessoais (haver = existir, fazer = tempo) ficam no singular; verbos com sujeito no plural vão ao plural.' };
+      return o && { ...o, statement: 'Assinale a frase que está de acordo com a norma-padrão quanto à concordância:', explanation: `"${c.e}" está correta. As outras têm erros de concordância, como "${erradas[0].e}" (correto: "${erradas[0].c}").`, res: {
+      pede: 'A única frase sem erro de concordância.',
+      saber: '**Concordância** é o acordo entre as palavras: o verbo concorda com o sujeito em número (singular ou plural). Casos que mais caem: **haver** no sentido de existir e **fazer** indicando tempo ficam no singular; com **"se"** apassivador, o verbo concorda com o termo que vem depois ("vendem-se casas").',
+      passos: [
+        ['Ache o sujeito de cada verbo.', 'Pergunte "quem?" ou "o quê?" ao verbo.', 'Em "Fazem dois anos", pergunte: quem faz? Ninguém: "fazer" indicando tempo não tem sujeito, então fica no singular ("Faz dois anos").'],
+        ['Confira os casos especiais.', 'Haver = existir, fazer = tempo: singular. "Vende-se casas" → "Vendem-se casas" (casas são vendidas).'],
+        ['Escolha a frase correta.', `"${c.e}"`]
+      ],
+      alts: Object.fromEntries(erradas.map(x => [x.e, `Tem erro de concordância. O correto é: "${x.c}"`])),
+      certa: `"${c.e}" segue a norma-padrão.`,
+      resumo: 'Haver (existir) e fazer (tempo) ficam no singular. Com "se" apassivador, o verbo vai para o plural se o termo seguinte estiver no plural.'
+    },
+        hint: 'Verbos impessoais (haver = existir, fazer = tempo) ficam no singular; verbos com sujeito no plural vão ao plural.' };
     }
     const w = r.pick(erradas); const o = opcoes(r, w.e, r.shuffle(certas).map(x => x.e));
-    return o && { ...o, statement: 'Assinale a frase que apresenta ERRO de concordância segundo a norma-padrão:', explanation: `"${w.e}" está errada. A forma correta é "${w.c}".`, hint: 'Procure o sujeito de cada verbo e veja se o número (singular/plural) combina.' };
+    return o && { ...o, statement: 'Assinale a frase que apresenta ERRO de concordância segundo a norma-padrão:', explanation: `"${w.e}" está errada. A forma correta é "${w.c}".`, res: {
+      pede: 'A frase que tem **erro** de concordância (atenção: a pergunta pede a errada).',
+      saber: '**Concordância** é o acordo entre as palavras: o verbo concorda com o sujeito em número. Casos que mais caem: **haver** no sentido de existir e **fazer** indicando tempo ficam no singular; com **"se"** apassivador, o verbo concorda com o termo que vem depois.',
+      passos: [
+        ['Ache o sujeito de cada verbo.', 'Pergunte "quem?" ou "o quê?" ao verbo e veja se o número combina.'],
+        ['Encontre o erro.', `"${w.e}" está errada.`, 'Questões que pedem a frase ERRADA enganam muita gente: marque com o lápis a palavra "erro" no enunciado antes de começar.'],
+        ['Veja como fica correta.', `"${w.c}"`]
+      ],
+      alts: Object.fromEntries(certas.map(x => [x.e, 'Essa frase está **correta**. A pergunta pede a que tem erro.'])),
+      certa: `"${w.e}" tem erro. Correto: "${w.c}".`,
+      resumo: 'Leia se a questão pede a certa ou a errada. Haver (existir) e fazer (tempo) ficam no singular.'
+    },
+        hint: 'Procure o sujeito de cada verbo e veja se o número (singular/plural) combina.' };
   }
 };
 
@@ -135,7 +202,7 @@ const VARIACAO = [
   { a: 'Variação histórica (diacrônica)', b: 'mudanças da língua ao longo do tempo', ex: ['"Vossa mercê" virou "vosmecê", depois "você" e hoje, na fala, "cê".', 'Palavras como "pharmacia" eram escritas com "ph" antigamente.', 'Expressões como "supimpa" caíram em desuso.'] }
 ];
 const variacaoFam = familia({
-  subject: 'Português', topic: ['Linguagem e sociedade', 'Variação linguística'], difficulty: 2,
+  subject: 'Português', topic: ['Linguagem e sociedade', 'Variação linguística'], saber: 'A língua varia conforme a **região** (variação geográfica/diatópica), o **grupo social** (social/diastrática), a **situação** de fala (formal ou informal/diafásica) e a **época** (histórica/diacrônica). No ENEM, nenhuma variedade é "errada": o que importa é a adequação ao contexto.', difficulty: 2,
   itens: VARIACAO.flatMap(f => f.ex.map(e => ({ a: f.a, b: f.b, e }))),
   formatos: [it => ({ campo: 'a', statement: `Observe a situação: ${it.e}\n\nEsse exemplo ilustra principalmente qual tipo de variação linguística?` })],
   explicar: it => `Trata-se de ${it.a.toLowerCase()}: ${it.b}. Importante para o ENEM: nenhuma variedade é "errada"; o que existe é adequação ao contexto.`,
@@ -157,7 +224,7 @@ const ESCOLAS = [
   { a: 'Modernismo (3ª fase)', b: 'experimentação com a linguagem e o fluxo de consciência', aut: 'Clarice Lispector', ob: 'A Hora da Estrela', sec: 'a partir de 1945' }
 ];
 const escolasFam = familia({
-  subject: 'Literatura', topic: ['Escolas literárias', 'Escolas literárias brasileiras'], difficulty: 3,
+  subject: 'Literatura', topic: ['Escolas literárias', 'Escolas literárias brasileiras'], saber: 'Ordem das escolas: Quinhentismo, Barroco, Arcadismo, Romantismo, Realismo/Naturalismo, Parnasianismo, Simbolismo, Pré-Modernismo e Modernismo. Cada uma reage à anterior: o Realismo critica o sentimentalismo romântico, o Modernismo rompe com a forma rígida do Parnasianismo.', difficulty: 3,
   itens: ESCOLAS,
   formatos: [
     it => ({ campo: 'a', statement: `Um movimento literário brasileiro do ${it.sec} tem como marcas ${it.b}. Que movimento é esse?` }),
@@ -179,14 +246,25 @@ const COGNATOS = [
   ['data', 'dados', 'data'], ['prejudice', 'preconceito', 'prejuízo'], ['attend', 'frequentar', 'atender'], ['collar', 'gola', 'colar']
 ].map(([a, b, falso]) => ({ a, b, falso }));
 const cognatosFam = {
-  subject: 'Inglês', topic: ['Vocabulário', 'Falsos cognatos'], level: 'enem', difficulty: 2, n: COGNATOS.length * 2, _k: 0,
+  subject: 'Inglês', topic: ['Vocabulário', 'Falsos cognatos'], saber: 'Falsos cognatos são palavras em inglês parecidas com palavras do português, mas com outro significado: "pretend" = fingir, "actually" = na verdade, "parents" = pais.', level: 'enem', difficulty: 2, n: COGNATOS.length * 2, _k: 0,
   make(r) {
     const it = COGNATOS[this._k % COGNATOS.length]; const v = Math.floor(this._k++ / COGNATOS.length);
     const ds = [it.falso, ...r.shuffle(COGNATOS.filter(x => x !== it)).map(x => x.b)];
     const o = opcoes(r, it.b, ds);
     const frases = { actually: 'Actually, I have never been to London.', pretend: 'The kids pretend to be superheroes.', library: 'I borrowed this book from the school library.', push: 'Push the door to open it.', college: 'She wants to go to college next year.', parents: 'My parents work in a hospital.', realize: 'I didn\'t realize it was so late.', lunch: 'We had lunch at noon.' };
     const f = frases[it.a];
-    return o && { ...o, statement: v === 0 && f ? `Na frase "${f}", a palavra "${it.a}" significa:` : `Em textos em inglês, a palavra "${it.a}" deve ser traduzida como:`, explanation: `"${it.a}" significa "${it.b}". É um falso cognato: parece "${it.falso}", mas não tem esse sentido.`, hint: 'Cuidado com palavras parecidas com o português: elas podem enganar.' };
+    return o && { ...o, statement: v === 0 && f ? `Na frase "${f}", a palavra "${it.a}" significa:` : `Em textos em inglês, a palavra "${it.a}" deve ser traduzida como:`, explanation: `"${it.a}" significa "${it.b}". É um falso cognato: parece "${it.falso}", mas não tem esse sentido.`, res: {
+      pede: `O significado real de "${it.a}" em inglês.`,
+      saber: '**Falsos cognatos** são palavras em inglês parecidas com palavras do português, mas com outro sentido. Exemplos: "pretend" = fingir, "actually" = na verdade, "parents" = pais, "library" = biblioteca, "push" = empurrar.',
+      passos: [
+        ['Desconfie da semelhança.', `"${it.a}" parece "${it.falso}", mas não quer dizer isso.`, 'Se uma palavra em inglês parece muito com o português, confira pelo contexto da frase se o sentido faz sentido. Os falsos cognatos são uma das armadilhas favoritas do ENEM.'],
+        ['Significado correto.', `"${it.a}" = **${it.b}**.`]
+      ],
+      alts: { [it.falso]: `Essa é a armadilha: "${it.a}" parece "${it.falso}", mas não significa isso.` },
+      certa: `"${it.a}" significa "${it.b}".`,
+      resumo: 'Palavra parecida com o português? Confira no contexto antes de traduzir.'
+    },
+        hint: 'Cuidado com palavras parecidas com o português: elas podem enganar.' };
   }
 };
 const TEMPOS = [
@@ -198,7 +276,7 @@ const TEMPOS = [
   { a: 'Future with going to', b: 'plano ou intenção já decidida', ex: ['I am going to take the ENEM this year.', 'They are going to travel in July.', 'Look at those clouds: it is going to rain.'] }
 ];
 const temposFam = familia({
-  subject: 'Inglês', topic: ['Gramática da língua inglesa', 'Tempos verbais'], level: 'medio', difficulty: 2,
+  subject: 'Inglês', topic: ['Gramática da língua inglesa', 'Tempos verbais'], saber: 'Pistas dos tempos em inglês: **simple present** (rotina; "do/does", "-s"), **present continuous** (agora; am/is/are + -ing), **simple past** (passado terminado; "-ed" ou forma irregular), **present perfect** (have/has + particípio; experiência ou ação que chega ao presente), **future** (will / going to).', level: 'medio', difficulty: 2,
   itens: TEMPOS.flatMap(t => t.ex.map(e => ({ a: t.a, b: t.b, e }))),
   formatos: [it => ({ campo: 'a', statement: `In the sentence "${it.e}", which verb tense is used?` }), it => ({ campo: 'b', statement: `Na frase "${it.e}", o tempo verbal indica:` })],
   explicar: it => `${it.a}: usado para ${it.b}.`, dica: 'Observe os auxiliares (do, am/is/are, have, will) e as expressões de tempo.'
@@ -238,7 +316,7 @@ const HIST_BR = [
   { a: 'Plano Real', ano: 1994, per: 'Nova República', b: 'controle da hiperinflação com uma nova moeda' }
 ];
 const histBrFam = familia({
-  subject: 'História', topic: ['História do Brasil', 'Linha do tempo do Brasil'], difficulty: 2,
+  subject: 'História', topic: ['História do Brasil', 'Linha do tempo do Brasil'], saber: 'A história do Brasil costuma ser dividida em **Período Pré-Colonial** (1500–1530), **Colônia** (1530–1822), **Império** (1822–1889) e **República** (1889 em diante, com fases como Era Vargas, Ditadura Militar e Nova República). Situar o fato no período ajuda a eliminar alternativas.', difficulty: 2,
   itens: HIST_BR.map(x => ({ ...x, d: `${x.a} (${x.ano})` })),
   formatos: [
     it => ({ campo: 'per', statement: `O evento "${it.a}", ocorrido em ${it.ano}, pertence a qual período da história do Brasil?` }),
@@ -255,7 +333,18 @@ const cronoFam = {
     const pergunta = r.pick(['mais antigo', 'mais recente']);
     const alvo = [...evs].sort((a, b) => pergunta === 'mais antigo' ? a.ano - b.ano : b.ano - a.ano)[0];
     const o = opcoes(r, alvo.a, evs.filter(x => x !== alvo).map(x => x.a));
-    return o && { ...o, statement: `Entre os acontecimentos abaixo, qual é o ${pergunta}?`, explanation: `Ordem: ${[...evs].sort((a, b) => a.ano - b.ano).map(x => `${x.a} (${x.ano})`).join('; ')}.`, hint: 'Pense em que século e em qual período (Colônia, Império, República) cada evento aconteceu.' };
+    return o && { ...o, statement: `Entre os acontecimentos abaixo, qual é o ${pergunta}?`, explanation: `Ordem: ${[...evs].sort((a, b) => a.ano - b.ano).map(x => `${x.a} (${x.ano})`).join('; ')}.`, res: {
+      pede: `Qual dos acontecimentos é o ${pergunta}.`,
+      saber: 'Para ordenar fatos, situe cada um no **período** da história do Brasil: Colônia (1500–1822), Império (1822–1889) e República (de 1889 em diante). Depois compare os anos dentro do mesmo período.',
+      passos: [
+        ['Situe cada fato no tempo.', [...evs].sort((a, b) => a.ano - b.ano).map(x => `${x.a}: ${x.ano}`).join('; ') + '.', 'Se não lembrar o ano exato, pense no período: um fato da Colônia é sempre anterior a um do Império, que é anterior a um da República.'],
+        ['Escolha.', `O ${pergunta} é **${alvo.a}** (${alvo.ano}).`]
+      ],
+      alts: Object.fromEntries(evs.filter(x => x !== alvo).map(x => [x.a, `Aconteceu em ${x.ano} (${x.per}).`])),
+      certa: `${alvo.a}, em ${alvo.ano}.`,
+      resumo: 'Colônia → Império → República. Situar no período já elimina muitas alternativas.'
+    },
+        hint: 'Pense em que século e em qual período (Colônia, Império, República) cada evento aconteceu.' };
   }
 };
 const HIST_GERAL = [
@@ -276,7 +365,7 @@ const HIST_GERAL = [
   { a: 'Grandes Navegações', ano: 1492, b: 'expansão marítima europeia em busca de novas rotas comerciais' }
 ];
 const histGeralFam = familia({
-  subject: 'História', topic: ['História Geral', 'Grandes acontecimentos'], difficulty: 2,
+  subject: 'História', topic: ['História Geral', 'Grandes acontecimentos'], saber: 'Para cada grande acontecimento, lembre **quando** ocorreu, **onde** e **o que mudou**. Exemplos: Revolução Francesa (fim do absolutismo), Revolução Industrial (máquinas e fábricas), Guerra Fria (EUA × URSS).', difficulty: 2,
   itens: HIST_GERAL,
   formatos: [it => ({ campo: 'a', statement: `Qual processo histórico é caracterizado por: ${it.b}?` }), it => ({ campo: 'b', statement: `Sobre a ${it.a} (por volta de ${it.ano}), é correto afirmar que ela foi marcada por:` })],
   explicar: it => `${it.a} (c. ${it.ano}): ${it.b}.`, dica: 'Relacione a característica ao contexto da época.'
@@ -292,7 +381,7 @@ const BIOMAS = [
   { a: 'Pampa', b: 'campos com gramíneas no Sul do país, em relevo suave (coxilhas)', ameaca: 'monoculturas e arenização do solo' }
 ];
 const biomasFam = familia({
-  subject: 'Geografia', topic: ['Biomas brasileiros', 'Características dos biomas'], difficulty: 2, itens: BIOMAS,
+  subject: 'Geografia', topic: ['Biomas brasileiros', 'Características dos biomas'], saber: 'Os biomas brasileiros são Amazônia, Cerrado, Caatinga, Mata Atlântica, Pantanal e Pampa. Cada um tem clima, vegetação e ameaças próprias: por exemplo, a Caatinga é semiárida, o Pantanal é uma planície alagável e a Mata Atlântica é o mais devastado.', difficulty: 2, itens: BIOMAS,
   formatos: [it => ({ campo: 'a', statement: `Qual bioma brasileiro apresenta: ${it.b}?` }), it => ({ campo: 'a', statement: `Um dos principais problemas ambientais de um bioma brasileiro é ${it.ameaca}. Que bioma é esse?` }), it => ({ campo: 'b', statement: `Qual característica descreve o bioma ${it.a}?` })],
   explicar: it => `${it.a}: ${it.b}. Ameaça principal: ${it.ameaca}.`, dica: 'Pense no clima e na localização de cada bioma.'
 });
@@ -308,7 +397,7 @@ const CONCEITOS_GEO = [
   { a: 'Desertificação', b: 'degradação do solo em áreas secas, que perde a capacidade produtiva' }
 ];
 const geoConcFam = familia({
-  subject: 'Geografia', topic: ['Geografia humana e ambiental', 'Conceitos geográficos'], difficulty: 2, itens: CONCEITOS_GEO,
+  subject: 'Geografia', topic: ['Geografia humana e ambiental', 'Conceitos geográficos'], saber: 'Conceitos de geografia urbana e ambiental descrevem processos: êxodo rural (campo → cidade), conurbação (cidades que se encontram), metrópole (cidade que polariza a região), ilha de calor (centro mais quente) e outros.', difficulty: 2, itens: CONCEITOS_GEO,
   formatos: [it => ({ campo: 'a', statement: `O fenômeno caracterizado por ${it.b} é chamado de:` }), it => ({ campo: 'b', statement: `O conceito de "${it.a}" refere-se a:` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'Lembre da definição de cada conceito e elimine as que não combinam.'
 });
@@ -320,7 +409,18 @@ const fusosFam = {
     const h = r.int(6, 20); const h2 = ((h + (f2 - f1)) % 24 + 24) % 24;
     const fmt = x => `${String(((x % 24) + 24) % 24).padStart(2, '0')}h`;
     const o = opcoes(r, fmt(h2), [fmt(h - (f2 - f1)), fmt(h2 + 1), fmt(h2 - 1), fmt(h), fmt(h2 + 2)]);
-    return o && { ...o, statement: `Quando são ${fmt(h)} em ${c1} (UTC${f1}), que horas são em ${c2} (UTC${f2 >= 0 ? '+' + f2 : f2})? Desconsidere horário de verão.`, explanation: `A diferença é de ${Math.abs(f2 - f1)} h. ${c2} está ${f2 > f1 ? 'a leste, então as horas são adiantadas' : 'a oeste, então as horas são atrasadas'}: ${fmt(h2)}.`, hint: 'Indo para leste as horas aumentam; para oeste, diminuem.' };
+    return o && { ...o, statement: `Quando são ${fmt(h)} em ${c1} (UTC${f1}), que horas são em ${c2} (UTC${f2 >= 0 ? '+' + f2 : f2})? Desconsidere horário de verão.`, explanation: `A diferença é de ${Math.abs(f2 - f1)} h. ${c2} está ${f2 > f1 ? 'a leste, então as horas são adiantadas' : 'a oeste, então as horas são atrasadas'}: ${fmt(h2)}.`, res: {
+      pede: `Que horas são em ${c2} quando são ${fmt(h)} em ${c1}.`,
+      saber: 'A Terra gira de **oeste para leste**, então o Sol "nasce" primeiro no leste. Cada fuso corresponde a 1 hora. Indo para o **leste**, as horas **aumentam**; indo para o **oeste**, **diminuem**. UTC é a hora de referência (Greenwich).',
+      passos: [
+        ['Calcule a diferença de fusos.', `UTC${f2 >= 0 ? '+' + f2 : f2} − (UTC${f1}) = ${f2 - f1} h.`, `${c1} está em UTC${f1} e ${c2} em UTC${f2 >= 0 ? '+' + f2 : f2}. Subtraindo, sabemos quantas horas ${c2} está ${f2 > f1 ? 'adiantada' : 'atrasada'}.`],
+        ['Aplique ao horário.', `${fmt(h)} ${f2 - f1 >= 0 ? '+' : '−'} ${Math.abs(f2 - f1)} h = **${fmt(h2)}**.`]
+      ],
+      alts: { [fmt(h - (f2 - f1))]: 'Aplicou a diferença no sentido errado (somou quando devia subtrair, ou o contrário).', [fmt(h)]: 'Manteve o mesmo horário; as cidades estão em fusos diferentes.' },
+      certa: `${fmt(h2)} em ${c2}.`,
+      resumo: 'Leste: horas a mais. Oeste: horas a menos. Diferença = diferença entre os números UTC.'
+    },
+        hint: 'Indo para leste as horas aumentam; para oeste, diminuem.' };
   }
 };
 const densFam = {
@@ -329,7 +429,17 @@ const densFam = {
     const area = r.pick([200, 500, 1000, 1250, 2000, 2500, 5000]), dens = r.pick([10, 20, 40, 50, 80, 120, 200, 350]);
     const pop = area * dens;
     const o = opcoes(r, `${dens} hab/km²`, [`${dens * 10} hab/km²`, `${dens / 2} hab/km²`, `${Math.round(area / pop * 1000)} hab/km²`, `${dens + 25} hab/km²`, `${dens * 2} hab/km²`]);
-    return o && { ...o, statement: `Um município tem ${pop.toLocaleString('pt-BR')} habitantes e área de ${area.toLocaleString('pt-BR')} km². Qual é sua densidade demográfica?`, explanation: `Densidade = população ÷ área = ${pop.toLocaleString('pt-BR')} ÷ ${area.toLocaleString('pt-BR')} = ${dens} hab/km². Densidade alta não significa, sozinha, que o lugar é superpovoado.`, hint: 'Divida o número de habitantes pela área.' };
+    return o && { ...o, statement: `Um município tem ${pop.toLocaleString('pt-BR')} habitantes e área de ${area.toLocaleString('pt-BR')} km². Qual é sua densidade demográfica?`, explanation: `Densidade = população ÷ área = ${pop.toLocaleString('pt-BR')} ÷ ${area.toLocaleString('pt-BR')} = ${dens} hab/km². Densidade alta não significa, sozinha, que o lugar é superpovoado.`, res: {
+      pede: 'Quantos habitantes há, em média, por km².',
+      saber: '**Densidade demográfica** = população ÷ área (hab/km²). Mede quão "povoado" é o lugar. Não confunda com "populoso", que é ter muitos habitantes no total.',
+      passos: [
+        ['Divida a população pela área.', `${pop.toLocaleString('pt-BR')} ÷ ${area.toLocaleString('pt-BR')} = **${dens} hab/km²**.`, `Se toda a população fosse espalhada igualmente, cada quadrado de 1 km por 1 km teria ${dens} pessoas.`]
+      ],
+      alts: { [`${dens * 10} hab/km²`]: 'Dez vezes maior: erro na divisão.', [`${Math.round(area / pop * 1000)} hab/km²`]: 'Dividiu a área pela população (ao contrário).' },
+      certa: `${dens} hab/km².`,
+      resumo: 'Densidade = população ÷ área. Populoso = muita gente; povoado = muita gente por km².'
+    },
+        hint: 'Divida o número de habitantes pela área.' };
   }
 };
 
@@ -348,7 +458,7 @@ const SOCIOLOGOS = [
   { a: 'Hannah Arendt', b: 'banalidade do mal, ao analisar o julgamento de Eichmann' }
 ];
 const sociologiaFam = familia({
-  subject: 'Sociologia', topic: ['Teoria sociológica', 'Pensadores e conceitos'], difficulty: 3, itens: SOCIOLOGOS,
+  subject: 'Sociologia', topic: ['Teoria sociológica', 'Pensadores e conceitos'], saber: 'Clássicos da Sociologia: **Durkheim** (fato social, coesão), **Weber** (ação social, tipos de dominação), **Marx** (luta de classes, mais-valia). Associar cada autor ao conceito-chave resolve a maioria das questões.', difficulty: 3, itens: SOCIOLOGOS,
   formatos: [it => ({ campo: 'a', statement: `O conceito de ${it.b} está associado a qual pensador?` }), it => ({ campo: 'b', statement: `Uma ideia central na obra de ${it.a} é:` })],
   explicar: it => `${it.a} é conhecido pela ideia de ${it.b}.`, dica: 'Associe cada autor ao seu conceito mais famoso.'
 });
@@ -362,7 +472,7 @@ const FILOSOFOS = [
   { a: 'Simone de Beauvoir', b: '"ninguém nasce mulher: torna-se mulher"' }, { a: 'Montesquieu', b: 'divisão dos poderes em Executivo, Legislativo e Judiciário' }
 ];
 const filosofiaFam = familia({
-  subject: 'Filosofia', topic: ['História da filosofia', 'Filósofos e ideias'], difficulty: 3, itens: FILOSOFOS,
+  subject: 'Filosofia', topic: ['História da filosofia', 'Filósofos e ideias'], saber: 'Associe cada filósofo à sua ideia central: Sócrates (maiêutica), Platão (mundo das ideias), Aristóteles (virtude como justo meio), Descartes ("penso, logo existo"), Kant (imperativo categórico), entre outros.', difficulty: 3, itens: FILOSOFOS,
   formatos: [it => ({ campo: 'a', statement: `A ideia de ${it.b} pertence a qual filósofo?` }), it => ({ campo: 'b', statement: `Qual ideia é característica do pensamento de ${it.a}?` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'Lembre do período e da obra principal de cada filósofo.'
 });
@@ -378,7 +488,7 @@ const ORGANELAS = [
   { a: 'Parede celular', b: 'proteção e sustentação rígida em células vegetais' }, { a: 'Vacúolo', b: 'armazenamento de água e substâncias, regulando a pressão em células vegetais' }
 ];
 const organelasFam = familia({
-  subject: 'Biologia', topic: ['Citologia', 'Organelas'], level: 'medio', difficulty: 2, itens: ORGANELAS,
+  subject: 'Biologia', topic: ['Citologia', 'Organelas'], saber: 'Cada organela tem uma "tarefa" na célula: mitocôndria (energia), cloroplasto (fotossíntese), ribossomo (proteínas), complexo golgiense (secreção), lisossomo (digestão), retículo (transporte e síntese).', level: 'medio', difficulty: 2, itens: ORGANELAS,
   formatos: [it => ({ campo: 'a', statement: `Qual estrutura celular é responsável por ${it.b}?` }), it => ({ campo: 'b', statement: `Qual é a função principal da estrutura chamada ${it.a.toLowerCase()}?` }), it => ({ campo: 'a', statement: `Um medicamento experimental bloqueia a estrutura celular responsável por ${it.b}. Que estrutura é atingida?` })],
   explicar: it => `${it.a}: ${it.b}.`, dica: 'Associe cada organela a uma "tarefa" da célula.'
 });
@@ -390,7 +500,7 @@ const DOENCAS = [
   { a: 'Tétano', b: 'bactéria que entra por ferimentos contaminados com terra', prev: 'vacina e limpeza de ferimentos' }, { a: 'Hepatite A', b: 'água e alimentos contaminados por fezes', prev: 'vacina, água tratada e higiene' }
 ];
 const doencasFam = familia({
-  subject: 'Biologia', topic: ['Saúde', 'Doenças e prevenção'], difficulty: 2, itens: DOENCAS,
+  subject: 'Biologia', topic: ['Saúde', 'Doenças e prevenção'], saber: 'Para doenças, pense em **como o agente chega ao corpo**: por vetor (mosquito, barbeiro), por água ou alimento contaminado, pelo ar ou por contato. A prevenção ataca exatamente esse caminho.', difficulty: 2, itens: DOENCAS,
   formatos: [it => ({ campo: 'a', statement: `Qual doença é transmitida principalmente por ${it.b}?` }), it => ({ campo: 'prev', statement: `Uma campanha de saúde pública quer reduzir os casos de ${it.a.toLowerCase()}. Qual medida é a mais adequada?` })],
   explicar: it => `${it.a}: transmissão por ${it.b}. Prevenção: ${it.prev}.`, dica: 'Pense em como o agente chega ao corpo: água, ar, vetor ou ferimento.'
 });
@@ -406,7 +516,18 @@ const geneticaFam = {
     const fr = k => ({ 0: '0%', 1: '25%', 2: '50%', 3: '75%', 4: '100%' }[k]);
     const certo = fr(pergunta === 'rec' ? nRec : nHet);
     const o = opcoes(r, certo, ['0%', '25%', '50%', '75%', '100%'].filter(x => x !== certo));
-    return o && { ...o, statement: `Na ${car}, o alelo A (${dom}) é dominante sobre o alelo a (${rec}). Do cruzamento ${p1} × ${p2}, qual a probabilidade de nascer um descendente ${pergunta === 'rec' ? `com a característica "${rec}"` : 'heterozigoto (Aa)'}?`, explanation: `Quadro de Punnett: ${filhos.join(', ')}. ${pergunta === 'rec' ? `aa (${rec}) aparece ${nRec} de 4 vezes` : `Aa aparece ${nHet} de 4 vezes`}: ${certo}.`, hint: 'Monte o quadro de Punnett combinando os alelos de cada pai.' };
+    return o && { ...o, statement: `Na ${car}, o alelo A (${dom}) é dominante sobre o alelo a (${rec}). Do cruzamento ${p1} × ${p2}, qual a probabilidade de nascer um descendente ${pergunta === 'rec' ? `com a característica "${rec}"` : 'heterozigoto (Aa)'}?`, explanation: `Quadro de Punnett: ${filhos.join(', ')}. ${pergunta === 'rec' ? `aa (${rec}) aparece ${nRec} de 4 vezes` : `Aa aparece ${nHet} de 4 vezes`}: ${certo}.`, res: {
+      pede: pergunta === 'rec' ? `A chance de nascer um descendente ${rec} (aa).` : 'A chance de nascer um descendente heterozigoto (Aa).',
+      saber: 'Cada pai passa **um** alelo para o filho. O **quadro de Punnett** cruza os alelos de um com os do outro e mostra as 4 combinações igualmente prováveis. A característica recessiva (a) só aparece em **aa**.',
+      passos: [
+        ['Separe os alelos de cada pai.', `${p1} produz gametas ${p1[0]} e ${p1[1]}; ${p2} produz ${p2[0]} e ${p2[1]}.`],
+        ['Monte o quadro.', `Combinações: ${filhos.join(', ')}.`, 'Desenhe uma tabela 2×2: os alelos de um pai em cima, os do outro na lateral. Cada quadradinho junta uma letra de cima com uma da lateral.'],
+        ['Conte.', pergunta === 'rec' ? `aa aparece ${nRec} de 4 vezes: **${fr(nRec)}**.` : `Aa aparece ${nHet} de 4 vezes: **${fr(nHet)}**.`]
+      ],
+      certa: `${certo}.`,
+      resumo: 'Aa × Aa: 1 AA : 2 Aa : 1 aa (3/4 dominante, 1/4 recessivo). Aa × aa: 1/2 Aa e 1/2 aa.'
+    },
+        hint: 'Monte o quadro de Punnett combinando os alelos de cada pai.' };
   }
 };
 const ecologiaFam = {
@@ -418,7 +539,18 @@ const ecologiaFam = {
     const val = E / 10 ** nivel;
     const f = v => `${v.toLocaleString('pt-BR')} kcal`;
     const o = opcoes(r, f(val), [f(E / 10 ** (nivel - 1)), f(E / 10 ** (nivel + 1)), f(E / (nivel + 1)), f(E / 2 ** nivel), f(val * 5)]);
-    return o && { ...o, statement: `Na cadeia ${cadeia.join(' → ')}, os produtores fixam ${f(E)}. Considerando que só cerca de 10% da energia passa de um nível trófico para o seguinte, quanta energia chega a(o) ${cadeia[nivel]}?`, explanation: `Cada passagem mantém cerca de 10%: ${cadeia.slice(0, nivel + 1).map((c, i) => `${c}: ${f(E / 10 ** i)}`).join(' → ')}. O resto se perde como calor e nas atividades vitais.`, hint: 'Divida por 10 a cada nível que você avança na cadeia.' };
+    return o && { ...o, statement: `Na cadeia ${cadeia.join(' → ')}, os produtores fixam ${f(E)}. Considerando que só cerca de 10% da energia passa de um nível trófico para o seguinte, quanta energia chega a(o) ${cadeia[nivel]}?`, explanation: `Cada passagem mantém cerca de 10%: ${cadeia.slice(0, nivel + 1).map((c, i) => `${c}: ${f(E / 10 ** i)}`).join(' → ')}. O resto se perde como calor e nas atividades vitais.`, res: {
+      pede: `Quanta energia chega ao ${cadeia[nivel]}.`,
+      saber: 'Em cada nível da cadeia alimentar, só cerca de **10%** da energia passa para o nível seguinte. O resto é gasto na respiração, no movimento e perdido como calor. Por isso as cadeias são curtas.',
+      passos: [
+        ['Siga a energia nível a nível.', cadeia.slice(0, nivel + 1).map((c, i) => `${c}: ${f(E / 10 ** i)}`).join(' → ') + '.', 'Cada seta divide a energia por 10 (10% = 1/10).'],
+        ['Responda.', `Chegam **${f(val)}** ao ${cadeia[nivel]}.`]
+      ],
+      alts: { [f(E / 10 ** (nivel - 1))]: 'Essa é a energia do nível anterior: parou uma etapa antes.', [f(E / 10 ** (nivel + 1))]: 'Dividiu uma vez a mais: essa é a energia do nível seguinte.' },
+      certa: `${f(val)}.`,
+      resumo: 'Cada nível trófico recebe cerca de 10% do anterior. Pirâmide de energia nunca é invertida.'
+    },
+        hint: 'Divida por 10 a cada nível que você avança na cadeia.' };
   }
 };
 const SANGUE = { A: [['A', 'A'], ['A', 'O']], B: [['B', 'B'], ['B', 'O']], AB: [['A', 'B']], O: [['O', 'O']] };
@@ -434,7 +566,19 @@ const sangueFam = {
     if (!impossiveis.length) return null;
     const certo = `Tipo ${r.pick(impossiveis)}`;
     const o = opcoes(r, certo, [...filhos].map(t => `Tipo ${t}`).concat(['Todos os tipos são possíveis']));
-    return o && { ...o, statement: `Um casal tem genótipos ${nome(g1)} e ${nome(g2)} para o sistema ABO. Qual tipo sanguíneo NÃO pode aparecer entre os filhos desse casal?`, explanation: `Possíveis filhos: ${[...filhos].join(', ')}. Por isso, ${certo.toLowerCase()} é impossível.`, hint: 'Iᴬ e Iᴮ são codominantes; i é recessivo.' };
+    return o && { ...o, statement: `Um casal tem genótipos ${nome(g1)} e ${nome(g2)} para o sistema ABO. Qual tipo sanguíneo NÃO pode aparecer entre os filhos desse casal?`, explanation: `Possíveis filhos: ${[...filhos].join(', ')}. Por isso, ${certo.toLowerCase()} é impossível.`, res: {
+      pede: 'O tipo sanguíneo que os filhos desse casal **não** podem ter.',
+      saber: 'No sistema ABO há três alelos: **Iᴬ** e **Iᴮ** (codominantes: juntos dão AB) e **i** (recessivo). Tipo O é ii; tipo A pode ser IᴬIᴬ ou Iᴬi; tipo B, IᴮIᴮ ou Iᴮi; tipo AB, IᴬIᴮ.',
+      passos: [
+        ['Combine os alelos dos pais.', `${nome(g1)} × ${nome(g2)}: cada filho recebe um alelo de cada pai.`, 'Faça o quadro de Punnett com os dois alelos de cada pai e veja os 4 genótipos possíveis.'],
+        ['Liste os tipos possíveis.', `${[...filhos].join(', ')}.`],
+        ['Ache o que falta.', `**${certo}** não aparece.`]
+      ],
+      alts: Object.fromEntries([...filhos].map(t => [`Tipo ${t}`, 'Esse tipo **pode** aparecer entre os filhos.'])),
+      certa: `${certo} é impossível.`,
+      resumo: 'Iᴬ = Iᴮ > i. Tipo O = ii; AB = IᴬIᴮ. Monte o quadro de Punnett com os genótipos.'
+    },
+        hint: 'Iᴬ e Iᴮ são codominantes; i é recessivo.' };
   }
 };
 export const NATUREZA = [organelasFam, doencasFam, geneticaFam, ecologiaFam, sangueFam];
@@ -446,7 +590,7 @@ const PRINC = [
   { a: 'Eficiência', b: 'busca de bons resultados com o menor custo e qualidade no serviço' }
 ];
 export const DIREITO = [familia({
-  subject: 'Direito', topic: ['Direito Administrativo', 'Princípios da administração pública'], level: 'concurso', difficulty: 2, itens: PRINC,
+  subject: 'Direito', topic: ['Direito Administrativo', 'Princípios da administração pública'], saber: 'O art. 37 da Constituição traz os princípios da administração pública, lembrados pela sigla **LIMPE**: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.', level: 'concurso', difficulty: 2, itens: PRINC,
   formatos: [it => ({ campo: 'a', statement: `Segundo o art. 37 da Constituição, qual princípio determina que ${it.b}?` }), it => ({ campo: 'b', statement: `O princípio da ${it.a.toLowerCase()} na administração pública significa que:` })],
   explicar: it => `${it.a}: ${it.b}. Os cinco princípios formam a sigla LIMPE.`, dica: 'Lembre-se da sigla LIMPE.'
 })];
