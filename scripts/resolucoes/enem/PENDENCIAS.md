@@ -29,3 +29,8 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 - ENEM-2019-136, 146, 178, 179: falta figura no enunciado ou a figura é difícil de descrever (ficam para depois).
 - ENEM-2020-164, 166, 171, 175, 176, 177: figura difícil de ler ou descrever (ficam para depois).
 - ENEM-2020-140: a sala precisa de 18 peças (16 inteiras + 4 meias), mas o gabarito C dá só 15 peças (3 caixas A + 1 B). Conferir as medidas do enunciado.
+- ENEM-2021-137, 138, 156, 161, 162, 168: figura difícil de descrever (ficam para depois).
+- ENEM-2021-139: pela "maior média" o lanche V vence (média ≈ 426,7), mas o gabarito diz I. Conferir o critério.
+- ENEM-2021-145: as contas dão x = 20 e y = 60 (letra C), mas o gabarito diz A (10 e 80).
+- ENEM-2021-152: as duas maiores soluções somam (3 + √5)/2 (letra E), mas o gabarito diz D.
+- ENEM-2021-165: com 0,1 L economizado a cada 10 km dá cerca de 19 km/L; o gabarito (17,4) pede 0,05 L. Conferir o enunciado.
