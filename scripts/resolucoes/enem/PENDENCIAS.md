@@ -27,3 +27,5 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 - ENEM-2017-145, 150, 160, 164, 166, 167, 173, 175, 177, 179, 180: enunciado incompleto ou figura difícil de descrever (ficam para depois).
 - ENEM-2018-159, 170, 173, 179: falta o gráfico do enunciado ou a figura é difícil de descrever (ficam para depois).
 - ENEM-2019-136, 146, 178, 179: falta figura no enunciado ou a figura é difícil de descrever (ficam para depois).
+- ENEM-2020-164, 166, 171, 175, 176, 177: figura difícil de ler ou descrever (ficam para depois).
+- ENEM-2020-140: a sala precisa de 18 peças (16 inteiras + 4 meias), mas o gabarito C dá só 15 peças (3 caixas A + 1 B). Conferir as medidas do enunciado.
