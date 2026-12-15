@@ -34,3 +34,8 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 - ENEM-2021-145: as contas dão x = 20 e y = 60 (letra C), mas o gabarito diz A (10 e 80).
 - ENEM-2021-152: as duas maiores soluções somam (3 + √5)/2 (letra E), mas o gabarito diz D.
 - ENEM-2021-165: com 0,1 L economizado a cada 10 km dá cerca de 19 km/L; o gabarito (17,4) pede 0,05 L. Conferir o enunciado.
+- ENEM-2022-143, 148, 156, 159, 160, 168, 180: figura difícil de descrever ou faltam dados da figura (ficam para depois).
+- ENEM-2022-152: falta a largura da tela (L) no enunciado; sem ela não dá para contar as fileiras.
+- ENEM-2022-157: as alternativas D e E aparecem com "625 + 5q", mas com parcela fixa de 675 o certo é 675 + 5q. Conferir a imagem das alternativas.
+- ENEM-2022-145: mantendo 2 000 gemas para 100 000 moedas, o pacote com 10 000 gemas leva 500 000 moedas (ou 300 000 a mais que dois pacotes básicos); o gabarito diz E (400 000). Conferir o texto.
+- ENEM-2022-147: as contas dão 15 compradores antes e 36 a mais depois (aumento de 240%), fora de todas as faixas; o gabarito diz C (bom). Conferir o enunciado.
