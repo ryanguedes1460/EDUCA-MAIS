@@ -893,3 +893,49 @@ summary > .ico { color: var(--accent); }
 .opt-mini .q-img { max-height: 70px; margin: 0; display: inline-block; vertical-align: middle; }
 .q-img[src*="conteudo/placas/"] { max-width: 180px !important; width: 180px; border: 0 !important; background: none !important; }
 .opt-body .q-img[src*="conteudo/placas/"] { width: 92px; max-height: 92px; }
+
+/* ---------- Comunidade: salas, amigos, chat e videochamada ---------- */
+.accent-txt { color: var(--accent); }
+.ok-txt { color: var(--ok); }
+.cm-online { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border: 2px solid var(--panel-solid); }
+.cm-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text); cursor: pointer; text-align: left; font: inherit; }
+.cm-item:hover { background: var(--panel2); border-color: var(--line); }
+.cm-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.cm-row:last-child { border-bottom: 0; }
+.cm-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800; }
+.cm-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cm-quote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--panel2); border-radius: 6px; white-space: pre-wrap; word-break: break-word; font-size: 14px; }
+.cm-codigo { font-size: 20px; letter-spacing: .18em; font-family: ui-monospace, monospace; }
+.cm-sala-wrap { display: flex; flex-direction: column; gap: 12px; }
+.cm-sala-body { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.cm-sala-body.com-painel { grid-template-columns: 1fr 280px; }
+.cm-chat { display: flex; flex-direction: column; height: min(68vh, 720px); min-height: 360px; padding: 0; overflow: hidden; }
+.cm-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.cm-msg { display: flex; flex-direction: column; align-items: flex-start; margin-top: 10px; max-width: 78%; }
+.cm-msg.agrupa { margin-top: 2px; }
+.cm-msg.minha { align-self: flex-end; align-items: flex-end; }
+.cm-autor { color: var(--accent); font-weight: 700; margin: 0 0 3px 10px; }
+.cm-bolha { background: var(--panel2); border: 1px solid var(--line); padding: 8px 12px; border-radius: 14px 14px 14px 4px; white-space: pre-wrap; word-break: break-word; cursor: pointer; font-size: 15px; line-height: 1.4; }
+.cm-msg.minha .cm-bolha { background: var(--tint); border-color: transparent; border-radius: 14px 14px 4px 14px; }
+.cm-bolha.apagada { font-style: italic; color: var(--faint); cursor: default; }
+.cm-hora { font-size: 10px; color: var(--faint); margin-left: 8px; float: right; margin-top: 6px; }
+.cm-envio { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); align-items: flex-end; }
+.cm-envio textarea { flex: 1; resize: none; min-height: 42px; max-height: 140px; }
+.cm-pessoas { max-height: min(68vh, 720px); overflow-y: auto; }
+.cm-video { background: color-mix(in srgb, var(--bg) 70%, #000); }
+.cm-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.cm-quadro { position: relative; aspect-ratio: 16 / 10; background: #111; border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; border: 2px solid transparent; }
+.cm-quadro.falando { border-color: var(--ok); }
+.cm-quadro.grande { aspect-ratio: auto; height: min(60vh, 640px); cursor: zoom-out; }
+.cm-quadro video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+.cm-quadro.grande video { object-fit: contain; }
+.cm-sem-video { width: 100%; height: 100%; display: grid; place-items: center; }
+.cm-nome { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 12px; font-weight: 600; }
+.cm-controles { gap: 8px; }
+@media (max-width: 760px) {
+  .cm-sala-body.com-painel { grid-template-columns: 1fr; }
+  .cm-chat { height: calc(100vh - 260px); }
+  .cm-msg { max-width: 90%; }
+  .cm-grade { grid-template-columns: repeat(2, 1fr); }
+  .cm-quadro.grande { height: 42vh; }
+}

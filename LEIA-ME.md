@@ -33,6 +33,7 @@ Sem configuração, o site funciona em **modo local**: tudo fica só no aparelho
 | [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Como o app é organizado por dentro |
 | [docs/MANUTENCAO.md](docs/MANUTENCAO.md) | Atualizar o app, adicionar questões, rotina de cuidados |
 | [docs/TESTES.md](docs/TESTES.md) | Testes automáticos e resultados |
+| [docs/COMUNIDADE.md](docs/COMUNIDADE.md) | Amigos, salas de estudo, chat e videochamada (e como ativar o vídeo) |
 | [docs/HISTORICO_DE_ALTERACOES.md](docs/HISTORICO_DE_ALTERACOES.md) | O que mudou em cada versão |
 
 ## Serviços externos
@@ -41,6 +42,7 @@ Sem configuração, o site funciona em **modo local**: tudo fica só no aparelho
 | GitHub Pages | Hospeda o site | Grátis |
 | Supabase | Banco de dados, contas, arquivos | Grátis até 500 MB de banco e 1 GB de arquivos |
 | Provedor de e-mail SMTP (ex.: Resend ou Brevo) | Enviar confirmação de cadastro e recuperação de senha | Plano grátis basta no início |
+| LiveKit Cloud (opcional) | Videochamada e tela compartilhada nas salas | Grátis até 5.000 minutos/mês; depois US$ 50/mês |
 | Cloudflare Turnstile (opcional) | Anti-robô no login e cadastro | Grátis |
 
 ## Para quem programa

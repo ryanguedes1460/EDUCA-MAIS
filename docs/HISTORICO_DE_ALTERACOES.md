@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 3.2.0 (em desenvolvimento)
+**Novo**
+- **Comunidade** (`#comunidade`): buscar e adicionar amigos pelo nome ou @usuário, pedidos de amizade, bloqueio, "online agora", salas de estudo públicas, só de amigos ou fechadas com código, conversa direta entre amigos, chat em tempo real, denúncias e **videochamada com compartilhamento de tela** (LiveKit). Detalhes em [COMUNIDADE.md](COMUNIDADE.md).
+- Parte "Comunidade" que a administração pode desligar por aluno, e lista de denúncias para a administração.
+- Banco: migração `20261215001600_comunidade.sql`. Função `supabase/functions/sala-video` (token da videochamada).
+
 ## 3.1.0 (em desenvolvimento, branch do PR da Formação de Condutores, sobre a 3.0)
 **Novo**
 - **Educa Mais — Formação de Condutores** (`#condutores`): área para a prova teórica do DETRAN e a CNH, com painel, 9 assuntos, resumos, aulas, 63 placas desenhadas pela plataforma, simulado completo (30 questões, mínimo de 20 acertos, regra da Resolução CONTRAN nº 1.020/2025), simulado por assunto, revisão inteligente, plano de estudos, cronograma da CNH e regras por estado. Detalhes em [FORMACAO_CONDUTORES.md](FORMACAO_CONDUTORES.md).
