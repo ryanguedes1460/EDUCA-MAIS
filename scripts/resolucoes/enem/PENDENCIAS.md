@@ -41,3 +41,5 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 - ENEM-2022-147: as contas dão 15 compradores antes e 36 a mais depois (aumento de 240%), fora de todas as faixas; o gabarito diz C (bom). Conferir o enunciado.
 - ENEM-2023-141, 142, 146: enunciado incompleto (falta o texto de apoio antes da pergunta).
 - ENEM-2023-163: figura difícil de descrever (fica para depois).
+- ENEM-2024-147, 150 e ENEM-2025-157: o texto das fórmulas veio embaralhado do PDF (ex.: "k 2 3 24" em vez de k²√3/24). A explicação escreve a fórmula certa, mas o texto da questão precisa ser corrigido.
+- ENEM-2025-143: faltam as imagens dos rótulos dos alimentos.

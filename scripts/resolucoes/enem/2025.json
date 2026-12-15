@@ -1,0 +1,300 @@
+{
+ "ENEM-2025-140": {
+  "pede": "Quanto de S1 retirar.",
+  "saber": "S2 não muda. No começo: 0,05% de 10 L.",
+  "passos": [
+   {
+    "t": "S2.",
+    "d": "10 × 0,0005 = **0,005 L**."
+   },
+   {
+    "t": "Nova solução.",
+    "d": "S2 passa a ser 0,10%: total = 0,005 ÷ 0,001 = **5 L**."
+   },
+   {
+    "t": "Retirar.",
+    "d": "10 − 5 = **5 L** de S1.",
+    "devagar": "A porcentagem de S2 dobra (0,05% → 0,10%), então o total cai pela metade."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "Fixe a substância que não muda."
+ },
+ "ENEM-2025-142": {
+  "pede": "A mediana das velocidades.",
+  "saber": "Dez valores: média do 5º e do 6º em ordem.",
+  "passos": [
+   {
+    "t": "Ordene.",
+    "d": "320, 340, 350, 360, **380**, **380**, 390, 390, 390, 400."
+   },
+   {
+    "t": "Mediana.",
+    "d": "(380 + 380) ÷ 2 = **380**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Média entre 360 e 380.",
+   "C": "Correta.",
+   "D": "É a moda.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Ordene antes de achar o meio."
+ },
+ "ENEM-2025-146": {
+  "pede": "A diferença entre 10,00 s e 9,58 s.",
+  "saber": "Subtração com decimais.",
+  "passos": [
+   {
+    "t": "Conta.",
+    "d": "10,00 − 9,58 = **0,42 s**.",
+    "devagar": "Alinhe as vírgulas: 10,00 − 9,58."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Alinhe as vírgulas."
+ },
+ "ENEM-2025-151": {
+  "pede": "O código do visitante.",
+  "saber": "Ordem: andar (1) + setor (2) + funcionário (3) + período (1).",
+  "passos": [
+   {
+    "t": "Monte.",
+    "d": "Andar 2 → 2. Setor 08 → 08. Funcionário 109 → 109. Manhã → 0."
+   },
+   {
+    "t": "Código.",
+    "d": "**2081090**."
+   }
+  ],
+  "alternativas": {
+   "A": "Ordem invertida.",
+   "B": "Setor e andar trocados.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Setor escrito sem o zero."
+  },
+  "resumo": "Siga a ordem dada, com zeros à esquerda."
+ },
+ "ENEM-2025-155": {
+  "pede": "Quantas diretorias são possíveis.",
+  "saber": "Cargos diferentes: a ordem importa. Não pode ter duas pessoas do mesmo casal.",
+  "passos": [
+   {
+    "t": "Presidente.",
+    "d": "20 pessoas."
+   },
+   {
+    "t": "Secretário.",
+    "d": "Tira o presidente e o par dele: **18**."
+   },
+   {
+    "t": "Tesoureiro.",
+    "d": "Tira mais duas pessoas: **16**. Total: **20 × 18 × 16**.",
+    "devagar": "Cada escolha elimina a pessoa e o seu par."
+   }
+  ],
+  "alternativas": {
+   "A": "Escolhe casais, mas esquece quem do casal.",
+   "B": "Correta.",
+   "C": "Permite duas pessoas do mesmo casal.",
+   "D": "Esquece que cada casal tem 2 escolhas em cada cargo.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Princípio multiplicativo com restrições."
+ },
+ "ENEM-2025-157": {
+  "pede": "A relação entre T e F.",
+  "saber": "\"T é 1,59 vezes F\" → T = 1,59 · F, ou seja, T ÷ F = 1,59.",
+  "passos": [
+   {
+    "t": "Traduza.",
+    "d": "T = 1,59 · F → **T/F = 1,59**.",
+    "devagar": "\"Vezes\" é multiplicação, não soma."
+   }
+  ],
+  "alternativas": {
+   "A": "Soma em vez de multiplicar.",
+   "B": "Soma e troca as letras.",
+   "C": "Correta.",
+   "D": "Razão invertida.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "\"a é k vezes b\" → a/b = k."
+ },
+ "ENEM-2025-158": {
+  "pede": "A nova mensalidade.",
+  "saber": "Arrecadação = despesas + lucro, dividida pelas 120 vagas.",
+  "passos": [
+   {
+    "t": "Seguro novo.",
+    "d": "36 × 1,2 = 43,20 → × 120 = **5 184**."
+   },
+   {
+    "t": "Despesas.",
+    "d": "14 240 + 5 184 = **19 424**."
+   },
+   {
+    "t": "Mensalidade.",
+    "d": "(19 424 + 10 000) ÷ 120 = 29 424 ÷ 120 = **245,20**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Some tudo o que precisa entrar e divida pelos clientes."
+ },
+ "ENEM-2025-159": {
+  "pede": "Quantas taças saem de um pote.",
+  "saber": "1 cm³ = 1 mL.",
+  "passos": [
+   {
+    "t": "Divida.",
+    "d": "20 000 mL ÷ 250 mL = **80** taças."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Multiplica por 10."
+  },
+  "resumo": "cm³ e mL são a mesma coisa."
+ },
+ "ENEM-2025-162": {
+  "pede": "O mínimo de toneladas recicladas.",
+  "saber": "Reciclar custa 500 por t; petróleo custa 500 ÷ 0,05 = 10 000 por t.",
+  "passos": [
+   {
+    "t": "Custo hoje.",
+    "d": "110 × 10 000 + 80 × 500 = **1 140 000**. Meta: no máximo **570 000**."
+   },
+   {
+    "t": "Equação.",
+    "d": "Total 190 t. Com r recicladas: 500r + 10 000(190 − r) ≤ 570 000 → 1 900 000 − 9 500r ≤ 570 000 → r ≥ **140**.",
+    "devagar": "Cada tonelada trocada de petróleo para reciclagem economiza 9 500."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Escreva o custo em função de uma quantidade só."
+ },
+ "ENEM-2025-168": {
+  "pede": "A autoescola mais barata.",
+  "saber": "Total = 20 teóricas + 10 práticas + aluguel.",
+  "passos": [
+   {
+    "t": "Calcule.",
+    "d": "I: 200 + 800 + 400 = 1 400. II: 600 + 500 + 200 = 1 300. III: 400 + 400 + 400 = **1 200**."
+   },
+   {
+    "t": "Mais barata.",
+    "d": "**III**."
+   }
+  ],
+  "alternativas": {
+   "A": "Mais caro.",
+   "B": "Esquece de multiplicar.",
+   "C": "Mais caro que a III.",
+   "D": "Esquece de multiplicar.",
+   "E": "Correta."
+  },
+  "resumo": "Multiplique pela quantidade de aulas."
+ },
+ "ENEM-2025-171": {
+  "pede": "Quanto a aresta precisa crescer.",
+  "saber": "A maior torta tem raio 16 → diâmetro 32. Mais 1 cm de cada lado.",
+  "passos": [
+   {
+    "t": "Nova aresta.",
+    "d": "32 + 1 + 1 = **34 cm**."
+   },
+   {
+    "t": "Aumento.",
+    "d": "34 − 14 = **20 cm**.",
+    "devagar": "A folga é dos dois lados."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Usa o raio menor.",
+   "D": "Esquece uma das folgas.",
+   "E": "Correta."
+  },
+  "resumo": "Caixa: diâmetro da maior + folgas."
+ },
+ "ENEM-2025-175": {
+  "pede": "Quantas distribuições são possíveis.",
+  "saber": "O mais velho tem exatamente um entre bicicleta e celular.",
+  "passos": [
+   {
+    "t": "Mais velho.",
+    "d": "Escolha qual dos dois: 2. Mais 2 presentes entre os 6 comuns: C(6, 2) = 15. Total: **30**."
+   },
+   {
+    "t": "Resto.",
+    "d": "Sobram 5 presentes: o mais novo escolhe 3 (C(5, 3) = 10) e o do meio fica com 2."
+   },
+   {
+    "t": "Total.",
+    "d": "30 × 10 = **300**.",
+    "devagar": "Os presentes são diferentes, então a escolha de cada filho importa."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Conta ordem dentro de cada grupo.",
+   "E": "Ignora a regra do mais velho."
+  },
+  "resumo": "Resolva primeiro quem tem restrição."
+ },
+ "ENEM-2025-176": {
+  "pede": "A distância total percorrida.",
+  "saber": "Mesma velocidade: 4,5 km em 45 min = 0,1 km por minuto.",
+  "passos": [
+   {
+    "t": "Prorrogação.",
+    "d": "30 min × 0,1 = **3 km**."
+   },
+   {
+    "t": "Total.",
+    "d": "4,5 + 3 = **7,5 km**.",
+    "devagar": "Ele não jogou o 1º tempo."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece a prorrogação.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Conta o 1º tempo.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Velocidade constante: proporção direta."
+ }
+}
