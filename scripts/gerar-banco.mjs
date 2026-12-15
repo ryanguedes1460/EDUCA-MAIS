@@ -6,13 +6,14 @@
 //   supabase/migrations/20261126000900_catalogo_ampliado.sql (novas matérias e conteúdos)
 //   supabase/banco-de-questoes/parte-NN.sql             (colar no SQL Editor, uma parte por vez)
 // Uso: node scripts/gerar-banco.mjs
-import { writeFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, rmSync, readdirSync } from 'node:fs';
 import { rng, CIDADES } from './banco/util.mjs';
 import EXATAS from './banco/exatas.mjs';
 import EXATAS2 from './banco/exatas2.mjs';
 import { LINGUAGENS, HUMANAS, NATUREZA, DIREITO } from './banco/tabelas.mjs';
 import { LINGUAGENS2, HUMANAS2, NATUREZA2 } from './banco/tabelas2.mjs';
 import { BANCAS, escolherBanca } from './banco/bancas.mjs';
+import { gravarBlocos, montar } from './resolucoes/blocos.mjs';
 
 const root = new URL('..', import.meta.url);
 const cat = JSON.parse(readFileSync(new URL('conteudo/catalogo.json', root)));
@@ -68,6 +69,7 @@ for (const fam of familias) {
     if (!q) { seguidas++; continue; }
     if (q.options.length !== 5 || q.correct < 0 || new Set(q.options).size !== 5) throw new Error('Questão mal formada em ' + fam.subject + ' / ' + fam.topic[1]);
     const certa = q.options[q.correct];
+    if (q.res && ruim.test(JSON.stringify(q.res))) throw new Error('Resolução com texto ruim em ' + fam.subject + ' / ' + fam.topic[1] + ': ' + JSON.stringify(q.res).match(ruim)[0]);
     if (ruim.test(q.statement + q.explanation + q.options.join('|')) || (!zeroComUnidade.test(certa) && q.options.some(o => zeroComUnidade.test(o)))) { descartadas++; seguidas++; continue; }
     // Duas questões com o mesmo enunciado não entram, mesmo com alternativas diferentes
     if (vistos.has(q.statement)) { seguidas++; continue; }
@@ -109,6 +111,12 @@ const app = {
 };
 writeFileSync(new URL('conteudo/banco.json', root), JSON.stringify(app));
 
+// 1b) Resoluções comentadas (explicação do professor), em blocos lidos pelo app
+const resol = {};
+questoes.forEach((q, i) => { if (q.res) resol[finais[i].code] = montar(q, q.res); });
+const nBlocos = gravarBlocos(resol, /^EM-[A-Z]{3}-\d+\.json$/);
+console.log(`resoluções comentadas: ${Object.keys(resol).length} questões em ${nBlocos} blocos`);
+
 // 2) Migração com o catálogo ampliado
 const lit = v => v == null ? 'null' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`;
 const mig = [
@@ -129,8 +137,8 @@ writeFileSync(new URL('supabase/migrations/20261126000900_catalogo_ampliado.sql'
 
 // 3) Questões em partes (o SQL Editor do Supabase aceita bem arquivos de até ~1 MB)
 const dir = new URL('supabase/banco-de-questoes/', root);
-rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
+for (const f of readdirSync(dir)) if (/^parte-\d+\.sql$/.test(f)) rmSync(new URL(f, dir));
 const POR_PARTE = 1000;
 const partes = Math.ceil(finais.length / POR_PARTE);
 for (let p = 0; p < partes; p++) {

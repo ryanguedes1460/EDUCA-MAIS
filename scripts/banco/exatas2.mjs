@@ -26,6 +26,18 @@ export default [
     const o = opcoes(r, par(a, b), [par(-a, -b), par(a, -b), par(-a, b), par(1, P || 2), par(a + 1, b - 1), par(S, P || 3)]);
     return o && { ...o, statement: `Qual é o conjunto solução da equação ${eq}, no conjunto dos números reais?`,
       explanation: `Soma das raízes = ${num(S)} e produto = ${num(P)}. Os números com essa soma e esse produto são ${num(a)} e ${num(b)}. Conferindo: (${num(a)})²${sinal(-S)}·(${num(a)})${sinal(P)} = 0.`,
+      res: {
+        pede: 'Os dois valores de x que tornam a equação verdadeira (as raízes).',
+        saber: 'Numa equação x² − Sx + P = 0, as duas raízes **somam S** e **multiplicam P** (relações de soma e produto). Também dá para usar Bhaskara, mas soma e produto costuma ser mais rápido.',
+        passos: [
+          ['Leia a soma e o produto.', `Na equação ${eq}: soma S = ${num(S)} e produto P = ${num(P)}.`, `Compare com x² − Sx + P = 0: o número que acompanha x, com o sinal trocado, é a soma; o número sozinho é o produto.`],
+          ['Procure dois números com essa soma e esse produto.', `${num(a)} + (${num(b)}) = ${num(S)} e ${num(a)} · (${num(b)}) = ${num(P)}.`, `Liste pares de números cujo produto é ${num(P)} (lembre dos negativos) e veja qual par soma ${num(S)}.`],
+          ['Escreva o conjunto solução.', `**${par(a, b)}**.`]
+        ],
+        alts: { [par(-a, -b)]: 'Os sinais das raízes estão trocados. Confira: a soma é o coeficiente de x **com o sinal trocado**.' },
+        certa: `As raízes ${num(a)} e ${num(b)} somam ${num(S)} e multiplicam ${num(P)}.`,
+        resumo: 'x² − Sx + P = 0: raízes somam S e multiplicam P. Sempre confira substituindo na equação.'
+      },
       hint: 'Use soma e produto: em x² − Sx + P = 0, as raízes somam S e multiplicam P.' };
   }),
   fam(M, ['Funções', 'Função quadrática'], 'enem', 3, 120, r => {
@@ -38,6 +50,18 @@ export default [
     const o = opcoes(r, certo, ds);
     return o && { ...o, statement: `O lucro diário, em reais, de uma pequena empresa que vende x ${prod} é L(x) = ${termo(-a, 'x²', true)}${termo(b, 'x')}${c ? sinal(c) : ''}. ${pedeX ? 'Quantas unidades devem ser vendidas para o lucro ser máximo?' : 'Qual é o lucro máximo possível?'}`,
       explanation: `O máximo está no vértice: x = −b/(2a) = −${b}/(2·(−${a})) = ${h}. L(${h}) = −${a}·${h}² + ${b}·${h}${sinal(c)} = ${num(k)}. Então o lucro máximo é ${brl(k)}, com ${h} ${prod}.`,
+      res: {
+        pede: pedeX ? 'Quantas unidades vender para o lucro ser o **maior possível**.' : 'O **maior lucro** possível.',
+        saber: 'O gráfico de uma função do 2º grau é uma **parábola**. Quando o número que acompanha x² é negativo, ela é "de boca para baixo" e tem um **ponto mais alto**, o vértice. O x do vértice é −b/(2a).',
+        passos: [
+          ['Identifique a, b e c.', `a = −${a}, b = ${b}, c = ${num(c)}.`],
+          ['Ache o x do vértice.', `x = −b/(2a) = −${b}/(2·(−${a})) = **${h}**.`, `A parábola é simétrica: o ponto mais alto fica bem no meio, e a conta −b/(2a) dá exatamente essa posição. Para mais ou para menos de ${h} unidades, o lucro cai.`],
+          ['Calcule o lucro nesse ponto.', `L(${h}) = −${a}·${h}² + ${b}·${h}${sinal(c)} = **${brl(k)}**.`]
+        ],
+        alts: pedeX ? { [`${b} ${prod}`]: `Esse é o valor de b, e não o x do vértice. Faltou dividir por 2a.`, [`${2 * h} ${prod}`]: 'Esqueceu o 2 do denominador em −b/(2a).' } : { [brl(Math.abs(c))]: 'Esse é o valor de c, o lucro quando x = 0.', [brl(k / 2)]: 'Metade do certo: confira a conta de L no vértice.' },
+        certa: pedeX ? `O vértice está em x = ${h}.` : `L(${h}) = ${brl(k)}.`,
+        resumo: 'Máximo ou mínimo de função do 2º grau: está no vértice. xᵥ = −b/(2a); depois troque esse x na função para achar o valor.'
+      },
       hint: 'Numa parábola com a < 0, o ponto mais alto é o vértice: x = −b/(2a).' };
   }),
   fam(M, ['Logaritmos', 'Propriedades dos logaritmos'], 'medio', 4, 120, r => {
@@ -49,6 +73,18 @@ export default [
     const o = opcoes(r, f(v), [f(i * 0.477 + j * 0.301 + m), f(v + 1), f(v - 1), f(i * 0.301 * j * 0.477 + m), f(0.301 + 0.477 + m), f(v * 2)]);
     return o && { ...o, statement: `Considerando log 2 = 0,301 e log 3 = 0,477, o valor de log ${Ns} é aproximadamente:`,
       explanation: `${Ns} = ${[i && `2${i > 1 ? sup(i) : ''}`, j && `3${j > 1 ? sup(j) : ''}`, m && `10${sup(m)}`].filter(Boolean).join(' · ')}. Pelas propriedades, log ${Ns} = ${[i && `${i}·0,301`, j && `${j}·0,477`, m && `${num(m)}`].filter(Boolean).join(' + ')} = ${f(v)}.`,
+      res: {
+        pede: `O valor aproximado de log ${Ns}, usando log 2 e log 3.`,
+        saber: 'Propriedades do logaritmo (base 10): log(a·b) = log a + log b; log(aⁿ) = n·log a; log 10ⁿ = n. Ou seja, **multiplicação vira soma** e **potência vira multiplicação**.',
+        passos: [
+          ['Fatore o número.', `${Ns} = ${[i && `2${i > 1 ? sup(i) : ''}`, j && `3${j > 1 ? sup(j) : ''}`, m && `10${sup(m)}`].filter(Boolean).join(' · ')}.`, 'Divida o número por 2, por 3 e por 10 até não dar mais. Números decimais (como 0,6) viram algo vezes 10 elevado a um expoente negativo.'],
+          ['Transforme em soma.', `log ${Ns} = ${[i && `${i}·log 2`, j && `${j}·log 3`, m && `${num(m)}`].filter(Boolean).join(' + ')}.`],
+          ['Substitua os valores.', `${[i && `${i}·0,301`, j && `${j}·0,477`, m && `${num(m)}`].filter(Boolean).join(' + ')} = **${f(v)}**.`]
+        ],
+        alts: { [f(i * 0.477 + j * 0.301 + m)]: 'Trocou os valores de log 2 e log 3.', [f(v + 1)]: 'Errou a potência de 10 por uma unidade.', [f(v - 1)]: 'Errou a potência de 10 por uma unidade.', [f(v * 2)]: 'Dobrou o resultado sem motivo.' },
+        certa: `log ${Ns} = ${f(v)}.`,
+        resumo: 'log(a·b) = log a + log b; log aⁿ = n·log a; log 10 = 1. Fatore o número em 2, 3 e 10.'
+      },
       hint: 'Fatore o número em potências de 2, 3 e 10: o log do produto é a soma dos logs.' };
   }),
   fam(M, ['Funções', 'Função exponencial'], 'enem', 3, 100, r => {
@@ -57,6 +93,18 @@ export default [
     const o = opcoes(r, num(N), [num(N0 * 2 * k), num(N0 * k), num(N / 2), num(N * 2), num(N0 + 2 ** k)]);
     return o && { ...o, statement: `Em um laboratório, uma cultura começou com ${num(N0)} bactérias, e a população dobra a cada ${t} ${und}. Quantas bactérias haverá após ${T} ${und}?`,
       explanation: `Em ${T} ${und} cabem ${T}/${t} = ${k} duplicações. N = ${num(N0)} · 2${sup(k)} = ${num(N0)} · ${2 ** k} = ${num(N)}.`,
+      res: {
+        pede: `A quantidade de bactérias depois de ${T} ${und}.`,
+        saber: 'Crescimento **exponencial**: a população é multiplicada pelo mesmo número a cada período. Se dobra a cada período, depois de k períodos a população é N₀ · 2ᵏ.',
+        passos: [
+          ['Conte as duplicações.', `${T} ÷ ${t} = ${k} duplicações.`],
+          ['Dobre a quantidade a cada período.', Array.from({ length: k }, (_, x) => num(N0 * 2 ** (x + 1))).join(' → ') + '.', 'Dobrar várias vezes cresce muito rápido: não é somar a mesma quantidade, é multiplicar por 2 de novo e de novo.'],
+          ['Responda.', `N = ${num(N0)} · 2${sup(k)} = **${num(N)}**.`]
+        ],
+        alts: { [num(N0 * 2 * k)]: `Multiplicou por 2 × ${k}. O certo é multiplicar por 2 **${k} vezes** (2${sup(k)}).`, [num(N0 * k)]: 'Multiplicou pelo número de períodos. A população dobra, não cresce em linha reta.', [num(N / 2)]: 'Contou uma duplicação a menos.', [num(N * 2)]: 'Contou uma duplicação a mais.' },
+        certa: `${num(N0)} · 2${sup(k)} = ${num(N)}.`,
+        resumo: 'Dobra a cada período: N = N₀ · 2ᵏ, com k = tempo ÷ período.'
+      },
       hint: 'Conte quantas vezes a população dobra no período e multiplique por 2 esse número de vezes.' };
   }),
   fam(M, ['Sequências', 'Progressão geométrica'], 'medio', 3, 100, r => {
@@ -67,6 +115,17 @@ export default [
     const o = opcoes(r, num(certo), [num(a1 * q ** n), num(a1 * q * (n - 1)), num(pedeSoma ? an : Sn), num(certo + a1), num(a1 + (n - 1) * q), num(certo * q)]);
     return o && { ...o, statement: `Uma progressão geométrica tem primeiro termo ${a1} e razão ${q}. ${pedeSoma ? `Qual é a soma dos ${n} primeiros termos?` : `Qual é o ${n}º termo?`}`,
       explanation: pedeSoma ? `Sₙ = a₁(qⁿ − 1)/(q − 1) = ${a1}·(${q}${sup(n)} − 1)/(${q} − 1) = ${num(Sn)}.` : `aₙ = a₁·qⁿ⁻¹ = ${a1}·${q}${sup(n - 1)} = ${num(an)}.`,
+      res: {
+        pede: pedeSoma ? `A soma dos ${n} primeiros termos da PG.` : `O ${n}º termo da PG.`,
+        saber: 'Numa **progressão geométrica** (PG), cada termo é o anterior **multiplicado** pela razão q. Termo geral: aₙ = a₁·qⁿ⁻¹. Soma: Sₙ = a₁(qⁿ − 1)/(q − 1).',
+        passos: [
+          ['Escreva os termos.', Array.from({ length: n }, (_, x) => num(a1 * q ** x)).join(', ') + '.', `Comece em ${a1} e multiplique por ${q} a cada passo. Para chegar ao ${n}º termo, multiplicamos ${n - 1} vezes (por isso o expoente é n − 1).`],
+          pedeSoma ? ['Some (ou use a fórmula).', `Sₙ = ${a1}·(${q}${sup(n)} − 1)/(${q} − 1) = **${num(Sn)}**.`] : ['Confira pela fórmula.', `a${n} = ${a1}·${q}${sup(n - 1)} = **${num(an)}**.`]
+        ],
+        alts: { [num(a1 * q ** n)]: 'Usou o expoente n em vez de n − 1: foi um termo além.', [num(a1 * q * (n - 1))]: 'Multiplicou pela razão como se fosse PA. Na PG a razão vai no expoente.', [num(pedeSoma ? an : Sn)]: pedeSoma ? `Esse é só o ${n}º termo, não a soma.` : 'Essa é a soma dos termos, não o termo pedido.', [num(a1 + (n - 1) * q)]: 'Usou a fórmula da PA. Aqui é PG.' },
+        certa: pedeSoma ? `Sₙ = ${num(Sn)}.` : `a${n} = ${num(an)}.`,
+        resumo: 'PA soma a razão; PG multiplica pela razão. PG: aₙ = a₁·qⁿ⁻¹ e Sₙ = a₁(qⁿ − 1)/(q − 1).'
+      },
       hint: pedeSoma ? 'Use Sₙ = a₁(qⁿ − 1)/(q − 1).' : 'Na PG, cada termo é o anterior vezes a razão: aₙ = a₁·qⁿ⁻¹.' };
   }),
   fam(M, ['Sequências', 'Progressão aritmética'], 'enem', 3, 100, r => {
@@ -77,6 +136,17 @@ export default [
     const o = opcoes(r, `${num(S)} ${und[1]}`, [num(an * n), num(an), num(a1 * n), num(S + d * n), num((a1 + an) * (n - 1) / 2)].map(x => `${x} ${und[1]}`));
     return o && { ...o, statement: `${quem} fez ${a1} ${und[0]} no 1º dia e, a cada dia, aumentou ${d} ${und[1]} em relação ao dia anterior. Qual foi o total acumulado nos ${n} primeiros dias?`,
       explanation: `É uma PA: a₁ = ${a1}, r = ${d}. a${n} = ${a1} + ${n - 1}·${d} = ${an}. Soma: (a₁ + aₙ)·n/2 = (${a1} + ${an})·${n}/2 = ${num(S)}.`,
+      res: {
+        pede: `O total somado nos ${n} primeiros dias.`,
+        saber: 'Quando se aumenta sempre a **mesma quantidade**, temos uma **progressão aritmética** (PA). A soma de uma PA é (primeiro + último) × quantidade ÷ 2.',
+        passos: [
+          ['Ache o último termo.', `a${n} = ${a1} + (${n} − 1)·${d} = ${an}.`, `Do 1º ao ${n}º dia, o aumento de ${d} acontece ${n - 1} vezes (no 1º dia ainda não houve aumento).`],
+          ['Use a soma da PA.', `S = (${a1} + ${an}) · ${n} ÷ 2 = **${num(S)}**.`, `Truque de Gauss: o 1º + o último dá ${a1 + an}; o 2º + o penúltimo também. Há ${n}/2 pares assim, então a soma é ${a1 + an} × ${n}/2.`]
+        ],
+        alts: { [`${num(an * n)} ${und[1]}`]: 'Multiplicou o último termo pela quantidade, como se todos os dias tivessem o valor do último.', [`${num(an)} ${und[1]}`]: `Esse é só o valor do ${n}º dia, não o total.`, [`${num(a1 * n)} ${und[1]}`]: 'Considerou que todos os dias tiveram o valor do 1º dia, sem os aumentos.', [`${num((a1 + an) * (n - 1) / 2)} ${und[1]}`]: `Usou ${n - 1} na fórmula da soma. Ali vai o número de termos, ${n}.` },
+        certa: `S = (${a1} + ${an}) · ${n}/2 = ${num(S)}.`,
+        resumo: 'PA: aₙ = a₁ + (n − 1)·r e Sₙ = (a₁ + aₙ)·n/2.'
+      },
       hint: 'Ache o último termo e use Sₙ = (a₁ + aₙ)·n/2.' };
   }),
   fam(M, ['Análise combinatória', 'Combinações'], 'enem', 3, 100, r => {
@@ -86,6 +156,18 @@ export default [
     const o = opcoes(r, num(certo), [num(A), num(n * k), num(C(n, k - 1)), num(C(n, k + 1)), num(certo * 2), num(n ** k)]);
     return o && { ...o, statement: `De um grupo de ${n} ${grupo[0]}, serão escolhidos ${k} para formar ${grupo[1]}, sem distinção de função entre eles. De quantas maneiras diferentes isso pode ser feito?`,
       explanation: `A ordem não importa, então é combinação: C(${n}, ${k}) = ${n}!/(${k}!·${n - k}!) = ${num(certo)}. Se a ordem importasse (cargos diferentes), seriam ${num(A)} arranjos.`,
+      res: {
+        pede: `De quantas formas escolher ${k} de ${n}, sem importar a ordem.`,
+        saber: 'Se trocar a ordem dos escolhidos **não muda** o grupo, é **combinação**: C(n, k) = n!/(k!(n − k)!). Se a ordem importa (cargos diferentes), é arranjo.',
+        passos: [
+          ['Decida se a ordem importa.', 'Não há funções diferentes: escolher Ana e Bruno é o mesmo que Bruno e Ana. É combinação.'],
+          ['Conte como se a ordem importasse.', `${Array.from({ length: k }, (_, x) => n - x).join(' × ')} = ${num(A)}.`, `Para a 1ª vaga há ${n} opções, para a 2ª há ${n - 1}, e assim por diante.`],
+          ['Descarte as repetições.', `Cada grupo foi contado ${k}! = ${fat(k)} vezes (as ordens possíveis). ${num(A)} ÷ ${fat(k)} = **${num(certo)}**.`, `O mesmo grupo de ${k} pessoas aparece em ${fat(k)} ordens diferentes na contagem anterior. Como só queremos o grupo, dividimos.`]
+        ],
+        alts: { [num(A)]: 'Esse é o número de **arranjos**: valeria se a ordem importasse.', [num(n * k)]: 'Multiplicar n por k não conta as escolhas corretamente.', [num(certo * 2)]: 'O dobro do certo: não descontou todas as repetições.', [num(n ** k)]: 'Permitiu escolher a mesma pessoa mais de uma vez.' },
+        certa: `C(${n}, ${k}) = ${num(certo)}.`,
+        resumo: 'Ordem importa: arranjo. Ordem não importa: combinação = arranjo ÷ k!.'
+      },
       hint: 'Trocar a ordem dos escolhidos gera o mesmo grupo? Então use combinação.' };
   }),
   fam(M, ['Probabilidade', 'Probabilidade condicional e eventos sucessivos'], 'enem', 4, 100, r => {
@@ -95,6 +177,18 @@ export default [
     const o = opcoes(r, certo, [frac(a * a, t * t), frac(a, t), frac(a - 1, t - 1), frac(2 * a, t), frac(a * b, t * (t - 1)), frac(a * (a - 1), t * t)]);
     return o && { ...o, statement: `Uma caixa tem ${a} ${cor[2]} ${cor[0]} e ${b} ${cor[2]} ${cor[1]}, todas iguais ao toque. Retiram-se duas, uma após a outra, sem reposição. Qual é a probabilidade de as duas serem ${cor[0]}?`,
       explanation: `1ª retirada: ${a}/${t}. Sem reposição, sobram ${a - 1} ${cor[0]} em ${t - 1}: ${a - 1}/${t - 1}. P = ${a}/${t} · ${a - 1}/${t - 1} = ${certo}.`,
+      res: {
+        pede: `A chance de tirar duas ${cor[2]} ${cor[0]} seguidas, sem devolver a primeira.`,
+        saber: 'Em eventos **sucessivos**, multiplicamos as probabilidades de cada etapa. **Sem reposição**, a caixa muda depois da 1ª retirada: fica com uma a menos.',
+        passos: [
+          ['1ª retirada.', `${a} ${cor[0]} em ${t}: ${a}/${t}.`],
+          ['2ª retirada (a caixa mudou).', `Sobram ${a - 1} ${cor[0]} em ${t - 1}: ${a - 1}/${t - 1}.`, `Como a 1ª não voltou para a caixa, há uma ${cor[0].replace(/s$/, '')} a menos **e** uma bola a menos no total.`],
+          ['Multiplique.', `${a}/${t} · ${a - 1}/${t - 1} = **${certo}**.`]
+        ],
+        alts: { [frac(a * a, t * t)]: 'Esse seria o resultado **com reposição** (a 1ª volta para a caixa).', [frac(a, t)]: 'Essa é a chance de só uma retirada.', [frac(a - 1, t - 1)]: 'Essa é só a chance da 2ª retirada.', [frac(a * (a - 1), t * t)]: 'Mudou o numerador, mas esqueceu que o total também diminui.' },
+        certa: `${a}/${t} · ${a - 1}/${t - 1} = ${certo}.`,
+        resumo: 'Etapas seguidas: multiplique. Sem reposição: diminua 1 nos favoráveis e no total a partir da 2ª retirada.'
+      },
       hint: 'Multiplique as probabilidades de cada etapa, lembrando que a caixa muda depois da 1ª retirada.' };
   }),
   fam(M, ['Matrizes e determinantes', 'Determinantes'], 'medio', 4, 120, r => {
@@ -106,6 +200,18 @@ export default [
     const lin = l => '[ ' + l.map(x => (x < 0 ? '−' + Math.abs(x) : String(x)).padStart(2, ' ')).join('  ') + ' ]';
     return o && { ...o, statement: `Calcule o determinante da matriz:\n\n${m.map(lin).join('\n')}`,
       explanation: `Pela regra de Sarrus: ${pp(a)}·${pp(e)}·${pp(i)} + ${pp(b)}·${pp(f)}·${pp(g)} + ${pp(c)}·${pp(d)}·${pp(h)} − ${pp(c)}·${pp(e)}·${pp(g)} − ${pp(a)}·${pp(f)}·${pp(h)} − ${pp(b)}·${pp(d)}·${pp(i)} = ${num(s)} − ${num(c * e * g + a * f * h + b * d * i)} = ${num(det)}.`,
+      res: {
+        pede: 'O determinante da matriz 3×3.',
+        saber: '**Regra de Sarrus** (só para 3×3): repita as duas primeiras colunas à direita. Some os produtos das 3 diagonais que descem para a direita e subtraia os produtos das 3 que sobem.',
+        passos: [
+          ['Diagonais principais (somam).', `${pp(a)}·${pp(e)}·${pp(i)} + ${pp(b)}·${pp(f)}·${pp(g)} + ${pp(c)}·${pp(d)}·${pp(h)} = ${num(s)}.`, 'Depois de copiar as duas primeiras colunas ao lado, desenhe três setas descendo da esquerda para a direita, começando nas três primeiras colunas da 1ª linha.'],
+          ['Diagonais secundárias (subtraem).', `${pp(c)}·${pp(e)}·${pp(g)} + ${pp(a)}·${pp(f)}·${pp(h)} + ${pp(b)}·${pp(d)}·${pp(i)} = ${num(c * e * g + a * f * h + b * d * i)}.`, 'Agora as setas sobem da esquerda para a direita (ou descem da direita para a esquerda). O resultado delas entra com sinal de menos.'],
+          ['Subtraia.', `${num(s)} − ${num(c * e * g + a * f * h + b * d * i)} = **${num(det)}**.`]
+        ],
+        alts: { [num(-det)]: 'O sinal está trocado: subtraiu na ordem errada.', [num(diag)]: 'Esse é só o produto da diagonal principal.', [num(s)]: 'Somou as diagonais principais, mas esqueceu de subtrair as secundárias.', [num(a * e - b * d)]: 'Calculou o determinante só do canto 2×2.' },
+        certa: `det = ${num(s)} − ${num(c * e * g + a * f * h + b * d * i)} = ${num(det)}.`,
+        resumo: 'Sarrus: (soma das descidas) − (soma das subidas). Cuidado com os sinais dos números negativos: use parênteses.'
+      },
       hint: 'Repita as duas primeiras colunas ao lado e use a regra de Sarrus.' };
   }),
   fam(M, ['Números complexos', 'Operações com complexos'], 'medio', 4, 120, r => {
@@ -115,6 +221,18 @@ export default [
     const o = opcoes(r, z(re, im), [z(a * c + b * d, im), z(re, a * d - b * c), z(a * c, b * d), z(-re, im), z(re, -im), z(a + c, b + d)]);
     return o && { ...o, statement: `Sendo i a unidade imaginária (i² = −1), o produto (${z(a, b)})·(${z(c, d)}) é igual a:`,
       explanation: `Aplicando a distributiva: ${pp(a)}·${pp(c)} + ${pp(a)}·${pp(d)}i + ${pp(b)}·${pp(c)}i + ${pp(b)}·${pp(d)}i². Como i² = −1, a parte real é ${num(a * c)}${sinal(-b * d)} = ${num(re)} e a parte imaginária é ${num(a * d + b * c)}i. Resultado: ${z(re, im)}.`,
+      res: {
+        pede: 'O resultado da multiplicação dos dois números complexos.',
+        saber: 'Multiplicamos complexos como se fossem expressões com x, usando a **distributiva** ("chuveirinho"). No fim, trocamos **i² por −1**.',
+        passos: [
+          ['Faça a distributiva.', `${pp(a)}·${pp(c)} + ${pp(a)}·${pp(d)}i + ${pp(b)}·${pp(c)}i + ${pp(b)}·${pp(d)}i².`, 'Cada termo do 1º parêntese multiplica cada termo do 2º: são 4 produtos.'],
+          ['Troque i² por −1.', `${pp(b)}·${pp(d)}i² = ${num(-b * d)}.`, 'Como i² = −1, o último termo deixa de ter i e muda de sinal. Ele vai para a parte real.'],
+          ['Junte real com real e imaginário com imaginário.', `Real: ${num(a * c)}${sinal(-b * d)} = ${num(re)}. Imaginária: ${num(a * d)}${sinal(b * c)} = ${num(im)}. Resultado: **${z(re, im)}**.`]
+        ],
+        alts: { [z(a * c + b * d, im)]: 'Esqueceu que i² = −1: o termo bdi² entrou com sinal positivo.', [z(a * c, b * d)]: 'Multiplicou só parte real com parte real e imaginária com imaginária. Faltaram os termos cruzados.', [z(a + c, b + d)]: 'Isso é a **soma** dos complexos, não o produto.', [z(re, -im)]: 'A parte imaginária está com o sinal trocado (esse é o conjugado do resultado).' },
+        certa: `(${z(a, b)})·(${z(c, d)}) = ${z(re, im)}.`,
+        resumo: '(a + bi)(c + di) = (ac − bd) + (ad + bc)i. Nunca esqueça que i² = −1.'
+      },
       hint: 'Multiplique como polinômios e troque i² por −1.' };
   }),
   fam(M, ['Números complexos', 'Módulo'], 'medio', 3, 60, r => {
@@ -123,7 +241,18 @@ export default [
     const [a, b] = troca ? [q * sa, p * sb] : [p * sa, q * sb];
     const o = opcoes(r, num(h), [num(Math.abs(a) + Math.abs(b)), num(h * h), num(Math.abs(a - b)), num(h + 1), num(Math.round(Math.sqrt(Math.abs(a) + Math.abs(b)) * 10) / 10)]);
     return o && { ...o, statement: `Qual é o módulo do número complexo z = ${num(a)} ${b < 0 ? '−' : '+'} ${Math.abs(b)}i?`,
-      explanation: `|z| = √(a² + b²) = √(${a * a} + ${b * b}) = √${h * h} = ${h}.`, hint: '|a + bi| = √(a² + b²): é a distância do ponto (a, b) até a origem.' };
+      explanation: `|z| = √(a² + b²) = √(${a * a} + ${b * b}) = √${h * h} = ${h}.`, res: {
+        pede: 'O módulo de z, que é a distância do ponto até a origem no plano.',
+        saber: 'O complexo a + bi é o ponto (a, b) no plano. O **módulo** é a distância até a origem: |z| = √(a² + b²). É o teorema de Pitágoras.',
+        passos: [
+          ['Eleve as partes ao quadrado.', `${num(a)}² = ${a * a} e ${num(b)}² = ${b * b}.`, 'Os sinais não importam aqui: qualquer número ao quadrado fica positivo.'],
+          ['Some e tire a raiz.', `√(${a * a} + ${b * b}) = √${h * h} = **${h}**.`]
+        ],
+        alts: { [num(Math.abs(a) + Math.abs(b))]: 'Somou as partes direto. Precisa elevar ao quadrado, somar e tirar a raiz.', [num(h * h)]: 'Esqueceu de tirar a raiz quadrada no fim.', [num(Math.abs(a - b))]: 'Subtraiu as partes, o que não dá a distância.' },
+        certa: `|z| = √${h * h} = ${h}.`,
+        resumo: '|a + bi| = √(a² + b²). Trios pitagóricos (3, 4, 5), (5, 12, 13) aparecem muito.'
+      },
+        hint: '|a + bi| = √(a² + b²): é a distância do ponto (a, b) até a origem.' };
   }),
   fam(M, ['Geometria analítica', 'Distância entre pontos'], 'medio', 3, 100, r => {
     const [p, q, h] = r.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5], [12, 5, 13], [9, 12, 15]]);
@@ -131,7 +260,18 @@ export default [
     const P = (x, y) => `(${num(x)}, ${num(y)})`;
     const o = opcoes(r, num(h), [num(p + q), num(h * h), num(Math.abs(x2 + x1) + Math.abs(y2 + y1)), num(h + 2), num(Math.abs(p - q) || 7)]);
     return o && { ...o, statement: `No plano cartesiano, qual é a distância entre os pontos A${P(x1, y1)} e B${P(x2, y2)}?`,
-      explanation: `d = √[(x₂ − x₁)² + (y₂ − y₁)²] = √(${p}² + ${q}²) = √${h * h} = ${h}.`, hint: 'A distância é a hipotenusa de um triângulo retângulo com catetos Δx e Δy.' };
+      explanation: `d = √[(x₂ − x₁)² + (y₂ − y₁)²] = √(${p}² + ${q}²) = √${h * h} = ${h}.`, res: {
+        pede: 'A distância em linha reta entre A e B.',
+        saber: 'Ligando A e B e traçando uma linha horizontal e uma vertical, forma-se um **triângulo retângulo**. Os catetos são Δx e Δy; a distância é a hipotenusa: d = √(Δx² + Δy²).',
+        passos: [
+          ['Calcule Δx e Δy.', `Δx = ${num(x2)} − (${num(x1)}) = ${num(x2 - x1)}; Δy = ${num(y2)} − (${num(y1)}) = ${num(y2 - y1)}.`, 'Δ (delta) quer dizer "variação": quanto andou na horizontal e quanto andou na vertical de A até B.'],
+          ['Use Pitágoras.', `d = √(${p}² + ${q}²) = √${h * h} = **${h}**.`]
+        ],
+        alts: { [num(p + q)]: 'Somou Δx e Δy. Esse é o caminho "em L", maior que a linha reta.', [num(h * h)]: 'Esqueceu de tirar a raiz quadrada.', [num(Math.abs(x2 + x1) + Math.abs(y2 + y1))]: 'Somou as coordenadas em vez de subtrair.' },
+        certa: `d = √(${p}² + ${q}²) = ${h}.`,
+        resumo: 'Distância entre pontos = √(Δx² + Δy²). É Pitágoras no plano.'
+      },
+        hint: 'A distância é a hipotenusa de um triângulo retângulo com catetos Δx e Δy.' };
   }),
   fam(M, ['Geometria analítica', 'Equação da reta'], 'medio', 3, 100, r => {
     const m = nz(r, -5, 5), n = r.int(-9, 9), x1 = r.int(-4, 3), x2 = x1 + r.int(1, 4);
@@ -140,6 +280,18 @@ export default [
     const o = opcoes(r, eq(m, n), [eq(-m, n), eq(m, -n), eq(n || 1, m), eq(m + 1, n - x1), eq(m, n + 1), eq(2 * m, n)]);
     return o && { ...o, statement: `Qual é a equação da reta que passa pelos pontos (${num(x1)}, ${num(y1)}) e (${num(x2)}, ${num(y2)})?`,
       explanation: `Coeficiente angular: m = (${num(y2)} − ${num(y1)})/(${num(x2)} − ${num(x1)}) = ${num(m)}. Substituindo (${num(x1)}, ${num(y1)}) em y = ${num(m)}x + n: n = ${num(n)}. Logo, ${eq(m, n)}.`,
+      res: {
+        pede: 'A equação y = mx + n da reta que passa pelos dois pontos.',
+        saber: 'Na reta y = mx + n, **m** é a inclinação (quanto y sobe quando x aumenta 1) e **n** é onde a reta corta o eixo y. m = Δy/Δx.',
+        passos: [
+          ['Calcule a inclinação m.', `m = (${num(y2)} − ${num(y1)})/(${num(x2)} − ${num(x1)}) = ${num(y2 - y1)}/${num(x2 - x1)} = ${num(m)}.`, `De um ponto para o outro, x andou ${num(x2 - x1)} e y andou ${num(y2 - y1)}. Para cada 1 em x, y muda ${num(m)}.`],
+          ['Ache n usando um dos pontos.', `${num(y1)} = ${num(m)}·(${num(x1)}) + n ⇒ n = ${num(n)}.`],
+          ['Escreva a equação.', `**${eq(m, n)}**.`]
+        ],
+        alts: { [eq(-m, n)]: 'A inclinação está com o sinal trocado: confira a ordem da subtração em Δy/Δx.', [eq(m, -n)]: 'O termo n está com sinal trocado.', [eq(2 * m, n)]: 'A inclinação ficou dobrada.' },
+        certa: `m = ${num(m)} e n = ${num(n)}.`,
+        resumo: 'm = Δy/Δx; depois troque um ponto em y = mx + n para achar n. Confira com o outro ponto.'
+      },
       hint: 'Calcule m = Δy/Δx e depois use um dos pontos para achar o termo independente.' };
   }),
   fam(M, ['Geometria', 'Círculo e circunferência'], 'enem', 2, 100, r => {
@@ -150,6 +302,19 @@ export default [
     const o = opcoes(r, `${num(certo)} ${u}`, [pi * raio, pedeArea ? 2 * pi * raio : pi * raio * raio, pi * 4 * raio * raio, 2 * raio * raio, certo * 2].map(x => `${num(x)} ${u}`));
     return o && { ...o, statement: `${obj[0].toUpperCase() + obj.slice(1)} tem raio de ${raio} m. Usando π = ${num(pi)}, ${pedeArea ? 'qual é a sua área?' : 'qual é o comprimento da sua borda (circunferência)?'}`,
       explanation: pedeArea ? `A = π·r² = ${num(pi)}·${raio}² = ${num(certo)} m².` : `C = 2·π·r = 2·${num(pi)}·${raio} = ${num(certo)} m.`,
+      res: {
+        pede: pedeArea ? 'A área (o espaço dentro) do círculo.' : 'O comprimento da borda (a volta) do círculo.',
+        saber: 'No círculo de raio r: **área** = π·r² (o que cobre por dentro) e **comprimento da circunferência** = 2·π·r (a volta). O diâmetro é 2r.',
+        passos: pedeArea ? [
+          ['Eleve o raio ao quadrado.', `${raio}² = ${raio * raio}.`, 'Só o raio vai ao quadrado, não o π.'],
+          ['Multiplique por π.', `${num(pi)} × ${raio * raio} = **${num(certo)} m²**.`]
+        ] : [
+          ['Multiplique 2 por π e pelo raio.', `2 × ${num(pi)} × ${raio} = **${num(certo)} m**.`, `2·r é o diâmetro (${2 * raio} m). A volta é um pouco mais que 3 diâmetros: π ≈ 3,14.`]
+        ],
+        alts: { [`${num(pi * raio)} ${u}`]: pedeArea ? 'Esqueceu de elevar o raio ao quadrado.' : 'Esqueceu o 2 da fórmula 2·π·r (isso é meia volta).', [`${num(pedeArea ? 2 * pi * raio : pi * raio * raio)} ${u}`]: pedeArea ? 'Esse é o comprimento da borda, não a área.' : 'Essa é a área, não o comprimento da borda.', [`${num(pi * 4 * raio * raio)} ${u}`]: 'Usou o diâmetro no lugar do raio na fórmula da área.', [`${num(certo * 2)} ${u}`]: 'O dobro do certo.' },
+        certa: pedeArea ? `A = ${num(pi)} × ${raio}² = ${num(certo)} m².` : `C = 2 × ${num(pi)} × ${raio} = ${num(certo)} m.`,
+        resumo: 'Área: π·r² (m²). Volta: 2·π·r (m). Se der o diâmetro, divida por 2 antes.'
+      },
       hint: pedeArea ? 'Área do círculo: π·r².' : 'Comprimento da circunferência: 2·π·r.' };
   }),
   fam(M, ['Trigonometria', 'Trigonometria no triângulo retângulo'], 'enem', 3, 100, r => {
@@ -160,6 +325,17 @@ export default [
     const o = opcoes(r, `${num(alt)} m`, [hip * c, hip / s, hip * 0.5 === alt ? hip * 0.6 : hip * 0.5, hip, hip * s * 2].map(x => `${num(r2(x))} m`));
     return o && { ...o, statement: `${ctx[0]} tem ${hip} m de comprimento e forma um ângulo de ${ang}° com o chão. Usando sen ${ang}° ≈ ${num(s)} e cos ${ang}° ≈ ${num(c)}, ${ctx[1]} é de aproximadamente:`,
       explanation: `A altura é o cateto oposto ao ângulo: altura = comprimento × sen ${ang}° = ${hip} × ${num(s)} = ${num(alt)} m.`,
+      res: {
+        pede: 'A altura alcançada, que é o lado do triângulo oposto ao ângulo com o chão.',
+        saber: 'No triângulo retângulo: **seno** = cateto oposto ÷ hipotenusa; **cosseno** = cateto adjacente ÷ hipotenusa. Então cateto oposto = hipotenusa × seno.',
+        passos: [
+          ['Identifique os lados.', `Hipotenusa = ${hip} m (a peça inclinada). A altura é o cateto **oposto** ao ângulo de ${ang}°.`, 'O ângulo fica no chão. O lado "em frente" a ele, do outro lado do triângulo, é a altura: por isso é o oposto. O chão é o adjacente (encosta no ângulo).'],
+          ['Use o seno.', `altura = ${hip} × sen ${ang}° = ${hip} × ${num(s)} = **${num(alt)} m**.`]
+        ],
+        alts: { [`${num(r2(hip * c))} m`]: 'Usou o cosseno: isso dá a distância no chão (cateto adjacente), não a altura.', [`${num(r2(hip / s))} m`]: 'Dividiu pelo seno em vez de multiplicar.', [`${num(r2(hip))} m`]: 'Esse é o comprimento da peça inclinada (hipotenusa).' },
+        certa: `${hip} × ${num(s)} = ${num(alt)} m.`,
+        resumo: 'SOH-CAH-TOA: Seno = Oposto/Hipotenusa; Cosseno = Adjacente/Hipotenusa; Tangente = Oposto/Adjacente.'
+      },
       hint: 'Cateto oposto = hipotenusa × seno; cateto adjacente = hipotenusa × cosseno.' };
   }),
   fam(M, ['Álgebra', 'Inequações do 1º grau'], 'enem', 3, 100, r => {
@@ -170,6 +346,19 @@ export default [
     const o = opcoes(r, `${x}`, [x - 1, x + 1, Math.round(fB / pB), Math.round(lim / 2) || x + 3, x + 5].map(String));
     return o && { ...o, statement: `Uma ${serv[0]} oferece dois planos: A, com taxa fixa de ${brl(fA)} e ${brl(pA)} por unidade, e B, com taxa fixa de ${brl(fB)} e ${brl(pB)} por unidade (as unidades são ${serv[1]}). A partir de quantas unidades o plano B passa a ser mais barato?`,
       explanation: `B < A ⇔ ${num(fB)} + ${num(pB)}x < ${num(fA)} + ${num(pA)}x ⇔ ${num(r2(pA - pB))}x > ${num(fB - fA)} ⇔ x > ${num(r2(lim))}. O menor número inteiro é ${x}.`,
+      res: {
+        pede: 'O menor número de unidades em que o plano B fica mais barato que o A.',
+        saber: 'Cada plano tem custo = taxa fixa + preço × unidades. Comparar planos é montar uma **inequação** (desigualdade) e isolar x, como numa equação.',
+        passos: [
+          ['Escreva os custos.', `A = ${num(fA)} + ${num(pA)}x; B = ${num(fB)} + ${num(pB)}x.`],
+          ['Monte a desigualdade B < A.', `${num(fB)} + ${num(pB)}x < ${num(fA)} + ${num(pA)}x.`],
+          ['Isole x.', `${num(r2(pA - pB))}x > ${num(fB - fA)} ⇒ x > ${num(r2(lim))}.`, `Passe os termos com x para um lado e os números para o outro. O plano B começa mais caro (taxa maior), mas cada unidade é mais barata, então ele "alcança" o A depois de umas unidades.`],
+          ['Escolha o menor inteiro.', `O primeiro número inteiro maior que ${num(r2(lim))} é **${x}**.`]
+        ],
+        alts: { [String(x - 1)]: `Com ${x - 1} unidades, o plano B ainda não é mais barato (x precisa ser maior que ${num(r2(lim))}).`, [String(x + 1)]: `Com ${x + 1} unidades B já é mais barato, mas isso começa antes, em ${x}.` },
+        certa: `x > ${num(r2(lim))}, então o menor inteiro é ${x}.`,
+        resumo: 'Comparar planos: iguale (ou compare) os custos e isole x. Depois arredonde para o inteiro que faz sentido.'
+      },
       hint: 'Monte a desigualdade custo B < custo A e isole x.' };
   }),
   fam(M, ['Aritmética', 'MMC e MDC'], 'fundamental', 2, 100, r => {
@@ -178,7 +367,19 @@ export default [
     const hora = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}h${String(m % 60).padStart(2, '0')}`;
     const o = opcoes(r, hora(tot), [hora(h0 * 60 + a * b), hora(h0 * 60 + a + b), hora(h0 * 60 + gcd(a, b)), hora(h0 * 60 + mmc * 2), hora(h0 * 60 + Math.max(a, b))]);
     return o && { ...o, statement: `Em ${r.pick(CIDADES)}, dois ônibus partem do mesmo terminal: um a cada ${a} minutos e outro a cada ${b} minutos. Se saíram juntos às ${hora(h0 * 60)}, a próxima vez em que sairão juntos será às:`,
-      explanation: `Eles coincidem a cada MMC(${a}, ${b}) = ${mmc} minutos. ${hora(h0 * 60)} + ${mmc} min = ${hora(tot)}.`, hint: 'Eventos que se repetem e voltam a coincidir: use o MMC.' };
+      explanation: `Eles coincidem a cada MMC(${a}, ${b}) = ${mmc} minutos. ${hora(h0 * 60)} + ${mmc} min = ${hora(tot)}.`, res: {
+        pede: 'Quando os dois ônibus vão sair juntos de novo.',
+        saber: 'Coisas que se repetem em intervalos diferentes voltam a coincidir no **MMC** (mínimo múltiplo comum) dos intervalos.',
+        passos: [
+          ['Liste os horários de cada um (em minutos depois da saída).', `${a}: ${[1, 2, 3, 4].map(x => a * x).join(', ')}… / ${b}: ${[1, 2, 3, 4].map(x => b * x).join(', ')}…`, 'O 1º ônibus sai nos múltiplos de ' + a + ' e o 2º nos múltiplos de ' + b + '. O primeiro número que aparece nas duas listas é quando saem juntos.'],
+          ['Ache o MMC.', `MMC(${a}, ${b}) = ${mmc} minutos.`],
+          ['Some ao horário inicial.', `${hora(h0 * 60)} + ${mmc} min = **${hora(tot)}**.`]
+        ],
+        alts: { [hora(h0 * 60 + a * b)]: `Multiplicou ${a} × ${b}. Isso é um múltiplo comum, mas não o **menor**.`, [hora(h0 * 60 + a + b)]: 'Somou os intervalos. Isso não garante que os dois saiam juntos.', [hora(h0 * 60 + gcd(a, b))]: 'Usou o MDC. Para coincidências futuras, é o MMC.' },
+        certa: `MMC = ${mmc} min: ${hora(tot)}.`,
+        resumo: 'Repetições que voltam a coincidir: MMC. Dividir em partes iguais, o maior possível: MDC.'
+      },
+        hint: 'Eventos que se repetem e voltam a coincidir: use o MMC.' };
   }),
   fam(M, ['Aritmética', 'MMC e MDC'], 'fundamental', 2, 100, r => {
     const g = r.pick([5, 6, 8, 10, 12, 15, 20, 25]), p = r.int(2, 9), q = r.int(2, 9); if (gcd(p, q) !== 1) return null;
@@ -188,7 +389,18 @@ export default [
     const ds = pedeQtd ? [p * q, a + b, p + q + 2, g, Math.round((a + b) / 2)].map(x => `${x} pedaços`) : [a * b / g, Math.max(1, Math.round(g / 2)), g * 2, g + 5, Math.abs(a - b) || 3].map(x => `${num(x)} cm`);
     const o = opcoes(r, certo, ds);
     return o && { ...o, statement: `Um artesão tem duas ${mat}, de ${a} cm e ${b} cm. Ele quer cortá-las em pedaços todos do mesmo tamanho, o maior possível, sem sobras. ${pedeQtd ? 'Quantos pedaços terá ao final?' : 'Qual será o tamanho de cada pedaço?'}`,
-      explanation: `O maior tamanho que divide as duas é o MDC(${a}, ${b}) = ${g} cm. Pedaços: ${a}/${g} + ${b}/${g} = ${p} + ${q} = ${p + q}.`, hint: 'O maior pedaço que cabe exatamente nos dois comprimentos é o MDC.' };
+      explanation: `O maior tamanho que divide as duas é o MDC(${a}, ${b}) = ${g} cm. Pedaços: ${a}/${g} + ${b}/${g} = ${p} + ${q} = ${p + q}.`, res: {
+        pede: pedeQtd ? 'Quantos pedaços iguais saem no total.' : 'O tamanho de cada pedaço.',
+        saber: 'Cortar em pedaços **iguais**, o **maior possível**, sem sobras: o tamanho do pedaço é o **MDC** (máximo divisor comum) dos comprimentos.',
+        passos: [
+          ['Ache o MDC.', `MDC(${a}, ${b}) = ${g} cm.`, `O pedaço precisa caber um número exato de vezes nos dois: tem que ser divisor de ${a} e de ${b}. Entre os divisores comuns, pegamos o maior.`],
+          ['Conte os pedaços.', `${a} ÷ ${g} = ${p} e ${b} ÷ ${g} = ${q}. Total: ${p + q} pedaços.`]
+        ],
+        alts: pedeQtd ? { [`${p * q} pedaços`]: 'Multiplicou as quantidades de cada peça; o certo é somar.', [`${a + b} pedaços`]: 'Isso seria cortar em pedaços de 1 cm, que não é o maior tamanho possível.' } : { [`${num(a * b / g)} cm`]: 'Esse é o MMC, não o MDC.' },
+        certa: pedeQtd ? `${p} + ${q} = ${p + q} pedaços de ${g} cm.` : `MDC = ${g} cm.`,
+        resumo: 'Maior pedaço igual sem sobra: MDC. Próximo encontro de eventos repetidos: MMC.'
+      },
+        hint: 'O maior pedaço que cabe exatamente nos dois comprimentos é o MDC.' };
   }),
   fam(M, ['Aritmética', 'Divisão proporcional'], 'enem', 2, 100, r => {
     const a = r.int(1, 6), b = r.int(1, 6), c = r.int(1, 6), k = r.int(2, 40) * 100, tot = (a + b + c) * k;
@@ -197,6 +409,18 @@ export default [
     const o = opcoes(r, brl(certo), [brl(tot / 3), brl(partes[(quem + 1) % 3] * k), brl(partes[quem] * k * 2), brl(r2(tot * partes[quem] / 10)), brl(certo + k)]);
     return o && { ...o, statement: `${n1}, ${n2} e ${n3} investiram num negócio, respectivamente, nas proporções ${a}, ${b} e ${c}. O lucro de ${brl(tot)} será dividido em partes diretamente proporcionais ao que cada um investiu. Quanto receberá ${nomes[quem]}?`,
       explanation: `Total de partes: ${a} + ${b} + ${c} = ${a + b + c}. Cada parte vale ${brl(tot)}/${a + b + c} = ${brl(k)}. ${nomes[quem]} recebe ${partes[quem]} × ${brl(k)} = ${brl(certo)}.`,
+      res: {
+        pede: `Quanto ${nomes[quem]} recebe do lucro.`,
+        saber: '**Divisão proporcional:** quem investiu mais recebe mais, na mesma proporção. Some as proporções para saber em quantas partes iguais o total é dividido.',
+        passos: [
+          ['Some as partes.', `${a} + ${b} + ${c} = ${a + b + c} partes.`],
+          ['Ache o valor de uma parte.', `${brl(tot)} ÷ ${a + b + c} = ${brl(k)}.`, `É como dividir o lucro em ${a + b + c} envelopes iguais. Cada um recebe tantos envelopes quanto sua proporção.`],
+          ['Multiplique pela parte da pessoa.', `${partes[quem]} × ${brl(k)} = **${brl(certo)}**.`]
+        ],
+        alts: { [brl(tot / 3)]: 'Dividiu igualmente entre os três, ignorando quanto cada um investiu.', [brl(partes[(quem + 1) % 3] * k)]: 'Esse é o valor de outro sócio.' },
+        certa: `${partes[quem]} × ${brl(k)} = ${brl(certo)}.`,
+        resumo: 'Divisão proporcional: total ÷ soma das partes = valor de uma parte; depois multiplique pela parte de cada um.'
+      },
       hint: 'Some as proporções, descubra quanto vale uma parte e multiplique.' };
   }),
   fam(M, ['Estatística', 'Média ponderada'], 'enem', 2, 100, r => {
