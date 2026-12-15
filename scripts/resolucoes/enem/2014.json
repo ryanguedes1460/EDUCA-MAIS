@@ -1,0 +1,437 @@
+{
+ "ENEM-2014-136": {
+  "pede": "A taxa de desemprego aberto em dezembro de 2012, usando as duas suposições do enunciado.",
+  "saber": "No gráfico, cada barra de 2012 é **aberto + oculto = total**. A linha mostra o **total de 2011**.",
+  "passos": [
+   {
+    "t": "Ache o oculto de dezembro de 2012.",
+    "d": "Em junho de 2012 o oculto foi 2,2%. Dezembro é a metade: 2,2 ÷ 2 = **1,1%**."
+   },
+   {
+    "t": "Ache o total de dezembro de 2012.",
+    "d": "É igual ao total de dezembro de 2011, que a linha mostra: **9,0%**.",
+    "devagar": "A linha grossa é de 2011. No último ponto, em dezembro, está escrito 9,0."
+   },
+   {
+    "t": "Tire o oculto do total.",
+    "d": "Aberto = total − oculto = 9,0 − 1,1 = **7,9%**."
+   }
+  ],
+  "alternativas": {
+   "A": "1,1% é o desemprego oculto, não o aberto.",
+   "B": "Não sai de nenhuma conta com os dados do gráfico.",
+   "C": "Aparece ao tirar o oculto de junho inteiro (2,2) de outro valor do gráfico.",
+   "D": "Aparece ao tirar 2,2 (oculto de junho) de 9,0, esquecendo de pegar a metade.",
+   "E": "Correta. 9,0 − 1,1 = 7,9%."
+  },
+  "resumo": "Total = aberto + oculto. Com o total e o oculto, o aberto é a diferença."
+ },
+ "ENEM-2014-137": {
+  "pede": "A taxa de fecundidade em 2020, se ela cair na mesma proporção que caiu de 2000 a 2010.",
+  "saber": "\"Mesma variação percentual\" quer dizer **multiplicar pelo mesmo fator**. O fator é valor novo ÷ valor antigo.",
+  "passos": [
+   {
+    "t": "Ache o fator de 2000 a 2010.",
+    "d": "1,90 ÷ 2,38 ≈ **0,80**. A taxa caiu cerca de 20%."
+   },
+   {
+    "t": "Aplique o mesmo fator de 2010 a 2020.",
+    "d": "1,90 × 0,80 ≈ **1,52**.",
+    "devagar": "Não é tirar o mesmo valor (0,48) de novo. É tirar a mesma porcentagem: 20% de 1,90, que é 0,38."
+   }
+  ],
+  "alternativas": {
+   "A": "Seria uma queda de 40%, o dobro da que aconteceu de 2000 a 2010.",
+   "B": "É 1,90 − 0,48: repete a queda em número, não em porcentagem.",
+   "C": "Correta. 1,90 × (1,90 ÷ 2,38) ≈ 1,52.",
+   "D": "Corresponde a uma queda de só 10%.",
+   "E": "Corresponde a uma queda de cerca de 5%."
+  },
+  "resumo": "Variação percentual igual = multiplicar pelo mesmo fator, não subtrair o mesmo número."
+ },
+ "ENEM-2014-138": {
+  "pede": "Quais regiões têm taxa de doadores menor ou igual à do país.",
+  "saber": "A taxa do país está na linha **Total**: 1,9%.",
+  "passos": [
+   {
+    "t": "Olhe a taxa do país.",
+    "d": "Total: **1,9%**."
+   },
+   {
+    "t": "Compare cada região.",
+    "d": "Nordeste 1,5% ✔, Norte 1,5% ✔, Sudeste 1,9% ✔ (igual vale), Centro-Oeste 2,6% ✘, Sul 2,5% ✘.",
+    "devagar": "\"Menor ou igual\" inclui o Sudeste, que tem exatamente 1,9%."
+   }
+  ],
+  "alternativas": {
+   "A": "Centro-Oeste e Sul estão acima de 1,9%.",
+   "B": "Correta. Norte, Nordeste e Sudeste têm taxa até 1,9%.",
+   "C": "O Sul tem 2,5%, acima da média do país.",
+   "D": "O Sul tem 2,5%, acima da média do país.",
+   "E": "Centro-Oeste e Sul estão acima de 1,9%."
+  },
+  "resumo": "Compare cada linha com o Total. \"Menor ou igual\" inclui quem empata."
+ },
+ "ENEM-2014-141": {
+  "pede": "Qual candidato tem a maior mediana das quatro notas.",
+  "saber": "Com 4 notas, coloque em ordem: a mediana é a **média das duas do meio**.",
+  "passos": [
+   {
+    "t": "Ordene as notas de cada um.",
+    "d": "K: 33, 33, 33, 34. L: 32, 33, 34, 39. M: 34, 35, 35, 36. N: 24, 35, 37, 40. P: 16, 26, 36, 41."
+   },
+   {
+    "t": "Calcule as medianas.",
+    "d": "K = 33. L = (33 + 34) ÷ 2 = 33,5. M = 35. N = (35 + 37) ÷ 2 = **36**. P = (26 + 36) ÷ 2 = 31.",
+    "devagar": "Sempre pegue a 2ª e a 3ª nota depois de ordenar, some e divida por 2."
+   },
+   {
+    "t": "Escolha a maior.",
+    "d": "A maior mediana é 36, do candidato **N**."
+   }
+  ],
+  "alternativas": {
+   "A": "Mediana de K é 33.",
+   "B": "Mediana de L é 33,5.",
+   "C": "M tem a maior média (35), mas o critério é a mediana, e a dele é 35.",
+   "D": "Correta. N tem mediana 36.",
+   "E": "Mediana de P é 31."
+  },
+  "resumo": "Mediana: ordene e pegue o meio. Com quantidade par, faça a média dos dois do meio."
+ },
+ "ENEM-2014-142": {
+  "pede": "Quantas toneladas de forragem cabem no silo.",
+  "saber": "O silo é um prisma com base em forma de **trapézio**. Volume = área do trapézio × comprimento.",
+  "passos": [
+   {
+    "t": "Ache a largura do fundo.",
+    "d": "Para cada metro de altura, o topo tem 0,5 m a mais. São 2 m: 2 × 0,5 = 1 m a mais. Fundo b = 6 − 1 = **5 m**."
+   },
+   {
+    "t": "Área do trapézio.",
+    "d": "(B + b) × h ÷ 2 = (6 + 5) × 2 ÷ 2 = **11 m²**."
+   },
+   {
+    "t": "Volume.",
+    "d": "11 × 20 = **220 m³**."
+   },
+   {
+    "t": "Converta em toneladas.",
+    "d": "1 tonelada ocupa 2 m³: 220 ÷ 2 = **110 t**.",
+    "devagar": "Cada tonelada \"gasta\" 2 m³. Então divida o volume por 2."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 220 m³ ÷ 2 = 110 t.",
+   "B": "Aparece usando o fundo errado (b = 6,5 ou com outro ajuste).",
+   "C": "Aparece usando b = 7 (somando em vez de tirar) ou trocando dados.",
+   "D": "220 é o volume em m³, falta dividir por 2.",
+   "E": "Aparece ao usar o topo como base de um retângulo (6 × 2 × 20 = 240) com outro erro."
+  },
+  "resumo": "Prisma: área da base × comprimento. Depois use a regra de quanto espaço cada tonelada ocupa."
+ },
+ "ENEM-2014-143": {
+  "pede": "Qual gráfico mostra a altura da água ao longo do tempo, enchendo com vazão constante.",
+  "saber": "Com vazão constante, onde o recipiente é **largo**, a água sobe **devagar**. Onde é **estreito**, sobe **rápido**.",
+  "passos": [
+   {
+    "t": "Parte de baixo.",
+    "d": "Começa larga e vai estreitando: a água sobe devagar no início e vai acelerando. A curva começa deitada e vai ficando mais inclinada."
+   },
+   {
+    "t": "Parte do meio.",
+    "d": "É um cilindro estreito de largura fixa: sobe rápido e com a mesma velocidade. Trecho **reto**."
+   },
+   {
+    "t": "Parte de cima.",
+    "d": "Vai alargando: a água sobe cada vez mais devagar. A curva vai ficando deitada no fim.",
+    "devagar": "Junte tudo: devagar → acelerando → reto e rápido → desacelerando. É o gráfico D."
+   }
+  ],
+  "alternativas": {
+   "A": "Uma reta mostra largura igual do começo ao fim, o que não acontece.",
+   "B": "Começa rápido e desacelera, como se a base fosse estreita.",
+   "C": "Só acelera o tempo todo; não mostra a parte de cima alargando.",
+   "D": "Correta. Começa devagar, fica reto no meio e desacelera no topo.",
+   "E": "Começa rápido, o que seria uma base estreita."
+  },
+  "resumo": "Vazão constante: recipiente largo = subida lenta; estreito = subida rápida; largura fixa = trecho reto."
+ },
+ "ENEM-2014-148": {
+  "pede": "A função cujo gráfico é a trajetória do assento.",
+  "saber": "O assento fica sempre a 2 m do topo do suporte. Com a origem no topo, ele anda num **círculo de raio 2**: x² + y² = 4.",
+  "passos": [
+   {
+    "t": "Escreva o círculo.",
+    "d": "x² + y² = 2² = **4**."
+   },
+   {
+    "t": "Isole y.",
+    "d": "y² = 4 − x², então y = ±√(4 − x²)."
+   },
+   {
+    "t": "Escolha o sinal.",
+    "d": "O assento fica **abaixo** do topo, onde y é negativo. Então f(x) = **−√(4 − x²)**.",
+    "devagar": "O eixo y aponta para cima e a origem está no topo. Tudo abaixo do topo tem y negativo, por isso o sinal de menos."
+   }
+  ],
+  "alternativas": {
+   "A": "Usa raio √2 (pôs 2 no lugar de 2²).",
+   "B": "Raio errado e parte de cima do círculo.",
+   "C": "É uma parábola, não um arco de círculo.",
+   "D": "Correta. Metade de baixo do círculo de raio 2.",
+   "E": "Raio certo, mas é a metade de cima, acima do suporte."
+  },
+  "resumo": "Distância fixa até um ponto = círculo. x² + y² = r², e o sinal de y diz se é a metade de cima ou de baixo."
+ },
+ "ENEM-2014-151": {
+  "pede": "Quanto a altura da lata deve diminuir para manter o volume, com a base 25% maior.",
+  "saber": "Volume = área da base × altura. Se cada lado da base cresce 25%, a **área** cresce 1,25 × 1,25.",
+  "passos": [
+   {
+    "t": "Quanto a área da base cresce.",
+    "d": "1,25 × 1,25 = **1,5625**.",
+    "devagar": "Os dois lados da base aumentam. Por isso multiplicamos 1,25 duas vezes."
+   },
+   {
+    "t": "Nova altura.",
+    "d": "Para o volume ficar igual, a altura é dividida por 1,5625: 1 ÷ 1,5625 = **0,64**. Com 40 cm: 40 × 0,64 = 25,6 cm."
+   },
+   {
+    "t": "Redução.",
+    "d": "Fica 64% da altura antiga, então a redução é 100% − 64% = **36%**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai da conta certa.",
+   "B": "É 1 − 1 ÷ 1,25: considera só um lado da base aumentando.",
+   "C": "Não sai da conta certa.",
+   "D": "Correta. A nova altura é 64% da antiga: redução de 36%.",
+   "E": "64% é o quanto sobra, não o quanto diminui."
+  },
+  "resumo": "Aumentar os lados da base em k aumenta a área em k². A altura se divide por k² para o volume ficar igual."
+ },
+ "ENEM-2014-157": {
+  "pede": "A cor e a numeração que deixam de ser vendidas: as com mais reclamações.",
+  "saber": "**Moda** é o valor que mais aparece. Com branca = 0 e preta = 1, a **média** é a fração de pretos.",
+  "passos": [
+   {
+    "t": "Numeração com mais reclamações.",
+    "d": "É a moda: **38**.",
+    "devagar": "Média (36) e mediana (37) não dizem qual número apareceu mais. Só a moda diz."
+   },
+   {
+    "t": "Cor com mais reclamações.",
+    "d": "Média 0,45 quer dizer 45% de pretos (1) e 55% de brancos (0). Há mais **brancos**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. Branca (55%) e número 38 (moda).",
+   "B": "37 é a mediana, não o mais reclamado.",
+   "C": "36 é a média, não o mais reclamado.",
+   "D": "Média 0,45 < 0,5 indica mais brancos, não pretos.",
+   "E": "Cor errada e 37 é a mediana."
+  },
+  "resumo": "\"O que mais aparece\" é a moda. Média de zeros e uns é a proporção de uns."
+ },
+ "ENEM-2014-158": {
+  "pede": "A sensibilidade do teste.",
+  "saber": "**Sensibilidade** = entre quem **tem** a doença, quantos deram **positivo**.",
+  "passos": [
+   {
+    "t": "Olhe só a coluna \"Presente\".",
+    "d": "Doentes: 95 positivos + 5 negativos = **100**."
+   },
+   {
+    "t": "Calcule.",
+    "d": "95 ÷ 100 = **95%**.",
+    "devagar": "Quem não tem a doença (coluna Ausente) não entra nessa conta."
+   }
+  ],
+  "alternativas": {
+   "A": "Mistura colunas: 95 ÷ 200.",
+   "B": "85% é a especificidade: entre os sem doença, quantos deram negativo.",
+   "C": "95 ÷ 110: entre os positivos, quantos estão doentes. É outra medida.",
+   "D": "85 ÷ 90: entre os negativos, quantos estão sem doença. É outra medida.",
+   "E": "Correta. 95 de 100 doentes deram positivo."
+  },
+  "resumo": "Sensibilidade olha só os doentes: positivos ÷ total de doentes."
+ },
+ "ENEM-2014-162": {
+  "pede": "O consumo máximo para a conta cair pelo menos 10%.",
+  "saber": "Conta = 0,50 × consumo + Cosip. A Cosip muda conforme a faixa de consumo.",
+  "passos": [
+   {
+    "t": "Conta atual.",
+    "d": "150 kWh × 0,50 = 75,00. Faixa 140 a 200: Cosip 4,50. Total **R$ 79,50**."
+   },
+   {
+    "t": "Valor desejado.",
+    "d": "10% menos: 79,50 × 0,9 = **R$ 71,55**."
+   },
+   {
+    "t": "Teste a faixa de 100 a 140.",
+    "d": "Cosip 3,00: 0,5x + 3 ≤ 71,55 → 0,5x ≤ 68,55 → x ≤ **137,1** kWh. Esse valor está dentro da faixa, então serve.",
+    "devagar": "Se você usar a Cosip de 4,50, dá x ≤ 134,1, mas 134,1 kWh está na faixa de 100 a 140, onde a Cosip é 3,00. Sempre confira a faixa."
+   }
+  ],
+  "alternativas": {
+   "A": "Usa a Cosip de 4,50, mas esse consumo já cai na faixa de Cosip 3,00.",
+   "B": "É só 90% de 150, ignorando a Cosip.",
+   "C": "Correta. 0,5x + 3 ≤ 71,55 dá x ≤ 137,1.",
+   "D": "Não sai da conta certa.",
+   "E": "Não sai da conta certa."
+  },
+  "resumo": "Em tarifas por faixa, calcule e depois confira se o resultado ficou na faixa usada."
+ },
+ "ENEM-2014-165": {
+  "pede": "A maior velocidade média que respeita o tempo mínimo entre os radares.",
+  "saber": "Velocidade média = distância ÷ tempo. Tempo mínimo dá a velocidade máxima.",
+  "passos": [
+   {
+    "t": "Converta o tempo.",
+    "d": "1 min 24 s = 84 s."
+   },
+   {
+    "t": "Calcule em m/s.",
+    "d": "2,1 km = 2100 m. 2100 ÷ 84 = **25 m/s**."
+   },
+   {
+    "t": "Passe para km/h.",
+    "d": "25 × 3,6 = **90 km/h**.",
+    "devagar": "Para ir de m/s para km/h, multiplique por 3,6."
+   }
+  ],
+  "alternativas": {
+   "A": "25 é a velocidade em m/s, falta passar para km/h.",
+   "B": "Aparece ao usar 1,24 min como se fosse 1 min e 24 centésimos.",
+   "C": "Correta. 2,1 km em 84 s = 90 km/h.",
+   "D": "Acima de 90 km/h, o carro passaria em menos de 84 s.",
+   "E": "Acima de 90 km/h, o carro passaria em menos de 84 s."
+  },
+  "resumo": "Velocidade = distância ÷ tempo. Cuidado com unidades: m/s × 3,6 = km/h."
+ },
+ "ENEM-2014-166": {
+  "pede": "Com R$ 30,00, qual plano dá mais minutos.",
+  "saber": "Trace uma linha horizontal em R$ 30 no gráfico. O plano que cruza essa linha **mais à direita** dá mais minutos.",
+  "passos": [
+   {
+    "t": "Leia cada plano em R$ 30.",
+    "d": "A: começa em cerca de 23 e chega a 30 por volta de 20 min. B: custa 50 fixo, nem cabe. C: começa em 5 e passa por 30 em **30 min**. D: já começa em 30, 0 min. E: chega a 30 por volta de 24 min."
+   },
+   {
+    "t": "Escolha o maior tempo.",
+    "d": "O plano **C** dá cerca de 30 minutos.",
+    "devagar": "Mais à direita no eixo do tempo = mais minutos pelo mesmo preço."
+   }
+  ],
+  "alternativas": {
+   "A": "Em R$ 30 dá só uns 20 minutos.",
+   "B": "Custa R$ 50 fixo; não cabe em R$ 30.",
+   "C": "Correta. Chega a R$ 30 com cerca de 30 minutos.",
+   "D": "Já custa R$ 30 sem nenhuma ligação.",
+   "E": "Dá cerca de 24 minutos."
+  },
+  "resumo": "Fixe o valor no eixo y e veja qual reta chega mais longe no eixo x."
+ },
+ "ENEM-2014-168": {
+  "pede": "Que porcentagem do território é usada para agricultura.",
+  "saber": "Porcentagem = parte ÷ todo × 100. Aqui o todo é o **território todo**, 853 milhões de hectares.",
+  "passos": [
+   {
+    "t": "Separe parte e todo.",
+    "d": "Agricultura: 80 milhões. Território: 853 milhões.",
+    "devagar": "Os 280 milhões são agropecuária (pastagem + agricultura). A pergunta é só agricultura."
+   },
+   {
+    "t": "Divida.",
+    "d": "80 ÷ 853 ≈ 0,094 = **9,4%**."
+   }
+  ],
+  "alternativas": {
+   "A": "É 280 ÷ 853: agropecuária inteira.",
+   "B": "É 80 ÷ 280: agricultura em relação à agropecuária.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta. 80 ÷ 853 ≈ 9,4%.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Leia com atenção qual é a parte e qual é o todo antes de dividir."
+ },
+ "ENEM-2014-169": {
+  "pede": "A escala da gravura reproduzida no papel.",
+  "saber": "Escala = tamanho no desenho ÷ tamanho real, nas mesmas unidades. Para caber, use a escala do lado que \"aperta\" mais.",
+  "passos": [
+   {
+    "t": "Área livre no papel.",
+    "d": "42 − 3 − 3 = **36 cm** de comprimento e 30 − 3 − 3 = **24 cm** de altura."
+   },
+   {
+    "t": "Tamanho real em cm.",
+    "d": "8 m = 800 cm e 6 m = 600 cm."
+   },
+   {
+    "t": "Compare os dois lados.",
+    "d": "Comprimento: 36 ÷ 800 = 0,045. Altura: 24 ÷ 600 = **0,04**. Use a menor, senão a altura não cabe.",
+    "devagar": "Com 0,045 a altura ficaria 600 × 0,045 = 27 cm, mas só há 24 cm."
+   },
+   {
+    "t": "Escreva a escala.",
+    "d": "0,04 = 1/25, então **1 : 25**."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece de converter metros em centímetros.",
+   "B": "Esquece de converter metros em centímetros.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta. 24 cm para 600 cm dá 1 : 25.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Para caber num espaço mantendo a proporção, calcule a escala de cada lado e use a menor."
+ },
+ "ENEM-2014-172": {
+  "pede": "O número representado no quipus da Figura 2.",
+  "saber": "Cada faixa da corda é uma ordem (milhares, centenas, dezenas, unidades). O número de nós em cada faixa é o algarismo dessa ordem.",
+  "passos": [
+   {
+    "t": "Conte os nós de cada faixa na Figura 2.",
+    "d": "Milhares: 3. Centenas: 0. Dezenas: 6. Unidades: 4."
+   },
+   {
+    "t": "Monte o número.",
+    "d": "3 0 6 4 = **3 064**.",
+    "devagar": "Faixa vazia vale zero. Sem esse zero, o número ficaria errado (364)."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece o zero das centenas.",
+   "B": "Inverte a ordem e esquece o zero.",
+   "C": "Correta. 3 milhares, 0 centenas, 6 dezenas, 4 unidades.",
+   "D": "Troca dezenas e unidades de lugar.",
+   "E": "Lê de baixo para cima."
+  },
+  "resumo": "Sistema posicional: cada faixa é uma ordem, e faixa vazia é zero."
+ },
+ "ENEM-2014-176": {
+  "pede": "Em que dia a soma das bactérias I e II foi maior.",
+  "saber": "Total de cada dia = valor da bactéria I + valor da bactéria II.",
+  "passos": [
+   {
+    "t": "Some dia a dia.",
+    "d": "Seg 350 + 1250 = 1600. Ter 800 + 1100 = **1900**. Qua 1450 + 300 = 1750. Qui 650 + 850 = 1500. Sex 300 + 1400 = 1700. Sáb 290 + 1000 = 1290. Dom 0 + 1350 = 1350."
+   },
+   {
+    "t": "Escolha o maior.",
+    "d": "O maior total é **1900, na terça-feira**.",
+    "devagar": "Quarta tem o maior valor de uma bactéria só (1450), mas a pergunta é sobre o total."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. Terça: 1900 bactérias.",
+   "B": "Quarta tem o pico da bactéria I, mas o total é 1750.",
+   "C": "Quinta: 1500.",
+   "D": "Sexta: 1700, quando a bactéria II tem pico.",
+   "E": "Domingo: 1350."
+  },
+  "resumo": "Quando a pergunta é sobre o total, some as séries antes de comparar."
+ }
+}
