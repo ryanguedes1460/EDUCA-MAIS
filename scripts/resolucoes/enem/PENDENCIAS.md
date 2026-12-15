@@ -26,3 +26,4 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 - ENEM-2016-151: lendo a curva p50 aos 4 anos e 4 meses dá cerca de 103 cm (aumento de 21,2%, letra B), mas o gabarito diz A (23,5%, que pede 105 cm). Conferir a figura original.
 - ENEM-2017-145, 150, 160, 164, 166, 167, 173, 175, 177, 179, 180: enunciado incompleto ou figura difícil de descrever (ficam para depois).
 - ENEM-2018-159, 170, 173, 179: falta o gráfico do enunciado ou a figura é difícil de descrever (ficam para depois).
+- ENEM-2019-136, 146, 178, 179: falta figura no enunciado ou a figura é difícil de descrever (ficam para depois).
