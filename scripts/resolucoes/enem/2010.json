@@ -1,0 +1,1155 @@
+{
+ "ENEM-2010-136": {
+  "pede": "Qual desenho mostra a lousa preenchida em 40% do espaço.",
+  "saber": "40% = 40/100 = **2/5**. Em cada desenho, conte em quantas partes iguais a lousa foi dividida e quantas estão preenchidas.",
+  "passos": [
+   {
+    "t": "Transforme 40% em fração.",
+    "d": "40/100 = 4/10 = **2/5**: 2 partes preenchidas de 5 iguais."
+   },
+   {
+    "t": "Confira cada desenho.",
+    "d": "Conte as colunas e as preenchidas: o desenho C tem **2 de 5** colunas preenchidas.",
+    "devagar": "Para cada alternativa, escreva a fração: preenchidas sobre total. Depois compare com 2/5."
+   }
+  ],
+  "alternativas": {
+   "A": "1 de 4 partes = 25%.",
+   "B": "2 de 4 partes = 50%.",
+   "C": "Correta. 2 de 5 partes = 40%.",
+   "D": "3 de 5 partes = 60%.",
+   "E": "4 de 5 partes = 80%."
+  },
+  "resumo": "Porcentagem em figura: transforme em fração simples e conte as partes iguais."
+ },
+ "ENEM-2010-137": {
+  "pede": "A razão entre o diâmetro do olho humano e o do espelho do telescópio.",
+  "saber": "Para fazer uma razão, as duas medidas precisam estar na **mesma unidade**. 1 m = 100 cm.",
+  "passos": [
+   {
+    "t": "Passe para centímetros.",
+    "d": "42 m = **4.200 cm**."
+   },
+   {
+    "t": "Monte a razão.",
+    "d": "2,1 : 4.200. Dividindo os dois por 2,1: **1 : 2.000**.",
+    "devagar": "4.200 ÷ 2,1 = 2.000. Pense: 2,1 × 2.000 = 4.200. Então o espelho é 2.000 vezes maior que o olho."
+   }
+  ],
+  "alternativas": {
+   "A": "1 : 20 compara 2,1 com 42 sem converter metros para centímetros.",
+   "B": "Falta converter direito: 42 m são 4.200 cm.",
+   "C": "Erro de um zero na conversão.",
+   "D": "Usou 2.100 cm no lugar de 4.200 cm.",
+   "E": "Correta. 4.200 ÷ 2,1 = 2.000."
+  },
+  "resumo": "Razão só faz sentido com as mesmas unidades. Converta antes de dividir."
+ },
+ "ENEM-2010-138": {
+  "pede": "Qual desenho é a planificação do bebedouro 3 (sem tampa).",
+  "saber": "**Planificar** é abrir o sólido e deixar todas as faces no plano. O bebedouro 3 é metade de um cilindro deitado: tem uma face curva e duas pontas em forma de **meio círculo**.",
+  "passos": [
+   {
+    "t": "Identifique as faces.",
+    "d": "Face curva (que abre num retângulo) + 2 semicírculos nas pontas. Sem tampa, não há o retângulo de cima."
+   },
+   {
+    "t": "Procure o desenho.",
+    "d": "Um retângulo com **dois semicírculos**, um em cada lado: alternativa **E**.",
+    "devagar": "Imagine cortar a calha de cima a baixo e abrir. A parte curva vira um retângulo de 100 cm. As duas pontas, que são meios círculos de 60 cm de diâmetro, ficam presas uma em cada lado desse retângulo."
+   }
+  ],
+  "alternativas": {
+   "A": "Esse desenho é de um tronco de cone, como os bebedouros 1 e 2.",
+   "B": "Trapézio com círculo inteiro não forma meio cilindro.",
+   "C": "Retângulo com círculo inteiro é a planificação de um cilindro sem tampa, não de meio cilindro.",
+   "D": "Tem só um semicírculo. A calha tem duas pontas.",
+   "E": "Correta. Retângulo (face curva aberta) e dois semicírculos (as pontas)."
+  },
+  "resumo": "Planificação: conte as faces do sólido e confira se o desenho tem todas, com a forma certa."
+ },
+ "ENEM-2010-140": {
+  "pede": "Em que posição o Brasil ficaria no quadro de medalhas com as medalhas a mais.",
+  "saber": "O quadro de medalhas ordena primeiro pelo **ouro**. Empatou no ouro, desempata pela **prata**, depois pelo bronze. O total de medalhas não decide.",
+  "passos": [
+   {
+    "t": "Medalhas novas do Brasil.",
+    "d": "Em 2004 o Brasil teve 5 ouros, 2 pratas e 3 bronzes. Com o acréscimo: **9 ouros, 6 pratas e 13 bronzes**."
+   },
+   {
+    "t": "Compare o ouro.",
+    "d": "Com 9 ouros, o Brasil empata com Coreia do Sul, Grã-Bretanha, Cuba e Ucrânia, e fica atrás da Itália (10)."
+   },
+   {
+    "t": "Desempate pela prata.",
+    "d": "Pratas: Coreia 12, Grã-Bretanha 9, Cuba 7, **Brasil 6**, Ucrânia 5. O Brasil fica logo depois de Cuba, em **12º**.",
+    "devagar": "Entre os que têm 9 ouros, quem tem mais pratas fica na frente. O Brasil, com 6 pratas, passa só a Ucrânia (5). Então ocupa o lugar que era da Ucrânia, o 12º."
+   }
+  ],
+  "alternativas": {
+   "A": "13º é a posição da Hungria. O Brasil passaria a Hungria e a Ucrânia.",
+   "B": "Correta. Com 9 ouros e 6 pratas, fica à frente da Ucrânia e atrás de Cuba.",
+   "C": "Para ser 11º, o Brasil precisaria de mais pratas que Cuba (7).",
+   "D": "10º seria contando o total de medalhas (31). Mas a ordem é pelo ouro.",
+   "E": "Também vem de ordenar pelo total de medalhas, o que não é a regra."
+  },
+  "resumo": "Quadro de medalhas: ouro, depois prata, depois bronze. Não use o total."
+ },
+ "ENEM-2010-141": {
+  "pede": "Quantos dos 14.900 estudantes entrevistados no Sudeste tinham celular.",
+  "saber": "No gráfico, a barra escura é de quem **possuía** celular. Para achar a quantidade, multiplique o total pela porcentagem.",
+  "passos": [
+   {
+    "t": "Leia o Sudeste.",
+    "d": "Possuíam: **56%**. Não possuíam: 44%."
+   },
+   {
+    "t": "Calcule.",
+    "d": "56% de 14.900 = 0,56 × 14.900 = **8.344**.",
+    "devagar": "10% de 14.900 é 1.490. 50% é 7.450. 6% é 894. Somando 50% + 6%: 7.450 + 894 = 8.344."
+   }
+  ],
+  "alternativas": {
+   "A": "5.513 é 37% de 14.900: a porcentagem do Norte.",
+   "B": "6.556 é 44%: quem **não** possuía, no Sudeste.",
+   "C": "7.450 é a metade, 50%.",
+   "D": "Correta. 56% de 14.900 = 8.344.",
+   "E": "9.536 é 64%: a barra de quem não possuía, no Nordeste."
+  },
+  "resumo": "Em gráfico de barras duplas, confira a legenda antes de ler o número."
+ },
+ "ENEM-2010-142": {
+  "pede": "Qual gráfico mostra o crescimento: rápido até 10 anos, mais lento até 17 e quase parando depois.",
+  "saber": "No gráfico de altura por idade, crescer **rápido** é uma linha **mais inclinada**. Crescer devagar é uma linha menos inclinada. Parar é linha **horizontal**. E altura não dá saltos: a linha não pode ter degraus.",
+  "passos": [
+   {
+    "t": "De 0 a 10 anos.",
+    "d": "Linha bem inclinada (subindo rápido)."
+   },
+   {
+    "t": "De 10 a 17 anos.",
+    "d": "Linha menos inclinada (subindo mais devagar)."
+   },
+   {
+    "t": "Depois de 17.",
+    "d": "A linha vai deitando até ficar horizontal. Isso é o gráfico **A**.",
+    "devagar": "Ninguém cresce de uma vez de um dia para o outro. Por isso, gráficos com degraus ou linhas verticais não servem. Sobra o que é uma linha contínua, cada vez mais deitada."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. Linha contínua, cada vez menos inclinada, até ficar horizontal.",
+   "B": "Tem um trecho parado e depois um salto. Altura não dá saltos.",
+   "C": "Linhas verticais e saltos: não representa um crescimento contínuo.",
+   "D": "Tem um salto aos 10 anos.",
+   "E": "Em degraus: a altura ficaria parada e depois pularia."
+  },
+  "resumo": "Inclinação do gráfico = velocidade da mudança. Fenômenos contínuos não têm saltos."
+ },
+ "ENEM-2010-143": {
+  "pede": "O desmatamento médio por estado em 2009.",
+  "saber": "Média = soma ÷ quantidade. Crescer 10,5% é multiplicar por **1,105**.",
+  "passos": [
+   {
+    "t": "Some os 9 estados.",
+    "d": "4 + 136 + 326 + 549 + 766 + 797 + 3.463 + 7.293 + 10.416 = **23.750 km²**."
+   },
+   {
+    "t": "Ache a média de 2004.",
+    "d": "23.750 ÷ 9 ≈ **2.639 km²**."
+   },
+   {
+    "t": "Aplique o aumento.",
+    "d": "2.639 × 1,105 ≈ **2.916 km²**, entre 2.800 e 3.200.",
+    "devagar": "10% de 2.639 é cerca de 264; 0,5% é cerca de 13. Somando: 2.639 + 264 + 13 ≈ 2.916."
+   }
+  ],
+  "alternativas": {
+   "A": "Valores assim são de estados pequenos, não da média.",
+   "B": "2.639 (média de 2004) está nessa faixa, mas faltou o aumento de 10,5%.",
+   "C": "Correta. Média de 2004 × 1,105 ≈ 2.916 km².",
+   "D": "Acima do resultado. Rondônia (3.463) está aqui, mas não é a média.",
+   "E": "Bem acima: confira se dividiu a soma por 9."
+  },
+  "resumo": "Leia o que a pergunta quer (aqui, média por estado) e aplique a porcentagem no fim."
+ },
+ "ENEM-2010-144": {
+  "pede": "O tipo de proporção entre R e ℓ, entre R e A, e entre ℓ e A.",
+  "saber": "**Direta**: uma dobra, a outra dobra. **Inversa**: uma dobra, a outra cai pela metade.",
+  "passos": [
+   {
+    "t": "R e ℓ.",
+    "d": "Fio com o dobro do comprimento tem resistência 2R: **direta**."
+   },
+   {
+    "t": "R e A.",
+    "d": "Fio com o dobro da área tem resistência R/2: **inversa**."
+   },
+   {
+    "t": "ℓ e A, com R igual.",
+    "d": "No 3º desenho, para manter a resistência R com o dobro do comprimento, a área também dobra: **direta**.",
+    "devagar": "Comprimento maior aumenta a resistência; área maior diminui. Para a resistência ficar igual, os dois têm que crescer juntos. Então ℓ e A são diretamente proporcionais."
+   }
+  ],
+  "alternativas": {
+   "A": "R e A não são diretas: mais área, menos resistência.",
+   "B": "Trocou a 2ª e a 3ª relações.",
+   "C": "Correta. Direta, inversa e direta.",
+   "D": "R e ℓ são diretas: fio mais comprido, mais resistência.",
+   "E": "A 1ª e a 2ª estão trocadas."
+  },
+  "resumo": "Teste com o dobro: se a outra dobra, é direta; se cai pela metade, é inversa."
+ },
+ "ENEM-2010-145": {
+  "pede": "Quantos desempregados havia em Porto Alegre em março de 2010.",
+  "saber": "A taxa de desemprego é uma porcentagem. Desempregados = **total × taxa**.",
+  "passos": [
+   {
+    "t": "Leia o gráfico.",
+    "d": "Porto Alegre: **9,8%**."
+   },
+   {
+    "t": "Calcule.",
+    "d": "9,8% de 250.000 = 0,098 × 250.000 = **24.500**.",
+    "devagar": "10% de 250.000 é 25.000. 0,2% é 500. Como 9,8% = 10% − 0,2%: 25.000 − 500 = 24.500."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. 9,8% de 250.000 = 24.500.",
+   "B": "25.000 é 10%: arredondou a taxa.",
+   "C": "Valor perto de quem tem emprego, não dos desempregados.",
+   "D": "Também é uma conta de quem tem emprego, com erro.",
+   "E": "227.500 corresponde a 91%: não é o número de desempregados."
+  },
+  "resumo": "Taxa de desemprego × total = desempregados. O resto é quem está empregado."
+ },
+ "ENEM-2010-146": {
+  "pede": "Que grandeza se obtém multiplicando as três dimensões da peça.",
+  "saber": "Comprimento × largura × altura dá **volume** (em m³). Comprimento × largura dá área (superfície).",
+  "passos": [
+   {
+    "t": "Veja as unidades.",
+    "d": "2,5 m × 0,5 m × 1,3 m = resultado em **m³**."
+   },
+   {
+    "t": "Conclua.",
+    "d": "m³ é unidade de **volume**.",
+    "devagar": "Capacidade também se mede em volume, mas é o quanto cabe dentro de um recipiente oco. A peça de metal é maciça: o produto das medidas é o volume dela."
+   }
+  ],
+  "alternativas": {
+   "A": "Massa depende do material (densidade), não só das medidas.",
+   "B": "Correta. Três comprimentos multiplicados dão volume.",
+   "C": "Superfície (área) é o produto de só duas dimensões.",
+   "D": "Capacidade é o volume interno de algo oco. A peça é maciça.",
+   "E": "Comprimento é uma medida só, não um produto de três."
+  },
+  "resumo": "m = comprimento; m² = área; m³ = volume."
+ },
+ "ENEM-2010-147": {
+  "pede": "O trajeto de A até B, usando duas vias, com a menor chance de engarrafamento.",
+  "saber": "É mais fácil calcular a chance de **não** ter engarrafamento: (1 − p1) × (1 − p2). O melhor trajeto é o que tem a maior chance de passar livre.",
+  "passos": [
+   {
+    "t": "Veja os trajetos possíveis.",
+    "d": "Por C: E1 e depois E3 ou E4. Por D: E2 e depois E5 ou E6. (E2 com E4 não liga A a B.)"
+   },
+   {
+    "t": "Calcule a chance de passar livre.",
+    "d": "E1E3: 0,2 × 0,5 = 0,10. E1E4: 0,2 × 0,7 = 0,14. E2E5: 0,3 × 0,6 = **0,18**. E2E6: 0,3 × 0,4 = 0,12.",
+    "devagar": "Se E1 tem 0,8 de chance de engarrafar, tem 0,2 de chance de estar livre. Para o trajeto todo estar livre, as duas vias precisam estar livres: multiplica."
+   },
+   {
+    "t": "Escolha.",
+    "d": "E2E5 tem a maior chance de passar livre (18%), ou seja, a menor de engarrafar (82%)."
+   }
+  ],
+  "alternativas": {
+   "A": "E1E3: só 10% de chance de passar livre.",
+   "B": "E1E4: 14% de passar livre.",
+   "C": "E2 vai até D e E4 sai de C: esse trajeto não existe.",
+   "D": "Correta. 0,3 × 0,6 = 18% de passar livre, o maior.",
+   "E": "E2E6: 12% de passar livre."
+  },
+  "resumo": "Para eventos em sequência, multiplique as chances. Use o complementar (não engarrafar) para facilitar."
+ },
+ "ENEM-2010-148": {
+  "pede": "O gasto militar dos EUA no início da guerra do Iraque.",
+  "saber": "O gráfico está **em bilhões de dólares**. 1 bilhão = 1.000.000.000.",
+  "passos": [
+   {
+    "t": "Ache o ponto.",
+    "d": "O balão Início da guerra no Iraque aponta para 2003: **417,4 bilhões**."
+   },
+   {
+    "t": "Escreva por extenso.",
+    "d": "417,4 × 1.000.000.000 = **417.400.000.000** dólares.",
+    "devagar": "417,4 bilhões: são 417 bilhões e 400 milhões. Escrevendo: 417.400.000.000."
+   }
+  ],
+  "alternativas": {
+   "A": "Isso são 4 milhões: faltaram muitos zeros.",
+   "B": "41 milhões: confundiu a escala.",
+   "C": "417 milhões: tratou bilhão como milhão.",
+   "D": "41,74 bilhões: deslocou a vírgula uma casa.",
+   "E": "Correta. 417,4 bilhões = 417.400.000.000."
+  },
+  "resumo": "Sempre leia a unidade do eixo (milhões, bilhões) antes de escrever o número."
+ },
+ "ENEM-2010-149": {
+  "pede": "A fórmula do número de palitos C em função do número de quadrados Q.",
+  "saber": "Quando cada figura nova acrescenta sempre a mesma quantidade, a fórmula é do tipo C = a·Q + b. Teste nas figuras.",
+  "passos": [
+   {
+    "t": "Conte os palitos.",
+    "d": "1 quadrado: 4. 2 quadrados: 7. 3 quadrados: 10."
+   },
+   {
+    "t": "Veja o padrão.",
+    "d": "Cada quadrado novo acrescenta **3** palitos (ele aproveita um lado do anterior).",
+    "devagar": "O primeiro quadrado precisa de 4 palitos. Cada quadrado colado ao lado já tem uma parede pronta, então precisa só de mais 3."
+   },
+   {
+    "t": "Monte a fórmula.",
+    "d": "C = 3Q + 1. Teste: Q = 3 ⇒ 9 + 1 = 10. Confere."
+   }
+  ],
+  "alternativas": {
+   "A": "4Q contaria a parede compartilhada duas vezes: daria 12 para 3 quadrados.",
+   "B": "Correta. C = 3Q + 1 dá 4, 7 e 10.",
+   "C": "4Q + 1 daria 5 para um quadrado.",
+   "D": "Q + 3 daria só 6 para 3 quadrados.",
+   "E": "4Q − 2 daria 2 para um quadrado."
+  },
+  "resumo": "Em sequências de figuras, conte as primeiras e veja quanto aumenta de uma para outra. Sempre teste a fórmula."
+ },
+ "ENEM-2010-150": {
+  "pede": "Como o valor da segunda encomenda se compara com o da primeira.",
+  "saber": "A tela é cobrada pela **área** e a moldura pelo **perímetro**. Dobrar os lados multiplica a área por 4 e o perímetro por 2. A entrega não muda.",
+  "passos": [
+   {
+    "t": "Primeira encomenda.",
+    "d": "Tela: 8 × 0,25 × 0,5 = 1 m² ⇒ R$ 20. Moldura: 8 × 1,5 m = 12 m ⇒ R$ 180. Entrega: R$ 10. Total: **R$ 210**."
+   },
+   {
+    "t": "Segunda encomenda.",
+    "d": "Tela: 8 × 0,5 × 1 = 4 m² ⇒ R$ 80. Moldura: 8 × 3 m = 24 m ⇒ R$ 360. Entrega: R$ 10. Total: **R$ 450**."
+   },
+   {
+    "t": "Compare.",
+    "d": "A segunda é **maior** que a primeira. O gabarito oficial é a alternativa B.",
+    "devagar": "Atenção: a conta dá R$ 450, um pouco mais que o dobro (R$ 420). Mesmo assim, o INEP deu como certa a B. Entre as opções, é a única que diz que a segunda é maior sem cravar exatamente o dobro. O ponto importante: dobrar as medidas não dobra o preço, porque a área cresce 4 vezes, o perímetro 2 vezes e a entrega fica igual."
+   }
+  ],
+  "alternativas": {
+   "A": "O motivo está errado: dobrar os lados não dobra tudo. A área quadruplica e a entrega não muda.",
+   "B": "Correta pelo gabarito oficial. O preço sobe, mas não na proporção simples do dobro.",
+   "C": "Medidas maiores não podem custar menos.",
+   "D": "A segunda encomenda é maior, não menor.",
+   "E": "A entrega é igual, mas a tela e a moldura custam mais."
+  },
+  "resumo": "Dobrar lados: área × 4, perímetro × 2, taxa fixa × 1. Calcule cada parte separada."
+ },
+ "ENEM-2010-151": {
+  "pede": "Quanta água Dona Maria precisa pôr na leiteira para encher 20 copinhos pela metade.",
+  "saber": "Volume do cilindro = **π × raio² × altura**. O raio é a metade do diâmetro.",
+  "passos": [
+   {
+    "t": "Volume da leiteira.",
+    "d": "Raio 4, altura 20: π × 16 × 20 = **320π cm³**."
+   },
+   {
+    "t": "Volume de um copinho.",
+    "d": "Raio 2, altura 4: π × 4 × 4 = **16π cm³**."
+   },
+   {
+    "t": "Compare.",
+    "d": "320π ÷ 16π = **20**: a leiteira vale 20 copos.",
+    "devagar": "Se a leiteira cheia enche 20 copos inteiros, para encher 20 copos pela metade basta metade da leiteira."
+   },
+   {
+    "t": "Conclua.",
+    "d": "Encher a leiteira **até a metade**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. A leiteira vale 20 copos; metade dela enche 20 meios copos.",
+   "B": "Leiteira cheia encheria os 20 copos inteiros, desperdiçando metade.",
+   "C": "A razão é 20, não 10. Quem usa o diâmetro no lugar do raio erra aqui.",
+   "D": "Razão errada e água demais.",
+   "E": "Razão errada e muita água a mais."
+  },
+  "resumo": "Use o raio (metade do diâmetro) na fórmula do cilindro. Compare volumes dividindo um pelo outro."
+ },
+ "ENEM-2010-152": {
+  "pede": "A soma da maior e da menor distância do satélite ao centro da Terra.",
+  "saber": "O cosseno varia entre **−1 e 1**. A fração fica **maior** quando o denominador é **menor**.",
+  "passos": [
+   {
+    "t": "Apogeu (mais longe).",
+    "d": "Denominador menor quando cos = −1: 1 − 0,15 = 0,85. r = 5.865 ÷ 0,85 = **6.900 km**."
+   },
+   {
+    "t": "Perigeu (mais perto).",
+    "d": "Denominador maior quando cos = 1: 1 + 0,15 = 1,15. r = 5.865 ÷ 1,15 = **5.100 km**.",
+    "devagar": "Dividir por um número maior dá um resultado menor. Então a menor distância acontece quando o cosseno vale 1."
+   },
+   {
+    "t": "Some.",
+    "d": "S = 6.900 + 5.100 = **12.000 km**."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece com erro numa das divisões.",
+   "B": "Correta. 6.900 + 5.100 = 12.000 km.",
+   "C": "11.730 = 2 × 5.865: considerou cosseno zero nas duas posições.",
+   "D": "Aparece com erro numa das divisões.",
+   "E": "5.865 é o numerador, não a soma."
+  },
+  "resumo": "Máximo e mínimo de fórmulas com seno ou cosseno: troque o seno/cosseno por −1 e por 1."
+ },
+ "ENEM-2010-153": {
+  "pede": "Qual tanque tem a menor relação entre a área de chapa usada e a capacidade.",
+  "saber": "Para um cilindro, área lateral = 2πrh e volume = πr²h. A razão é **2πrh ÷ πr²h = 2/r**: só depende do raio.",
+  "passos": [
+   {
+    "t": "Ache o raio de cada tanque.",
+    "d": "I e II: diâmetro 4 ⇒ r = 2. III: diâmetro 6 ⇒ r = 3."
+   },
+   {
+    "t": "Calcule a razão.",
+    "d": "I e II: 2/2 = 1. III: **2/3**.",
+    "devagar": "Simplificando 2πrh ÷ πr²h: o π e o h se cancelam, e sobra 2r ÷ r² = 2/r."
+   },
+   {
+    "t": "Escolha.",
+    "d": "O menor valor é o do tanque **III**: 2/3. Ele gasta menos chapa para cada m³ guardado."
+   }
+  ],
+  "alternativas": {
+   "A": "O tanque I tem razão 1, maior que a do III.",
+   "B": "O tanque I tem razão 1, não 4/3, e não é o melhor.",
+   "C": "O tanque II tem razão 1.",
+   "D": "Correta. Tanque III, razão 2/r = 2/3.",
+   "E": "Tanque certo, mas a razão é 2/3, não 7/12."
+  },
+  "resumo": "Simplifique a fórmula antes de calcular: às vezes a razão depende de uma só medida."
+ },
+ "ENEM-2010-154": {
+  "pede": "O conceito da empresa em 2009, comparando o lucro com o de 2008.",
+  "saber": "Crescimento percentual = **(novo − antigo) ÷ antigo × 100**.",
+  "passos": [
+   {
+    "t": "Ache o aumento.",
+    "d": "145.000 − 132.000 = **13.000**."
+   },
+   {
+    "t": "Divida pelo valor antigo.",
+    "d": "13.000 ÷ 132.000 ≈ 0,0985 = **9,85%**.",
+    "devagar": "10% de 132.000 seria 13.200. O aumento foi 13.000, um pouco menos. Então o crescimento ficou um pouco abaixo de 10%."
+   },
+   {
+    "t": "Classifique.",
+    "d": "Entre 5% e 10%: **bom**."
+   }
+  ],
+  "alternativas": {
+   "A": "Insuficiente seria abaixo de 1%.",
+   "B": "Regular seria entre 1% e 5%.",
+   "C": "Correta. 9,85% fica entre 5% e 10%.",
+   "D": "Ótimo exige 10% ou mais. Dividir por 145.000 também não dá 10%.",
+   "E": "Excelente exige 20% ou mais."
+  },
+  "resumo": "Porcentagem de crescimento: divida pelo valor de antes. Cuidado com os limites (menor que, maior ou igual)."
+ },
+ "ENEM-2010-155": {
+  "pede": "Quantos selos de R$ 0,65 foram comprados.",
+  "saber": "O selo de R$ 0,65 aparece nos dois tipos de folheto. Primeiro pague os 500 folhetos do 2º tipo e use o que sobra no 1º tipo.",
+  "passos": [
+   {
+    "t": "Custo de um folheto do 2º tipo.",
+    "d": "0,65 + 0,60 + 0,20 = **R$ 1,45**."
+   },
+   {
+    "t": "500 folhetos do 2º tipo.",
+    "d": "500 × 1,45 = **R$ 725**. Sobram 1.000 − 725 = R$ 275."
+   },
+   {
+    "t": "Folhetos do 1º tipo.",
+    "d": "275 ÷ 0,65 ≈ 423,07 ⇒ **423** folhetos (só inteiros).",
+    "devagar": "Não dá para comprar 0,07 de selo. Então são 423 selos, sobrando alguns centavos."
+   },
+   {
+    "t": "Total de selos de R$ 0,65.",
+    "d": "500 (do 2º tipo) + 423 (do 1º tipo) = **923**."
+   }
+  ],
+  "alternativas": {
+   "A": "Conta errada da sobra de dinheiro.",
+   "B": "Esqueceu parte dos selos ou errou o custo do 2º tipo.",
+   "C": "Correta. 500 + 423 = 923 selos de R$ 0,65.",
+   "D": "Errou a divisão da sobra.",
+   "E": "1.538 = 1.000 ÷ 0,65: gastou tudo só com esse selo."
+  },
+  "resumo": "Resolva primeiro o que é fixo (os 500 folhetos) e use o resto no que é máximo."
+ },
+ "ENEM-2010-156": {
+  "pede": "A altitude do lugar onde o helicóptero pousou.",
+  "saber": "Leste (L) e Oeste (O) mudam o primeiro número (eixo horizontal). Norte (N) e Sul (S) mudam o segundo (eixo vertical). L e N somam; O e S subtraem.",
+  "passos": [
+   {
+    "t": "Some os movimentos horizontais.",
+    "d": "+0,8 (L) − 0,2 (O) + 0,3 (L) = +0,9 ⇒ 20 + 0,9 = **20,9**."
+   },
+   {
+    "t": "Some os verticais.",
+    "d": "+0,5 (N) − 0,1 (S) + 0,4 (N) = +0,8 ⇒ 60 + 0,8 = **60,8**."
+   },
+   {
+    "t": "Leia o mapa.",
+    "d": "No ponto (20,9; 60,8) a cor é das mais escuras: altitude **até 200 m**.",
+    "devagar": "Ache 20,9 embaixo (entre 20,8 e 21,0) e 60,8 do lado (a linha marcada 60,8). No encontro, a mancha é escura, que na legenda corresponde a 100 a 200 m."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. O ponto (20,9; 60,8) está numa região escura, até 200 m.",
+   "B": "Essa faixa aparece se um dos movimentos for somado com sinal errado.",
+   "C": "Faixa de cores médias, fora do ponto final.",
+   "D": "Faixa clara, perto do ponto X ou da direita do mapa.",
+   "E": "As áreas mais claras não ficam no ponto de pouso."
+  },
+  "resumo": "Em coordenadas, separe os movimentos em horizontal e vertical e some cada eixo."
+ },
+ "ENEM-2010-157": {
+  "pede": "O preço do concreto da manilha.",
+  "saber": "O concreto forma um **tubo**: o volume é o do cilindro de fora menos o de dentro: π(R² − r²) × h.",
+  "passos": [
+   {
+    "t": "Ache os raios.",
+    "d": "Dentro: diâmetro 2 m ⇒ r = 1 m. Fora: 1 + 0,2 = **1,2 m**."
+   },
+   {
+    "t": "Volume de concreto.",
+    "d": "3,1 × (1,2² − 1²) × 4 = 3,1 × 0,44 × 4 = **5,456 m³**.",
+    "devagar": "1,2² = 1,44. Tirando 1² = 1, sobra 0,44. Isso vezes 3,1 dá 1,364, e vezes a altura 4 dá 5,456."
+   },
+   {
+    "t": "Preço.",
+    "d": "5,456 × 10 = **R$ 54,56**."
+   }
+  ],
+  "alternativas": {
+   "A": "Aparece usando o diâmetro no lugar do raio.",
+   "B": "124 = 3,1 × 4 × 10: não considerou a espessura.",
+   "C": "Usou um raio externo errado.",
+   "D": "Correta. 5,456 m³ × R$ 10 = R$ 54,56.",
+   "E": "49,60 aparece ao fazer 3,1 × 0,4 × 4 × 10, ou seja, (R − r) × 2 em vez de R² − r²."
+  },
+  "resumo": "Volume de tubo: π(R² − r²)h. Não é π(R − r)²h."
+ },
+ "ENEM-2010-158": {
+  "pede": "A carga total das 5 toras, em toneladas.",
+  "saber": "Use a fórmula do quadro: **V = rodo² × altura × 0,06**. Depois, massa = **densidade × volume**.",
+  "passos": [
+   {
+    "t": "Espécie I.",
+    "d": "V = 3² × 12 × 0,06 = 6,48 m³. Três toras: 19,44 m³ × 0,77 ≈ **14,97 t**."
+   },
+   {
+    "t": "Espécie II.",
+    "d": "V = 4² × 10 × 0,06 = 9,6 m³. Duas toras: 19,2 m³ × 0,78 ≈ **14,98 t**."
+   },
+   {
+    "t": "Some.",
+    "d": "14,97 + 14,98 ≈ **29,9 toneladas**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta. Cerca de 29,9 toneladas.",
+   "B": "Erro na densidade ou no número de toras.",
+   "C": "Erro na conta de uma das espécies.",
+   "D": "Erro no número de toras.",
+   "E": "Aparece trocando quantidades ou medidas entre as espécies."
+  },
+  "resumo": "Faça uma espécie de cada vez: volume de uma tora, vezes a quantidade, vezes a densidade."
+ },
+ "ENEM-2010-159": {
+  "pede": "O RIP da menina com 64 kg e IMC 25.",
+  "saber": "IMC = massa ÷ altura² (altura em metros). RIP = altura (em cm) ÷ raiz cúbica da massa.",
+  "passos": [
+   {
+    "t": "Ache a altura pelo IMC.",
+    "d": "25 = 64 ÷ h² ⇒ h² = 2,56 ⇒ h = **1,6 m = 160 cm**.",
+    "devagar": "Isole a altura: h² = 64 ÷ 25 = 2,56. A raiz de 2,56 é 1,6, porque 1,6 × 1,6 = 2,56."
+   },
+   {
+    "t": "Raiz cúbica da massa.",
+    "d": "∛64 = **4**, porque 4 × 4 × 4 = 64."
+   },
+   {
+    "t": "Calcule o RIP.",
+    "d": "160 ÷ 4 = **40**."
+   }
+  ],
+  "alternativas": {
+   "A": "0,4 = 1,6 ÷ 4: usou a altura em metros, mas o RIP pede centímetros.",
+   "B": "2,5 é 1/0,4: inverteu a divisão.",
+   "C": "8 é a raiz quadrada de 64. O RIP usa a raiz cúbica.",
+   "D": "20 = 160 ÷ 8: usou raiz quadrada no lugar da cúbica.",
+   "E": "Correta. 160 cm ÷ 4 = 40."
+  },
+  "resumo": "Leia com atenção as unidades de cada fórmula (m num, cm no outro)."
+ },
+ "ENEM-2010-160": {
+  "pede": "A altura do balão.",
+  "saber": "No triângulo retângulo, **tangente do ângulo = lado oposto ÷ lado vizinho**. tg 60° = √3 ≈ 1,73.",
+  "passos": [
+   {
+    "t": "Use a pessoa mais perto.",
+    "d": "Ela está a 1,8 km da vertical do balão e vê o balão a 60°."
+   },
+   {
+    "t": "Monte a tangente.",
+    "d": "tg 60° = h ÷ 1,8 ⇒ h = 1,8 × 1,73 ≈ **3,1 km**.",
+    "devagar": "A altura do balão é o lado oposto ao ângulo de 60°. A distância no chão (1,8 km) é o lado vizinho. Então altura = 1,8 × tg 60°."
+   },
+   {
+    "t": "Confira com a outra pessoa.",
+    "d": "tg 30° = h ÷ 5,5 ⇒ h ≈ 5,5 × 0,577 ≈ 3,2 km. Dá quase o mesmo: cerca de 3,1 km."
+   }
+  ],
+  "alternativas": {
+   "A": "1,8 km é a distância no chão, não a altura.",
+   "B": "Aparece usando seno ou cosseno no lugar da tangente.",
+   "C": "Correta. h = 1,8 × √3 ≈ 3,1 km.",
+   "D": "3,7 km é a distância entre as duas pessoas.",
+   "E": "5,5 km é a distância da segunda pessoa até a vertical do balão."
+  },
+  "resumo": "Altura com ângulo de visão: altura = distância no chão × tangente do ângulo."
+ },
+ "ENEM-2010-161": {
+  "pede": "A área da região ABMN comparada com as outras do desenho.",
+  "saber": "Ligando os pontos médios de dois lados de um triângulo, forma-se um triângulo menor **com metade das medidas**. Metade das medidas dá **um quarto da área**.",
+  "passos": [
+   {
+    "t": "Veja o triângulo pequeno.",
+    "d": "M e N são pontos médios de BC e AC. O triângulo MNC tem lados que são a metade dos de BAC."
+   },
+   {
+    "t": "Compare as áreas.",
+    "d": "Área de MNC = 1/4 da área de ABC.",
+    "devagar": "Se a base e a altura caem pela metade, a área (base × altura ÷ 2) fica 1/2 × 1/2 = 1/4 da original."
+   },
+   {
+    "t": "Ache a área calçada.",
+    "d": "ABMN = ABC − MNC = 4/4 − 1/4 = 3/4 de ABC = **3 vezes MNC**."
+   }
+  ],
+  "alternativas": {
+   "A": "AMC tem metade da área de ABC (mesma altura, metade da base), não 3/4.",
+   "B": "BNC também tem metade da área de ABC.",
+   "C": "A região calçada é 3/4 de ABC, não metade.",
+   "D": "É o triplo de MNC, não o dobro.",
+   "E": "Correta. ABMN = 3/4 de ABC = 3 × MNC."
+  },
+  "resumo": "Medidas × k ⇒ área × k². Metade das medidas = um quarto da área."
+ },
+ "ENEM-2010-162": {
+  "pede": "A medida x do retângulo pequeno para que ele represente de verdade 4% da área.",
+  "saber": "4% da área da página: multiplique a área total por 0,04. Depois, área ÷ largura = altura.",
+  "passos": [
+   {
+    "t": "Área total.",
+    "d": "260 × 400 = **104.000 mm²**."
+   },
+   {
+    "t": "4% dessa área.",
+    "d": "0,04 × 104.000 = **4.160 mm²**."
+   },
+   {
+    "t": "Ache x.",
+    "d": "26 × x = 4.160 ⇒ x = **160 mm**.",
+    "devagar": "O retângulo pequeno tem largura 26 mm. Para ter área 4.160, a altura precisa ser 4.160 ÷ 26 = 160."
+   }
+  ],
+  "alternativas": {
+   "A": "Com 1 mm, a área seria 26 mm²: muito menos que 4%.",
+   "B": "Com 10 mm, seria 260 mm², só 0,25%.",
+   "C": "17 mm é 10 vezes menos que o certo.",
+   "D": "Correta. 26 × 160 = 4.160 mm² = 4% da página.",
+   "E": "Erro de arredondamento ou de divisão."
+  },
+  "resumo": "Porcentagem de área: calcule a área da parte e só depois ache o lado que falta."
+ },
+ "ENEM-2010-163": {
+  "pede": "Quanto o bloco anda quando o rolo dá uma volta completa.",
+  "saber": "Uma volta do rolo no chão faz o **centro** do rolo andar o comprimento da circunferência, **2πR**. E o bloco, em cima, anda **2πR em relação ao centro** do rolo.",
+  "passos": [
+   {
+    "t": "Movimento do rolo.",
+    "d": "Rolando sem deslizar, o rolo anda 2πR em relação ao chão."
+   },
+   {
+    "t": "Movimento do bloco sobre o rolo.",
+    "d": "O topo do rolo gira 2πR em relação ao centro, então o bloco anda mais 2πR em relação ao rolo.",
+    "devagar": "Pense numa esteira de supermercado andando enquanto você também caminha nela. Você se move duas vezes: com a esteira e sobre ela. O bloco faz o mesmo: anda junto com o rolo e ainda escorrega por cima dele, girando."
+   },
+   {
+    "t": "Some.",
+    "d": "2πR + 2πR = **4πR**."
+   }
+  ],
+  "alternativas": {
+   "A": "R é só o raio. Uma volta percorre bem mais que isso.",
+   "B": "2R é o diâmetro.",
+   "C": "πR é meia volta.",
+   "D": "2πR é quanto o rolo anda. O bloco anda o dobro.",
+   "E": "Correta. 2πR do rolo + 2πR sobre o rolo = 4πR."
+  },
+  "resumo": "Objeto em cima de um rolo anda o dobro do que o rolo anda."
+ },
+ "ENEM-2010-164": {
+  "pede": "O raio do furo cilíndrico que encosta nas três faces laterais.",
+  "saber": "O furo encosta nos três lados do triângulo da base: é a **circunferência inscrita**. Para triângulo retângulo, **r = (cateto + cateto − hipotenusa) ÷ 2**.",
+  "passos": [
+   {
+    "t": "Reconheça o triângulo.",
+    "d": "6, 8 e 10: é retângulo, porque 6² + 8² = 36 + 64 = 100 = 10²."
+   },
+   {
+    "t": "Calcule o raio.",
+    "d": "r = (6 + 8 − 10) ÷ 2 = **2 cm**.",
+    "devagar": "Outro jeito: a área do triângulo é 6 × 8 ÷ 2 = 24. Ela também é raio × metade do perímetro: r × 12. Então 12r = 24 e r = 2."
+   }
+  ],
+  "alternativas": {
+   "A": "1 cm: faltou algo na conta. Confira 6 + 8 − 10 = 4, e 4 ÷ 2 = 2.",
+   "B": "Correta. r = (6 + 8 − 10) ÷ 2 = 2 cm.",
+   "C": "3 cm é metade do cateto menor, não o raio inscrito.",
+   "D": "4 cm é a soma sem dividir por 2.",
+   "E": "5 cm é metade da hipotenusa: raio da circunferência que passa pelos vértices, não da que encosta nos lados."
+  },
+  "resumo": "Círculo que encosta nos lados: área = r × semiperímetro."
+ },
+ "ENEM-2010-165": {
+  "pede": "Quanto tempo a peça fica no forno, entre 48 °C e 200 °C.",
+  "saber": "A função tem duas partes. Antes de 100 minutos vale a reta; depois, a parábola. Para cada temperatura, use a parte certa.",
+  "passos": [
+   {
+    "t": "Quando chega a 48 °C.",
+    "d": "Pela reta: 7/5·t + 20 = 48 ⇒ 7/5·t = 28 ⇒ **t = 20 min**."
+   },
+   {
+    "t": "Teste 200 °C na reta.",
+    "d": "7/5·t + 20 = 200 ⇒ t ≈ 128,6, mas a reta só vale até 100. Então use a parábola.",
+    "devagar": "A reta chega no máximo a 7/5 × 100 + 20 = 160 °C. Para 200 °C, o forno já está na segunda parte."
+   },
+   {
+    "t": "Resolva na parábola.",
+    "d": "2/125·t² − 16/5·t + 320 = 200 ⇒ t² − 200t + 7.500 = 0 ⇒ t = 50 ou **t = 150**. Como t ≥ 100, t = 150."
+   },
+   {
+    "t": "Tempo no forno.",
+    "d": "150 − 20 = **130 minutos**."
+   }
+  ],
+  "alternativas": {
+   "A": "100 é onde a função muda de fórmula.",
+   "B": "108 ≈ 128 − 20: usou a reta para 200 °C, fora do trecho em que ela vale.",
+   "C": "128 vem da reta, que não vale depois de 100 minutos.",
+   "D": "Correta. Entra aos 20 min e sai aos 150 min: 130 min.",
+   "E": "150 é o momento de retirar. Falta descontar os 20 minutos iniciais."
+  },
+  "resumo": "Funções por partes: antes de usar uma fórmula, confira se o valor está no trecho dela."
+ },
+ "ENEM-2010-166": {
+  "pede": "O número de favelas em 2016, mantendo o ritmo de 2004 a 2010.",
+  "saber": "Variação linear quer dizer que o aumento em períodos iguais é sempre o mesmo.",
+  "passos": [
+   {
+    "t": "Aumento de 2004 a 2010.",
+    "d": "968 − 750 = **218 favelas** em 6 anos."
+   },
+   {
+    "t": "Repita para 2010 a 2016.",
+    "d": "968 + 218 = **1.186**, entre 1.150 e 1.200."
+   }
+  ],
+  "alternativas": {
+   "A": "1.186 passa de 1.150.",
+   "B": "218 a mais que 2004 é o valor de 2010, não de 2016.",
+   "C": "Correta. 968 + 218 = 1.186.",
+   "D": "177 é o aumento de 1992 a 2004. O padrão pedido é o de 2004 a 2010.",
+   "E": "1.186 não chega a 1.200."
+  },
+  "resumo": "Ritmo constante: mesmo período, mesmo aumento. Use o período que a questão manda."
+ },
+ "ENEM-2010-167": {
+  "pede": "A mediana dos gols dos artilheiros.",
+  "saber": "**Mediana**: coloque os valores em ordem e pegue o do meio. Com número par de valores, é a média dos dois do meio.",
+  "passos": [
+   {
+    "t": "Leia os 18 pontos.",
+    "d": "8, 5, 7, 9, 11, 13, 4, 9, 10, 7, 6, 6, 6, 6, 6, 6, 8, 5."
+   },
+   {
+    "t": "Ordene.",
+    "d": "4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 13."
+   },
+   {
+    "t": "Ache o meio.",
+    "d": "18 valores: o 9º é 6 e o 10º é 7. Mediana = (6 + 7) ÷ 2 = **6,5**.",
+    "devagar": "Com 18 valores, 9 ficam de cada lado. O meio fica entre o 9º e o 10º. Por isso fazemos a média desses dois."
+   }
+  ],
+  "alternativas": {
+   "A": "6 é a moda (o valor que mais aparece).",
+   "B": "Correta. A média do 9º (6) e do 10º (7) valores.",
+   "C": "7 é só o 10º valor. Com 18 valores, faz-se a média dos dois do meio.",
+   "D": "7,3 é perto da média aritmética, não da mediana.",
+   "E": "8,5 aparece sem ordenar os valores."
+  },
+  "resumo": "Mediana: ordene, conte, e com quantidade par faça a média dos dois centrais."
+ },
+ "ENEM-2010-168": {
+  "pede": "A altura do champanhe na taça em forma de cone para ter o mesmo volume da taça hemisférica cheia.",
+  "saber": "Volume da meia esfera = **(2/3)πR³**. Volume do cone = **(1/3)πr²h**.",
+  "passos": [
+   {
+    "t": "Volume da taça hemisférica.",
+    "d": "(2/3)π × 3³ = (2/3)π × 27 = **18π cm³**."
+   },
+   {
+    "t": "Volume no cone.",
+    "d": "Com raio 3: (1/3)π × 9 × h = **3πh**."
+   },
+   {
+    "t": "Iguale.",
+    "d": "3πh = 18π ⇒ **h = 6 cm**.",
+    "devagar": "O π aparece dos dois lados e pode ser cancelado. Fica 3h = 18, então h = 6."
+   }
+  ],
+  "alternativas": {
+   "A": "1,33 aparece com erro nas frações das fórmulas.",
+   "B": "Correta. 3πh = 18π ⇒ h = 6 cm.",
+   "C": "12 é o dobro: esqueceu o 2/3 da meia esfera ou o 1/3 do cone.",
+   "D": "56,52 = 18 × 3,14: é o volume, não a altura.",
+   "E": "113,04 = 36π: volume da esfera inteira, não da metade."
+  },
+  "resumo": "Igualar volumes: escreva as duas fórmulas, cancele o π e isole a medida pedida."
+ },
+ "ENEM-2010-169": {
+  "pede": "Entre quais valores deve estar o primeiro salto para o total dar 17,4 m.",
+  "saber": "Chame o primeiro salto de x e escreva os outros a partir dele.",
+  "passos": [
+   {
+    "t": "Escreva os saltos.",
+    "d": "1º: x. 2º: x − 1,2. 3º: x − 1,2 − 1,5 = x − 2,7."
+   },
+   {
+    "t": "Some e iguale.",
+    "d": "x + (x − 1,2) + (x − 2,7) = 17,4 ⇒ 3x − 3,9 = 17,4 ⇒ 3x = 21,3 ⇒ **x = 7,1 m**.",
+    "devagar": "Juntando os x: 3x. Juntando os números: −1,2 − 2,7 = −3,9. Passando o −3,9 para o outro lado: 3x = 17,4 + 3,9 = 21,3. Dividindo por 3: 7,1."
+   },
+   {
+    "t": "Ache a faixa.",
+    "d": "7,1 m fica entre **7,0 e 8,0 m**."
+   }
+  ],
+  "alternativas": {
+   "A": "4 a 5 m é perto do 3º salto (7,1 − 2,7 = 4,4 m).",
+   "B": "5 a 6 m é perto do 2º salto (5,9 m).",
+   "C": "Aparece dividindo 17,4 por 3 (5,8) e somando só parte das diferenças.",
+   "D": "Correta. O 1º salto é 7,1 m.",
+   "E": "Aparece somando as diferenças duas vezes."
+  },
+  "resumo": "Dê nome à incógnita e escreva tudo em função dela antes de somar."
+ },
+ "ENEM-2010-170": {
+  "pede": "Quem tem a pontuação mais regular e fica com a melhor classificação.",
+  "saber": "**Desvio padrão** mede o quanto as notas se espalham em torno da média. Quanto **menor**, mais **regulares** (parecidas) são as notas.",
+  "passos": [
+   {
+    "t": "Veja que a média empatou.",
+    "d": "Os dois têm média 15. O desempate é pela regularidade."
+   },
+   {
+    "t": "Compare o desvio padrão.",
+    "d": "Marco: 0,32. Paulo: 4,97. **Marco** é mais regular.",
+    "devagar": "Olhe as notas: Marco tirou 14, 15 e 16, todas perto de 15. Paulo tirou 8, 19 e 18, bem espalhadas. O desvio padrão pequeno de Marco mostra isso em um número só."
+   }
+  ],
+  "alternativas": {
+   "A": "Média igual à mediana não mede regularidade.",
+   "B": "Correta. Menor desvio padrão = notas mais regulares.",
+   "C": "A maior nota isolada não importa no desempate por regularidade.",
+   "D": "Mediana maior não mede regularidade.",
+   "E": "Desvio padrão maior quer dizer menos regularidade."
+  },
+  "resumo": "Desvio padrão pequeno = valores parecidos = mais regular."
+ },
+ "ENEM-2010-171": {
+  "pede": "Que porcentagem do grupo inicial foi curada pelos tratamentos novos.",
+  "saber": "As porcentagens dos tratamentos novos são **sobre os que sobraram**, não sobre o grupo todo. Converta tudo para o grupo inicial.",
+  "passos": [
+   {
+    "t": "Quem sobrou.",
+    "d": "Curados no tradicional: 40%. Não curados: **60%** do grupo."
+   },
+   {
+    "t": "Divida em dois grupos.",
+    "d": "Cada tratamento novo recebeu **30%** do grupo inicial."
+   },
+   {
+    "t": "Calcule as curas.",
+    "d": "35% de 30% = 10,5%. 45% de 30% = 13,5%. Total: **24%**.",
+    "devagar": "Imagine 100 pacientes. 40 se curaram; sobraram 60, divididos em 30 e 30. No primeiro grupo, 35% de 30 = 10,5. No segundo, 45% de 30 = 13,5. Juntos, 24 de 100 = 24%."
+   }
+  ],
+  "alternativas": {
+   "A": "16% é 40% de 40%, sem relação com os tratamentos novos.",
+   "B": "Correta. 10,5% + 13,5% = 24% do grupo inicial.",
+   "C": "Aparece com erro na divisão dos grupos.",
+   "D": "48% = 80% de 60%: somou 35% + 45% como se fosse uma taxa só.",
+   "E": "64% = 40% + 24%: somou também os curados do tratamento tradicional."
+  },
+  "resumo": "Porcentagem de porcentagem: multiplique. Use 100 pessoas para visualizar."
+ },
+ "ENEM-2010-172": {
+  "pede": "Quanto o Brasil precisa aumentar a produção de etanol.",
+  "saber": "Calcule as quantidades em bilhões de litros e depois a porcentagem de aumento sobre o valor antigo do Brasil.",
+  "passos": [
+   {
+    "t": "Produção de 2006.",
+    "d": "Brasil: 43% de 40 = 17,2. EUA: 45% de 40 = 18 bilhões de litros."
+   },
+   {
+    "t": "Meta de 2009.",
+    "d": "88% de 40 = 35,2. EUA produzem metade: 9. Brasil precisa de 35,2 − 9 = **26,2**."
+   },
+   {
+    "t": "Aumento do Brasil.",
+    "d": "26,2 − 17,2 = 9. 9 ÷ 17,2 ≈ **52,3%**.",
+    "devagar": "O aumento é de 9 bilhões. Para virar porcentagem, divida pelo que o Brasil já produzia (17,2): 9 ÷ 17,2 ≈ 0,523 = 52,3%."
+   }
+  ],
+  "alternativas": {
+   "A": "22,5% é a metade dos 45% dos EUA, em pontos percentuais.",
+   "B": "50% aparece dividindo 9 por 18 (a produção dos EUA).",
+   "C": "Correta. 9 ÷ 17,2 ≈ 52,3%.",
+   "D": "65,5% = 26,2 ÷ 40: é a nova participação do Brasil, não o aumento.",
+   "E": "Aparece somando porcentagens de bases diferentes."
+  },
+  "resumo": "Aumento percentual = aumento ÷ valor de antes. Cuidado para não dividir pela base errada."
+ },
+ "ENEM-2010-173": {
+  "pede": "O tempo mínimo para verificar todos os trajetos.",
+  "saber": "Os 5 clientes podem ser visitados em qualquer ordem: **5! = 120** ordens. Cada trajeto e o seu inverso têm o mesmo custo, então só é preciso olhar metade.",
+  "passos": [
+   {
+    "t": "Conte as ordens.",
+    "d": "5 × 4 × 3 × 2 × 1 = **120** trajetos.",
+    "devagar": "Para a 1ª visita há 5 escolhas; para a 2ª, sobram 4; depois 3, 2 e 1. Multiplicando: 120."
+   },
+   {
+    "t": "Tire os simétricos.",
+    "d": "120 ÷ 2 = **60** sequências a examinar."
+   },
+   {
+    "t": "Calcule o tempo.",
+    "d": "60 × 1,5 min = **90 min**."
+   }
+  ],
+  "alternativas": {
+   "A": "60 é o número de sequências, não os minutos.",
+   "B": "Correta. 60 sequências × 1 min 30 s = 90 min.",
+   "C": "120 min seria 1 minuto para cada uma das 120 ordens.",
+   "D": "180 min = 120 × 1,5: não descartou os simétricos.",
+   "E": "360 min aparece contando 6! ordens ou errando o tempo."
+  },
+  "resumo": "Ordens possíveis = fatorial. Se ida e volta são iguais, divida por 2."
+ },
+ "ENEM-2010-174": {
+  "pede": "A chance de a funcionária calçar 38, sabendo que ela calça mais que 36.",
+  "saber": "**Sabendo que** muda o total: só contam as funcionárias que cumprem a condição.",
+  "passos": [
+   {
+    "t": "Novo total.",
+    "d": "Calçado maior que 36: 37 (3) + 38 (10) + 39 (1) = **14** funcionárias.",
+    "devagar": "Maior que 36 não inclui o 36. Então ficam só 37, 38 e 39."
+   },
+   {
+    "t": "Casos que interessam.",
+    "d": "Calçam 38: **10**."
+   },
+   {
+    "t": "Probabilidade.",
+    "d": "10/14 = **5/7**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não corresponde à contagem: confira 10 de 14.",
+   "B": "Aparece usando o total errado.",
+   "C": "2/5 = 10/25: usou todas as funcionárias, ignorando a condição.",
+   "D": "Correta. 10 de 14 = 5/7.",
+   "E": "5/14 conta só metade das que calçam 38."
+  },
+  "resumo": "Probabilidade com condição: o total passa a ser só quem cumpre a condição."
+ },
+ "ENEM-2010-175": {
+  "pede": "A ordem entre a média (X), a mediana (Y) e a moda (Z) dos gols.",
+  "saber": "**Média**: soma ÷ quantidade. **Mediana**: valor do meio. **Moda**: valor que mais se repete.",
+  "passos": [
+   {
+    "t": "Média.",
+    "d": "Total de jogos: 20. Total de gols: 0·5 + 1·3 + 2·4 + 3·3 + 4·2 + 5·2 + 7·1 = 45. X = 45 ÷ 20 = **2,25**."
+   },
+   {
+    "t": "Mediana.",
+    "d": "Com 20 jogos, o meio está entre o 10º e o 11º. Contando: 5 zeros, depois 3 uns (até o 8º), depois 4 dois (do 9º ao 12º). Y = **2**.",
+    "devagar": "Imagine as 20 partidas em fila, da com menos gols para a com mais. As 5 primeiras têm 0 gol. Da 6ª à 8ª, 1 gol. Da 9ª à 12ª, 2 gols. A 10ª e a 11ª têm 2 gols."
+   },
+   {
+    "t": "Moda.",
+    "d": "O 0 aparece em 5 jogos, mais que qualquer outro: Z = **0**."
+   },
+   {
+    "t": "Ordene.",
+    "d": "0 < 2 < 2,25 ⇒ **Z < Y < X**."
+   }
+  ],
+  "alternativas": {
+   "A": "X e Y não são iguais (2,25 e 2).",
+   "B": "X e Y não são iguais.",
+   "C": "A moda (0) é a menor, não fica entre as outras.",
+   "D": "A mediana (2) é menor que a média (2,25).",
+   "E": "Correta. 0 < 2 < 2,25."
+  },
+  "resumo": "Em tabela de frequência, multiplique valor × frequência para a média e conte posições para a mediana."
+ },
+ "ENEM-2010-176": {
+  "pede": "Quantas Terras cabem dentro de Júpiter.",
+  "saber": "Siga a corrente de comparações só até onde precisa: Júpiter → Netunos → Terras.",
+  "passos": [
+   {
+    "t": "Júpiter em Netunos.",
+    "d": "Cabem **23** Netunos em Júpiter."
+   },
+   {
+    "t": "Netuno em Terras.",
+    "d": "Cabem **58** Terras em Netuno."
+   },
+   {
+    "t": "Multiplique.",
+    "d": "23 × 58 = **1.334** Terras.",
+    "devagar": "Cada um dos 23 Netunos tem 58 Terras dentro. Então 23 grupos de 58: 20 × 58 = 1.160 e 3 × 58 = 174. Somando: 1.334."
+   }
+  ],
+  "alternativas": {
+   "A": "406 = 58 × 7: usou Martes no lugar de Netunos.",
+   "B": "Correta. 23 × 58 = 1.334.",
+   "C": "4.002 = 1.334 × 3: multiplicou também pelos Mercúrios.",
+   "D": "9.338 = 1.334 × 7: chegou a Martes, não a Terras.",
+   "E": "28.014 = 9.338 × 3: chegou a Mercúrios."
+  },
+  "resumo": "Em correntes de comparação, pare no objeto que a pergunta pede."
+ },
+ "ENEM-2010-177": {
+  "pede": "Quantos litros de água são contaminados por semana.",
+  "saber": "Cada 10 L de óleo contaminam 10⁷ L de água. Use proporção e potências de 10.",
+  "passos": [
+   {
+    "t": "Quantos grupos de 10 L.",
+    "d": "1.000 L ÷ 10 L = **100 = 10²** grupos."
+   },
+   {
+    "t": "Multiplique.",
+    "d": "10² × 10⁷ = **10⁹ litros**.",
+    "devagar": "Na multiplicação de potências de mesma base, somam-se os expoentes: 2 + 7 = 9."
+   }
+  ],
+  "alternativas": {
+   "A": "Potência negativa daria menos de 1 litro.",
+   "B": "10³ é a quantidade de óleo, não de água.",
+   "C": "Muito pouco: só 10 mil litros.",
+   "D": "Faltou multiplicar pelos 100 grupos de 10 L.",
+   "E": "Correta. 100 × 10⁷ = 10⁹ L."
+  },
+  "resumo": "Multiplicar potências de 10: some os expoentes."
+ },
+ "ENEM-2010-178": {
+  "pede": "O volume de madeira do porta-lápis.",
+  "saber": "O porta-lápis é um cubo grande com um cubo vazio dentro. Madeira = **volume de fora − volume do buraco**.",
+  "passos": [
+   {
+    "t": "Cubo de fora.",
+    "d": "12³ = **1.728 cm³**."
+   },
+   {
+    "t": "Cubo de dentro.",
+    "d": "8³ = **512 cm³**."
+   },
+   {
+    "t": "Subtraia.",
+    "d": "1.728 − 512 = **1.216 cm³**."
+   }
+  ],
+  "alternativas": {
+   "A": "12 é só a aresta.",
+   "B": "64 = 4³: subtraiu as arestas (12 − 8 = 4) antes de elevar ao cubo.",
+   "C": "96 não vem da diferença de volumes.",
+   "D": "Correta. 1.728 − 512 = 1.216 cm³.",
+   "E": "1.728 é o cubo inteiro, sem tirar o buraco."
+  },
+  "resumo": "Sólido oco: volume de fora menos volume de dentro. Não subtraia as medidas antes."
+ },
+ "ENEM-2010-179": {
+  "pede": "A soma dos números da 9ª linha.",
+  "saber": "Calcule as somas das primeiras linhas e procure um padrão.",
+  "passos": [
+   {
+    "t": "Some as primeiras linhas.",
+    "d": "1ª: 1. 2ª: 1 + 2 + 1 = 4. 3ª: 1 + 2 + 3 + 2 + 1 = 9. 4ª: 16."
+   },
+   {
+    "t": "Ache o padrão.",
+    "d": "1, 4, 9, 16 são 1², 2², 3², 4²: a linha n soma **n²**.",
+    "devagar": "Os números das somas são os quadrados perfeitos: 1 × 1, 2 × 2, 3 × 3, 4 × 4."
+   },
+   {
+    "t": "9ª linha.",
+    "d": "9² = **81**."
+   }
+  ],
+  "alternativas": {
+   "A": "9 é a soma da 3ª linha, ou o maior número da 9ª.",
+   "B": "45 = 1 + 2 + ... + 9: é só a metade subindo, sem a parte que desce.",
+   "C": "64 = 8²: é a 8ª linha.",
+   "D": "Correta. A linha n soma n²; 9² = 81.",
+   "E": "285 é a soma de todas as linhas até a 9ª."
+  },
+  "resumo": "Sequências: calcule os primeiros termos e compare com padrões conhecidos (quadrados, pares, potências)."
+ },
+ "ENEM-2010-180": {
+  "pede": "O biênio (dois anos seguidos) com a maior produção somada.",
+  "saber": "Some os anos de cada biênio e compare. Só vale usar anos que aparecem no gráfico.",
+  "passos": [
+   {
+    "t": "Some cada par.",
+    "d": "2005-2006: 184. 2006-2007: 193. 2007-2008: 206. 2008-2009: **220** milhões."
+   },
+   {
+    "t": "Escolha o maior.",
+    "d": "**2008-2009**.",
+    "devagar": "Como a produção cresce todo ano, os dois últimos anos juntos sempre dão a maior soma."
+   }
+  ],
+  "alternativas": {
+   "A": "O gráfico não tem 2004.",
+   "B": "184 milhões, o menor biênio.",
+   "C": "193 milhões.",
+   "D": "206 milhões.",
+   "E": "Correta. 107 + 113 = 220 milhões."
+  },
+  "resumo": "Se uma sequência só cresce, a maior soma de anos seguidos está no fim."
+ }
+}
