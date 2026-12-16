@@ -1,4 +1,58 @@
 {
+ "ENEM-2015-136": {
+  "pede": "Quantas operações o investidor fez.",
+  "saber": "Siga o gráfico da esquerda para a direita e veja quando a linha cruza Vi (subindo), Vm (descendo) e Vo (subindo). Sem ações, não há o que vender.",
+  "passos": [
+   {
+    "t": "Manhã.",
+    "d": "Por volta das 10h40 passa de Vi subindo: vende metade (**1**). Perto das 12h cai abaixo de Vm: compra (**2**)."
+   },
+   {
+    "t": "Meio do dia.",
+    "d": "Sobe e passa de Vi: vende metade (**3**). Continua e passa de Vo: vende tudo (**4**)."
+   },
+   {
+    "t": "Tarde.",
+    "d": "Depois disso ele não tem mais ações: passar de Vi de novo não gera venda, e a linha não volta abaixo de Vm.",
+    "devagar": "Sem ações, a regra de vender não tem efeito."
+   },
+   {
+    "t": "Total.",
+    "d": "**4** operações."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece uma.",
+   "B": "Correta.",
+   "C": "Conta a passagem por Vi à tarde, mas ele já não tem ações.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Acompanhe também quantas ações ele ainda tem."
+ },
+ "ENEM-2015-137": {
+  "pede": "O raio do menor tampo que cobre o triângulo.",
+  "saber": "O menor círculo que cobre um triângulo equilátero passa pelos três vértices: R = lado ÷ √3.",
+  "passos": [
+   {
+    "t": "Raio necessário.",
+    "d": "R = 30 ÷ √3 = 10√3 ≈ 10 × 1,7 = **17 cm**.",
+    "devagar": "No triângulo equilátero, o centro fica a 2/3 da altura: R = (2/3) · (30√3/2) = 10√3."
+   },
+   {
+    "t": "Tampo.",
+    "d": "O menor raio da loja que passa de 17 é **18 cm**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Serve, mas é maior que o necessário.",
+   "C": "Usa o lado como raio.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Círculo circunscrito ao triângulo equilátero: R = ℓ/√3."
+ },
  "ENEM-2015-138": {
   "pede": "Para quais distâncias o preço da locadora Q é menor ou igual ao da P.",
   "saber": "No gráfico, quem está **mais baixo** é mais barato. Onde as curvas se cruzam, os preços são iguais.",
@@ -26,6 +80,29 @@
   },
   "resumo": "Para comparar dois gráficos: ache os cruzamentos e veja quem fica embaixo em cada trecho."
  },
+ "ENEM-2015-139": {
+  "pede": "Quantas cartas valem o mesmo que a da mesa.",
+  "saber": "A carta da mesa vale 6/8 = 3/4 = 0,75 = 75%.",
+  "passos": [
+   {
+    "t": "Teste cada carta.",
+    "d": "75% sim. 3,4 não. 34% não. 0,75 sim. 4,3 não. 7,5 não. 4/3 não. 6,8 não. 3/4 sim."
+   },
+   {
+    "t": "Total.",
+    "d": "**3** cartas.",
+    "devagar": "4/3 e 3,4 têm os mesmos algarismos, mas outro valor."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "Escreva tudo na mesma forma (decimal) para comparar."
+ },
  "ENEM-2015-140": {
   "pede": "A melhor forma de promoção para as classes A/B e para as classes C/D.",
   "saber": "Em cada grupo do gráfico, escolha a **barra mais alta**.",
@@ -48,6 +125,55 @@
    "E": "Rádio/TV não é a maior em nenhum grupo."
   },
   "resumo": "Em gráfico de barras agrupado, compare dentro de cada grupo."
+ },
+ "ENEM-2015-141": {
+  "pede": "O máximo de mistura de morango.",
+  "saber": "Embalagem: 20 × 10 × 10 = 2 000 cm³. Congelada, a mistura cresce 25% (× 1,25).",
+  "passos": [
+   {
+    "t": "Chocolate.",
+    "d": "1 000 × 1,25 = **1 250 cm³**."
+   },
+   {
+    "t": "Espaço livre.",
+    "d": "2 000 − 1 250 = **750 cm³** (já congelado)."
+   },
+   {
+    "t": "Morango líquido.",
+    "d": "750 ÷ 1,25 = **600 cm³**.",
+    "devagar": "Coloca-se a mistura líquida, que depois cresce 25% e ocupa os 750."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Esquece que o morango também cresce.",
+   "E": "Esquece que o chocolate cresceu."
+  },
+  "resumo": "Pense no volume depois do congelamento."
+ },
+ "ENEM-2015-142": {
+  "pede": "A chance de sair de 1 a 20.",
+  "saber": "Casos favoráveis ÷ casos possíveis.",
+  "passos": [
+   {
+    "t": "Conte.",
+    "d": "De 1 a 20 são **20** senhas, de 100."
+   },
+   {
+    "t": "Probabilidade.",
+    "d": "**20/100**."
+   }
+  ],
+  "alternativas": {
+   "A": "Só uma senha.",
+   "B": "Esquece uma.",
+   "C": "Correta.",
+   "D": "Conta uma a mais.",
+   "E": "É o contrário."
+  },
+  "resumo": "Probabilidade = favoráveis ÷ total."
  },
  "ENEM-2015-143": {
   "pede": "A mediana dos 8 tempos.",
@@ -99,6 +225,209 @@
   },
   "resumo": "Calcule cada área com a fórmula da sua figura e depois subtraia."
  },
+ "ENEM-2015-146": {
+  "pede": "Quanto o raio precisa aumentar.",
+  "saber": "Volume do cilindro = 3 · r² · h, com h = 3 m.",
+  "passos": [
+   {
+    "t": "Raio novo.",
+    "d": "3 · r² · 3 = 81 → r² = 9 → r = **3 m**."
+   },
+   {
+    "t": "Raio antigo.",
+    "d": "Diâmetro 2 → raio **1 m**."
+   },
+   {
+    "t": "Aumento.",
+    "d": "3 − 1 = **2 m**.",
+    "devagar": "Cuidado: a cisterna antiga dá o diâmetro, não o raio."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Usa o diâmetro antigo.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Isole o raio na fórmula do volume."
+ },
+ "ENEM-2015-147": {
+  "pede": "Quantas notas do jurado B em Bateria deixam a Escola II campeã.",
+  "saber": "Só a Escola IV pode alcançar a II. Empate: vence quem tem mais em Enredo e Harmonia (II tem 20, IV tem 19).",
+  "passos": [
+   {
+    "t": "Condição.",
+    "d": "66 + x ≥ 68 + y, com empate favorável à II → x − y ≥ 2."
+   },
+   {
+    "t": "Pares (x, y).",
+    "d": "x = 8: y = 6. x = 9: y = 6 ou 7. x = 10: y = 6, 7 ou 8. Total: **6** pares."
+   },
+   {
+    "t": "As outras escolas.",
+    "d": "I, III e V não alcançam a II de jeito nenhum: cada uma pode receber qualquer das 5 notas → 5³ = 125."
+   },
+   {
+    "t": "Total.",
+    "d": "6 × 125 = **750**.",
+    "devagar": "As notas das outras escolas também fazem parte da \"configuração\"."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Todas as notas possíveis, sem a condição."
+  },
+  "resumo": "Conte o que importa e multiplique pelas escolhas livres."
+ },
+ "ENEM-2015-148": {
+  "pede": "A altura mínima da pilha.",
+  "saber": "Base 10 m × 32 m sem sobras. Contêiner 2,5 × 2,5 × 6,4.",
+  "passos": [
+   {
+    "t": "Por camada.",
+    "d": "10 ÷ 2,5 = 4 e 32 ÷ 6,4 = 5 → **20** contêineres por camada."
+   },
+   {
+    "t": "Camadas.",
+    "d": "100 ÷ 20 = **5**."
+   },
+   {
+    "t": "Altura.",
+    "d": "5 × 2,5 = **12,5 m**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Encaixe a base e conte as camadas."
+ },
+ "ENEM-2015-149": {
+  "pede": "Quantas cores (faces) tem o troféu.",
+  "saber": "Cortar cada canto do cubo cria uma face nova (um triângulo).",
+  "passos": [
+   {
+    "t": "Faces.",
+    "d": "6 faces do cubo continuam (com os cantos cortados) + 8 triângulos novos (um por vértice) = **14**.",
+    "devagar": "O cubo tem 8 vértices."
+   }
+  ],
+  "alternativas": {
+   "A": "Só as do cubo.",
+   "B": "Só as novas.",
+   "C": "Correta.",
+   "D": "Conta arestas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Cada vértice cortado vira uma face."
+ },
+ "ENEM-2015-150": {
+  "pede": "O intervalo do novo preço.",
+  "saber": "Arrecadação = p · q = p(400 − 100p) ≥ 300 e q o maior possível (p o menor possível).",
+  "passos": [
+   {
+    "t": "Desigualdade.",
+    "d": "400p − 100p² ≥ 300 → p² − 4p + 3 ≤ 0 → (p − 1)(p − 3) ≤ 0 → 1 ≤ p ≤ 3."
+   },
+   {
+    "t": "Menor preço.",
+    "d": "p = **1 real** (vende 300 pães e arrecada 300)."
+   },
+   {
+    "t": "Intervalo.",
+    "d": "R$ 0,50 ≤ p < R$ 1,50.",
+    "devagar": "Quanto menor o preço, mais pães saem: por isso o menor preço permitido."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Não sai das contas certas.",
+   "C": "É o preço atual.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Arrecadação = preço × quantidade."
+ },
+ "ENEM-2015-151": {
+  "pede": "A proposta de vacinação.",
+  "saber": "Chance de ter HPV = (não protegidas) × 0,5. Protegidas = vacinadas × 0,98.",
+  "passos": [
+   {
+    "t": "Condição.",
+    "d": "(1 − 0,98v) · 0,5 ≤ 0,059 → 1 − 0,98v ≤ 0,118 → 0,98v ≥ 0,882 → v ≥ **0,90**."
+   },
+   {
+    "t": "Escolha.",
+    "d": "A menor cobertura que serve: **90%** (proposta I).",
+    "devagar": "88,2% fica abaixo do mínimo; 95,9% serve, mas vacina gente demais."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Não atinge a meta.",
+   "C": "Quase, mas não atinge.",
+   "D": "Não atinge.",
+   "E": "Atinge, mas vacina mais que o necessário."
+  },
+  "resumo": "Monte a desigualdade da chance e isole a cobertura."
+ },
+ "ENEM-2015-152": {
+  "pede": "A fórmula da produção P(t).",
+  "saber": "Aumentar 50% ao ano = multiplicar por 1,5 a cada ano. No ano 1, P = 8 000.",
+  "passos": [
+   {
+    "t": "Padrão.",
+    "d": "Ano 1: 8 000. Ano 2: 8 000 · 1,5. Ano 3: 8 000 · 1,5². ..."
+   },
+   {
+    "t": "Fórmula.",
+    "d": "**P(t) = 8 000 · (1,5)<sup>t − 1</sup>**.",
+    "devagar": "Expoente t − 1 porque no ano 1 ainda não houve aumento."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Reduz 50% em vez de aumentar.",
+   "E": "Correta."
+  },
+  "resumo": "Crescimento percentual fixo → função exponencial."
+ },
+ "ENEM-2015-153": {
+  "pede": "O polígono certo para 60%, 30% e 10%.",
+  "saber": "Divida o polígono regular em triângulos iguais a partir do centro. Precisa formar 10% (talvez com meio triângulo).",
+  "passos": [
+   {
+    "t": "Pentágono.",
+    "d": "5 triângulos de 20% cada. Proteínas = meio triângulo (10%), gorduras = 1,5 triângulo (30%), carboidratos = 3 triângulos (60%)."
+   },
+   {
+    "t": "Os outros.",
+    "d": "Losango: partes de 25%. Hexágono: 16,7%. Octógono: 12,5%. Nenhum forma 10% exato com essas partes. No triângulo, cortes paralelos não dividem a área na proporção das alturas.",
+    "devagar": "A área de faixas de um triângulo cresce com o quadrado, não com a altura."
+   },
+   {
+    "t": "Resposta.",
+    "d": "**Pentágono**."
+   }
+  ],
+  "alternativas": {
+   "A": "Áreas das faixas não são proporcionais.",
+   "B": "Partes de 25%.",
+   "C": "Correta.",
+   "D": "Partes de 1/6.",
+   "E": "Partes de 1/8."
+  },
+  "resumo": "Divida em triângulos iguais a partir do centro."
+ },
  "ENEM-2015-154": {
   "pede": "A altura h do vidro em função da largura n da base.",
   "saber": "A borda curva é y = log x. O eixo x corta a altura ao meio: embaixo y = −h/2 e em cima y = h/2. As pontas da base estão em x = a e x = a + n.",
@@ -129,6 +458,55 @@
    "E": "Correta. h = 2·log(a + n)."
   },
   "resumo": "Use os pontos da curva nas duas pontas, monte equações com log e lembre: log x = 0 quando x = 1."
+ },
+ "ENEM-2015-155": {
+  "pede": "Quanto a área de cobertura aumentou.",
+  "saber": "A nova circunferência envolve as duas pequenas e tem centro O: raio = 2 + 2 = 4 km.",
+  "passos": [
+   {
+    "t": "Áreas.",
+    "d": "Nova: π · 4² = **16π**. Antigas: 2 · π · 2² = **8π**."
+   },
+   {
+    "t": "Aumento.",
+    "d": "16π − 8π = **8π km²**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Não sai das contas certas.",
+   "C": "É a área nova inteira.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Ampliação = área nova − área antiga."
+ },
+ "ENEM-2015-156": {
+  "pede": "O valor da 10ª prestação.",
+  "saber": "Prestação = 500 + 1% do saldo antes do pagamento. O saldo cai 500 por mês.",
+  "passos": [
+   {
+    "t": "Saldo antes da 10ª.",
+    "d": "Já foram 9 pagamentos: 180 000 − 9 × 500 = **175 500**."
+   },
+   {
+    "t": "Juros.",
+    "d": "1% = **1 755**."
+   },
+   {
+    "t": "Prestação.",
+    "d": "500 + 1 755 = **2 255**.",
+    "devagar": "Na 1ª prestação os juros são sobre 180 000; na 10ª, já desconta 9 parcelas de 500."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "É a 1ª prestação."
+  },
+  "resumo": "Ache o saldo certo antes do pagamento."
  },
  "ENEM-2015-157": {
   "pede": "4,129 milhões de toneladas escritos em quilogramas.",
@@ -207,6 +585,28 @@
   },
   "resumo": "Fração do dinheiro ÷ fração das pessoas = quantas vezes a média cada um recebe."
  },
+ "ENEM-2015-160": {
+  "pede": "A largura e o comprimento reais da pegada.",
+  "saber": "A caneta mede 16,8 cm e aparece com 1,4 cm: a foto está reduzida 16,8 ÷ 1,4 = 12 vezes.",
+  "passos": [
+   {
+    "t": "Largura.",
+    "d": "2,2 × 12 = **26,4 cm**."
+   },
+   {
+    "t": "Comprimento.",
+    "d": "3,4 × 12 = **40,8 cm**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Soma 12 em vez de multiplicar.",
+   "D": "Correta.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Use o objeto conhecido para descobrir a escala."
+ },
  "ENEM-2015-161": {
   "pede": "O espaço d entre os fios para a malha cobrir 75% do vidro.",
   "saber": "Cada quadradinho de lado d tem um buraco de lado d − 1 (o fio tem 1 mm). A parte coberta é o que **não** é buraco.",
@@ -233,6 +633,71 @@
    "E": "Menor que o fio, não faz sentido."
   },
   "resumo": "Em malhas que se repetem, olhe um quadradinho só: a proporção dele vale para tudo."
+ },
+ "ENEM-2015-162": {
+  "pede": "Quantas peças sairão.",
+  "saber": "Maior tamanho que divide 540, 810 e 1 080 sem sobra e é menor que 200 cm.",
+  "passos": [
+   {
+    "t": "MDC.",
+    "d": "mdc(540, 810, 1 080) = **270**, mas passa de 200."
+   },
+   {
+    "t": "Divisor menor.",
+    "d": "270 ÷ 2 = **135 cm** (o maior divisor de 270 abaixo de 200)."
+   },
+   {
+    "t": "Peças.",
+    "d": "40 × 4 + 30 × 6 + 10 × 8 = 160 + 180 + 80 = **420**.",
+    "devagar": "540 ÷ 135 = 4; 810 ÷ 135 = 6; 1 080 ÷ 135 = 8."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Usa 270 cm.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "Divisor comum que respeite o limite."
+ },
+ "ENEM-2015-163": {
+  "pede": "Quantas aplicações cabem em um refil.",
+  "saber": "Refil de 3 mL = 300 unidades de 0,01 mL. Cada aplicação gasta 10 + 2 descartadas = 12.",
+  "passos": [
+   {
+    "t": "Conta.",
+    "d": "300 ÷ 12 = **25** aplicações.",
+    "devagar": "Os 2 descartados entram em cada aplicação."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Desconta duas vezes.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Some o desperdício em cada uso."
+ },
+ "ENEM-2015-164": {
+  "pede": "Quantas formas de acomodar a família.",
+  "saber": "Há 9 poltronas livres (brancas) e 7 pessoas diferentes.",
+  "passos": [
+   {
+    "t": "Arranjo.",
+    "d": "Ordem importa (cada pessoa em uma poltrona): A(9, 7) = 9!/2!.",
+    "devagar": "Sobram 2 poltronas vazias: por isso divide por 2!."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "É combinação: esquece que as pessoas são diferentes.",
+   "C": "Seria só com 7 poltronas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Pessoas diferentes em lugares diferentes: arranjo."
  },
  "ENEM-2015-165": {
   "pede": "O maior raio R para a nova piscina ter área menor que a da atual.",
@@ -261,6 +726,138 @@
   },
   "resumo": "Some os ângulos dos setores para saber que fração do círculo é a figura."
  },
+ "ENEM-2015-166": {
+  "pede": "O tipo de garrafa.",
+  "saber": "20 copos (a cada meia hora em 10 h) × 150 mL = 3 000 mL = 3 L em duas garrafas iguais.",
+  "passos": [
+   {
+    "t": "Por garrafa.",
+    "d": "3 ÷ 2 = **1,5 L** → garrafa IV."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Duas dariam 6 L."
+  },
+  "resumo": "Total ÷ número de garrafas."
+ },
+ "ENEM-2015-167": {
+  "pede": "A forma da bandeirinha.",
+  "saber": "A folha foi dobrada ao meio: a linha FG é a dobra. O que se corta em um lado aparece espelhado do outro.",
+  "passos": [
+   {
+    "t": "Cortes.",
+    "d": "M-N corta o canto de fora (M a 1/4 da altura). N-O vai do meio da base até O, no meio da dobra (metade da altura)."
+   },
+   {
+    "t": "Abrindo.",
+    "d": "Os cortes N-O dos dois lados formam um V no centro que sobe até a metade da altura. Nas laterais, o corte começa a 1/4 da altura.",
+    "devagar": "O V do meio é mais alto que o corte das laterais."
+   },
+   {
+    "t": "Figura.",
+    "d": "Duas pontas embaixo e um V central que vai até a metade."
+   }
+  ],
+  "alternativas": {
+   "A": "Os cortes das laterais começam alto demais.",
+   "B": "V central baixo demais.",
+   "C": "Assimétrica.",
+   "D": "Sem o V.",
+   "E": "Correta."
+  },
+  "resumo": "Dobra = eixo de simetria ao desdobrar."
+ },
+ "ENEM-2015-168": {
+  "pede": "A chance de alguém responder em inglês.",
+  "saber": "Pelo menos um entende = 1 − nenhum entende.",
+  "passos": [
+   {
+    "t": "Nenhum.",
+    "d": "0,7³ = **0,343**."
+   },
+   {
+    "t": "Pelo menos um.",
+    "d": "1 − 0,343 = **0,657** = 65,7%."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Só um aluno.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Soma as chances (90%)."
+  },
+  "resumo": "\"Pelo menos um\" = 1 − nenhum."
+ },
+ "ENEM-2015-169": {
+  "pede": "Quanto PET vai para tecidos e malhas.",
+  "saber": "Têxteis = 37,8% do total; tecidos e malhas = 30% dos têxteis.",
+  "passos": [
+   {
+    "t": "Conta.",
+    "d": "282 × 0,378 × 0,30 ≈ **32,0 kton**.",
+    "devagar": "Porcentagem de porcentagem: multiplique as duas."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Usa 30% do total.",
+   "E": "É o total têxtil."
+  },
+  "resumo": "Porcentagem de uma parte: multiplique em cadeia."
+ },
+ "ENEM-2015-170": {
+  "pede": "A ordem final.",
+  "saber": "Média final = (4 × média das 4 + quinta) ÷ 5.",
+  "passos": [
+   {
+    "t": "Calcule.",
+    "d": "A: (360 + 60)/5 = 84. B: (340 + 85)/5 = 85. C: (320 + 95)/5 = 83. D: (240 + 90)/5 = 66. E: (240 + 100)/5 = 68."
+   },
+   {
+    "t": "Ordem.",
+    "d": "**B, A, C, E, D**.",
+    "devagar": "Não faça a média simples de 90 e 60: a média das 4 etapas vale 4 notas."
+   }
+  ],
+  "alternativas": {
+   "A": "Ordem pela média das 4.",
+   "B": "Correta.",
+   "C": "Média simples das duas colunas.",
+   "D": "Não sai das contas certas.",
+   "E": "Ordem pela 5ª etapa."
+  },
+  "resumo": "A média das 4 etapas pesa 4."
+ },
+ "ENEM-2015-171": {
+  "pede": "O índice pluviométrico.",
+  "saber": "Água na lata: 1/3 do volume. Índice = altura que esse volume teria em 1 m².",
+  "passos": [
+   {
+    "t": "Volume.",
+    "d": "3 × 300² × 1 200 ÷ 3 = **108 000 000 mm³**."
+   },
+   {
+    "t": "Em 1 m².",
+    "d": "1 m² = 1 000 000 mm² → 108 000 000 ÷ 1 000 000 = **108 mm**.",
+    "devagar": "Divida o volume pela área para achar a altura."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Esquece o 1/3."
+  },
+  "resumo": "Altura = volume ÷ área da base."
+ },
  "ENEM-2015-172": {
   "pede": "As coordenadas do ponto T, no meio do caminho do ônibus entre P e Q.",
   "saber": "O ônibus não anda em linha reta: segue a Rua A (para a direita) e depois a Rua B (para cima), como mostram as setas.",
@@ -287,5 +884,169 @@
    "E": "Correta. 410 a partir de P na Rua A dá (440; 20)."
   },
   "resumo": "Distância percorrida segue o caminho real. Some os trechos e ande metade a partir do início."
+ },
+ "ENEM-2015-173": {
+  "pede": "A lente mais próxima de 3 mm.",
+  "saber": "Compare as distâncias até 3,000.",
+  "passos": [
+   {
+    "t": "Distâncias.",
+    "d": "3,100: 0,100. 3,021: **0,021**. 2,960: 0,040. 2,099: 0,901. 3,070: 0,070."
+   },
+   {
+    "t": "Escolha.",
+    "d": "**3,021 mm**.",
+    "devagar": "Escreva com 3 casas para comparar."
+   }
+  ],
+  "alternativas": {
+   "A": "Muito longe.",
+   "B": "0,04 de diferença.",
+   "C": "Correta.",
+   "D": "0,07.",
+   "E": "0,1."
+  },
+  "resumo": "Iguale casas decimais e compare a distância."
+ },
+ "ENEM-2015-174": {
+  "pede": "A classificação da temperatura máxima.",
+  "saber": "T(h) = −h² + 22h − 85 é parábola virada para baixo: máximo no vértice.",
+  "passos": [
+   {
+    "t": "Vértice.",
+    "d": "h = 22 ÷ 2 = **11**."
+   },
+   {
+    "t": "Temperatura.",
+    "d": "T(11) = −121 + 242 − 85 = **36 °C** → entre 30 e 43: **Alta**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Máximo da parábola: vértice."
+ },
+ "ENEM-2015-175": {
+  "pede": "O volume da bola só em função de b.",
+  "saber": "Comprimento horizontal 2a, vertical 2b. Diferença = metade do vertical: 2a − 2b = b.",
+  "passos": [
+   {
+    "t": "Relação.",
+    "d": "2a = 3b → a = 3b/2."
+   },
+   {
+    "t": "Volume.",
+    "d": "V = 4 · (3b/2) · b² = **6b³**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Usa a = b.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Escreva a em função de b e substitua."
+ },
+ "ENEM-2015-176": {
+  "pede": "O gráfico do plano.",
+  "saber": "Até 100 ligações: 12 fixo. De 101 a 300: + 0,10 por ligação. De 300 a 500: 32 fixo.",
+  "passos": [
+   {
+    "t": "Pontos.",
+    "d": "100 ligações: 12. 300 ligações: 12 + 200 × 0,10 = **32**. Depois fica em 32."
+   },
+   {
+    "t": "Forma.",
+    "d": "Reta horizontal em 12, subida até 32 e reta horizontal em 32."
+   }
+  ],
+  "alternativas": {
+   "A": "Começa em zero.",
+   "B": "Correta.",
+   "C": "Continua subindo depois de 300.",
+   "D": "Começa subindo do zero e salta.",
+   "E": "Começa em zero e continua subindo."
+  },
+  "resumo": "Leia cada faixa e marque os pontos de mudança."
+ },
+ "ENEM-2015-177": {
+  "pede": "A dose diária do felino.",
+  "saber": "Ache a área do felino de 3,0 kg no quadro e multiplique pela dose por m².",
+  "passos": [
+   {
+    "t": "Área.",
+    "d": "3,0 kg → **0,208 m²**."
+   },
+   {
+    "t": "Dose.",
+    "d": "0,208 × 250 = **52 mg**."
+   }
+  ],
+  "alternativas": {
+   "A": "Multiplica a área pela massa.",
+   "B": "Correta.",
+   "C": "Multiplica a dose também pela massa.",
+   "D": "Multiplica 250 pela massa.",
+   "E": "Divide em vez de multiplicar."
+  },
+  "resumo": "Dose = área × dose por m²."
+ },
+ "ENEM-2015-178": {
+  "pede": "A capacidade mínima em litros.",
+  "saber": "10 pessoas × 0,08 m³ × 20 dias.",
+  "passos": [
+   {
+    "t": "Volume.",
+    "d": "10 × 0,08 × 20 = **16 m³**."
+   },
+   {
+    "t": "Litros.",
+    "d": "1 m³ = 1 000 L → **16 000 L**."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece a conversão.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "m³ para litros: × 1 000."
+ },
+ "ENEM-2015-179": {
+  "pede": "Comparar as três probabilidades.",
+  "saber": "Calcule a chance de o atleta culpado ser escolhido em cada modo.",
+  "passos": [
+   {
+    "t": "Modo I.",
+    "d": "3 sorteados entre 200: **3/200**."
+   },
+   {
+    "t": "Modo II.",
+    "d": "Equipe dele: 1/20; depois 3 de 10: 3/10 → 3/200."
+   },
+   {
+    "t": "Modo III.",
+    "d": "Equipe dele entre 3 de 20: 3/20; depois 1 de 10 → 3/200."
+   },
+   {
+    "t": "Conclusão.",
+    "d": "**P(I) = P(II) = P(III)**.",
+    "devagar": "Nos três modos, cada atleta tem a mesma chance."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "Multiplique as etapas de cada sorteio."
  }
 }

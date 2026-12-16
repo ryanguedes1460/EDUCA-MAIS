@@ -9,7 +9,6 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 | ENEM-2012-157 | Conferir gabarito: o banco diz 88 viagens (C), mas a conta dá 89. |
 | ENEM-2013-145 | Alternativa A aparece como 17/10, mas a contagem dá 17/70 (17 reservadas de 70). Conferir texto da alternativa. |
 - ENEM-2014-159: o enunciado está completo, mas a conta com 3 m das laterais dá 6 mudas e o gabarito diz 9. Conferir a interpretação.
-- ENEM-2015-136, 137, 139, 141, 142, 146, 147, 148, 149, 150, 151, 152, 153, 155, 156, 160, 162, 163, 164, 166, 167, 168, 169, 170, 171, 173, 174, 175, 176, 177, 178, 179: enunciado incompleto (falta texto ou dado de apoio).
 - ENEM-2015-180: com P(x) = 8 + 5cos((πx − π)/6), o máximo é em x = 1 (janeiro), mas o gabarito diz D (julho, que é o mínimo). Conferir a fórmula ou o gabarito.
 - ENEM-2016-136, 137, 138, 140, 141, 143, 146, 147, 149, 150, 152, 155, 156, 157, 159, 160, 161, 162, 163, 164, 165, 167, 172, 173, 174, 175, 178, 179, 180: enunciado incompleto (falta texto ou dado de apoio).
 - ENEM-2016-151: lendo a curva p50 aos 4 anos e 4 meses dá cerca de 103 cm (aumento de 21,2%, letra B), mas o gabarito diz A (23,5%, que pede 105 cm). Conferir a figura original.

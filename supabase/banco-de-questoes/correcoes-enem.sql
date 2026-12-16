@@ -288,4 +288,200 @@ update public.questions set statement = 'Um executivo sempre viaja entre as cida
 Certo dia, ao chegar à cidade B, soube que precisava estar de volta à cidade A, no máximo, até as 13h do dia seguinte (horário local de A).
 
 Para que o executivo chegue à cidade A no horário correto e admitindo que não haja atrasos, ele deve pegar um voo saindo da cidade B, em horário local de B, no máximo à(s)', updated_at = now() where code = 'ENEM-2014-180';
+update public.questions set statement = 'Um investidor inicia um dia com x ações de uma empresa. No decorrer desse dia, ele efetua apenas dois tipos de operações, comprar ou vender ações. Para realizar essas operações, ele segue estes critérios:
+I. vende metade das ações que possui, assim que seu valor fica acima do valor ideal (Vi);
+II. compra a mesma quantidade de ações que possui, assim que seu valor fica abaixo do valor mínimo (Vm);
+III. vende todas as ações que possui, quando seu valor fica acima do valor ótimo (Vo).
+
+O gráfico apresenta o período de operações e a variação do valor de cada ação, em reais, no decorrer daquele dia e a indicação dos valores ideal, mínimo e ótimo.
+
+![](conteudo/enem/2015/136-84935bca.webp)
+
+Quantas operações o investidor fez naquele dia?', updated_at = now() where code = 'ENEM-2015-136';
+update public.questions set statement = 'O tampo de vidro de uma mesa quebrou-se e deverá ser substituído por outro que tenha a forma de círculo. O suporte de apoio da mesa tem o formato de um prisma reto, de base em forma de triângulo equilátero com lados medindo 30 cm.
+
+Uma loja comercializa cinco tipos de tampos de vidro circulares com cortes já padronizados, cujos raios medem 18 cm, 26 cm, 30 cm, 35 cm e 60 cm. O proprietário da mesa deseja adquirir nessa loja o tampo de menor diâmetro que seja suficiente para cobrir a base superior do suporte da mesa.
+
+Considere 1,7 como aproximação para √3.
+
+O tampo a ser escolhido será aquele cujo raio, em centímetros, é igual a', updated_at = now() where code = 'ENEM-2015-137';
+update public.questions set statement = 'No contexto da matemática recreativa, utilizando diversos materiais didáticos para motivar seus alunos, uma professora organizou um jogo com um tipo de baralho modificado. No início do jogo, vira-se uma carta do baralho na mesa e cada jogador recebe em mãos nove cartas. Deseja-se formar pares de cartas, sendo a primeira carta a da mesa e a segunda, uma carta na mão do jogador, que tenha um valor equivalente àquele descrito na carta da mesa. O objetivo do jogo é verificar qual jogador consegue o maior número de pares. Iniciado o jogo, a carta virada na mesa e as cartas da mão de um jogador são como no esquema:
+
+![](conteudo/enem/2015/139-84f82cb3.webp)
+
+Segundo as regras do jogo, quantas cartas da mão desse jogador podem formar um par com a carta da mesa?', updated_at = now() where code = 'ENEM-2015-139';
+update public.questions set statement = 'Uma fábrica de sorvetes utiliza embalagens plásticas no formato de paralelepípedo retangular reto. Internamente, a embalagem tem 10 cm de altura e base de 20 cm por 10 cm. No processo de confecção do sorvete, uma mistura é colocada na embalagem no estado líquido e, quando levada ao congelador, tem seu volume aumentado em 25%, ficando com consistência cremosa.
+
+Inicialmente é colocada na embalagem uma mistura sabor chocolate com volume de 1 000 cm³ e, após essa mistura ficar cremosa, será adicionada uma mistura sabor morango, de modo que, ao final do processo de congelamento, a embalagem fique completamente preenchida com sorvete, sem transbordar.
+
+O volume máximo, em cm³, da mistura sabor morango que deverá ser colocado na embalagem é', updated_at = now() where code = 'ENEM-2015-141';
+update public.questions set statement = 'Em uma central de atendimento, cem pessoas receberam senhas numeradas de 1 até 100. Uma das senhas é sorteada ao acaso.
+
+Qual é a probabilidade de a senha sorteada ser um número de 1 a 20?', updated_at = now() where code = 'ENEM-2015-142';
+update public.questions set statement = 'Para resolver o problema de abastecimento de água foi decidida, numa reunião do condomínio, a construção de uma nova cisterna. A cisterna atual tem formato cilíndrico, com 3 m de altura e 2 m de diâmetro, e estimou-se que a nova cisterna deverá comportar 81 m³ de água, mantendo o formato cilíndrico e a altura da atual. Após a inauguração da nova cisterna a antiga será desativada. Utilize 3,0 como aproximação para π.
+
+Qual deve ser o aumento, em metros, no raio da cisterna para atingir o volume desejado?', updated_at = now() where code = 'ENEM-2015-146';
+update public.questions set statement = 'Numa cidade, cinco escolas de samba (I, II, III, IV e V) participaram do desfile de Carnaval. Quatro quesitos são julgados, cada um por dois jurados, que podem atribuir somente uma dentre as notas 6, 7, 8, 9 ou 10. A campeã será a escola que obtiver maior pontuação na soma de todas as notas emitidas. Em caso de empate, a campeã será a que alcançar a maior soma das notas atribuídas pelos jurados no quesito Enredo e Harmonia. A tabela mostra as notas do desfile desse ano no momento em que faltava somente a divulgação das notas do jurado B no quesito Bateria.
+
+![](conteudo/enem/2015/147-09fe1110.webp)
+
+Quantas configurações distintas das notas a serem atribuídas pelo jurado B no quesito Bateria tornariam campeã a Escola II?', updated_at = now() where code = 'ENEM-2015-147';
+update public.questions set statement = 'Uma carga de 100 contêineres, idênticos ao modelo apresentado na Figura 1, deverá ser descarregada no porto de uma cidade. Para isso, uma área retangular de 10 m por 32 m foi cedida para o empilhamento desses contêineres (Figura 2).
+
+![](conteudo/enem/2015/148-971eb9cd.webp)
+
+De acordo com as normas desse porto, os contêineres deverão ser empilhados de forma a não sobrarem espaços nem ultrapassarem a área delimitada
+
+Após o empilhamento total da carga e atendendo à norma do porto, a altura mínima a ser atingida por essa pilha de contêineres é', updated_at = now() where code = 'ENEM-2015-148';
+update public.questions set statement = 'Para o modelo de um troféu foi escolhido um poliedro P, obtido a partir de cortes nos vértices de um cubo. Com um corte plano em cada um dos cantos do cubo, retira-se o canto, que é um tetraedro de arestas menores do que metade da aresta do cubo. Cada face do poliedro P, então, é pintada usando uma cor distinta das demais faces.
+
+Com base nas informações, qual é a quantidade de cores que serão utilizadas na pintura das faces do troféu?', updated_at = now() where code = 'ENEM-2015-149';
+update public.questions set statement = 'Uma padaria vende, em média, 100 pães especiais por dia e arrecada com essas vendas, em média, R$ 300,00. Constatou-se que a quantidade de pães especiais vendidos diariamente aumenta, caso o preço seja reduzido, de acordo com a equação
+
+q = 400 – 100_p_,
+
+na qual _q_ representa a quantidade de pães especiais vendidos diariamente e _p_, o seu preço em reais.
+
+A fim de aumentar o fluxo de clientes, o gerente da padaria decidiu fazer uma promoção. Para tanto, modificará o preço do pão especial de modo que a quantidade a ser vendida diariamente seja a maior possível, sem diminuir a média de arrecadação diária na venda desse produto.
+
+O preço p, em reais, do pão especial nessa promoção deverá estar no intervalo', updated_at = now() where code = 'ENEM-2015-150';
+update public.questions set statement = 'O HPV é uma doença sexualmente transmissível. Uma vacina com eficácia de 98% foi criada com o objetivo de prevenir a infecção por HPV e, dessa forma, reduzir o número de pessoas que venham a desenvolver câncer de colo de útero. Uma campanha de vacinação foi lançada em 2014 pelo SUS, para um público-alvo de meninas de 11 a 13 anos de idade. Considera-se que, em uma população não vacinada, o HPV acomete 50% desse público ao longo de suas vidas. Em certo município, a equipe coordenadora da campanha decidiu vacinar meninas entre 11 e 13 anos de idade em quantidade suficiente para que a probabilidade de uma menina nessa faixa etária, escolhida ao acaso, vir a desenvolver essa doença seja, no máximo, de 5,9%. Houve cinco propostas de cobertura, de modo a atingir essa meta:
+
+Proposta I: vacinação de 90% do público-alvo.
+
+Proposta II: vacinação de 55,8% do público-alvo.
+
+Proposta III: vacinação de 88,2% do público-alvo.
+
+Proposta IV: vacinação de 49% do público-alvo.
+
+Proposta V: vacinação de 95,9% do público-alvo.
+
+Para diminuir os custos, a proposta escolhida deveria ser também aquela que vacinasse a menor quantidade possível de pessoas.
+
+Disponível em: www.virushpv.com.br. Acesso em: 30 ago. 2014 (adaptado).
+
+A proposta implementada foi a de número', updated_at = now() where code = 'ENEM-2015-151';
+update public.questions set statement = 'O acréscimo de tecnologias no sistema produtivo industrial tem por objetivo reduzir custos e aumentar a produtividade. No primeiro ano de funcionamento, uma indústria fabricou 8 000 unidades de um determinado produto. No ano seguinte, investiu em tecnologia adquirindo novas máquinas e aumentou a produção em 50%. Estima-se que esse aumento percentual se repita nos próximos anos, garantindo um crescimento anual de 50%. Considere P a quantidade anual de produtos fabricados no ano t de funcionamento da indústria.
+
+Se a estimativa for alcançada, qual é a expressão que determina o número de unidades produzidas P em função de t, para t ≥ 1?', updated_at = now() where code = 'ENEM-2015-152';
+update public.question_options set body = 'P(t) = 0,5 · t<sup>−1</sup> + 8 000' where position = 0 and question_id = (select id from public.questions where code = 'ENEM-2015-152');
+update public.question_options set body = 'P(t) = 50 · t<sup>−1</sup> + 8 000' where position = 1 and question_id = (select id from public.questions where code = 'ENEM-2015-152');
+update public.question_options set body = 'P(t) = 4 000 · t<sup>−1</sup> + 8 000' where position = 2 and question_id = (select id from public.questions where code = 'ENEM-2015-152');
+update public.question_options set body = 'P(t) = 8 000 · (0,5)<sup>t − 1</sup>' where position = 3 and question_id = (select id from public.questions where code = 'ENEM-2015-152');
+update public.question_options set body = 'P(t) = 8 000 · (1,5)<sup>t − 1</sup>' where position = 4 and question_id = (select id from public.questions where code = 'ENEM-2015-152');
+update public.questions set statement = 'Para uma alimentação saudável, recomenda-se ingerir, em relação ao total de calorias diárias, 60% de carboidratos, 10% de proteínas e 30% de gorduras. Uma nutricionista, para melhorar a visualização dessas porcentagens, quer dispor esses dados em um polígono. Ela pode fazer isso em um triângulo equilátero, um losango, um pentágono regular, um hexágono regular ou um octógono regular, desde que o polígono seja dividido em regiões cujas áreas sejam proporcionais às porcentagens mencionadas. Ela desenhou as seguintes figuras:
+
+![](conteudo/enem/2015/153-867b7f6a.webp)
+
+Entre esses polígonos, o único que satisfaz as condições necessárias para representar a ingestão correta de diferentes tipos de alimentos é o', updated_at = now() where code = 'ENEM-2015-153';
+update public.questions set statement = 'Uma empresa de telefonia celular possui duas antenas que serão substituídas por uma nova, mais potente. As áreas de cobertura das antenas que serão substituídas são círculos de raio 2 km, cujas circunferências se tangenciam no ponto O, como mostra a figura.
+
+![](conteudo/enem/2015/155-b5b18afc.webp)
+
+O ponto _O_ indica a posição da nova antena, e sua região de cobertura será um círculo cuja circunferência tangenciará externamente as circunferências das áreas de cobertura menores.
+
+Com a instalação da nova antena, a medida da área de cobertura, em quilômetros quadrados, foi ampliada em', updated_at = now() where code = 'ENEM-2015-155';
+update public.questions set statement = 'Um casal realiza um financiamento imobiliário de R$ 180 000,00, a ser pago em 360 prestações mensais, com taxa de juros efetiva de 1% ao mês. A primeira prestação é paga um mês após a liberação dos recursos e o valor da prestação mensal é de R$ 500,00 mais juro de 1% sobre o saldo devedor (valor devido antes do pagamento). Observe que, a cada pagamento, o saldo devedor se reduz em R$ 500,00 e considere que não há prestação em atraso.
+
+Efetuando o pagamento dessa forma, o valor, em reais, a ser pago ao banco na décima prestação é de', updated_at = now() where code = 'ENEM-2015-156';
+update public.questions set statement = 'Um pesquisador, ao explorar uma floresta, fotografou uma caneta de 16,8 cm de comprimento ao lado de uma pegada. O comprimento da caneta (c), a largura (L) e o comprimento (C) da pegada, na fotografia, estão indicados no esquema.
+
+![](conteudo/enem/2015/160-1efe6cb5.webp)
+
+A largura e o comprimento reais da pegada, em centímetros, são, respectivamente, iguais a', updated_at = now() where code = 'ENEM-2015-160';
+update public.questions set statement = 'Um arquiteto está reformando uma casa. De modo a contribuir com o meio ambiente, decide reaproveitar tábuas de madeira retiradas da casa. Ele dispõe de 40 tábuas de 540 cm, 30 de 810 cm e 10 de 1 080 cm, todas de mesma largura e espessura. Ele pediu a um carpinteiro que cortasse as tábuas em pedaços de mesmo comprimento, sem deixar sobras, e de modo que as novas peças ficassem com o maior tamanho possível, mas de comprimento menor que 2 m.
+
+Atendendo o pedido do arquiteto, o carpinteiro deverá produzir', updated_at = now() where code = 'ENEM-2015-162';
+update public.questions set statement = 'A insulina é utilizada no tratamento de pacientes com diabetes para o controle glicêmico. Para facilitar sua aplicação, foi desenvolvida uma “caneta” na qual pode ser inserido um refil contendo 3 mL de insulina, como mostra a imagem.
+
+![](conteudo/enem/2015/163-eb67eda1.webp)
+
+Para controle das aplicações, definiu-se a unidade de insulina como 0,01 mL. Antes de cada aplicação, é necessário descartar 2 unidades de insulina, de forma a retirar possíveis bolhas de ar.
+
+A um paciente foram prescritas duas aplicações diárias: 10 unidades de insulina pela manhã e 10 à noite.
+
+Qual o número máximo de aplicações por refil que o paciente poderá utilizar com a dosagem prescrita?', updated_at = now() where code = 'ENEM-2015-163';
+update public.questions set statement = 'Uma família composta por sete pessoas adultas, após decidir o itinerário de sua viagem, consultou o site de uma empresa aérea e constatou que o voo para a data escolhida estava quase lotado. Na figura, disponibilizada pelo site, as poltronas ocupadas estão marcadas com X e as únicas poltronas disponíveis são as mostradas em branco.
+
+![](conteudo/enem/2015/164-143503ba.webp)
+
+Disponível em: www.gebh.net. Acesso em: 30 out. 2013 (adaptado).
+
+O número de formas distintas de se acomodar a família nesse voo é calculado por', updated_at = now() where code = 'ENEM-2015-164';
+update public.questions set statement = 'Alguns exames médicos requerem uma ingestão de água maior do que a habitual. Por recomendação médica, antes do horário do exame, uma paciente deveria ingerir 1 copo de água de 150 mililitros a cada meia hora, durante as 10 horas que antecederiam um exame. A paciente foi a um supermercado comprar água e verificou que havia garrafas dos seguintes tipos:
+
+• Garrafa I: 0,15 litro
+• Garrafa II: 0,30 litro
+• Garrafa III: 0,75 litro
+• Garrafa IV: 1,50 litro
+• Garrafa V: 3,00 litros
+
+A paciente decidiu comprar duas garrafas do mesmo tipo, procurando atender à recomendação médica e, ainda, de modo a consumir todo o líquido das duas garrafas antes do exame.
+
+Qual o tipo de garrafa escolhida pela paciente?', updated_at = now() where code = 'ENEM-2015-166';
+update public.questions set statement = 'Uma família fez uma festa de aniversário e enfeitou o local da festa com bandeirinhas de papel. Essas bandeirinhas foram feitas da seguinte maneira: inicialmente, recortaram as folhas de papel em forma de quadrado, como mostra a Figura 1. Em seguida, dobraram as folhas quadradas ao meio sobrepondo os lados BC e AD, de modo que C e D coincidam, e o mesmo ocorra com A e B, conforme ilustrado na Figura 2. Marcaram os pontos médios O e N, dos lados FG e AF, respectivamente, e o ponto M do lado AD, de modo que AM seja igual a um quarto de AD. A seguir, fizeram cortes sobre as linhas pontilhadas ao longo da folha dobrada.
+
+![](conteudo/enem/2015/167-2268b8ec.webp)
+
+Após os cortes, a folha é aberta e a bandeirinha está pronta.
+
+A figura que representa a forma da bandeirinha pronta é', updated_at = now() where code = 'ENEM-2015-167';
+update public.questions set statement = 'Em uma escola, a probabilidade de um aluno compreender e falar inglês é de 30%. Três alunos dessa escola, que estão em fase final de seleção de intercâmbio, aguardam, em uma sala, serem chamados para uma entrevista. Mas, ao invés de chamá-los um a um, o entrevistador entra na sala e faz, oralmente, uma pergunta em inglês que pode ser respondida por qualquer um dos alunos.
+
+A probabilidade de o entrevistador ser entendido e ter sua pergunta oralmente respondida em inglês é', updated_at = now() where code = 'ENEM-2015-168';
+update public.questions set statement = 'O polímero de PET (Politereftalato de Etileno) é um dos plásticos mais reciclados em todo o mundo devido à sua extensa gama de aplicações, entre elas, fibras têxteis, tapetes, embalagens, filmes e cordas. Os gráficos mostram o destino do PET reciclado no Brasil, sendo que, no ano de 2010, o total de PET reciclado foi de 282 kton (quilotoneladas).
+
+![](conteudo/enem/2015/169-fed74b1c.webp)
+
+De acordo com os gráficos, a quantidade de embalagens PET recicladas destinadas à produção de tecidos e malhas, em kton, é mais aproximada de', updated_at = now() where code = 'ENEM-2015-169';
+update public.questions set statement = 'Um concurso é composto por cinco etapas. Cada etapa vale 100 pontos. A pontuação final de cada candidato é a média de suas notas nas cinco etapas. A classificação obedece à ordem decrescente das pontuações finais. O critério de desempate baseia-se na maior pontuação na quinta etapa.
+
+![](conteudo/enem/2015/170-8e79e15b.webp)
+
+A ordem de classificação final desse concurso é', updated_at = now() where code = 'ENEM-2015-170';
+update public.questions set statement = 'O índice pluviométrico é utilizado para mensurar a precipitação da água da chuva, em milímetros, em determinado período de tempo. Seu cálculo é feito de acordo com o nível de água da chuva acumulada em 1 m², ou seja, se o índice for de 10 mm, significa que a altura do nível de água acumulada em um tanque aberto, em formato de um cubo com 1 m² de área de base, é de 10 mm. Em uma região, após um forte temporal, verificou-se que a quantidade de chuva acumulada em uma lata de formato cilíndrico, com raio 300 mm e altura 1 200 mm, era de um terço da sua capacidade.
+
+Utilize 3,0 como aproximação para π.
+
+O índice pluviométrico da região, durante o período do temporal, em milímetros, é de', updated_at = now() where code = 'ENEM-2015-171';
+update public.questions set statement = 'Deseja-se comprar lentes para óculos. As lentes devem ter espessuras mais próximas possíveis da medida 3 mm. No estoque de uma loja, há lentes de espessuras: 3,10 mm; 3,021 mm; 2,96 mm; 2,099 mm e 3,07 mm.
+
+Se as lentes forem adquiridas nessa loja, a espessura escolhida será, em milímetros, de', updated_at = now() where code = 'ENEM-2015-173';
+update public.questions set statement = 'Um estudante está pesquisando o desenvolvimento de certo tipo de bactéria. Para essa pesquisa, ele utiliza uma estufa para armazenar as bactérias. A temperatura no interior dessa estufa, em graus Celsius, é dada pela expressão T(h) = −h<sup>2</sup> + 22h − 85, em que h representa as horas do dia. Sabe-se que o número de bactérias é o maior possível quando a estufa atinge sua temperatura máxima e, nesse momento, ele deve retirá-las da estufa. A tabela associa intervalos de temperatura, em graus Celsius, com as classificações: muito baixa, baixa, média, alta e muito alta.
+
+![](conteudo/enem/2015/174-9ac3cd8a.webp)
+
+Quando o estudante obtém o maior número possível de bactérias, a temperatura no interior da estufa está classificada como', updated_at = now() where code = 'ENEM-2015-174';
+update public.questions set statement = 'A figura representa a vista superior de uma bola de futebol americano, cuja forma é um elipsoide obtido pela rotação de uma elipse em torno do eixo das abscissas. Os valores a e b são, respectivamente, a metade do seu comprimento horizontal e a metade do seu comprimento vertical. Para essa bola, a diferença entre os comprimentos horizontal e vertical é igual à metade do comprimento vertical.
+
+![](conteudo/enem/2015/175-6b6ae3c5.webp)
+
+Considere que o volume aproximado dessa bola é dado por _V_ = 4_ab_².
+
+O volume dessa bola, em função apenas de b, é dado por', updated_at = now() where code = 'ENEM-2015-175';
+update public.questions set statement = 'Após realizar uma pesquisa de mercado, uma operadora de telefonia celular ofereceu aos clientes que utilizavam até 500 ligações ao mês o seguinte plano mensal: um valor fixo de R$ 12,00 para os clientes que fazem até 100 ligações ao mês. Caso o cliente faça mais de 100 ligações, será cobrado um valor adicional de R$ 0,10 por ligação, a partir da 101ª até a 300ª; e caso realize entre 300 e 500 ligações, será cobrado um valor fixo mensal de R$ 32,00.
+
+Com base nos elementos apresentados, o gráfico que melhor representa a relação entre o valor mensal pago nesse plano e o número de ligações feitas é:', updated_at = now() where code = 'ENEM-2015-176';
+update public.questions set statement = 'Alguns medicamentos para felinos são administrados com base na superfície corporal do animal. Foi receitado a um felino pesando 3,0 kg um medicamento na dosagem diária de 250 mg por metro quadrado de superfície corporal.
+
+O quadro apresenta a relação entre a massa do felino, em quilogramas, e a área de sua superfície corporal, em metros quadrados.
+
+![](conteudo/enem/2015/177-b816c051.webp)
+
+A dose diária, em miligramas, que esse felino deverá receber é de', updated_at = now() where code = 'ENEM-2015-177';
+update public.questions set statement = 'Para economizar em suas contas mensais de água, uma família de 10 pessoas deseja construir um reservatório para armazenar a água captada das chuvas, que tenha capacidade suficiente para abastecer a família por 20 dias. Cada pessoa da família consome, diariamente, 0,08 m³ de água.
+
+Para que os objetivos da família sejam atingidos, a capacidade mínima, em litros, do reservatório a ser construído deve ser', updated_at = now() where code = 'ENEM-2015-178';
+update public.questions set statement = 'Uma competição esportiva envolveu 20 equipes com 10 atletas cada. Uma denúncia à organização dizia que um dos atletas havia utilizado substância proibida. Os organizadores, então, decidiram fazer um exame antidoping. Foram propostos três modos diferentes para escolher os atletas que irão realizá-lo:
+
+Modo I: sortear três atletas dentre todos os participantes;
+
+Modo II: sortear primeiro uma das equipes e, desta, sortear três atletas;
+
+Modo III: sortear primeiro três equipes e, então, sortear um atleta de cada uma dessas três equipes.
+
+Considere que todos os atletas têm igual probabilidade de serem sorteados e que P(I), P(II) e P(III) sejam as probabilidades de o atleta que utilizou a substância proibida seja um dos escolhidos para o exame no caso do sorteio ser feito pelo modo I, II ou III.
+
+Comparando-se essas probabilidades, obtém-se', updated_at = now() where code = 'ENEM-2015-179';
 commit;

@@ -206,5 +206,140 @@
  "ENEM-2014-180": {
   "antes": "Um executivo sempre viaja entre as cidades A e B, que estão localizadas em fusos horários distintos. O tempo de duração da viagem de avião entre as duas cidades é de 6 horas. Ele sempre pega um voo que sai de A às 15h e chega à cidade B às 18h (respectivos horários locais).\n\nCerto dia, ao chegar à cidade B, soube que precisava estar de volta à cidade A, no máximo, até as 13h do dia seguinte (horário local de A).",
   "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 180"
+ },
+ "ENEM-2015-136": {
+  "antes": "Um investidor inicia um dia com x ações de uma empresa. No decorrer desse dia, ele efetua apenas dois tipos de operações, comprar ou vender ações. Para realizar essas operações, ele segue estes critérios:\nI. vende metade das ações que possui, assim que seu valor fica acima do valor ideal (Vi);\nII. compra a mesma quantidade de ações que possui, assim que seu valor fica abaixo do valor mínimo (Vm);\nIII. vende todas as ações que possui, quando seu valor fica acima do valor ótimo (Vo).\n\nO gráfico apresenta o período de operações e a variação do valor de cada ação, em reais, no decorrer daquele dia e a indicação dos valores ideal, mínimo e ótimo.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 136"
+ },
+ "ENEM-2015-137": {
+  "antes": "O tampo de vidro de uma mesa quebrou-se e deverá ser substituído por outro que tenha a forma de círculo. O suporte de apoio da mesa tem o formato de um prisma reto, de base em forma de triângulo equilátero com lados medindo 30 cm.\n\nUma loja comercializa cinco tipos de tampos de vidro circulares com cortes já padronizados, cujos raios medem 18 cm, 26 cm, 30 cm, 35 cm e 60 cm. O proprietário da mesa deseja adquirir nessa loja o tampo de menor diâmetro que seja suficiente para cobrir a base superior do suporte da mesa.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 137"
+ },
+ "ENEM-2015-139": {
+  "antes": "No contexto da matemática recreativa, utilizando diversos materiais didáticos para motivar seus alunos, uma professora organizou um jogo com um tipo de baralho modificado. No início do jogo, vira-se uma carta do baralho na mesa e cada jogador recebe em mãos nove cartas. Deseja-se formar pares de cartas, sendo a primeira carta a da mesa e a segunda, uma carta na mão do jogador, que tenha um valor equivalente àquele descrito na carta da mesa. O objetivo do jogo é verificar qual jogador consegue o maior número de pares. Iniciado o jogo, a carta virada na mesa e as cartas da mão de um jogador são como no esquema:",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 139"
+ },
+ "ENEM-2015-141": {
+  "antes": "Uma fábrica de sorvetes utiliza embalagens plásticas no formato de paralelepípedo retangular reto. Internamente, a embalagem tem 10 cm de altura e base de 20 cm por 10 cm. No processo de confecção do sorvete, uma mistura é colocada na embalagem no estado líquido e, quando levada ao congelador, tem seu volume aumentado em 25%, ficando com consistência cremosa.\n\nInicialmente é colocada na embalagem uma mistura sabor chocolate com volume de 1 000 cm³ e, após essa mistura ficar cremosa, será adicionada uma mistura sabor morango, de modo que, ao final do processo de congelamento, a embalagem fique completamente preenchida com sorvete, sem transbordar.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 141"
+ },
+ "ENEM-2015-142": {
+  "antes": "Em uma central de atendimento, cem pessoas receberam senhas numeradas de 1 até 100. Uma das senhas é sorteada ao acaso.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 142"
+ },
+ "ENEM-2015-146": {
+  "antes": "Para resolver o problema de abastecimento de água foi decidida, numa reunião do condomínio, a construção de uma nova cisterna. A cisterna atual tem formato cilíndrico, com 3 m de altura e 2 m de diâmetro, e estimou-se que a nova cisterna deverá comportar 81 m³ de água, mantendo o formato cilíndrico e a altura da atual. Após a inauguração da nova cisterna a antiga será desativada. Utilize 3,0 como aproximação para π.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 146"
+ },
+ "ENEM-2015-147": {
+  "antes": "Numa cidade, cinco escolas de samba (I, II, III, IV e V) participaram do desfile de Carnaval. Quatro quesitos são julgados, cada um por dois jurados, que podem atribuir somente uma dentre as notas 6, 7, 8, 9 ou 10. A campeã será a escola que obtiver maior pontuação na soma de todas as notas emitidas. Em caso de empate, a campeã será a que alcançar a maior soma das notas atribuídas pelos jurados no quesito Enredo e Harmonia. A tabela mostra as notas do desfile desse ano no momento em que faltava somente a divulgação das notas do jurado B no quesito Bateria.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 147"
+ },
+ "ENEM-2015-148": {
+  "antes": "Uma carga de 100 contêineres, idênticos ao modelo apresentado na Figura 1, deverá ser descarregada no porto de uma cidade. Para isso, uma área retangular de 10 m por 32 m foi cedida para o empilhamento desses contêineres (Figura 2).",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 148"
+ },
+ "ENEM-2015-149": {
+  "antes": "Para o modelo de um troféu foi escolhido um poliedro P, obtido a partir de cortes nos vértices de um cubo. Com um corte plano em cada um dos cantos do cubo, retira-se o canto, que é um tetraedro de arestas menores do que metade da aresta do cubo. Cada face do poliedro P, então, é pintada usando uma cor distinta das demais faces.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 149"
+ },
+ "ENEM-2015-150": {
+  "antes": "Uma padaria vende, em média, 100 pães especiais por dia e arrecada com essas vendas, em média, R$ 300,00. Constatou-se que a quantidade de pães especiais vendidos diariamente aumenta, caso o preço seja reduzido, de acordo com a equação",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 150"
+ },
+ "ENEM-2015-151": {
+  "antes": "O HPV é uma doença sexualmente transmissível. Uma vacina com eficácia de 98% foi criada com o objetivo de prevenir a infecção por HPV e, dessa forma, reduzir o número de pessoas que venham a desenvolver câncer de colo de útero. Uma campanha de vacinação foi lançada em 2014 pelo SUS, para um público-alvo de meninas de 11 a 13 anos de idade. Considera-se que, em uma população não vacinada, o HPV acomete 50% desse público ao longo de suas vidas. Em certo município, a equipe coordenadora da campanha decidiu vacinar meninas entre 11 e 13 anos de idade em quantidade suficiente para que a probabilidade de uma menina nessa faixa etária, escolhida ao acaso, vir a desenvolver essa doença seja, no máximo, de 5,9%. Houve cinco propostas de cobertura, de modo a atingir essa meta:\n\nProposta I: vacinação de 90% do público-alvo.\n\nProposta II: vacinação de 55,8% do público-alvo.\n\nProposta III: vacinação de 88,2% do público-alvo.\n\nProposta IV: vacinação de 49% do público-alvo.\n\nProposta V: vacinação de 95,9% do público-alvo.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 151"
+ },
+ "ENEM-2015-152": {
+  "antes": "O acréscimo de tecnologias no sistema produtivo industrial tem por objetivo reduzir custos e aumentar a produtividade. No primeiro ano de funcionamento, uma indústria fabricou 8 000 unidades de um determinado produto. No ano seguinte, investiu em tecnologia adquirindo novas máquinas e aumentou a produção em 50%. Estima-se que esse aumento percentual se repita nos próximos anos, garantindo um crescimento anual de 50%. Considere P a quantidade anual de produtos fabricados no ano t de funcionamento da indústria.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 152",
+  "alternativas": [
+   "P(t) = 0,5 · t<sup>−1</sup> + 8 000",
+   "P(t) = 50 · t<sup>−1</sup> + 8 000",
+   "P(t) = 4 000 · t<sup>−1</sup> + 8 000",
+   "P(t) = 8 000 · (0,5)<sup>t − 1</sup>",
+   "P(t) = 8 000 · (1,5)<sup>t − 1</sup>"
+  ]
+ },
+ "ENEM-2015-153": {
+  "antes": "Para uma alimentação saudável, recomenda-se ingerir, em relação ao total de calorias diárias, 60% de carboidratos, 10% de proteínas e 30% de gorduras. Uma nutricionista, para melhorar a visualização dessas porcentagens, quer dispor esses dados em um polígono. Ela pode fazer isso em um triângulo equilátero, um losango, um pentágono regular, um hexágono regular ou um octógono regular, desde que o polígono seja dividido em regiões cujas áreas sejam proporcionais às porcentagens mencionadas. Ela desenhou as seguintes figuras:",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 153"
+ },
+ "ENEM-2015-155": {
+  "antes": "Uma empresa de telefonia celular possui duas antenas que serão substituídas por uma nova, mais potente. As áreas de cobertura das antenas que serão substituídas são círculos de raio 2 km, cujas circunferências se tangenciam no ponto O, como mostra a figura.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 155"
+ },
+ "ENEM-2015-156": {
+  "antes": "Um casal realiza um financiamento imobiliário de R$ 180 000,00, a ser pago em 360 prestações mensais, com taxa de juros efetiva de 1% ao mês. A primeira prestação é paga um mês após a liberação dos recursos e o valor da prestação mensal é de R$ 500,00 mais juro de 1% sobre o saldo devedor (valor devido antes do pagamento). Observe que, a cada pagamento, o saldo devedor se reduz em R$ 500,00 e considere que não há prestação em atraso.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 156"
+ },
+ "ENEM-2015-160": {
+  "antes": "Um pesquisador, ao explorar uma floresta, fotografou uma caneta de 16,8 cm de comprimento ao lado de uma pegada. O comprimento da caneta (c), a largura (L) e o comprimento (C) da pegada, na fotografia, estão indicados no esquema.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 160"
+ },
+ "ENEM-2015-162": {
+  "antes": "Um arquiteto está reformando uma casa. De modo a contribuir com o meio ambiente, decide reaproveitar tábuas de madeira retiradas da casa. Ele dispõe de 40 tábuas de 540 cm, 30 de 810 cm e 10 de 1 080 cm, todas de mesma largura e espessura. Ele pediu a um carpinteiro que cortasse as tábuas em pedaços de mesmo comprimento, sem deixar sobras, e de modo que as novas peças ficassem com o maior tamanho possível, mas de comprimento menor que 2 m.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 162"
+ },
+ "ENEM-2015-163": {
+  "antes": "A insulina é utilizada no tratamento de pacientes com diabetes para o controle glicêmico. Para facilitar sua aplicação, foi desenvolvida uma “caneta” na qual pode ser inserido um refil contendo 3 mL de insulina, como mostra a imagem.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 163"
+ },
+ "ENEM-2015-164": {
+  "antes": "Uma família composta por sete pessoas adultas, após decidir o itinerário de sua viagem, consultou o site de uma empresa aérea e constatou que o voo para a data escolhida estava quase lotado. Na figura, disponibilizada pelo site, as poltronas ocupadas estão marcadas com X e as únicas poltronas disponíveis são as mostradas em branco.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 164"
+ },
+ "ENEM-2015-166": {
+  "antes": "Alguns exames médicos requerem uma ingestão de água maior do que a habitual. Por recomendação médica, antes do horário do exame, uma paciente deveria ingerir 1 copo de água de 150 mililitros a cada meia hora, durante as 10 horas que antecederiam um exame. A paciente foi a um supermercado comprar água e verificou que havia garrafas dos seguintes tipos:\n\n• Garrafa I: 0,15 litro\n• Garrafa II: 0,30 litro\n• Garrafa III: 0,75 litro\n• Garrafa IV: 1,50 litro\n• Garrafa V: 3,00 litros\n\nA paciente decidiu comprar duas garrafas do mesmo tipo, procurando atender à recomendação médica e, ainda, de modo a consumir todo o líquido das duas garrafas antes do exame.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 166"
+ },
+ "ENEM-2015-167": {
+  "antes": "Uma família fez uma festa de aniversário e enfeitou o local da festa com bandeirinhas de papel. Essas bandeirinhas foram feitas da seguinte maneira: inicialmente, recortaram as folhas de papel em forma de quadrado, como mostra a Figura 1. Em seguida, dobraram as folhas quadradas ao meio sobrepondo os lados BC e AD, de modo que C e D coincidam, e o mesmo ocorra com A e B, conforme ilustrado na Figura 2. Marcaram os pontos médios O e N, dos lados FG e AF, respectivamente, e o ponto M do lado AD, de modo que AM seja igual a um quarto de AD. A seguir, fizeram cortes sobre as linhas pontilhadas ao longo da folha dobrada.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 167"
+ },
+ "ENEM-2015-168": {
+  "antes": "Em uma escola, a probabilidade de um aluno compreender e falar inglês é de 30%. Três alunos dessa escola, que estão em fase final de seleção de intercâmbio, aguardam, em uma sala, serem chamados para uma entrevista. Mas, ao invés de chamá-los um a um, o entrevistador entra na sala e faz, oralmente, uma pergunta em inglês que pode ser respondida por qualquer um dos alunos.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 168"
+ },
+ "ENEM-2015-169": {
+  "antes": "O polímero de PET (Politereftalato de Etileno) é um dos plásticos mais reciclados em todo o mundo devido à sua extensa gama de aplicações, entre elas, fibras têxteis, tapetes, embalagens, filmes e cordas. Os gráficos mostram o destino do PET reciclado no Brasil, sendo que, no ano de 2010, o total de PET reciclado foi de 282 kton (quilotoneladas).",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 169"
+ },
+ "ENEM-2015-170": {
+  "antes": "Um concurso é composto por cinco etapas. Cada etapa vale 100 pontos. A pontuação final de cada candidato é a média de suas notas nas cinco etapas. A classificação obedece à ordem decrescente das pontuações finais. O critério de desempate baseia-se na maior pontuação na quinta etapa.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 170"
+ },
+ "ENEM-2015-171": {
+  "antes": "O índice pluviométrico é utilizado para mensurar a precipitação da água da chuva, em milímetros, em determinado período de tempo. Seu cálculo é feito de acordo com o nível de água da chuva acumulada em 1 m², ou seja, se o índice for de 10 mm, significa que a altura do nível de água acumulada em um tanque aberto, em formato de um cubo com 1 m² de área de base, é de 10 mm. Em uma região, após um forte temporal, verificou-se que a quantidade de chuva acumulada em uma lata de formato cilíndrico, com raio 300 mm e altura 1 200 mm, era de um terço da sua capacidade.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 171"
+ },
+ "ENEM-2015-173": {
+  "antes": "Deseja-se comprar lentes para óculos. As lentes devem ter espessuras mais próximas possíveis da medida 3 mm. No estoque de uma loja, há lentes de espessuras: 3,10 mm; 3,021 mm; 2,96 mm; 2,099 mm e 3,07 mm.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 173"
+ },
+ "ENEM-2015-174": {
+  "antes": "Um estudante está pesquisando o desenvolvimento de certo tipo de bactéria. Para essa pesquisa, ele utiliza uma estufa para armazenar as bactérias. A temperatura no interior dessa estufa, em graus Celsius, é dada pela expressão T(h) = −h<sup>2</sup> + 22h − 85, em que h representa as horas do dia. Sabe-se que o número de bactérias é o maior possível quando a estufa atinge sua temperatura máxima e, nesse momento, ele deve retirá-las da estufa. A tabela associa intervalos de temperatura, em graus Celsius, com as classificações: muito baixa, baixa, média, alta e muito alta.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 174"
+ },
+ "ENEM-2015-175": {
+  "antes": "A figura representa a vista superior de uma bola de futebol americano, cuja forma é um elipsoide obtido pela rotação de uma elipse em torno do eixo das abscissas. Os valores a e b são, respectivamente, a metade do seu comprimento horizontal e a metade do seu comprimento vertical. Para essa bola, a diferença entre os comprimentos horizontal e vertical é igual à metade do comprimento vertical.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 175"
+ },
+ "ENEM-2015-176": {
+  "antes": "Após realizar uma pesquisa de mercado, uma operadora de telefonia celular ofereceu aos clientes que utilizavam até 500 ligações ao mês o seguinte plano mensal: um valor fixo de R$ 12,00 para os clientes que fazem até 100 ligações ao mês. Caso o cliente faça mais de 100 ligações, será cobrado um valor adicional de R$ 0,10 por ligação, a partir da 101ª até a 300ª; e caso realize entre 300 e 500 ligações, será cobrado um valor fixo mensal de R$ 32,00.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 176"
+ },
+ "ENEM-2015-177": {
+  "antes": "Alguns medicamentos para felinos são administrados com base na superfície corporal do animal. Foi receitado a um felino pesando 3,0 kg um medicamento na dosagem diária de 250 mg por metro quadrado de superfície corporal.\n\nO quadro apresenta a relação entre a massa do felino, em quilogramas, e a área de sua superfície corporal, em metros quadrados.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 177"
+ },
+ "ENEM-2015-178": {
+  "antes": "Para economizar em suas contas mensais de água, uma família de 10 pessoas deseja construir um reservatório para armazenar a água captada das chuvas, que tenha capacidade suficiente para abastecer a família por 20 dias. Cada pessoa da família consome, diariamente, 0,08 m³ de água.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 178"
+ },
+ "ENEM-2015-179": {
+  "antes": "Uma competição esportiva envolveu 20 equipes com 10 atletas cada. Uma denúncia à organização dizia que um dos atletas havia utilizado substância proibida. Os organizadores, então, decidiram fazer um exame antidoping. Foram propostos três modos diferentes para escolher os atletas que irão realizá-lo:\n\nModo I: sortear três atletas dentre todos os participantes;\n\nModo II: sortear primeiro uma das equipes e, desta, sortear três atletas;\n\nModo III: sortear primeiro três equipes e, então, sortear um atleta de cada uma dessas três equipes.\n\nConsidere que todos os atletas têm igual probabilidade de serem sorteados e que P(I), P(II) e P(III) sejam as probabilidades de o atleta que utilizou a substância proibida seja um dos escolhidos para o exame no caso do sorteio ser feito pelo modo I, II ou III.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 179"
  }
 }
