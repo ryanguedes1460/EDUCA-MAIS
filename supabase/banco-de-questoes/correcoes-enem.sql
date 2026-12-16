@@ -484,4 +484,192 @@ Modo III: sortear primeiro três equipes e, então, sortear um atleta de cada um
 Considere que todos os atletas têm igual probabilidade de serem sorteados e que P(I), P(II) e P(III) sejam as probabilidades de o atleta que utilizou a substância proibida seja um dos escolhidos para o exame no caso do sorteio ser feito pelo modo I, II ou III.
 
 Comparando-se essas probabilidades, obtém-se', updated_at = now() where code = 'ENEM-2015-179';
+update public.questions set statement = 'Em regiões agrícolas, é comum a presença de silos para armazenamento e secagem da produção de grãos, no formato de um cilindro reto, sobreposto por um cone, e dimensões indicadas na figura. O silo fica cheio e o transporte dos grãos é feito em caminhões de carga cuja capacidade é de 20 m³. Uma região possui um silo cheio e apenas um caminhão para transportar os grãos para a usina de beneficiamento.
+
+![](conteudo/enem/2016/136-27018caf.webp)
+
+Utilize 3 como aproximação para π.
+O número mínimo de viagens que o caminhão precisará fazer para transportar todo o volume de grãos armazenados no silo é', updated_at = now() where code = 'ENEM-2016-136';
+update public.questions set statement = 'Em uma empresa de móveis, um cliente encomenda um guarda-roupa nas dimensões 220 cm de altura, 120 cm de largura e 50 cm de profundidade. Alguns dias depois, o projetista, com o desenho elaborado na escala 1 : 8, entra em contato com o cliente para fazer sua apresentação. No momento da impressão, o profissional percebe que o desenho não caberia na folha de papel que costumava usar. Para resolver o problema, configurou a impressora para que a figura fosse reduzida em 20%.
+
+A altura, a largura e a profundidade do desenho impresso para a apresentação serão, respectivamente,', updated_at = now() where code = 'ENEM-2016-137';
+update public.questions set statement = 'A London Eye é uma enorme roda-gigante na capital inglesa. Por ser um dos monumentos construídos para celebrar a entrada do terceiro milênio, ela também é conhecida como Roda do Milênio. Um turista brasileiro, em visita à Inglaterra, perguntou a um londrino o diâmetro (destacado na imagem) da Roda do Milênio e ele respondeu que ele tem 443 pés.
+
+![](conteudo/enem/2016/138-484f68f6.webp)
+
+Não habituado com a unidade pé, e querendo satisfazer sua curiosidade, esse turista consultou um manual de unidades de medidas e constatou que 1 pé equivale a 12 polegadas, e que 1 polegada equivale a 2,54 cm. Após alguns cálculos de conversão, o turista ficou surpreendido com o resultado obtido em metros.
+Qual a medida que mais se aproxima do diâmetro da Roda do Milênio, em metro?', updated_at = now() where code = 'ENEM-2016-138';
+update public.questions set statement = 'O procedimento de perda rápida de “peso” é comum entre os atletas dos esportes de combate. Para participar de um torneio, quatro atletas da categoria até 66 kg, Peso-Pena, foram submetidos a dietas balanceadas e atividades físicas. Realizaram três “pesagens” antes do início do torneio. Pelo regulamento do torneio, a primeira luta deverá ocorrer entre o atleta mais regular e o menos regular quanto aos “pesos”. As informações com base nas pesagens dos atletas estão no quadro.
+
+![](conteudo/enem/2016/140-ae197a69.webp)
+
+Após as três “pesagens”, os organizadores do torneio informaram aos atletas quais deles se enfrentariam na primeira luta.
+A primeira luta foi entre os atletas', updated_at = now() where code = 'ENEM-2016-140';
+update public.questions set statement = 'De forma geral, os pneus radiais trazem em sua lateral uma marcação do tipo abc/deRfg, como 185/65R15. Essa marcação identifica as medidas do pneu da seguinte forma:
+• abc é a medida da largura do pneu, em milímetro;
+• de é igual ao produto de 100 pela razão entre a medida da altura (em milímetro) e a medida da largura do pneu (em milímetro);
+• R significa radial;
+• fg é a medida do diâmetro interno do pneu, em polegada.
+
+A figura ilustra as variáveis relacionadas com esses dados.
+
+![](conteudo/enem/2016/141-5157ff2e.webp)
+
+O proprietário de um veículo precisa trocar os pneus de seu carro e, ao chegar a uma loja, é informado por um vendedor que há somente pneus com os seguintes códigos: 175/65R15, 175/75R15, 175/80R15, 185/60R15 e 205/55R15. Analisando, juntamente com o vendedor, as opções de pneus disponíveis, concluem que o pneu mais adequado para seu veículo é o que tem a menor altura.
+Desta forma, o proprietário do veículo deverá comprar o pneu com a marcação', updated_at = now() where code = 'ENEM-2016-141';
+update public.questions set statement = 'Um senhor, pai de dois filhos, deseja comprar dois terrenos, com áreas de mesma medida, um para cada filho. Um dos terrenos visitados já está demarcado e, embora não tenha um formato convencional (como se observa na Figura B), agradou ao filho mais velho e, por isso, foi comprado. O filho mais novo possui um projeto arquitetônico de uma casa que quer construir, mas, para isso, precisa de um terreno na forma retangular (como mostrado na Figura A) cujo comprimento seja 7 m maior do que a largura.
+
+![](conteudo/enem/2016/143-ed2f51dd.webp)
+
+Para satisfazer o filho mais novo, esse senhor precisa encontrar um terreno retangular cujas medidas, em metro, do comprimento e da largura sejam iguais, respectivamente, a', updated_at = now() where code = 'ENEM-2016-143';
+update public.questions set statement = 'Uma pessoa comercializa picolés. No segundo dia de certo evento ela comprou 4 caixas de picolés, pagando R$ 16,00 a caixa com 20 picolés para revendê-los no evento. No dia anterior, ela havia comprado a mesma quantidade de picolés, pagando a mesma quantia, e obtendo um lucro de R$ 40,00 (obtido exclusivamente pela diferença entre o valor de venda e o de compra dos picolés) com a venda de todos os picolés que possuía.
+
+Pesquisando o perfil do público que estará presente no evento, a pessoa avalia que será possível obter um lucro 20% maior do que o obtido com a venda no primeiro dia do evento.
+
+Para atingir seu objetivo, e supondo que todos os picolés disponíveis foram vendidos no segundo dia, o valor de venda de cada picolé, no segundo dia, deve ser', updated_at = now() where code = 'ENEM-2016-146';
+update public.questions set statement = 'O tênis é um esporte em que a estratégia de jogo a ser adotada depende, entre outros fatores, de o adversário ser canhoto ou destro.
+
+Um clube tem um grupo de 10 tenistas, sendo que 4 são canhotos e 6 são destros. O técnico do clube deseja realizar uma partida de exibição entre dois desses jogadores, porém, não poderão ser ambos canhotos.
+
+Qual o número de possibilidades de escolha dos tenistas para a partida de exibição?', updated_at = now() where code = 'ENEM-2016-147';
+update public.questions set statement = 'Para uma feira de ciências, dois projéteis de foguetes, A e B, estão sendo construídos para serem lançados. O planejamento é que eles sejam lançados juntos, com o objetivo de o projétil B interceptar o A quando esse alcançar sua altura máxima. Para que isso aconteça, um dos projéteis descreverá uma trajetória parabólica, enquanto o outro irá descrever uma trajetória supostamente retilínea. O gráfico mostra as alturas alcançadas por esses projéteis em função do tempo, nas simulações realizadas.
+
+![](conteudo/enem/2016/149-555013c9.webp)
+
+Com base nessas simulações, observou-se que a trajetória do projétil B deveria ser alterada para que o objetivo fosse alcançado.
+
+Para alcançar o objetivo, o coeficiente angular da reta que representa a trajetória de B deverá', updated_at = now() where code = 'ENEM-2016-149';
+update public.questions set statement = 'Para a construção de isolamento acústico numa parede cuja área mede 9 m², sabe-se que, se a fonte sonora estiver a 3 m do plano da parede, o custo é de R$ 500,00. Nesse tipo de isolamento, a espessura do material que reveste a parede é inversamente proporcional ao quadrado da distância até a fonte sonora, e o custo é diretamente proporcional ao volume do material do revestimento.
+
+Uma expressão que fornece o custo para revestir uma parede de área A (em metro quadrado), situada a D metros da fonte sonora, é', updated_at = now() where code = 'ENEM-2016-150';
+update public.questions set statement = 'Um adolescente vai a um parque de diversões tendo, prioritariamente, o desejo de ir a um brinquedo que se encontra na área IV, dentre as áreas I, II, III, IV e V existentes. O esquema ilustra o mapa do parque, com a localização da entrada, das cinco áreas com os brinquedos disponíveis e dos possíveis caminhos para se chegar a cada área. O adolescente não tem conhecimento do mapa do parque e decide ir caminhando da entrada até chegar à área IV.
+
+![](conteudo/enem/2016/152-b9f02657.webp)
+
+Suponha que relativamente a cada ramificação, as opções existentes de percurso pelos caminhos apresentem iguais probabilidades de escolha, que a caminhada foi feita escolhendo ao acaso os caminhos existentes e que, ao tomar um caminho que chegue a uma área distinta da IV, o adolescente necessariamente passa por ela ou retorna.
+
+Nessas condições, a probabilidade de ele chegar à área IV sem passar por outras áreas e sem
+retornar é igual a', updated_at = now() where code = 'ENEM-2016-152';
+update public.questions set statement = 'Os alunos de uma escola utilizaram cadeiras iguais às da figura para uma aula ao ar livre. A professora, ao final da aula, solicitou que os alunos fechassem as cadeiras para guardá-las. Depois de guardadas, os alunos fizeram um esboço da vista lateral da cadeira fechada.
+
+![](conteudo/enem/2016/155-bb458c60.webp)
+
+Qual é o esboço obtido pelos alunos?', updated_at = now() where code = 'ENEM-2016-155';
+update public.questions set statement = 'Para garantir a segurança de um grande evento público que terá início às 4 h da tarde, um organizador precisa monitorar a quantidade de pessoas presentes em cada instante. Para cada 2 000 pessoas se faz necessária a presença de um policial. Além disso, estima-se uma densidade de quatro pessoas por metro quadrado de área de terreno ocupado. Às 10 h da manhã, o organizador verifica que a área de terreno já ocupada equivale a um quadrado com lados medindo 500 m. Porém, nas horas seguintes, espera-se que o público aumente a uma taxa de 120 000 pessoas por hora até o início do evento, quando não será mais permitida a entrada de público.
+
+Quantos policiais serão necessários no início do evento para garantir a segurança?', updated_at = now() where code = 'ENEM-2016-156';
+update public.questions set statement = 'A permanência de um gerente em uma empresa está condicionada à sua produção no semestre. Essa produção é avaliada pela média do lucro mensal do semestre. Se a média for, no mínimo, de 30 mil reais, o gerente permanece no cargo, caso contrário, ele será despedido. O quadro mostra o lucro mensal, em milhares de reais, dessa empresa, de janeiro a maio do ano em curso.
+
+![](conteudo/enem/2016/157-a509eb59.webp)
+
+Qual deve ser o lucro mínimo da empresa no mês de junho, em milhares de reais, para o gerente continuar no cargo no próximo semestre?', updated_at = now() where code = 'ENEM-2016-157';
+update public.questions set statement = 'Um posto de saúde registrou a quantidade de vacinas aplicadas contra febre amarela nos últimos cinco meses:
+• 1º mês: 21;
+• 2º mês: 22;
+• 3º mês: 25;
+• 4º mês: 31;
+• 5º mês: 21.
+
+No início do primeiro mês, esse posto de saúde tinha 228 vacinas contra febre amarela em estoque. A política de reposição do estoque prevê a aquisição de novas vacinas, no início do sexto mês, de tal forma que a quantidade inicial em estoque para os próximos meses seja igual a 12 vezes a média das quantidades mensais dessas vacinas aplicadas nos últimos cinco meses.
+
+Para atender essas condições, a quantidade de vacinas contra febre amarela que o posto de saúde deve adquirir no início do sexto mês é', updated_at = now() where code = 'ENEM-2016-159';
+update public.questions set statement = 'Uma liga metálica sai do forno a uma temperatura de 3 000 °C e diminui 1% de sua temperatura a cada 30 min.
+
+Use 0,477 como aproximação para log10 3 e 1,041 como aproximação para log10 11.
+O tempo decorrido, em hora, até que a liga atinja 30℃ é mais próximo de', updated_at = now() where code = 'ENEM-2016-160';
+update public.questions set statement = 'Um petroleiro possui reservatório em formato de um paralelepípedo retangular com as dimensões dadas por 60 m x 10 m de base e 10 m de altura. Com o objetivo de minimizar o impacto ambiental de um eventual vazamento, esse reservatório é subdividido em três compartimentos, A, B e C, de mesmo volume, por duas placas de aço retangulares com dimensões de 7 m de altura e 10 m de base, de modo que os compartimentos são interligados, conforme a figura. Assim, caso haja rompimento no casco do reservatório, apenas uma parte de sua carga vazará.
+
+![](conteudo/enem/2016/161-576da257.webp)
+
+Suponha que ocorra um desastre quando o petroleiro se encontra com sua carga máxima: ele sofre um acidente que ocasiona um furo no fundo do compartimento C.
+Para fins de cálculo, considere desprezíveis as espessuras das placas divisórias.
+Após o fim do vazamento, o volume de petróleo derramado terá sido de', updated_at = now() where code = 'ENEM-2016-161';
+update public.questions set statement = 'O cultivo de uma flor rara só é viável se do mês do plantio para o mês subsequente o clima da região possuir as seguintes peculiaridades:
+• a variação do nível de chuvas (pluviosidade), nesses meses, não for superior a 50 mm;
+• a temperatura mínima, nesses meses, for superior a 15 °C;
+• ocorrer, nesse período, um leve aumento não superior a 5 °C na temperatura máxima.
+
+Um floricultor, pretendendo investir no plantio dessa flor em sua região, fez uma consulta a um meteorologista que lhe apresentou o gráfico com as condições previstas para os 12 meses seguintes nessa região.
+
+![](conteudo/enem/2016/162-2d6250c2.webp)
+
+Com base nas informações do gráfico, o floricultor verificou que poderia plantar essa flor rara.
+O mês escolhido para o plantio foi', updated_at = now() where code = 'ENEM-2016-162';
+update public.questions set statement = 'Densidade absoluta (d) é a razão entre a massa de um corpo e o volume por ele ocupado. Um professor propôs à sua turma que os alunos analisassem a densidade de três corpos: dA, dB, dC. Os alunos verificaram que o corpo A possuía 1,5 vez a massa do corpo B e esse, por sua vez, tinha 3/4 da massa do corpo C. Observaram, ainda, que o volume do corpo A era o mesmo do corpo B e 20% maior do que o volume do corpo C.
+
+Após a análise, os alunos ordenaram corretamente as densidades desses corpos da seguinte maneira', updated_at = now() where code = 'ENEM-2016-163';
+update public.question_options set body = 'd<sub>B</sub> < d<sub>A</sub> < d<sub>C</sub>' where position = 0 and question_id = (select id from public.questions where code = 'ENEM-2016-163');
+update public.question_options set body = 'd<sub>B</sub> = d<sub>A</sub> < d<sub>C</sub>' where position = 1 and question_id = (select id from public.questions where code = 'ENEM-2016-163');
+update public.question_options set body = 'd<sub>C</sub> < d<sub>B</sub> = d<sub>A</sub>' where position = 2 and question_id = (select id from public.questions where code = 'ENEM-2016-163');
+update public.question_options set body = 'd<sub>B</sub> < d<sub>C</sub> < d<sub>A</sub>' where position = 3 and question_id = (select id from public.questions where code = 'ENEM-2016-163');
+update public.question_options set body = 'd<sub>C</sub> < d<sub>B</sub> < d<sub>A</sub>' where position = 4 and question_id = (select id from public.questions where code = 'ENEM-2016-163');
+update public.questions set statement = 'No tanque de um certo carro de passeio cabem até 50 L de combustível, e o rendimento médio deste carro na estrada é de 15 km/L de combustível. Ao sair para uma viagem de 600 km o motorista observou que o marcador de combustível estava exatamente sobre uma das marcas da escala divisória do medidor, conforme figura a seguir.
+
+![](conteudo/enem/2016/164-6be55162.webp)
+
+Como o motorista conhece o percurso, sabe que existem, até a chegada a seu destino, cinco postos de abastecimento de combustível, localizados a 150 km, 187 km, 450 km, 500 km e 570 km do ponto de partida.
+
+Qual a máxima distância, em quilômetro, que poderá percorrer até ser necessário reabastecer o veículo, de modo a não ficar sem combustível na estrada?', updated_at = now() where code = 'ENEM-2016-164';
+update public.questions set statement = 'Sob a orientação de um mestre de obras, João e Pedro trabalharam na reforma de um edifício. João efetuou reparos na parte hidráulica nos andares 1, 3, 5, 7, e assim sucessivamente, de dois em dois andares. Pedro trabalhou na parte elétrica nos andares 1, 4, 7, 10, e assim sucessivamente, de três em três andares. Coincidentemente, terminaram seus trabalhos no último andar. Na conclusão da reforma, o mestre de obras informou, em seu relatório, o número de andares do edifício. Sabe-se que, ao longo da execução da obra, em exatamente 20 andares, foram realizados reparos nas partes hidráulica e elétrica por João e Pedro.
+
+Qual é o número de andares desse edifício?', updated_at = now() where code = 'ENEM-2016-165';
+update public.questions set statement = 'Um túnel deve ser lacrado com uma tampa de concreto. A seção transversal do túnel e a tampa de concreto têm contornos de um arco de parábola e mesmas dimensões. Para determinar o custo da obra, um engenheiro deve calcular a área sob o arco parabólico em questão. Usando o eixo horizontal no nível do chão e o eixo de simetria da parábola como eixo vertical, obteve a seguinte equação para a parábola:
+
+y = 9 − x<sup>2</sup>, sendo x e y medidos em metros.
+
+Sabe-se que a área sob uma parábola como esta é igual a 2/3 da área do retângulo cujas dimensões são, respectivamente, iguais à base e à altura da entrada do túnel.
+
+Qual é a área da parte frontal da tampa de concreto, em metro quadrado?', updated_at = now() where code = 'ENEM-2016-167';
+update public.questions set statement = 'Um marceneiro está construindo um material didático que corresponde ao encaixe de peças de madeira com 10 cm de altura e formas geométricas variadas, num bloco de madeira em que cada peça se posicione na perfuração com seu formato correspondente, conforme ilustra a figura. O bloco de madeira já possui três perfurações prontas de bases distintas: uma quadrada (Q), de lado 4 cm, uma retangular (R), com base 3 cm e altura 4 cm, e uma em forma de um triângulo equilátero (T), de lado 6,8 cm. Falta realizar uma perfuração de base circular (C).
+
+O marceneiro não quer que as outras peças caibam na perfuração circular e nem que a peça de base circular caiba nas demais perfurações e, para isso, escolherá o diâmetro do círculo que atenda a tais condições. Procurou em suas ferramentas uma serra copo (broca com formato circular) para perfurar a base em madeira, encontrando cinco exemplares, com diferentes medidas de diâmetros, como segue: (I) 3,8 cm; (II) 4,7 cm; (III) 5,6 cm; (IV) 7,2 cm e (V) 9,4 cm.
+
+![](conteudo/enem/2016/172-3fe1c831.webp)
+
+Considere 1,4 e 1,7 como aproximações para √2 e √3 , respectivamente.
+Para que seja atingido o seu objetivo, qual dos exemplares de serra copo o marceneiro deverá escolher?', updated_at = now() where code = 'ENEM-2016-172';
+update public.questions set statement = 'Em um exame, foi feito o monitoramento dos níveis de duas substâncias presentes (A e B) na corrente sanguínea de uma pessoa, durante um período de 24 h, conforme o resultado apresentado na figura. Um nutricionista, no intuito de prescrever uma dieta para essa pessoa, analisou os níveis dessas substâncias, determinando que, para uma dieta semanal eficaz, deverá ser estabelecido um parâmetro cujo valor será dado pelo número de vezes em que os níveis de A e de B forem iguais, porém, maiores que o nível mínimo da substância A durante o período de duração da dieta.
+
+![](conteudo/enem/2016/173-fdf8c101.webp)
+
+Considere que o padrão apresentado no resultado do exame, no período analisado, se repita para os dias subsequentes.
+
+O valor do parâmetro estabelecido pelo nutricionista, para uma dieta semanal, será igual a', updated_at = now() where code = 'ENEM-2016-173';
+update public.questions set statement = 'Um paciente necessita de reidratação endovenosa feita por meio de cinco frascos de soro durante 24 h. Cada frasco tem um volume de 800 mL de soro. Nas primeiras quatro horas, deverá receber 40% do total a ser aplicado. Cada mililitro de soro corresponde a 12 gotas.
+
+O número de gotas por minuto que o paciente deverá receber após as quatro primeiras horas será', updated_at = now() where code = 'ENEM-2016-174';
+update public.questions set statement = 'É comum os artistas plásticos se apropriarem de entes matemáticos para produzirem, por exemplo, formas e imagens por meio de manipulações. Um artista plástico, em uma de suas obras, pretende retratar os diversos polígonos obtidos pelas intersecções de um plano com uma pirâmide regular de base quadrada.
+
+Segundo a classificação dos polígonos, quais deles são possíveis de serem obtidos pelo artista plástico?', updated_at = now() where code = 'ENEM-2016-175';
+update public.questions set statement = 'A figura representa o globo terrestre e nela estão marcados os pontos A, B e C. Os pontos A e B estão localizados sobre um mesmo paralelo, e os pontos B e C, sobre um mesmo meridiano. É traçado um caminho do ponto A até C, pela superfície do globo, passando por B, de forma que o trecho de A até B se dê sobre o paralelo que passa por A e B e, o trecho de B até C se dê sobre o meridiano que passa por B e C. Considere que o plano a é paralelo à linha do equador na figura.
+
+![](conteudo/enem/2016/178-9dd54a28.webp)
+
+A projeção ortogonal, no plano α, do caminho traçado no globo pode ser representada por', updated_at = now() where code = 'ENEM-2016-178';
+update public.questions set statement = 'Diante da hipótese do comprometimento da qualidade da água retirada do volume morto de alguns sistemas hídricos, os técnicos de um laboratório decidiram testar cinco tipos de filtros de água.
+
+Dentre esses, os quatro com melhor desempenho serão escolhidos para futura comercialização.
+
+Nos testes, foram medidas as massas de agentes contaminantes, em miligrama, que não são capturados por cada filtro em diferentes períodos, em dia, como segue:
+• Filtro 1 (F1): 18 mg em 6 dias;
+• Filtro 2 (F2): 15 mg em 3 dias;
+• Filtro 3 (F3): 18 mg em 4 dias;
+• Filtro 4 (F4): 6 mg em 3 dias;
+• Filtro 5 (F5): 3 mg em 2 dias.
+
+Ao final, descarta-se o filtro com a maior razão entre a medida da massa de contaminantes não capturados e o número de dias, o que corresponde ao de pior desempenho.
+
+O filtro descartado é o', updated_at = now() where code = 'ENEM-2016-179';
+update public.questions set statement = 'Em 2011, um terremoto de magnitude 9,0 na escala Richter causou um devastador tsunami no Japão, provocando um alerta na usina nuclear de Fukushima. Em 2013, outro terremoto, de magnitude 7,0 na mesma escala, sacudiu Sichuan (sudoeste da China), deixando centenas de mortos e milhares de feridos. A magnitude de um terremoto na escala Richter pode ser calculada por
+
+![](conteudo/enem/2016/180-903f1104.webp)
+
+sendo E a energia, em kWh, liberada pelo terremoto e E0 uma constante real positiva. Considere que E1 e E2 representam as energias liberadas nos terremotos ocorridos no Japão e na China, respectivamente.
+
+Qual a relação entre E1 e E2?', updated_at = now() where code = 'ENEM-2016-180';
+update public.question_options set body = 'E<sub>1</sub> = E<sub>2</sub> + 2' where position = 0 and question_id = (select id from public.questions where code = 'ENEM-2016-180');
+update public.question_options set body = 'E<sub>1</sub> = 10<sup>2</sup> · E<sub>2</sub>' where position = 1 and question_id = (select id from public.questions where code = 'ENEM-2016-180');
+update public.question_options set body = 'E<sub>1</sub> = 10<sup>3</sup> · E<sub>2</sub>' where position = 2 and question_id = (select id from public.questions where code = 'ENEM-2016-180');
+update public.question_options set body = 'E<sub>1</sub> = 10<sup>9/7</sup> · E<sub>2</sub>' where position = 3 and question_id = (select id from public.questions where code = 'ENEM-2016-180');
+update public.question_options set body = 'E<sub>1</sub> = (9/7) · E<sub>2</sub>' where position = 4 and question_id = (select id from public.questions where code = 'ENEM-2016-180');
 commit;

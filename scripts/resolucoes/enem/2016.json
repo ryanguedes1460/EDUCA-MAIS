@@ -1,4 +1,71 @@
 {
+ "ENEM-2016-136": {
+  "pede": "O mínimo de viagens do caminhão.",
+  "saber": "Silo = cilindro (raio 3, altura 12) + cone (raio 3, altura 3). π = 3.",
+  "passos": [
+   {
+    "t": "Cilindro.",
+    "d": "3 · 9 · 12 = **324 m³**."
+   },
+   {
+    "t": "Cone.",
+    "d": "3 · 9 · 3 ÷ 3 = **27 m³**."
+   },
+   {
+    "t": "Viagens.",
+    "d": "351 ÷ 20 = 17,55 → **18** viagens.",
+    "devagar": "Com 17 viagens ainda sobrariam grãos."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Esquece o cone.",
+   "C": "Arredonda para baixo.",
+   "D": "Correta.",
+   "E": "Usa o cone como cilindro."
+  },
+  "resumo": "Some as partes e arredonde para cima."
+ },
+ "ENEM-2016-137": {
+  "pede": "As medidas do desenho impresso.",
+  "saber": "Escala 1 : 8 (divide por 8) e depois reduz 20% (× 0,8).",
+  "passos": [
+   {
+    "t": "Escala.",
+    "d": "220 ÷ 8 = 27,5; 120 ÷ 8 = 15; 50 ÷ 8 = 6,25."
+   },
+   {
+    "t": "Redução.",
+    "d": "× 0,8: **22; 12; 5 cm**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Só a escala, sem reduzir.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Reduz 20% do tamanho real."
+  },
+  "resumo": "Aplique as duas transformações em sequência."
+ },
+ "ENEM-2016-138": {
+  "pede": "O diâmetro em metros.",
+  "saber": "1 pé = 12 polegadas; 1 polegada = 2,54 cm.",
+  "passos": [
+   {
+    "t": "Conta.",
+    "d": "443 × 12 × 2,54 ≈ 13 503 cm ≈ **135 m**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Converta passo a passo e chegue em metros."
+ },
  "ENEM-2016-139": {
   "pede": "A vazão da segunda bomba, que começou a funcionar no início da segunda hora.",
   "saber": "Vazão = quanto o volume muda ÷ tempo. Na 1ª hora só a primeira bomba funciona. Depois, as duas juntas.",
@@ -26,6 +93,52 @@
   },
   "resumo": "Em gráfico de volume por tempo, a inclinação é a vazão. Quando duas bombas trabalham juntas, as vazões se somam."
  },
+ "ENEM-2016-140": {
+  "pede": "Quem fez a primeira luta.",
+  "saber": "Regularidade se mede pelo desvio padrão: menor desvio = mais regular.",
+  "passos": [
+   {
+    "t": "Desvios.",
+    "d": "I: 4,90. II: **8,49**. III: **4,08**. IV: 7,87."
+   },
+   {
+    "t": "Luta.",
+    "d": "Mais regular: III. Menos regular: II → **II e III**.",
+    "devagar": "Média e mediana não dizem nada sobre regularidade."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Regularidade = dispersão."
+ },
+ "ENEM-2016-141": {
+  "pede": "O pneu de menor altura.",
+  "saber": "Altura = largura × (de ÷ 100).",
+  "passos": [
+   {
+    "t": "Calcule (mm).",
+    "d": "175/65: 113,75. 175/75: 131,25. 175/80: 140. 185/60: **111**. 205/55: 112,75."
+   },
+   {
+    "t": "Menor.",
+    "d": "**185/60R15**.",
+    "devagar": "O pneu mais largo ou o de menor número \"de\" não é automaticamente o mais baixo."
+   }
+  ],
+  "alternativas": {
+   "A": "112,75 mm.",
+   "B": "113,75 mm.",
+   "C": "131,25 mm.",
+   "D": "140 mm.",
+   "E": "Correta."
+  },
+  "resumo": "Traduza o código em uma conta."
+ },
  "ENEM-2016-142": {
   "pede": "A esquina que fica à mesma distância, andando pelas ruas, dos três lugares.",
   "saber": "Na cidade em grade, a distância é contada em **quarteirões**: quantas ruas na horizontal mais quantas na vertical.",
@@ -52,6 +165,33 @@
    "E": "Na rua 5, a distância até a mãe e até o pai fica diferente."
   },
   "resumo": "Em ruas em grade, some os quarteirões na horizontal e na vertical, e teste cada opção."
+ },
+ "ENEM-2016-143": {
+  "pede": "As medidas do terreno retangular.",
+  "saber": "A área do terreno B é igual a x(x + 7).",
+  "passos": [
+   {
+    "t": "Área de B.",
+    "d": "Divida pela diagonal: triângulo retângulo de catetos 15 e 15 (112,5) + triângulo retângulo de catetos 21 e 3 (31,5) = **144 m²**.",
+    "devagar": "Confira: 15² + 15² = 450 = 21² + 3². É a mesma diagonal."
+   },
+   {
+    "t": "Equação.",
+    "d": "x(x + 7) = 144 → x = **9**."
+   },
+   {
+    "t": "Medidas.",
+    "d": "**9 e 16 m**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Área irregular: divida em triângulos."
  },
  "ENEM-2016-144": {
   "pede": "O mês cujo lucro ficou mais perto da média dos sete meses.",
@@ -107,6 +247,59 @@
   },
   "resumo": "Quando quem você contrata entra no total, a porcentagem também muda. Monte a desigualdade com o total novo."
  },
+ "ENEM-2016-146": {
+  "pede": "O preço de cada picolé no 2º dia.",
+  "saber": "80 picolés (4 caixas de 20) custam 64 reais.",
+  "passos": [
+   {
+    "t": "1º dia.",
+    "d": "Lucro 40 → venda total 104."
+   },
+   {
+    "t": "2º dia.",
+    "d": "Lucro 20% maior: 48 → venda total 64 + 48 = **112**."
+   },
+   {
+    "t": "Preço.",
+    "d": "112 ÷ 80 = **1,40**."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece o custo.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Venda = custo + lucro."
+ },
+ "ENEM-2016-147": {
+  "pede": "Quantas duplas sem dois canhotos.",
+  "saber": "Total de duplas menos as duplas só de canhotos.",
+  "passos": [
+   {
+    "t": "Total.",
+    "d": "C(10, 2) = 45."
+   },
+   {
+    "t": "Dois canhotos.",
+    "d": "C(4, 2) = 6."
+   },
+   {
+    "t": "Resposta.",
+    "d": "45 − 6 = 39 = **10!/(2! · 8!) − 4!/(2! · 2!)**.",
+    "devagar": "Dupla não tem ordem: combinação."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Arranjo, com ordem.",
+   "C": "Tira só 2.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Complementar: total − proibidos."
+ },
  "ENEM-2016-148": {
   "pede": "O número mostrado no ábaco, com as hastes fora da ordem de costume.",
   "saber": "Cada haste tem uma ordem escrita embaixo (U, D, C, M, DM, CM). O número de argolas é o algarismo daquela ordem.",
@@ -129,6 +322,81 @@
    "E": "Lê da direita para a esquerda sem olhar as etiquetas."
   },
   "resumo": "No sistema posicional, o que vale é a ordem (unidade, dezena...), não a posição desenhada."
+ },
+ "ENEM-2016-149": {
+  "pede": "O que muda no coeficiente da reta de B.",
+  "saber": "B deve passar pela altura máxima de A.",
+  "passos": [
+   {
+    "t": "Máximo de A.",
+    "d": "t = 4 s, altura 16 m."
+   },
+   {
+    "t": "Reta de B.",
+    "d": "Hoje passa por (0, 0) e (4, 8): coeficiente 2. Precisa passar por (4, 16): coeficiente **4**."
+   },
+   {
+    "t": "Mudança.",
+    "d": "Aumentar **2** unidades."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Confunde com o valor final.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Coeficiente angular = subida ÷ avanço."
+ },
+ "ENEM-2016-150": {
+  "pede": "A expressão do custo.",
+  "saber": "Espessura ∝ 1/D². Volume = área × espessura. Custo ∝ volume → custo = k · A/D².",
+  "passos": [
+   {
+    "t": "Constante.",
+    "d": "500 = k · 9 / 3² → k = **500**."
+   },
+   {
+    "t": "Fórmula.",
+    "d": "**500 · A / D²**."
+   }
+  ],
+  "alternativas": {
+   "A": "Inverte A.",
+   "B": "Correta.",
+   "C": "Inverte D².",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Monte a proporção e ache a constante com o dado."
+ },
+ "ENEM-2016-152": {
+  "pede": "A chance de chegar em IV sem passar por outras áreas.",
+  "saber": "Em cada bifurcação todos os caminhos têm a mesma chance.",
+  "passos": [
+   {
+    "t": "Caminho de cima.",
+    "d": "Entrada: 1/2. Na 1ª bifurcação: 1/2 (seguir em vez de ir para III). Na 2ª: 1/3 (IV entre I, V e IV). → 1/12."
+   },
+   {
+    "t": "Caminho de baixo.",
+    "d": "Entrada: 1/2. Bifurcação de II: 1/2. Bifurcação perto de III: 1/2. → 1/8."
+   },
+   {
+    "t": "Total.",
+    "d": "1/12 + 1/8 = 2/24 + 3/24 = **5/24**.",
+    "devagar": "Caminhos diferentes somam; etapas do mesmo caminho multiplicam."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Multiplique ao longo, some entre caminhos."
  },
  "ENEM-2016-153": {
   "pede": "Quantos funcionários contratar, seguindo as regras de 10 e de 7 por região.",
@@ -180,6 +448,73 @@
   },
   "resumo": "Para comparar porções diferentes, divida e compare as razões."
  },
+ "ENEM-2016-155": {
+  "pede": "A vista lateral da cadeira fechada.",
+  "saber": "Ao fechar a cadeira, as pernas em X se juntam e ficam paralelas, na vertical.",
+  "passos": [
+   {
+    "t": "Fechada.",
+    "d": "O encosto e o assento continuam; as pernas cruzadas ficam lado a lado, retas.",
+    "devagar": "Por isso o X desaparece na vista lateral."
+   }
+  ],
+  "alternativas": {
+   "A": "Pernas sem o assento na posição certa.",
+   "B": "Ainda em X: está aberta.",
+   "C": "Correta.",
+   "D": "Ainda em X.",
+   "E": "Ainda em X."
+  },
+  "resumo": "Imagine o movimento de fechar."
+ },
+ "ENEM-2016-156": {
+  "pede": "Quantos policiais no início do evento.",
+  "saber": "4 pessoas por m² e 1 policial para 2 000 pessoas.",
+  "passos": [
+   {
+    "t": "Às 10 h.",
+    "d": "500 × 500 = 250 000 m² × 4 = **1 000 000** pessoas."
+   },
+   {
+    "t": "Até as 16 h.",
+    "d": "6 h × 120 000 = **720 000**."
+   },
+   {
+    "t": "Policiais.",
+    "d": "1 720 000 ÷ 2 000 = **860**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "Some o público inicial e o que chega."
+ },
+ "ENEM-2016-157": {
+  "pede": "O lucro mínimo em junho.",
+  "saber": "Média de 6 meses ≥ 30 → soma ≥ 180.",
+  "passos": [
+   {
+    "t": "Até maio.",
+    "d": "21 + 35 + 21 + 30 + 38 = **145**."
+   },
+   {
+    "t": "Junho.",
+    "d": "180 − 145 = **35**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "É a média, não o que falta.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "Média alvo × quantidade = soma necessária."
+ },
  "ENEM-2016-158": {
   "pede": "Em quanto tempo, depois do 6º mês, o reservatório chega a zero, se continuar caindo do mesmo jeito.",
   "saber": "O gráfico é uma reta: o nível cai **o mesmo tanto a cada mês**.",
@@ -207,6 +542,193 @@
   },
   "resumo": "Reta = taxa constante. Ache quanto muda por unidade de tempo e divida o que falta por essa taxa."
  },
+ "ENEM-2016-159": {
+  "pede": "Quantas vacinas comprar.",
+  "saber": "Média aplicada × 12 = estoque desejado.",
+  "passos": [
+   {
+    "t": "Aplicadas.",
+    "d": "21 + 22 + 25 + 31 + 21 = 120 → média **24**."
+   },
+   {
+    "t": "Estoque desejado.",
+    "d": "12 × 24 = **288**."
+   },
+   {
+    "t": "Sobra.",
+    "d": "228 − 120 = 108."
+   },
+   {
+    "t": "Comprar.",
+    "d": "288 − 108 = **180**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Esquece o que sobrou."
+  },
+  "resumo": "Desconte o que já tem."
+ },
+ "ENEM-2016-160": {
+  "pede": "O tempo para a liga chegar a 30 °C.",
+  "saber": "A cada 30 min a temperatura é multiplicada por 0,99.",
+  "passos": [
+   {
+    "t": "Equação.",
+    "d": "3 000 · 0,99ⁿ = 30 → 0,99ⁿ = 0,01."
+   },
+   {
+    "t": "Logaritmo.",
+    "d": "log 0,99 = log(9 · 11 / 100) = 2 · 0,477 + 1,041 − 2 = **−0,005**. Então n · (−0,005) = −2 → n = **400**.",
+    "devagar": "99 = 9 · 11: por isso deram log 3 e log 11."
+   },
+   {
+    "t": "Horas.",
+    "d": "400 × 30 min = **200 h**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "São os períodos de 30 min, não horas."
+  },
+  "resumo": "Exponencial: isole o expoente com log."
+ },
+ "ENEM-2016-161": {
+  "pede": "O volume derramado.",
+  "saber": "Cada compartimento tem 20 m × 10 m × 10 m. As placas só têm 7 m: o que está acima de 7 m nos outros passa por cima.",
+  "passos": [
+   {
+    "t": "C inteiro.",
+    "d": "20 × 10 × 10 = **2 000 m³**."
+   },
+   {
+    "t": "A e B acima das placas.",
+    "d": "2 × (20 × 10 × 3) = **1 200 m³**."
+   },
+   {
+    "t": "Total.",
+    "d": "**3 200 m³** = 3,2 × 10³ m³.",
+    "devagar": "Abaixo de 7 m, A e B ficam presos pelas placas."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Só o compartimento C.",
+   "D": "Correta.",
+   "E": "Todo o petróleo."
+  },
+  "resumo": "Pense até onde o líquido consegue escorrer."
+ },
+ "ENEM-2016-162": {
+  "pede": "O mês de plantio.",
+  "saber": "Do mês do plantio para o seguinte: chuva muda no máximo 50 mm, mínima acima de 15 °C nos dois e a máxima sobe um pouco (até 5 °C).",
+  "passos": [
+   {
+    "t": "Janeiro → fevereiro.",
+    "d": "Chuva cerca de 145 → 130 (muda 15). Mínimas perto de 20 °C. Máxima 27 → 29 °C (sobe 2). Tudo certo."
+   },
+   {
+    "t": "Os outros.",
+    "d": "Fevereiro → março: a máxima cai. Agosto → setembro: chuva sobe mais de 100 mm. Novembro → dezembro: a máxima cai. Dezembro → janeiro: chuva cai cerca de 70 mm.",
+    "devagar": "\"Leve aumento\" exige que a máxima suba."
+   },
+   {
+    "t": "Resposta.",
+    "d": "**Janeiro**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "A máxima cai em março.",
+   "C": "Chuva sobe demais em setembro.",
+   "D": "A máxima cai em dezembro.",
+   "E": "Chuva cai demais em janeiro."
+  },
+  "resumo": "Teste todas as condições em cada par de meses."
+ },
+ "ENEM-2016-163": {
+  "pede": "A ordem das densidades.",
+  "saber": "d = massa ÷ volume. Escreva tudo em função de C.",
+  "passos": [
+   {
+    "t": "Massas.",
+    "d": "mB = 0,75 mC; mA = 1,5 · 0,75 mC = 1,125 mC."
+   },
+   {
+    "t": "Volumes.",
+    "d": "VA = VB = 1,2 VC."
+   },
+   {
+    "t": "Densidades.",
+    "d": "dA = 1,125/1,2 ≈ 0,94 dC. dB = 0,75/1,2 = 0,625 dC."
+   },
+   {
+    "t": "Ordem.",
+    "d": "**dB < dA < dC**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Use um corpo como referência."
+ },
+ "ENEM-2016-164": {
+  "pede": "A maior distância sem reabastecer.",
+  "saber": "O ponteiro marca 3/4 do tanque: 0,75 × 50 = 37,5 L.",
+  "passos": [
+   {
+    "t": "Autonomia.",
+    "d": "37,5 × 15 = **562,5 km**."
+   },
+   {
+    "t": "Posto.",
+    "d": "Antes de 562,5 km, o último posto é o de **500 km**.",
+    "devagar": "O de 570 km já passa do alcance."
+   }
+  ],
+  "alternativas": {
+   "A": "Passa do alcance.",
+   "B": "Correta.",
+   "C": "Dá para ir mais longe.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Autonomia = litros × km por litro."
+ },
+ "ENEM-2016-165": {
+  "pede": "O número de andares.",
+  "saber": "João: andares ímpares (1, 3, 5...). Pedro: 1, 4, 7... Os dois juntos: de 6 em 6 (1, 7, 13...).",
+  "passos": [
+   {
+    "t": "20º andar comum.",
+    "d": "1 + 19 × 6 = **115**."
+   },
+   {
+    "t": "Conferência.",
+    "d": "Os dois terminaram no último andar: 115 é ímpar e 115 = 1 + 3 × 38.",
+    "devagar": "O mmc de 2 e 3 é 6."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Coincidências periódicas: mmc."
+ },
  "ENEM-2016-166": {
   "pede": "O menor tempo para construir a galeria de F até B.",
   "saber": "Há dois caminhos no desenho: a **reta** F–O–B e a **meia-circunferência**. Cada um tem um tempo por metro diferente.",
@@ -233,6 +755,28 @@
    "E": "Não sai das contas certas."
   },
   "resumo": "Caminho mais curto nem sempre é o mais rápido. Calcule o tempo de cada um."
+ },
+ "ENEM-2016-167": {
+  "pede": "A área da tampa.",
+  "saber": "Base: y = 0 → x = ±3 (6 m). Altura: x = 0 → y = 9.",
+  "passos": [
+   {
+    "t": "Retângulo.",
+    "d": "6 × 9 = 54."
+   },
+   {
+    "t": "Área.",
+    "d": "2/3 × 54 = **36 m²**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "É o retângulo inteiro."
+  },
+  "resumo": "Raízes dão a base; vértice dá a altura."
  },
  "ENEM-2016-168": {
   "pede": "Quantas senhas de 4 caracteres existem com 2 algarismos e 2 letras.",
@@ -338,6 +882,97 @@
   },
   "resumo": "Se algo fica k vezes maior, o aumento é (k − 1) × 100%."
  },
+ "ENEM-2016-172": {
+  "pede": "Qual serra copo escolher.",
+  "saber": "O círculo não pode entrar nos furos e as peças não podem entrar no círculo.",
+  "passos": [
+   {
+    "t": "Círculo não entra.",
+    "d": "Q aceita círculo até 4 cm; R, até 3; T, até 6,8 · 1,7/3 ≈ 3,85. Então d > **4**."
+   },
+   {
+    "t": "Peças não entram.",
+    "d": "Diagonal de Q: 4 · 1,4 = 5,6. Diagonal de R: 5. Precisa d < **5**."
+   },
+   {
+    "t": "Escolha.",
+    "d": "4 < d < 5 → **4,7 cm**.",
+    "devagar": "Uma peça cabe num furo redondo se a sua maior largura (diagonal) for menor que o diâmetro."
+   }
+  ],
+  "alternativas": {
+   "A": "Entra no furo quadrado.",
+   "B": "Correta.",
+   "C": "A peça R cabe nele.",
+   "D": "Q e R cabem.",
+   "E": "Todas cabem."
+  },
+  "resumo": "Duas condições: o círculo não entra e nada entra nele."
+ },
+ "ENEM-2016-173": {
+  "pede": "O parâmetro semanal.",
+  "saber": "Conte, em 24 h, quantas vezes A e B se cruzam acima do mínimo de A.",
+  "passos": [
+   {
+    "t": "Por dia.",
+    "d": "Os níveis ficam iguais 2 vezes por dia acima da linha tracejada (mínimo de A)."
+   },
+   {
+    "t": "Semana.",
+    "d": "2 × 7 = **14**.",
+    "devagar": "Os encontros na linha do mínimo não contam: precisam ser maiores."
+   }
+  ],
+  "alternativas": {
+   "A": "Conta todos os encontros.",
+   "B": "Não sai das contas certas.",
+   "C": "Só um dia.",
+   "D": "Um por dia.",
+   "E": "Correta."
+  },
+  "resumo": "Conte por período e multiplique."
+ },
+ "ENEM-2016-174": {
+  "pede": "Gotas por minuto depois das 4 h.",
+  "saber": "Total: 5 × 800 = 4 000 mL.",
+  "passos": [
+   {
+    "t": "Restante.",
+    "d": "60% de 4 000 = **2 400 mL** em 20 h = 1 200 min."
+   },
+   {
+    "t": "Por minuto.",
+    "d": "2 mL/min × 12 = **24 gotas**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Usa o total em 24 h."
+  },
+  "resumo": "Divida o que falta pelo tempo que falta."
+ },
+ "ENEM-2016-175": {
+  "pede": "Os polígonos possíveis.",
+  "saber": "Cortar uma pirâmide de base quadrada com um plano pode passar por 3, 4 ou 5 faces.",
+  "passos": [
+   {
+    "t": "Possíveis.",
+    "d": "Triângulos (perto de um vértice), quadrados (paralelo à base), trapézios, quadriláteros irregulares e pentágonos (cortando a base e as 4 laterais).",
+    "devagar": "A pirâmide tem 5 faces; o corte tem no máximo 5 lados."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Esquece o pentágono.",
+   "E": "Correta."
+  },
+  "resumo": "O número de lados do corte = faces cortadas."
+ },
  "ENEM-2016-176": {
   "pede": "O intervalo em que o reservatório enche com vazão constante.",
   "saber": "Vazão de enchimento = o que a **torneira** coloca − o que o **ralo** tira.",
@@ -387,5 +1022,73 @@
    "E": "Tem mais focos, mas o índice é 3,0%."
   },
   "resumo": "Quando os grupos têm tamanhos diferentes, compare porcentagens, não quantidades."
+ },
+ "ENEM-2016-178": {
+  "pede": "A projeção do caminho no plano α.",
+  "saber": "Plano α paralelo ao equador: os paralelos viram círculos; os meridianos viram segmentos que vão para o centro.",
+  "passos": [
+   {
+    "t": "A → B.",
+    "d": "Sobre o paralelo: vira um **arco de circunferência**."
+   },
+   {
+    "t": "B → C.",
+    "d": "Sobre o meridiano, subindo para o norte: vira um **pequeno segmento** apontando para o centro.",
+    "devagar": "Visto de cima, subir um meridiano é chegar mais perto do polo (centro)."
+   }
+  ],
+  "alternativas": {
+   "A": "B → C seria um arco.",
+   "B": "Trechos retos.",
+   "C": "C ficaria sobre B.",
+   "D": "C ficaria sobre B.",
+   "E": "Correta."
+  },
+  "resumo": "Projetar no plano do equador: paralelos viram círculos."
+ },
+ "ENEM-2016-179": {
+  "pede": "O filtro descartado.",
+  "saber": "Razão = contaminantes ÷ dias. Maior razão = pior.",
+  "passos": [
+   {
+    "t": "Razões.",
+    "d": "F1: 3. F2: **5**. F3: 4,5. F4: 2. F5: 1,5."
+   },
+   {
+    "t": "Pior.",
+    "d": "**F2**."
+   }
+  ],
+  "alternativas": {
+   "A": "3 mg/dia.",
+   "B": "Correta.",
+   "C": "4,5 mg/dia.",
+   "D": "2 mg/dia.",
+   "E": "1,5 mg/dia."
+  },
+  "resumo": "Compare a taxa por dia."
+ },
+ "ENEM-2016-180": {
+  "pede": "A relação entre E1 e E2.",
+  "saber": "M = (2/3) · log(E/E₀). A diferença de magnitudes elimina E₀.",
+  "passos": [
+   {
+    "t": "Diferença.",
+    "d": "9 − 7 = (2/3) · log(E1/E2) → log(E1/E2) = 3."
+   },
+   {
+    "t": "Resposta.",
+    "d": "E1 = **10³ · E2**.",
+    "devagar": "Cada grau a mais na escala Richter multiplica a energia por 10^1,5."
+   }
+  ],
+  "alternativas": {
+   "A": "Soma em vez de multiplicar.",
+   "B": "Esquece o 2/3.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Subtraia as duas equações para sumir a constante."
  }
 }
