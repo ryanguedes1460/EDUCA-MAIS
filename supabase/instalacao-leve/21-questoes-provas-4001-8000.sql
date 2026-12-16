@@ -2,8 +2,8 @@
 -- O banco baixa o arquivo do GitHub (commit fixo), confere o MD5 e grava. Pode rodar de novo sem duplicar nada.
 do $carga$
 declare
-  v_url  text := 'https://raw.githubusercontent.com/ryanguedes1460/EDUCA-MAIS/4566f512dd99c4f3bdb7b424539cf878f6349e3d/conteudo/provas.json';
-  v_md5  text := 'a3c8eb25ae8c529d042cc401d3b5d128';
+  v_url  text := 'https://raw.githubusercontent.com/ryanguedes1460/EDUCA-MAIS/4bd0ccae2b4dac115e537dd317538549bcb2bf28/conteudo/provas.json';
+  v_md5  text := 'cc10c8118d6c0d5693683dfd9862b5c7';
   v_pref text := 'e2';
   v_data timestamptz := '2026-11-28T00:00:00.000Z';
   v_de   int := 4001;
