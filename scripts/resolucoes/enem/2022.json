@@ -412,6 +412,33 @@
   },
   "resumo": "Máximo de parábola com a < 0: vértice."
  },
+ "ENEM-2022-159": {
+  "pede": "O que o atleta faz na 24ª semana.",
+  "saber": "A sequência tem 13 dias e se repete.",
+  "passos": [
+   {
+    "t": "Dias.",
+    "d": "A 24ª semana vai do dia 162 ao 168."
+   },
+   {
+    "t": "Posição.",
+    "d": "161 = 12 · 13 + 5. O dia 162 é o **6º** dia do ciclo."
+   },
+   {
+    "t": "Sequência.",
+    "d": "Dias 6 a 12 do ciclo: **R T3 R T4 R R T5**.",
+    "devagar": "Conte com cuidado: o ciclo é de 13 dias, não 7."
+   }
+  ],
+  "alternativas": {
+   "A": "Começa um dia depois.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Resto da divisão pelo tamanho do ciclo."
+ },
  "ENEM-2022-161": {
   "pede": "A área real da varanda.",
   "saber": "Calcule a área no desenho e multiplique por 50² = 2 500 (escala de área).",

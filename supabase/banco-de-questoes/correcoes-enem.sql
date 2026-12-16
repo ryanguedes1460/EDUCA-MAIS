@@ -672,4 +672,54 @@ update public.question_options set body = 'E<sub>1</sub> = 10<sup>2</sup> · E<s
 update public.question_options set body = 'E<sub>1</sub> = 10<sup>3</sup> · E<sub>2</sub>' where position = 2 and question_id = (select id from public.questions where code = 'ENEM-2016-180');
 update public.question_options set body = 'E<sub>1</sub> = 10<sup>9/7</sup> · E<sub>2</sub>' where position = 3 and question_id = (select id from public.questions where code = 'ENEM-2016-180');
 update public.question_options set body = 'E<sub>1</sub> = (9/7) · E<sub>2</sub>' where position = 4 and question_id = (select id from public.questions where code = 'ENEM-2016-180');
+update public.questions set statement = 'Um cientista, em seus estudos para modelar a pressão arterial de uma pessoa, utiliza uma função do tipo P(t) = A + Bcos(kt) em que A, B e k são constantes reais positivas e t representa a variável tempo, medida em segundo. Considere que um batimento cardíaco representa o intervalo de tempo entre duas sucessivas pressões máximas.
+
+Ao analisar um caso específico, o cientista obteve os dados:
+
+![](conteudo/enem/2017/166-41a14ec3.webp)
+
+A função P(t) obtida, por este cientista, ao analisar o caso específico foi', updated_at = now() where code = 'ENEM-2017-166';
+update public.questions set statement = 'Para decorar uma mesa de festa infantil, um chefe de cozinha usará um melão esférico com diâmetro medindo 10 cm, o qual servirá de suporte para espetar diversos doces. Ele irá retirar uma calota esférica do melão, conforme ilustra a figura, e, para garantir a estabilidade deste suporte, dificultando que o melão role sobre a mesa, o chefe fará o corte de modo que o raio r da seção circular de corte seja de pelo menos 3 cm. Por outro lado, o chefe desejará dispor da maior área possível da região em que serão afixados os doces.
+
+![](conteudo/enem/2017/167-7bf9f382.webp)
+
+Para atingir todos os seus objetivos, o chefe deverá cortar a calota do melão numa altura h, em centímetro, igual a', updated_at = now() where code = 'ENEM-2017-167';
+update public.questions set statement = 'Numa avenida existem 10 semáforos. Por causa de uma pane no sistema, os semáforos ficaram sem controle durante uma hora, e fixaram suas luzes unicamente em verde ou vermelho. Os semáforos funcionam de forma independente; a probabilidade de acusar a cor verde é de 2/3 e a de acusar a cor vermelha é de 1/3. Uma pessoa percorreu a pé toda essa avenida durante o período da pane, observando a cor da luz de cada um desses semáforos.
+
+Qual a probabilidade de que esta pessoa tenha observado exatamente um sinal na cor verde?', updated_at = now() where code = 'ENEM-2017-175';
+update public.questions set statement = 'Uma empresa construirá sua página na internet e espera atrair um público de aproximadamente um milhão de clientes. Para acessar essa página, será necessária uma senha com formato a ser definido pela empresa. Existem cinco opções de formato oferecidas pelo programador, descritas no quadro, em que “L” e “D” representam, respectivamente, letra maiúscula e dígito.
+
+![](conteudo/enem/2017/177-56a01150.webp)
+
+As letras do alfabeto, entre as 26 possíveis, bem como os dígitos, entre os 10 possíveis, podem se repetir em qualquer das opções.  
+A empresa quer escolher uma opção de formato cujo número de senhas distintas possíveis seja superior ao número esperado de clientes, mas que esse número não seja superior ao dobro do número esperado de clientes.
+
+A opção que mais se adequa às condições da empresa é', updated_at = now() where code = 'ENEM-2017-177';
+update public.questions set statement = 'Um morador de uma região metropolitana tem 50% de probabilidade de atrasar-se para o trabalho quando chove na região; caso não chova, sua probabilidade de atraso é de 25%. Para um determinado dia, o serviço de meteorologia estima em 30% a probabilidade da ocorrência de chuva nessa região.
+
+Qual é a probabilidade de esse morador se atrasar para o serviço no dia para o qual foi dada a estimativa de chuva?', updated_at = now() where code = 'ENEM-2017-179';
+update public.questions set statement = 'Às 17 h 15 min começa uma forte chuva, que cai com intensidade constante. Uma piscina em forma de um paralelepípedo retângulo, que se encontrava inicialmente vazia, começa a acumular a água da chuva e, às 18 horas, o nível da água em seu interior alcança 20 cm de altura. Nesse instante, é aberto o registro que libera o escoamento da água por um ralo localizado no fundo dessa piscina, cuja vazão é constante. Às 18 h 40 min a chuva cessa e, nesse exato instante, o nível da água na piscina baixou para 15 cm.
+
+O instante em que a água dessa piscina terminar de escoar completamente está compreendido entre', updated_at = now() where code = 'ENEM-2017-180';
+update public.questions set statement = 'Um atleta iniciou seu treinamento visando as competições de fim de ano. Seu treinamento consiste em cinco tipos diferentes de treinos: treino ![](conteudo/enem/2022/159-1de0b45e.webp),  treino ![](conteudo/enem/2022/159-0ab1a35f.webp), treino  ![](conteudo/enem/2022/159-8b00bc00.webp), treino ![](conteudo/enem/2022/159-14be4d1d.webp) e treino ![](conteudo/enem/2022/159-136e1c72.webp). A sequência dos treinamentos deve seguir esta ordem:
+
+![](conteudo/enem/2022/159-1c8945f7.webp)
+
+A letra R significa repouso. Após completar a sequência de treinamentos, o atleta começa novamente a sequência a partir do treino ![](conteudo/enem/2022/159-660fa349.webp), e segue a ordem descrita. Após 24 semanas completas de treinamento, se dará o inicio das competições.
+
+A sequência de treinamentos que o atleta realizará na 24ª semana de treinos é', updated_at = now() where code = 'ENEM-2022-159';
+update public.questions set statement = 'No alojamento de uma universidade, há alguns quartos com o padrão superior ao dos demais. Um desses quartos ficou disponível, e muitos estudantes se candidataram para morar no local. Para escolher quem ficará com o quarto, um sorteio será realizado. Para esse sorteio, cartões individuais com os nomes de todos os estudantes inscritos serão depositados em uma urna, sendo que, para cada estudante de primeiro ano, será depositado um único cartão com seu nome; para cada estudante de segundo ano, dois cartões com seu nome; e, para cada estudante de terceiro ano, três cartões com seu nome. Foram inscritos 200 estudantes de primeiro ano, 150 de segundo ano e 100 de terceiro ano. Todos os cartões têm a mesma probabilidade de serem sorteados.
+
+Qual a probabilidade de o vencedor do sorteio ser um estudante do terceiro ano?', updated_at = now() where code = 'ENEM-2023-141';
+update public.questions set statement = 'A água utilizada pelos 75 moradores de um vilarejo provém de um reservatório de formato cilíndrico circular reto cujo raio da base mede 5 metros, sempre abastecido no primeiro dia de cada mês por caminhões-pipa. Cada morador desse vilarejo consome, em média, 200 litros de água por dia.
+
+No mês de junho de um determinado ano, o vilarejo festejou o dia do seu padroeiro e houve um gasto extra de água nos primeiros 20 dias. Passado esse período, as pessoas verificaram a quantidade de água presente no reservatório e constataram que o nível da coluna de água estava em 1,5 metro. Decidiram, então, fazer um racionamento de água durante os 10 dias seguintes. Considere 3 como aproximação para π.
+
+Qual é a quantidade mínima de água, em litro, que cada morador, em média, deverá economizar por dia, de modo que o reservatório não fique sem água nos próximos 10 dias?', updated_at = now() where code = 'ENEM-2023-142';
+update public.questions set statement = 'O triângulo da figura é denominado triângulo mágico. Nos círculos, escrevem-se os números de 1 a 6, sem repetição, com um número em cada círculo. O objetivo é distribuir os números de forma que as somas dos números em cada lado do triângulo sejam iguais.
+
+![](conteudo/enem/2023/146-74e0c851.webp)
+
+Considere que os números colocados nos vértices do triângulo estejam em progressão aritmética de razão igual a 2.
+Nas condições propostas, quais as possíveis soluções para as somas dos números que formam os lados do triângulo?', updated_at = now() where code = 'ENEM-2023-146';
 commit;

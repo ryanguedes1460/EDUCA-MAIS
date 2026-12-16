@@ -142,6 +142,55 @@
   },
   "resumo": "Calcule as três medidas antes de comparar."
  },
+ "ENEM-2023-141": {
+  "pede": "A chance de sair um aluno do 3º ano.",
+  "saber": "Conte os cartões, não os alunos.",
+  "passos": [
+   {
+    "t": "Cartões.",
+    "d": "1º ano: 200. 2º ano: 150 · 2 = 300. 3º ano: 100 · 3 = **300**. Total: **800**."
+   },
+   {
+    "t": "Chance.",
+    "d": "300/800 = **3/8**.",
+    "devagar": "Contar alunos (100/450 = 2/9) é a armadilha."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Conta alunos, não cartões.",
+   "E": "Correta."
+  },
+  "resumo": "Cada cartão tem a mesma chance."
+ },
+ "ENEM-2023-142": {
+  "pede": "Quanto cada morador deve economizar por dia.",
+  "saber": "Volume do cilindro = π r² h. 1 m³ = 1 000 L.",
+  "passos": [
+   {
+    "t": "Água restante.",
+    "d": "3 · 5² · 1,5 = 112,5 m³ = **112 500 L**."
+   },
+   {
+    "t": "Por pessoa por dia.",
+    "d": "112 500 ÷ (75 · 10) = **150 L**."
+   },
+   {
+    "t": "Economia.",
+    "d": "200 − 150 = **50 L**."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Confunde o que sobra com a economia."
+  },
+  "resumo": "Divida o que sobra pelo número de pessoas e de dias."
+ },
  "ENEM-2023-143": {
   "pede": "O menor número de salas novas.",
   "saber": "Cada sala nova atende 10 crianças e tira 10 nomes da lista.",
@@ -218,6 +267,32 @@
    "E": "Está em outra circunferência."
   },
   "resumo": "Ângulos inscritos no mesmo arco são iguais."
+ },
+ "ENEM-2023-146": {
+  "pede": "Quais somas são possíveis.",
+  "saber": "Somando os três lados, os vértices contam duas vezes: 3S = 21 + soma dos vértices.",
+  "passos": [
+   {
+    "t": "Vértices em PA de razão 2.",
+    "d": "Só podem ser **1, 3, 5** ou **2, 4, 6**."
+   },
+   {
+    "t": "1, 3, 5.",
+    "d": "3S = 21 + 9 → S = **10**. Exemplo: 1-6-3, 3-2-5, 5-4-1."
+   },
+   {
+    "t": "2, 4, 6.",
+    "d": "3S = 21 + 12 → S = **11**. Exemplo: 2-5-4, 4-1-6, 6-3-2."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "Some os lados: cada vértice aparece duas vezes."
  },
  "ENEM-2023-147": {
   "pede": "O mínimo de pacotes de pão.",

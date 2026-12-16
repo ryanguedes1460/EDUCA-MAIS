@@ -677,6 +677,64 @@
   },
   "resumo": "Gráfico de barras que não começa no zero engana o olho. Altura visível = valor − início do eixo."
  },
+ "ENEM-2017-166": {
+  "pede": "A função P(t) do caso analisado.",
+  "saber": "Em P(t) = A + Bcos(kt): A é o valor do meio, B é a distância do meio até o máximo e o período é 2π/k.",
+  "passos": [
+   {
+    "t": "A (valor do meio).",
+    "d": "(120 + 78) ÷ 2 = **99**."
+   },
+   {
+    "t": "B (amplitude).",
+    "d": "120 − 99 = **21**.",
+    "devagar": "O cosseno vai de −1 a 1, então P vai de A − B até A + B."
+   },
+   {
+    "t": "Período.",
+    "d": "90 batimentos por minuto: cada batimento dura 60 ÷ 90 = **2/3 s**."
+   },
+   {
+    "t": "k.",
+    "d": "2π/k = 2/3 → k = **3π**. Logo P(t) = 99 + 21cos(3πt)."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Usa o mínimo como A e a diferença inteira como B.",
+   "C": "Período de 1 s, errado.",
+   "D": "Esquece o k.",
+   "E": "Erra A, B e k."
+  },
+  "resumo": "Meio, amplitude e período: os três dados da tabela."
+ },
+ "ENEM-2017-167": {
+  "pede": "A altura h da calota a ser cortada.",
+  "saber": "Raio do melão R = 5. No triângulo OAB: OA² + r² = R². A área dos doces é maior quando a calota cortada é a menor possível.",
+  "passos": [
+   {
+    "t": "Menor corte.",
+    "d": "Calota menor = r menor. O mínimo permitido é **r = 3**."
+   },
+   {
+    "t": "Distância ao centro.",
+    "d": "OA² + 3² = 5² → OA = **4**."
+   },
+   {
+    "t": "Altura.",
+    "d": "h = 5 − 4 = **1 cm**.",
+    "devagar": "Quanto mais alto o corte, maior r e menos melão sobra para os doces."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Confunde h com OA.",
+   "E": "Corta no meio do melão."
+  },
+  "resumo": "Pitágoras no triângulo centro–corte–borda."
+ },
  "ENEM-2017-168": {
   "pede": "A altura H do arco em forma de parábola.",
   "saber": "Ponha o zero no meio do chão. A parábola toca o chão em x = −5 e x = 5, e passa pelo ponto (4, 3).",
@@ -827,6 +885,33 @@
   },
   "resumo": "Mediana com quantidade par: ordene e faça a média dos dois do meio."
  },
+ "ENEM-2017-175": {
+  "pede": "A chance de ver exatamente 1 sinal verde.",
+  "saber": "Semáforos independentes: multiplica as chances. Depois conta em quantas posições o verde pode estar.",
+  "passos": [
+   {
+    "t": "Uma ordem.",
+    "d": "1 verde e 9 vermelhos: (2/3) · (1/3)⁹ = 2/3¹⁰."
+   },
+   {
+    "t": "Posições.",
+    "d": "O verde pode ser qualquer um dos **10** semáforos."
+   },
+   {
+    "t": "Total.",
+    "d": "**10 × 2 / 3¹⁰**.",
+    "devagar": "Esquecer o 10 é o erro mais comum."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Troca os papéis: 9 verdes.",
+   "C": "Expoentes errados.",
+   "D": "Expoentes errados.",
+   "E": "Esquece as 10 posições."
+  },
+  "resumo": "Chance de uma ordem × número de ordens."
+ },
  "ENEM-2017-176": {
   "pede": "A área de painéis térmicos para dobrar a economia diária.",
   "saber": "Economia = área elétrica × 1 + área térmica × 0,7 (kWh por dia).",
@@ -854,6 +939,29 @@
   },
   "resumo": "Monte a economia total como soma das partes e isole a parte que falta."
  },
+ "ENEM-2017-177": {
+  "pede": "O formato com mais de 1 milhão e no máximo 2 milhões de senhas.",
+  "saber": "Cada L tem 26 escolhas, cada D tem 10; multiplica tudo.",
+  "passos": [
+   {
+    "t": "Contas.",
+    "d": "I: 26 · 10⁵ = 2 600 000. II: 10⁶ = 1 000 000. III: 26² · 10⁴ = 6 760 000. IV: 10⁵ = 100 000. V: 26³ · 10² = **1 757 600**."
+   },
+   {
+    "t": "Filtro.",
+    "d": "Precisa ser maior que 1 000 000 e no máximo 2 000 000: só **V**.",
+    "devagar": "II dá exatamente 1 milhão, que não é superior."
+   }
+  ],
+  "alternativas": {
+   "A": "Passa de 2 milhões.",
+   "B": "Igual a 1 milhão, não superior.",
+   "C": "Passa muito de 2 milhões.",
+   "D": "Menos que 1 milhão.",
+   "E": "Correta."
+  },
+  "resumo": "Princípio multiplicativo e depois compare com os limites."
+ },
  "ENEM-2017-178": {
   "pede": "Quantas partidas há com 8 jogadores, seguindo o padrão da tabela.",
   "saber": "A tabela mostra que cada par de jogadores joga **uma vez**: o número de partidas é o número de pares, n(n − 1) ÷ 2.",
@@ -876,5 +984,58 @@
    "E": "Correta. 8 × 7 ÷ 2 = 28."
   },
   "resumo": "Todos contra todos, uma vez: n(n − 1) ÷ 2 partidas."
+ },
+ "ENEM-2017-179": {
+  "pede": "A chance de o morador se atrasar.",
+  "saber": "Separe em dois casos: chove ou não chove.",
+  "passos": [
+   {
+    "t": "Chove.",
+    "d": "0,3 · 0,5 = 0,15."
+   },
+   {
+    "t": "Não chove.",
+    "d": "0,7 · 0,25 = 0,175."
+   },
+   {
+    "t": "Total.",
+    "d": "0,15 + 0,175 = **0,325**."
+   }
+  ],
+  "alternativas": {
+   "A": "Só o caso da chuva com 25%.",
+   "B": "Só o caso da chuva.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Probabilidade total: some os casos."
+ },
+ "ENEM-2017-180": {
+  "pede": "Quando a piscina esvazia.",
+  "saber": "Chuva e ralo têm taxas constantes. Trabalhe em cm por minuto.",
+  "passos": [
+   {
+    "t": "Chuva.",
+    "d": "17 h 15 às 18 h = 45 min para 20 cm: **4/9 cm/min**."
+   },
+   {
+    "t": "Ralo.",
+    "d": "18 h às 18 h 40 = 40 min: a chuva põe 160/9 ≈ 17,8 cm e o nível cai 5 cm. O ralo tirou ≈ 22,8 cm: ≈ **0,57 cm/min**."
+   },
+   {
+    "t": "Sem chuva.",
+    "d": "15 ÷ 0,57 ≈ 26 min depois das 18 h 40 → ≈ **19 h 06**.",
+    "devagar": "Depois que a chuva para, só o ralo trabalha."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Usa a taxa líquida com chuva."
+  },
+  "resumo": "Ache as duas taxas e depois use só a do ralo."
  }
 }

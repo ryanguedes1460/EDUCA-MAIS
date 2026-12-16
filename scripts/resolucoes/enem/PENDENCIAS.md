@@ -11,7 +11,7 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 - ENEM-2014-159: o enunciado está completo, mas a conta com 3 m das laterais dá 6 mudas e o gabarito diz 9. Conferir a interpretação.
 - ENEM-2015-180: com P(x) = 8 + 5cos((πx − π)/6), o máximo é em x = 1 (janeiro), mas o gabarito diz D (julho, que é o mínimo). Conferir a fórmula ou o gabarito.
 - ENEM-2016-151: lendo a curva p50 aos 4 anos e 4 meses dá cerca de 103 cm (aumento de 21,2%, letra B), mas o gabarito diz A (23,5%, que pede 105 cm). Conferir a figura original.
-- ENEM-2017-145, 150, 160, 164, 166, 167, 173, 175, 177, 179, 180: enunciado incompleto ou figura difícil de descrever (ficam para depois).
+- ENEM-2017-145, 150, 160, 164, 173: figura difícil de descrever (ficam para depois).
 - ENEM-2018-159, 170, 173, 179: falta o gráfico do enunciado ou a figura é difícil de descrever (ficam para depois).
 - ENEM-2019-136, 146, 178, 179: falta figura no enunciado ou a figura é difícil de descrever (ficam para depois).
 - ENEM-2020-164, 166, 171, 175, 176, 177: figura difícil de ler ou descrever (ficam para depois).
@@ -26,7 +26,6 @@ Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
 - ENEM-2022-157: as alternativas D e E aparecem com "625 + 5q", mas com parcela fixa de 675 o certo é 675 + 5q. Conferir a imagem das alternativas.
 - ENEM-2022-145: mantendo 2 000 gemas para 100 000 moedas, o pacote com 10 000 gemas leva 500 000 moedas (ou 300 000 a mais que dois pacotes básicos); o gabarito diz E (400 000). Conferir o texto.
 - ENEM-2022-147: as contas dão 15 compradores antes e 36 a mais depois (aumento de 240%), fora de todas as faixas; o gabarito diz C (bom). Conferir o enunciado.
-- ENEM-2023-141, 142, 146: enunciado incompleto (falta o texto de apoio antes da pergunta).
 - ENEM-2023-163: figura difícil de descrever (fica para depois).
 - ENEM-2024-147, 150 e ENEM-2025-157: o texto das fórmulas veio embaralhado do PDF (ex.: "k 2 3 24" em vez de k²√3/24). A explicação escreve a fórmula certa, mas o texto da questão precisa ser corrigido.
 - ENEM-2025-143: faltam as imagens dos rótulos dos alimentos.
