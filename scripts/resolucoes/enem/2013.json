@@ -1,4 +1,31 @@
 {
+ "ENEM-2013-136": {
+  "pede": "A área da base da torre.",
+  "saber": "A torre inclina 15° com a vertical. O quanto o topo \"anda\" na horizontal é altura × tg 15°, e na figura esse deslocamento corresponde ao lado da base quadrada.",
+  "passos": [
+   {
+    "t": "Lado da base.",
+    "d": "114 × 0,26 = **29,64 m**.",
+    "devagar": "No triângulo retângulo, tangente = cateto oposto (horizontal) ÷ cateto adjacente (altura)."
+   },
+   {
+    "t": "Área.",
+    "d": "29,64² ≈ **878,5 m²**."
+   },
+   {
+    "t": "Faixa.",
+    "d": "Maior que 700 m²."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Arredonda demais o lado.",
+   "E": "Correta. Dá cerca de 878 m²."
+  },
+  "resumo": "Ângulo com a vertical: use tangente com a altura."
+ },
  "ENEM-2013-137": {
   "pede": "Como fica a nova média, tirando a maior e a menor das 10 notas, em comparação com a média antiga.",
   "saber": "Média = soma ÷ quantidade. Ao tirar notas, mudam a soma **e** a quantidade.",
@@ -25,6 +52,87 @@
    "E": "A média sobe ao tirar a nota 1."
   },
   "resumo": "Tirar valores extremos muda soma e quantidade. Uma nota muito baixa puxa a média para baixo."
+ },
+ "ENEM-2013-138": {
+  "pede": "O coeficiente de melhora.",
+  "saber": "Senhas de 6 posições com repetição: (opções por posição)⁶.",
+  "passos": [
+   {
+    "t": "Antes.",
+    "d": "Só algarismos: 10 opções → **10⁶** senhas."
+   },
+   {
+    "t": "Depois.",
+    "d": "26 minúsculas + 26 maiúsculas + 10 algarismos = 62 → **62⁶** senhas."
+   },
+   {
+    "t": "Razão.",
+    "d": "**62⁶ / 10⁶**.",
+    "devagar": "Pode repetir caractere, por isso é potência, não fatorial."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Fatorial seria sem repetição e com todas as posições.",
+   "C": "Combinação não serve: a ordem importa.",
+   "D": "É diferença, não razão.",
+   "E": "É diferença, não razão."
+  },
+  "resumo": "Com repetição: opções elevadas ao número de posições."
+ },
+ "ENEM-2013-139": {
+  "pede": "A água desperdiçada em litros.",
+  "saber": "Conte as gotas em 6 horas e multiplique pelo volume de cada uma.",
+  "passos": [
+   {
+    "t": "Segundos.",
+    "d": "6 h × 3 600 = **21 600 s**."
+   },
+   {
+    "t": "Gotas.",
+    "d": "21 600 ÷ 3 = **7 200** gotas."
+   },
+   {
+    "t": "Volume.",
+    "d": "7 200 × 0,2 = 1 440 mL = **1,44 L** ≈ 1,4 L.",
+    "devagar": "1 L = 1 000 mL."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Esquece parte da conta.",
+   "C": "Correta.",
+   "D": "Erra a conversão para litro.",
+   "E": "Esquece a divisão por 3."
+  },
+  "resumo": "Transforme o tempo em número de gotas."
+ },
+ "ENEM-2013-140": {
+  "pede": "Qual tipo comprar de cada produto.",
+  "saber": "No tipo B só 90% é aproveitado: o preço real por kg útil é preço ÷ 0,9.",
+  "passos": [
+   {
+    "t": "Preço real de B.",
+    "d": "Arroz 1,70 ÷ 0,9 ≈ 1,89. Feijão 4,10 ÷ 0,9 ≈ 4,56. Soja 3,50 ÷ 0,9 ≈ 3,89. Milho 5,30 ÷ 0,9 ≈ 5,89."
+   },
+   {
+    "t": "Compare com A.",
+    "d": "Arroz: B (1,89 < 2,00). Feijão: A (4,50 < 4,56). Soja: A (3,80 < 3,89). Milho: B (5,89 < 6,00)."
+   },
+   {
+    "t": "Resposta.",
+    "d": "**B, A, A, B**.",
+    "devagar": "Não basta olhar o preço: o desperdício de 10% encarece o B."
+   }
+  ],
+  "alternativas": {
+   "A": "Ignora o desperdício e erra todos.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Olha só o preço, sem o desperdício."
+  },
+  "resumo": "Custo de verdade = preço ÷ parte aproveitada."
  },
  "ENEM-2013-141": {
   "pede": "O raio R do tubo grande que envolve os três tubos menores.",
@@ -76,6 +184,33 @@
   },
   "resumo": "Eficiência: produção total dividida pelo tempo do ciclo inteiro."
  },
+ "ENEM-2013-143": {
+  "pede": "Quantos km o aluno percorreu em 5 dias.",
+  "saber": "Some o caminho no desenho (cada quadradinho = 1 cm) e use a escala 1 : 25 000.",
+  "passos": [
+   {
+    "t": "Caminho no desenho.",
+    "d": "Subidas e trechos para a direita: 3 + 3 + 2 + 2 + 1 + 4 + 1 = **16 cm**."
+   },
+   {
+    "t": "Real.",
+    "d": "16 × 25 000 = 400 000 cm = **4 km** (só ida)."
+   },
+   {
+    "t": "Total.",
+    "d": "Ida e volta: 8 km por dia. Em 5 dias: **40 km**.",
+    "devagar": "O programa é ida e volta, e o trajeto foi feito por cinco dias."
+   }
+  ],
+  "alternativas": {
+   "A": "Só a ida de um dia.",
+   "B": "Ida e volta de um dia.",
+   "C": "Não sai das contas certas.",
+   "D": "Só a ida dos 5 dias.",
+   "E": "Correta."
+  },
+  "resumo": "Escala, depois ida e volta, depois os dias."
+ },
  "ENEM-2013-144": {
   "pede": "A diferença entre o maior e o menor crescimento da indústria no gráfico.",
   "saber": "Maior e menor valores do gráfico: subtraia um do outro.",
@@ -124,6 +259,29 @@
    "E": "Somou as chances (3/10 + 1/6), mas os dois eventos precisam ocorrer juntos."
   },
   "resumo": "Um E outro, independentes: multiplique."
+ },
+ "ENEM-2013-147": {
+  "pede": "O mínimo de rolos de tela.",
+  "saber": "Cercar três lados (sem o rio): 81 + 190 + 81.",
+  "passos": [
+   {
+    "t": "Comprimento.",
+    "d": "81 + 190 + 81 = **352 m**."
+   },
+   {
+    "t": "Rolos.",
+    "d": "352 ÷ 48 ≈ 7,33 → **8** rolos.",
+    "devagar": "Com 7 rolos faltariam 16 m: arredonde para cima."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Arredonda para baixo.",
+   "C": "Correta.",
+   "D": "Cerca os quatro lados.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Não pode faltar: arredonde para cima."
  },
  "ENEM-2013-148": {
   "pede": "Quantos tijolos cabem junto com 900 telhas.",
@@ -351,6 +509,33 @@
   },
   "resumo": "Lado × k ⇒ área × k²."
  },
+ "ENEM-2013-157": {
+  "pede": "O maior raio da ilha.",
+  "saber": "Volume do cilindro = π r² h, com π = 3 e h = 1 m.",
+  "passos": [
+   {
+    "t": "Raio da piscina.",
+    "d": "3 · R² · 1 = 12 → R² = 4 → R = **2 m**."
+   },
+   {
+    "t": "Água que sobra.",
+    "d": "3 · (4 − r²) ≥ 4 → 4 − r² ≥ 4/3 → r² ≤ 8/3 ≈ 2,67."
+   },
+   {
+    "t": "Raio máximo.",
+    "d": "r ≤ √2,67 ≈ **1,63 m** → mais próximo de 1,6.",
+    "devagar": "A água fica no anel entre os dois círculos."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Passa de 1,63.",
+   "C": "É o raio da piscina toda.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Volume do anel = volume grande − volume pequeno."
+ },
  "ENEM-2013-158": {
   "pede": "Quanto de imposto o contribuinte paga.",
   "saber": "O imposto é **15% do lucro**, e não do valor da venda.",
@@ -419,6 +604,56 @@
   },
   "resumo": "Compare taxas (por ano), não totais de períodos diferentes."
  },
+ "ENEM-2013-161": {
+  "pede": "O custo total das cartas.",
+  "saber": "Leia no gráfico o preço de cada faixa de massa.",
+  "passos": [
+   {
+    "t": "Preços.",
+    "d": "100 g → 1,70. 200 g → 2,65. 350 g → 4,00.",
+    "devagar": "Cada degrau vale até o ponto fechado: 100 g ainda está no degrau de 1,70."
+   },
+   {
+    "t": "Total.",
+    "d": "2 × 1,70 + 3 × 2,65 + 4,00 = 3,40 + 7,95 + 4,00 = **15,35**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Usa o degrau de cima em cada carta."
+  },
+  "resumo": "Gráfico em degraus: veja se o ponto é aberto ou fechado."
+ },
+ "ENEM-2013-162": {
+  "pede": "O valor mediano da diária.",
+  "saber": "Ordene as diárias: A (200), B (300), C (400), D (600), com 25%, 25%, 40% e 10% dos 200 hotéis.",
+  "passos": [
+   {
+    "t": "Quantidades.",
+    "d": "A: 50 hotéis. B: 50. C: 80. D: 20."
+   },
+   {
+    "t": "Meio.",
+    "d": "São 200: a mediana é a média do 100º e do 101º. O 100º é o último B (300) e o 101º é o primeiro C (400)."
+   },
+   {
+    "t": "Mediana.",
+    "d": "(300 + 400) ÷ 2 = **350**.",
+    "devagar": "Quando a metade cai exatamente na divisa, faça a média dos dois valores."
+   }
+  ],
+  "alternativas": {
+   "A": "Pega só o 100º.",
+   "B": "É a média ponderada.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Usa a fatia maior (moda)."
+  },
+  "resumo": "Acumule as porcentagens até 50%."
+ },
  "ENEM-2013-163": {
   "pede": "Quanto o cliente economizaria a mais com o cartão fidelidade.",
   "saber": "O desconto do cartão (10%) é sobre o preço **já remarcado**.",
@@ -441,6 +676,79 @@
    "E": "Correta. 10% de R$ 40 = R$ 4."
   },
   "resumo": "Descontos em sequência: cada um é sobre o valor já descontado."
+ },
+ "ENEM-2013-164": {
+  "pede": "A figura simétrica em relação ao ponto O.",
+  "saber": "Simetria em relação a um ponto = girar a figura 180° em torno dele.",
+  "passos": [
+   {
+    "t": "Posição.",
+    "d": "A figura original está acima e à esquerda de O. Girando 180°, a cópia fica abaixo e à direita de O."
+   },
+   {
+    "t": "Detalhes.",
+    "d": "Girar 180° também inverte o desenho: a faixa de cima vai para baixo e o que estava à esquerda vai para a direita. A cópia fica com a faixa escura embaixo, triângulo preto em cima à direita e cinza embaixo à esquerda.",
+    "devagar": "É diferente de espelhar: no espelho só um lado troca; no giro de 180° trocam os dois."
+   }
+  ],
+  "alternativas": {
+   "A": "Muda de lugar errado.",
+   "B": "É espelho, não giro.",
+   "C": "É espelho em relação a uma reta.",
+   "D": "Cópia espelhada, não girada.",
+   "E": "Correta."
+  },
+  "resumo": "Simetria central: giro de 180°."
+ },
+ "ENEM-2013-165": {
+  "pede": "Quantas joias diferentes.",
+  "saber": "Vértices vizinhos com cores diferentes. O losango não é quadrado: a diagonal AC (comprida) é diferente da BD. Virar a joia troca B com D (e A com C).",
+  "passos": [
+   {
+    "t": "Caso 1: A e C da mesma cor.",
+    "d": "3 cores para A = C. B e D usam as outras 2 cores. Se B = D: 3 × 2 = **6** joias. Se B ≠ D: 3 joias (trocar B e D é só virar a joia)."
+   },
+   {
+    "t": "Caso 2: A e C diferentes.",
+    "d": "B e D têm de ser a 3ª cor. Pares (A, C): 6, mas virando a joia A e C trocam → **3** joias."
+   },
+   {
+    "t": "Total.",
+    "d": "6 + 3 + 3 = **12**.",
+    "devagar": "Sem considerar que a joia pode ser virada daria 18, que conta a mesma joia duas vezes."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Correta.",
+   "C": "Conta como diferentes joias que são iguais viradas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Em contagem de objetos, descarte repetições por giro ou espelho."
+ },
+ "ENEM-2013-166": {
+  "pede": "O tempo para restar 10% do césio.",
+  "saber": "Meia-vida de 30 anos: a cada 30 anos a massa cai pela metade. Procure t com (1/2)^(t/30) = 0,1.",
+  "passos": [
+   {
+    "t": "Equação.",
+    "d": "(1/2)^(t/30) = 1/10. Aplique log: (t/30) · log(1/2) = log(1/10) → (t/30) · (−0,3) = −1."
+   },
+   {
+    "t": "Resolva.",
+    "d": "t/30 = 1/0,3 = 10/3 → t = **100 anos**.",
+    "devagar": "log 0,5 = −log 2 = −0,3 e log 0,1 = −1."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "É menos de duas meias-vidas.",
+   "D": "Não sai das contas certas.",
+   "E": "Correta."
+  },
+  "resumo": "Meia-vida: (1/2)^(t/T). Use log para achar o expoente."
  },
  "ENEM-2013-167": {
   "pede": "Em quanto a área da base diminuiu.",
@@ -468,6 +776,33 @@
    "E": "Aparece com erro de porcentagem."
   },
   "resumo": "Lados × k ⇒ área × k². Redução = 1 − k²."
+ },
+ "ENEM-2013-168": {
+  "pede": "A classificação das duas máquinas juntas.",
+  "saber": "Probabilidade total = soma de (parte da produção × taxa de defeito).",
+  "passos": [
+   {
+    "t": "Máquina I.",
+    "d": "0,54 × 0,025 = **0,0135**."
+   },
+   {
+    "t": "Máquina II.",
+    "d": "0,46 × 0,038 = **0,01748**.",
+    "devagar": "A máquina II fez o resto: 100% − 54% = 46%."
+   },
+   {
+    "t": "Total.",
+    "d": "0,0135 + 0,01748 ≈ **0,031** = 3,1%: entre 2/100 e 4/100 → **Bom**."
+   }
+  ],
+  "alternativas": {
+   "A": "Seria menos de 2%.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Some os caminhos que levam ao defeito."
  },
  "ENEM-2013-169": {
   "pede": "Os dois apostadores com mais chance de ganhar.",
@@ -518,6 +853,28 @@
    "E": "355 ÷ 2,95: esqueceu de converter mL para cL."
   },
   "resumo": "Converta para a mesma unidade antes de dividir."
+ },
+ "ENEM-2013-171": {
+  "pede": "A relação entre X e Y.",
+  "saber": "Ciclo = verde + amarelo + vermelho. Verde X = 2/3 do vermelho → vermelho = 3X/2.",
+  "passos": [
+   {
+    "t": "Monte.",
+    "d": "Y = X + 5 + 3X/2."
+   },
+   {
+    "t": "Arrume.",
+    "d": "Multiplique por 2: 2Y = 2X + 10 + 3X → **5X − 2Y + 10 = 0**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Escreva cada tempo em função de X e some."
  },
  "ENEM-2013-172": {
   "pede": "O tempo mínimo até o forno chegar a 39 °C.",
@@ -664,6 +1021,33 @@
    "E": "Abaixo da média, mas com poucas horas."
   },
   "resumo": "Em gráficos de dois eixos, filtre por um eixo e depois compare no outro."
+ },
+ "ENEM-2013-178": {
+  "pede": "O menor valor de l/BD.",
+  "saber": "Os copos ficam em 2 × 2. As bases (raio BD) precisam caber na bandeja, e as bocas largas (raio AC = 7/5 BD) não podem bater umas nas outras.",
+  "passos": [
+   {
+    "t": "Distância entre centros.",
+    "d": "Duas bocas encostadas: centros a 2 · AC = 14/5 BD."
+   },
+   {
+    "t": "Lado da bandeja.",
+    "d": "Do centro de um copo até a borda basta a base: BD. l = BD + 14/5 BD + BD = **24/5 BD**.",
+    "devagar": "A boca do copo pode passar para fora da bandeja; só a base precisa estar apoiada."
+   },
+   {
+    "t": "Razão.",
+    "d": "l/BD = **24/5**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "É só a distância entre centros.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Exige que a boca também fique dentro da bandeja."
+  },
+  "resumo": "Separe o que apoia (base) do que pode encostar (boca)."
  },
  "ENEM-2013-179": {
   "pede": "O comprimento da haste EF.",

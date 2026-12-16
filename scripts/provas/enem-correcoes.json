@@ -38,5 +38,65 @@
  "ENEM-2012-160": {
   "antes": "Para decorar a fachada de um edifício, um arquiteto projetou a colocação de vitrais compostos de quadrados de lado medindo 1 m, conforme a figura a seguir.",
   "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 160"
+ },
+ "ENEM-2013-136": {
+  "antes": "As torres Puerta de Europa são duas torres inclinadas uma contra a outra, construídas numa avenida de Madri, na Espanha. A inclinação das torres é de 15° com a vertical e elas têm, cada uma, uma altura de 114 m (a altura é indicada na figura como o segmento AB). Estas torres são um bom exemplo de um prisma oblíquo de base quadrada e uma delas pode ser observada na imagem.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 136"
+ },
+ "ENEM-2013-138": {
+  "antes": "Um banco solicitou aos seus clientes a criação de uma senha pessoal de seis dígitos, formada somente por algarismos de 0 a 9, para acesso à conta corrente pela internet.\n\nEntretanto, um especialista em sistemas de segurança eletrônica recomendou à direção do banco recadastrar seus usuários, solicitando, para cada um deles, a criação de uma nova senha com seis dígitos, permitindo agora o uso das 26 letras do alfabeto, além dos algarismos de 0 a 9. Nesse novo sistema, cada letra maiúscula era considerada distinta de sua versão minúscula. Além disso, era proibido o uso de outros tipos de caracteres.\n\nUma forma de avaliar uma alteração no sistema de senhas é a verificação do coeficiente de melhora, que é a razão do novo número de possibilidades de senhas em relação ao antigo.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 138"
+ },
+ "ENEM-2013-139": {
+  "antes": "Uma torneira não foi fechada corretamente e ficou pingando, da meia-noite às seis horas da manhã, com a frequência de uma gota a cada três segundos. Sabe-se que cada gota d’agua tem volume de 0,2 mL.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 139"
+ },
+ "ENEM-2013-140": {
+  "antes": "Um comerciante visita um centro de vendas para fazer cotação de preços dos produtos que deseja comprar. Verifica que se aproveita 100% da quantidade adquirida de produtos do tipo A, mas apenas 90% de produtos do tipo B. Esse comerciante deseja comprar uma quantidade de produtos, obtendo o menor custo/benefício em cada um deles. O quadro mostra o preço por quilograma, em reais, de cada produto comercializado.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 140"
+ },
+ "ENEM-2013-143": {
+  "antes": "A Secretaria de Saúde de um município avalia um programa que disponibiliza, para cada aluno de uma escola municipal, uma bicicleta, que deve ser usada no trajeto de ida e volta, entre sua casa e a escola. Na fase de implantação do programa, o aluno que morava mais distante da escola realizou sempre o mesmo trajeto, representado na figura, na  escala 1 : 25 000, por um período de cinco dias.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 143"
+ },
+ "ENEM-2013-147": {
+  "antes": "Para o reflorestamento de uma área, deve-se cercar totalmente, com tela, os lados de um terreno, exceto o lado margeado pelo rio, conforme a figura. Cada rolo de tela que será comprado para confecção da cerca contém 48 metros de comprimento.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 147"
+ },
+ "ENEM-2013-157": {
+  "antes": "Num parque aquático existe uma piscina infantil na forma de um cilindro circular reto, de 1 m de profundidade e volume igual a 12 m³, cuja base tem raio R e centro O. Deseja-se construir uma ilha de lazer seca no interior dessa piscina, também na forma de um cilindro circular reto, cuja base estará no fundo da piscina e com centro da base coincidindo com o centro do fundo da piscina, conforme a figura. O raio da ilha de lazer será r. Deseja-se que após a construção dessa ilha, o espaço destinado à água na piscina tenha um volume de, no mínimo, 4 m³.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 157"
+ },
+ "ENEM-2013-161": {
+  "antes": "Deseja-se postar cartas não comerciais, sendo duas de 100 g, três de 200 g e uma de 350 g. O gráfico mostra o custo para enviar uma carta não comercial pelos Correios:",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 161"
+ },
+ "ENEM-2013-162": {
+  "antes": "Foi realizado um levantamento nos 200 hotéis de uma cidade, no qual foram anotados os valores, em reais, das diárias para um quarto padrão de casal e a quantidade de hotéis para cada valor da diária. Os valores das diárias foram: A = R$ 200,00; B = R$ 300,00; C = R$ 400,00 e D = R$ 600,00. No gráfico, as áreas representam as quantidades de hotéis pesquisados, em porcentagem, para cada valor da diária.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 162"
+ },
+ "ENEM-2013-164": {
+  "antes": "Um programa de edição de imagens possibilita transformar figuras em outras mais complexas. Deseja-se construir uma nova figura a partir da original. A nova figura deve apresentar simetria em relação ao ponto O.\n\nFigura original:",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 164"
+ },
+ "ENEM-2013-165": {
+  "antes": "Um artesão de joias tem à sua disposição pedras brasileiras de três cores: vermelhas, azuis e verdes.\n\nEle pretende produzir joias constituídas por uma liga metálica, a partir de um molde no formato de um losango não quadrado com pedras nos seus vértices, de modo que dois vértices consecutivos tenham sempre pedras de cores diferentes.\n\nA figura ilustra uma joia, produzida por esse artesão, cujos vértices A, B, C e D correspondem às posições ocupadas pelas pedras.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 165"
+ },
+ "ENEM-2013-166": {
+  "antes": "Em setembro de 1987, Goiânia foi palco do maior acidente radioativo ocorrido no Brasil, quando uma amostra de césio-137, removida de um aparelho de radioterapia abandonado, foi manipulada inadvertidamente por parte da população. A meia-vida de um material radioativo é o tempo necessário para que a massa desse material se reduza à metade. A meia-vida do césio-137 é 30 anos e a quantidade restante de massa de um material radioativo, após t anos, é calculada pela expressão M(t) = A · (2,7)^(kt), onde A é a massa inicial e k é uma constante negativa.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 166"
+ },
+ "ENEM-2013-168": {
+  "antes": "Uma fábrica de parafusos possui duas máquinas, I e II, para a produção de certo tipo de parafuso.\n\nEm setembro, a máquina I produziu 54/100 do total de parafusos produzidos pela fábrica. Dos parafusos produzidos por essa máquina, 25/1 000 eram defeituosos. Por sua vez, 38/1 000 dos parafusos produzidos no mesmo mês pela máquina II eram defeituosos.\n\nO desempenho conjunto das duas máquinas é classificado conforme o quadro, em que P indica a probabilidade de um parafuso escolhido ao acaso ser defeituoso.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 168"
+ },
+ "ENEM-2013-171": {
+  "antes": "Na aferição de um novo semáforo, os tempos são ajustados de modo que, em cada ciclo completo (verde-amarelo-vermelho), a luz amarela permaneça acesa por 5 segundos, e o tempo em que a luz verde permaneça acesa seja igual a 2/3 do tempo em que a luz vermelha fique acesa. A luz verde fica acesa, em cada ciclo, durante X segundos e cada ciclo dura Y segundos.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 171"
+ },
+ "ENEM-2013-178": {
+  "enunciado": "Um restaurante utiliza, para servir bebidas, bandejas com bases quadradas. Todos os copos desse restaurante têm o formato representado na figura:\n\n![](conteudo/enem/2013/178-402e3690.webp)\n\nConsidere que AC = 7/5 BD e que l é a medida de um dos lados da base da bandeja.\n\nQual deve ser o menor valor da razão l/BD para que uma bandeja tenha capacidade de portar exatamente quatro copos de uma só vez?",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 178"
  }
 }
