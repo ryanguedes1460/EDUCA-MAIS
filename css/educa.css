@@ -893,3 +893,10 @@ summary > .ico { color: var(--accent); }
 .opt-mini .q-img { max-height: 70px; margin: 0; display: inline-block; vertical-align: middle; }
 .q-img[src*="conteudo/placas/"] { max-width: 180px !important; width: 180px; border: 0 !important; background: none !important; }
 .opt-body .q-img[src*="conteudo/placas/"] { width: 92px; max-height: 92px; }
+
+/* ---------- Planos e assinatura ---------- */
+.planos .plano { position: relative; }
+.planos .plano.destaque { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.pix-qr { width: min(240px, 70vw); background: #fff; border-radius: 12px; padding: 6px; }
+.pix-qr svg { display: block; width: 100%; height: auto; }
+.plano-link { color: var(--accent); font-weight: 600; }

@@ -456,3 +456,26 @@ describe('instalação leve do banco (supabase/instalacao-leve)', () => {
     }
   });
 });
+
+describe('Pix copia e cola (assinaturas)', async () => {
+  const { brCode, crc16, normalizarChave, limpar } = await import('../../js/lib/pix.js');
+  test('CRC16 bate com o exemplo do manual do Banco Central', () => {
+    assert.equal(crc16('00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304'), '1D3D');
+  });
+  test('código tem valor, recebedor sem acento, código do pedido e CRC no fim', () => {
+    const c = brCode({ chave: '123.456.789-00', nome: 'Educação Mais', cidade: 'São Luís', valorCentavos: 3490, txid: 'EMABC123' });
+    assert.match(c, /^000201/);
+    assert.ok(c.includes('011112345678900'));
+    assert.ok(c.includes('540534.90'));
+    assert.ok(c.includes('5913EDUCACAO MAIS'));
+    assert.ok(c.includes('6008SAO LUIS'));
+    assert.ok(c.includes('0508EMABC123'));
+    assert.equal(c.slice(-4), crc16(c.slice(0, -4)));
+  });
+  test('chaves: telefone mantém o +55, e-mail fica igual, nomes longos são cortados', () => {
+    assert.equal(normalizarChave('+55 (99) 98888-7777'), '+5599988887777');
+    assert.equal(normalizarChave('pix@educa.dev'), 'pix@educa.dev');
+    assert.equal(limpar('Plataforma de Estudos Educa Mais Brasil', 25).length, 25);
+    assert.throws(() => brCode({ chave: '', nome: 'x', cidade: 'y' }));
+  });
+});
