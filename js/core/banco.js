@@ -14,7 +14,7 @@ export const cid = n => `e3000000-0000-4000-a000-${hex(n, 12)}`;
 export const coid = (n, p) => `e3000000-0000-4000-b000-${hex(n * 10 + p, 12)}`;
 export const did = n => `e4000000-0000-4000-a000-${hex(n, 12)}`;
 export const doid = (n, p) => `e4000000-0000-4000-b000-${hex(n * 10 + p, 12)}`;
-export const VERSAO = 7;
+export const VERSAO = 8; // 8: enunciados do ENEM completados pelo caderno do INEP
 // As questões dos arquivos têm, no banco de dados, data até esta e ids nesta faixa:
 // quem já tem os arquivos no aparelho só precisa baixar do servidor o que mudou depois.
 export const DATA = '2026-11-28T00:00:00.000Z';

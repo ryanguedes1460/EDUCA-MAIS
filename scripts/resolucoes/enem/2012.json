@@ -49,6 +49,37 @@
   },
   "resumo": "Tangentes: distância entre centros = soma dos raios."
  },
+ "ENEM-2012-138": {
+  "pede": "As laranjas de cada um na 2ª parte.",
+  "saber": "Chame o total de N. Compare a fração de cada um nas duas partes.",
+  "passos": [
+   {
+    "t": "1ª parte.",
+    "d": "6 + 5 + 4 = 15: José 6/15 = 0,4N; Carlos 5/15 ≈ 0,333N; Paulo 4/15 ≈ 0,267N."
+   },
+   {
+    "t": "2ª parte.",
+    "d": "4 + 4 + 2 = 10: José 0,4N; Carlos 0,4N; Paulo 0,2N."
+   },
+   {
+    "t": "Quem levou mais.",
+    "d": "Só Carlos aumentou: 0,4N − N/3 = N/15 = 50 → N = **750**.",
+    "devagar": "José levou o mesmo; Paulo levou menos."
+   },
+   {
+    "t": "2ª parte.",
+    "d": "0,4 × 750 = 300; 300; 0,2 × 750 = 150 → **300, 300, 150**."
+   }
+  ],
+  "alternativas": {
+   "A": "Soma das duas partes.",
+   "B": "Correta.",
+   "C": "É a divisão da 1ª parte (6 : 5 : 4).",
+   "D": "Usa N = 500.",
+   "E": "Usa N = 250."
+  },
+  "resumo": "Escreva cada parte como fração do total."
+ },
  "ENEM-2012-139": {
   "pede": "A chance de uma pessoa que opinou ter achado o conto chato.",
   "saber": "O sorteio é **só entre quem opinou**. Então o total não é 100%, e sim 100% menos os que não opinaram.",
@@ -164,6 +195,25 @@
    "E": "Contou as 4 pessoas como extras."
   },
   "resumo": "Com regras somadas, faça uma linha para cada regra e some no fim."
+ },
+ "ENEM-2012-143": {
+  "pede": "A expressão de S.",
+  "saber": "Diretamente proporcional a b e d² (em cima); inversamente a x² (embaixo).",
+  "passos": [
+   {
+    "t": "Monte.",
+    "d": "S = k · b · d² ÷ x².",
+    "devagar": "\"Inversamente proporcional\" vai para o denominador."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Esquece o quadrado de d.",
+   "C": "Esquece o quadrado de x.",
+   "D": "Eleva b, não d.",
+   "E": "Troca quadrado por dobro."
+  },
+  "resumo": "Direta em cima, inversa embaixo."
  },
  "ENEM-2012-144": {
   "pede": "Por que o diretor sabe que alguém vai acertar.",
@@ -466,6 +516,29 @@
   },
   "resumo": "Valores por dia: multiplique pelos dias de cada tipo antes de somar."
  },
+ "ENEM-2012-156": {
+  "pede": "O gráfico do salário.",
+  "saber": "Até 100 produtos: 750 + 3n. Depois: sobe 9 por produto.",
+  "passos": [
+   {
+    "t": "Pontos.",
+    "d": "0 produtos: 750. 100 produtos: 750 + 300 = **1 050**. 200: 1 050 + 900 = **1 950**."
+   },
+   {
+    "t": "Forma.",
+    "d": "Reta pouco inclinada até 100 e mais inclinada depois.",
+    "devagar": "Comissão maior = reta mais íngreme."
+   }
+  ],
+  "alternativas": {
+   "A": "Uma inclinação só.",
+   "B": "Fica mais lenta depois de 100.",
+   "C": "Não tem comissão até 100.",
+   "D": "Sem comissão.",
+   "E": "Correta."
+  },
+  "resumo": "Taxa maior → reta mais inclinada."
+ },
  "ENEM-2012-158": {
   "pede": "O que acontece com o nível da água ao colocar um objeto de 2.400 cm³.",
   "saber": "O objeto empurra a água para cima. O volume que sobe é igual ao volume do objeto: **subida = volume ÷ área da base**.",
@@ -492,6 +565,60 @@
    "E": "20 cm é o nível antes, não a subida."
   },
   "resumo": "Objeto mergulhado: subida da água = volume do objeto ÷ área da base."
+ },
+ "ENEM-2012-159": {
+  "pede": "Quantos aquecedores de cada tipo.",
+  "saber": "A cobre menos de 35 m²; B cobre menos de 45 m². A gasta menos gás: use A sempre que der.",
+  "passos": [
+   {
+    "t": "Áreas.",
+    "d": "I: 5 × 8 = **40**. II: 5 × 6 = **30**. III: 4 × 6 = **24**. IV: trapézio (6 + 4) × 7 ÷ 2 = **35**.",
+    "devagar": "14 − 8 = 6 m de altura para II e III; 9 − 5 = 4 m de largura para III."
+   },
+   {
+    "t": "Escolha.",
+    "d": "II e III cabem no A. I (40) e IV (35, que não é menor que 35) precisam do B."
+   },
+   {
+    "t": "Total.",
+    "d": "**2 A e 2 B**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Põe A no ambiente IV, mas 35 não é menor que 35.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Gasta mais gás que o necessário."
+  },
+  "resumo": "Leia a regra \"menor que\" com atenção."
+ },
+ "ENEM-2012-160": {
+  "pede": "O custo de um vitral.",
+  "saber": "Quadrado de 1 m². Calcule a parte clara e o resto é sombreado.",
+  "passos": [
+   {
+    "t": "Parte clara ABPD.",
+    "d": "Triângulo ABD (base BD = 1, altura 0,5) = 0,25; menos o triângulo PBD (altura 0,25) = 0,125. Sobra **0,125 m²**.",
+    "devagar": "AP = 1/4 do lado, então P fica a 0,25 de BD."
+   },
+   {
+    "t": "Toda a parte clara.",
+    "d": "2 × 0,125 = **0,25 m²**. Sombreada: 0,75 m²."
+   },
+   {
+    "t": "Custo.",
+    "d": "0,75 × 30 + 0,25 × 50 = 22,50 + 12,50 = **R$ 35,00**."
+   }
+  ],
+  "alternativas": {
+   "A": "É só o sombreado.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Tudo com o preço mais caro, menos algo."
+  },
+  "resumo": "Área difícil = área fácil menos o que sobra."
  },
  "ENEM-2012-161": {
   "pede": "Que posição ocupa o algarismo que João não entendeu.",

@@ -230,6 +230,8 @@ const app = {
   q: todas.map(q => [q.code, q.subject, q.topic, q.level, q.difficulty, q.theme, q.statement, q.explanation, q.hint, q.options, q.correct, q.board, q.year, q.source])
 };
 writeFileSync(P('conteudo/provas.json'), JSON.stringify(app));
+// Enunciados que vieram incompletos da fonte aberta: completa pelo caderno oficial do INEP.
+execFileSync('node', [P('scripts/aplicar-correcoes-enem.mjs')], { stdio: 'inherit' });
 
 // Imagens
 const lista = P('scripts/.cache/imagens.json');

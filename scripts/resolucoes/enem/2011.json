@@ -1,4 +1,31 @@
 {
+ "ENEM-2011-136": {
+  "pede": "O pistão com diâmetro mais próximo de 68 mm.",
+  "saber": "Compare a distância de cada medida até 68,000 mm. Escreva todas com 3 casas decimais.",
+  "passos": [
+   {
+    "t": "Iguale as casas.",
+    "d": "68,210; 68,102; 68,001; 68,020; 68,012.",
+    "devagar": "Completar com zeros à direita não muda o número e deixa a comparação fácil."
+   },
+   {
+    "t": "Distâncias.",
+    "d": "0,210; 0,102; **0,001**; 0,020; 0,012."
+   },
+   {
+    "t": "Mais próximo.",
+    "d": "**68,001 mm**."
+   }
+  ],
+  "alternativas": {
+   "A": "Distância 0,210, a maior.",
+   "B": "Distância 0,102.",
+   "C": "Distância 0,020.",
+   "D": "Distância 0,012, perto, mas não a menor.",
+   "E": "Correta. Fica só 0,001 mm acima de 68."
+  },
+  "resumo": "Para comparar decimais, iguale o número de casas."
+ },
  "ENEM-2011-137": {
   "pede": "O momento sísmico M₀ do terremoto de Kobe, com magnitude 7,3.",
   "saber": "log₁₀(M₀) = k quer dizer **M₀ = 10ᵏ**. Substitua o valor dado na fórmula e isole o logaritmo.",
@@ -78,6 +105,37 @@
    "E": "Leu os relógios na ordem errada."
   },
   "resumo": "Em mostradores de ponteiro, pegue sempre o número já ultrapassado e respeite o sentido de giro."
+ },
+ "ENEM-2011-140": {
+  "pede": "O terreno de maior área que gasta no máximo 180 m de tela.",
+  "saber": "Tela = perímetro do retângulo = 2 × (comprimento + largura).",
+  "passos": [
+   {
+    "t": "Perímetros.",
+    "d": "T1: 2 × 100 = 200. T2: 220. T3: 2 × 90 = **180**. T4: 2 × 90 = **180**. T5: 360."
+   },
+   {
+    "t": "Os que servem.",
+    "d": "Só T3 e T4 (180 m)."
+   },
+   {
+    "t": "Áreas.",
+    "d": "T3: 60 × 30 = **1 800 m²**. T4: 70 × 20 = 1 400 m².",
+    "devagar": "Com o mesmo perímetro, o retângulo mais \"quadrado\" tem área maior."
+   },
+   {
+    "t": "Escolha.",
+    "d": "Terreno **3**."
+   }
+  ],
+  "alternativas": {
+   "A": "Precisa de 200 m de tela.",
+   "B": "Precisa de 220 m.",
+   "C": "Correta. Cabe na tela e tem 1 800 m².",
+   "D": "Cabe, mas tem só 1 400 m².",
+   "E": "Maior área, mas precisa de 360 m."
+  },
+  "resumo": "Primeiro elimine quem não cumpre a regra, depois compare."
  },
  "ENEM-2011-141": {
   "pede": "Quanto tempo a mais será preciso para gastar 200 calorias em cada atividade.",
@@ -607,6 +665,33 @@
   },
   "resumo": "Termo n da PA: primeiro + (n − 1) × razão."
  },
+ "ENEM-2011-163": {
+  "pede": "A chance de sortear uma região com menos de 31 °C.",
+  "saber": "São 4 regiões possíveis (sem o Centro). Probabilidade = regiões boas ÷ 4.",
+  "passos": [
+   {
+    "t": "Leia o gráfico (escala em °C à direita).",
+    "d": "Rural: abaixo de 30 °C. Comercial: acima de 31 °C. Residencial Urbano: cerca de 30 °C. Residencial Suburbano: abaixo de 30 °C."
+   },
+   {
+    "t": "Conte.",
+    "d": "3 regiões ficam abaixo de 31 °C."
+   },
+   {
+    "t": "Probabilidade.",
+    "d": "**3/4**.",
+    "devagar": "O Centro não entra: ele quer sair de lá."
+   }
+  ],
+  "alternativas": {
+   "A": "Conta 5 regiões e só 1 boa.",
+   "B": "Não sai das contas certas.",
+   "C": "Conta o Centro no total.",
+   "D": "Conta o Centro no total.",
+   "E": "Correta."
+  },
+  "resumo": "Total = só as opções possíveis."
+ },
  "ENEM-2011-164": {
   "pede": "O consumo do chuveiro em sete dias.",
   "saber": "Consumo = potência × tempo. Com potência em kW e tempo em horas, o resultado é em kWh.",
@@ -894,6 +979,29 @@
   },
   "resumo": "Para achar a posição, conte os que vêm antes e some 1."
  },
+ "ENEM-2011-175": {
+  "pede": "Quantos responderam NÃO.",
+  "saber": "25% de 279 internautas.",
+  "passos": [
+   {
+    "t": "Calcule.",
+    "d": "279 × 0,25 = 279 ÷ 4 = **69,75**, cerca de 70 pessoas.",
+    "devagar": "25% é um quarto."
+   },
+   {
+    "t": "Faixa.",
+    "d": "Entre 50 e 75."
+   }
+  ],
+  "alternativas": {
+   "A": "É o 8% (cerca de 22).",
+   "B": "Confunde a porcentagem com o número de pessoas.",
+   "C": "Correta.",
+   "D": "É o SIM, perto de 187.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Porcentagem de um total: multiplique."
+ },
  "ENEM-2011-176": {
   "pede": "A luminosidade de uma estrela 5 vezes mais quente que o Sol.",
   "saber": "Use a tabela: procure a classe com temperatura mais próxima e leia a luminosidade.",
@@ -951,6 +1059,28 @@
    "E": "O C rende 39,24%, menos que o A."
   },
   "resumo": "Juros compostos: (1 + taxa)ⁿ. Compare sempre no mesmo período."
+ },
+ "ENEM-2011-178": {
+  "pede": "A fórmula da resistência S.",
+  "saber": "Diretamente proporcional a b e a d²: S = k · b · d².",
+  "passos": [
+   {
+    "t": "Traduza.",
+    "d": "\"Proporcional à largura\" → b em cima. \"Ao quadrado da altura\" → d² em cima. Constante k multiplica."
+   },
+   {
+    "t": "Fórmula.",
+    "d": "**S = k · b · d²**."
+   }
+  ],
+  "alternativas": {
+   "A": "Esquece o quadrado.",
+   "B": "Esquece a constante k.",
+   "C": "Correta.",
+   "D": "Põe d embaixo.",
+   "E": "Põe b embaixo."
+  },
+  "resumo": "Diretamente proporcional → multiplica."
  },
  "ENEM-2011-179": {
   "pede": "O gráfico dos valores dos planos K e Z.",

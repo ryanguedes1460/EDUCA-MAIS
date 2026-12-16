@@ -6,7 +6,7 @@
 //  * Supabase (dados, login, arquivos privados): NUNCA passa pelo cache. Dados pessoais
 //    ficam no IndexedDB de cada conta, e credenciais só no armazenamento do Supabase.
 //  * Atualização controlada: a versão nova espera o usuário tocar em "Atualizar agora".
-const VERSION = 'e92cda9a566d';
+const VERSION = '60de54b5e522';
 const CACHE = 'educa-mais-' + VERSION;
 const ASSETS = [
   './',
