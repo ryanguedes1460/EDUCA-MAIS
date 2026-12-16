@@ -1048,5 +1048,32 @@
    "E": "Correta."
   },
   "resumo": "Multiplique as etapas de cada sorteio."
+ },
+ "ENEM-2015-180": {
+  "pede": "O mês de produção máxima.",
+  "saber": "Produção máxima = preço mais baixo. O cosseno é mínimo (−1) quando o ângulo é π.",
+  "passos": [
+   {
+    "t": "Ideia.",
+    "d": "Muita oferta → preço baixo. Procure o **menor** P."
+   },
+   {
+    "t": "Conta.",
+    "d": "(πx − π)/6 = π → πx − π = 6π → x = **7**."
+   },
+   {
+    "t": "Mês.",
+    "d": "x = 7 é **julho**.",
+    "devagar": "Em janeiro (x = 1) o cosseno vale 1: é o preço mais alto, não o mais baixo."
+   }
+  ],
+  "alternativas": {
+   "A": "É o preço máximo, não o mínimo.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Leia o texto: produção máxima = preço mínimo."
  }
 }

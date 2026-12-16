@@ -1,6 +1,10 @@
 -- Educa Mais · enunciados do ENEM completados pelo caderno oficial do INEP (gerado por scripts/aplicar-correcoes-enem.mjs)
 -- Cole no Supabase > SQL Editor e clique em Run. Pode rodar de novo sem problema.
 begin;
+update public.questions set statement = 'Uma fábrica produz barras de chocolates no formato de paralelepípedos e de cubos, com o mesmo volume. As arestas da barra de chocolate no formato de paralelepípedo medem 3 cm de largura, 18 cm de comprimento e 4 cm de espessura.
+
+Analisando as características das figuras geométricas descritas, a medida das arestas dos chocolates que têm o formato de cubo é igual a', updated_at = now() where code = 'ENEM-2010-139';
+update public.question_options set is_correct = (position = 1) where question_id = (select id from public.questions where code = 'ENEM-2010-139');
 update public.questions set statement = 'O dono de uma oficina mecânica precisa de um pistão das partes de um motor, de 68 mm de diâmetro, para o conserto de um carro. Para conseguir um, esse dono vai até um ferro velho e lá encontra pistões com diâmetros iguais a 68,21 mm; 68,102 mm; 68,001 mm; 68,02 mm e 68,012 mm.
 
 Para colocar o pistão no motor que está sendo consertado, o dono da oficina terá de adquirir aquele que tenha o diâmetro mais próximo do que precisa.
@@ -74,6 +78,16 @@ update public.questions set statement = 'A Secretaria de Saúde de um município
 ![](conteudo/enem/2013/143-99ee084f.webp)
 
 Quantos quilômetros esse aluno percorreu na fase de implantação do programa?', updated_at = now() where code = 'ENEM-2013-143';
+update public.questions set statement = 'Em um certo teatro, as poltronas são divididas em setores. A figura apresenta a vista do setor 3 desse teatro, no qual as cadeiras escuras estão reservadas e as claras não foram vendidas.
+
+![](conteudo/enem/2013/145-e171ead9.webp)
+
+A razão que representa a quantidade de cadeiras reservadas do setor 3 em relação ao total de cadeiras desse mesmo setor é', updated_at = now() where code = 'ENEM-2013-145';
+update public.question_options set body = '17/70' where position = 0 and question_id = (select id from public.questions where code = 'ENEM-2013-145');
+update public.question_options set body = '17/53' where position = 1 and question_id = (select id from public.questions where code = 'ENEM-2013-145');
+update public.question_options set body = '53/70' where position = 2 and question_id = (select id from public.questions where code = 'ENEM-2013-145');
+update public.question_options set body = '53/17' where position = 3 and question_id = (select id from public.questions where code = 'ENEM-2013-145');
+update public.question_options set body = '70/17' where position = 4 and question_id = (select id from public.questions where code = 'ENEM-2013-145');
 update public.questions set statement = 'Para o reflorestamento de uma área, deve-se cercar totalmente, com tela, os lados de um terreno, exceto o lado margeado pelo rio, conforme a figura. Cada rolo de tela que será comprado para confecção da cerca contém 48 metros de comprimento.
 
 ![](conteudo/enem/2013/147-3167f5c3.webp)
@@ -484,6 +498,15 @@ Modo III: sortear primeiro três equipes e, então, sortear um atleta de cada um
 Considere que todos os atletas têm igual probabilidade de serem sorteados e que P(I), P(II) e P(III) sejam as probabilidades de o atleta que utilizou a substância proibida seja um dos escolhidos para o exame no caso do sorteio ser feito pelo modo I, II ou III.
 
 Comparando-se essas probabilidades, obtém-se', updated_at = now() where code = 'ENEM-2015-179';
+update public.questions set statement = 'Segundo o Instituto Brasileiro de Geografia e Estatística (IBGE), produtos sazonais são aqueles que apresentam ciclos bem definidos de produção, consumo e preço. Resumidamente, existem épocas do ano em que a sua disponibilidade nos mercados varejistas ora é escassa, com preços elevados, ora é abundante, com preços mais baixos, o que ocorre no mês de produção máxima da safra.
+
+A partir de uma série histórica, observou-se que o preço P, em reais, do quilograma de um certo produto sazonal pode ser descrito pela função
+
+![](conteudo/enem/2015/180-0718a550.webp)
+
+onde _x_ representa o mês do ano, sendo _x_ = 1 associado ao mês de janeiro, _x_ = 2 ao mês de fevereiro, e assim sucessivamente, até _x_ = 12 associado ao mês de dezembro.
+
+Na safra, o mês de produção máxima desse produto é', updated_at = now() where code = 'ENEM-2015-180';
 update public.questions set statement = 'Em regiões agrícolas, é comum a presença de silos para armazenamento e secagem da produção de grãos, no formato de um cilindro reto, sobreposto por um cone, e dimensões indicadas na figura. O silo fica cheio e o transporte dos grãos é feito em caminhões de carga cuja capacidade é de 20 m³. Uma região possui um silo cheio e apenas um caminhão para transportar os grãos para a usina de beneficiamento.
 
 ![](conteudo/enem/2016/136-27018caf.webp)
@@ -542,6 +565,15 @@ Para alcançar o objetivo, o coeficiente angular da reta que representa a trajet
 update public.questions set statement = 'Para a construção de isolamento acústico numa parede cuja área mede 9 m², sabe-se que, se a fonte sonora estiver a 3 m do plano da parede, o custo é de R$ 500,00. Nesse tipo de isolamento, a espessura do material que reveste a parede é inversamente proporcional ao quadrado da distância até a fonte sonora, e o custo é diretamente proporcional ao volume do material do revestimento.
 
 Uma expressão que fornece o custo para revestir uma parede de área A (em metro quadrado), situada a D metros da fonte sonora, é', updated_at = now() where code = 'ENEM-2016-150';
+update public.questions set statement = 'A fim de acompanhar o crescimento de crianças, foram criadas pela Organização Mundial da Saúde (OMS) tabelas de altura, também adotadas pelo Ministério da Saúde do Brasil. Além de informar os dados referentes ao índice de crescimento, a tabela traz gráficos com curvas, apresentando padrões de crescimento estipulados pela OMS.
+
+O gráfico apresenta o crescimento de meninas, cuja análise se dá pelo ponto de intersecção entre o comprimento, em centímetro, e a idade, em mês completo e ano, da criança.
+
+![](conteudo/enem/2016/151-b9e723b5.webp)
+
+Uma menina aos 3 anos de idade tinha altura de 85 centímetros e aos 4 anos e 4 meses sua altura chegou a um valor que corresponde a um ponto exatamente sobre a curva p50.
+
+Qual foi o aumento percentual da altura dessa menina, descrito com uma casa decimal, no período considerado?', updated_at = now() where code = 'ENEM-2016-151';
 update public.questions set statement = 'Um adolescente vai a um parque de diversões tendo, prioritariamente, o desejo de ir a um brinquedo que se encontra na área IV, dentre as áreas I, II, III, IV e V existentes. O esquema ilustra o mapa do parque, com a localização da entrada, das cinco áreas com os brinquedos disponíveis e dos possíveis caminhos para se chegar a cada área. O adolescente não tem conhecimento do mapa do parque e decide ir caminhando da entrada até chegar à área IV.
 
 ![](conteudo/enem/2016/152-b9f02657.webp)
@@ -701,6 +733,82 @@ Qual é a probabilidade de esse morador se atrasar para o serviço no dia para o
 update public.questions set statement = 'Às 17 h 15 min começa uma forte chuva, que cai com intensidade constante. Uma piscina em forma de um paralelepípedo retângulo, que se encontrava inicialmente vazia, começa a acumular a água da chuva e, às 18 horas, o nível da água em seu interior alcança 20 cm de altura. Nesse instante, é aberto o registro que libera o escoamento da água por um ralo localizado no fundo dessa piscina, cuja vazão é constante. Às 18 h 40 min a chuva cessa e, nesse exato instante, o nível da água na piscina baixou para 15 cm.
 
 O instante em que a água dessa piscina terminar de escoar completamente está compreendido entre', updated_at = now() where code = 'ENEM-2017-180';
+update public.questions set statement = 'O proprietário de um apartamento decidiu instalar porcelanato no piso da sala. Essa sala tem formato retangular com 3,2 m de largura e 3,6 m de comprimento. As peças do porcelanato têm formato de um quadrado com lado medindo 80 cm. Esse porcelanato é vendido em dois tipos de caixas, com os preços indicados a seguir.
+
+*   Caixas do tipo A: 4 unidades de piso, R$ 35,00;
+*   Caixas do tipo B: 3 unidades de piso, R$ 27,00.
+
+Na instalação do porcelanato, as peças podem ser recortadas e devem ser assentadas sem espaçamento entre elas, aproveitando-se ao máximo os recortes feitos.
+
+A compra que atende às necessidades do proprietário, proporciona a menor sobra de pisos e resulta no menor preço é', updated_at = now() where code = 'ENEM-2020-140';
+update public.question_options set body = '5 caixas do tipo A.' where position = 0 and question_id = (select id from public.questions where code = 'ENEM-2020-140');
+update public.question_options set body = '1 caixa do tipo A e 4 caixas do tipo B.' where position = 1 and question_id = (select id from public.questions where code = 'ENEM-2020-140');
+update public.question_options set body = '3 caixas do tipo A e 2 caixas do tipo B.' where position = 2 and question_id = (select id from public.questions where code = 'ENEM-2020-140');
+update public.question_options set body = '5 caixas do tipo A e 1 caixa do tipo B.' where position = 3 and question_id = (select id from public.questions where code = 'ENEM-2020-140');
+update public.question_options set body = '6 caixas do tipo B.' where position = 4 and question_id = (select id from public.questions where code = 'ENEM-2020-140');
+update public.questions set statement = 'Uma rede de hamburgueria tem três franquias em  
+cidades distintas. Visando incluir um novo tipo de lanche  
+no cardápio, o gerente de marketing da rede sugeriu que  
+fossem colocados à venda cinco novos tipos de lanche,  
+em edições especiais. Os lanches foram oferecidos pelo  
+mesmo período de tempo em todos os franqueados,  
+O tipo que apresentasse a maior média por franquia  
+seria incluído definitivamente no cardápio. Terminado o  
+período de experiência, a gerência recebeu um relatório  
+descrevendo as quantidades vendidas, em unidade, de  
+cada um dos cinco tipos de lanche nas três franquias
+
+![](conteudo/enem/2021/139-0c2cb7d1.webp)
+
+Com base nessas informações, a gerência decidiu incluir no cardápio o lanche de tipo', updated_at = now() where code = 'ENEM-2021-139';
+update public.question_options set is_correct = (position = 4) where question_id = (select id from public.questions where code = 'ENEM-2021-139');
+update public.questions set statement = 'Em um estudo realizado pelo IBGE em quatro estados e no Distrito Federal, com mais de 5 mil pessoas com 10 anos ou mais, observou-se que a leitura ocupa, em média, apenas seis minutos do dia de cada pessoa.  
+Na faixa de idade de 10 a 24 anos, a média diária é de três minutos. No entanto, no grupo de idades entre 24 e 60 anos, o tempo médio diário dedicado à leitura é de 5 minutos. Entre os mais velhos, com 60 anos ou mais, a média é de 12 minutos.  
+A quantidade de pessoas entrevistadas de cada faixa de idade seguiu a distribuição percentual descrita no quadro.
+
+![](conteudo/enem/2021/145-9fa287d2.webp)
+
+Os valores de x e y do quadro são, respectivamente, iguais a', updated_at = now() where code = 'ENEM-2021-145';
+update public.question_options set is_correct = (position = 2) where question_id = (select id from public.questions where code = 'ENEM-2021-145');
+update public.questions set statement = 'Para a comunicação entre dois navios é utilizado um sistema de codificação com base em valores numéricos. Para isso, são consideradas as operações triângulo ![](conteudo/enem/2021/152-566c5d72.webp) e estrela \*, definidas sobre o conjunto dos números reais por x![](conteudo/enem/2021/152-60957aae.webp)y = x² + xy – y² e x \* y = xy + x.
+
+O navio que deseja enviar uma mensagem deve fornecer um valor de entrada b, que irá gerar um valor de saída, a ser enviado ao navio receptor, dado pela soma da duas maiores soluções da equação (a![](conteudo/enem/2021/152-b78eb0e6.webp)b)\*(b![](conteudo/enem/2021/152-54a56c94.webp)a) = 0. Cada valor possível de entrada e saída representa uma mensagem diferente já conhecida pelos dois navios.
+
+Um navio deseja enviar ao outro a mensagem “ATENÇÃO!”. Para isso, deve utilizar o valor de entrada b=1.
+
+Dessa forma, o valor recebido pelo navio receptor será', updated_at = now() where code = 'ENEM-2021-152';
+update public.question_options set is_correct = (position = 4) where question_id = (select id from public.questions where code = 'ENEM-2021-152');
+update public.questions set statement = 'Um automóvel apresenta um desempenho médio de 16 km/L. Um engenheiro desenvolveu um novo motor a combustão que economiza, em relação ao consumo do motor anterior, 0,1 L de combustível a cada 20 km percorridos.
+
+O valor do desempenho médio do automóvel com o novo motor, em quilômetro por litro, expresso com uma casa decimal, é', updated_at = now() where code = 'ENEM-2021-165';
+update public.questions set statement = 'Dentre as diversas planificações possíveis para o cubo, uma delas é a que se encontra apresentada na Figura 1.
+
+![](conteudo/enem/2022/143-4da64c40.webp)
+
+Em um cubo, foram pintados, em três de suas faces, quadrados de cor cinza escura, que ocupam um quarto dessas faces, tendo esses três quadrados um vértice em comum, conforme ilustrado na Figura 2.
+
+![](conteudo/enem/2022/143-a05cd294.webp)
+
+A planificação do cubo da Figura 2, conforme o tipo de planificação apresentada na Figura 1, é', updated_at = now() where code = 'ENEM-2022-143';
+update public.question_options set is_correct = (position = 3) where question_id = (select id from public.questions where code = 'ENEM-2022-143');
+update public.questions set statement = 'Uma equipe de marketing digital foi contratada para aumentar as vendas de um produto ofertado em um site de comércio eletrônico. Para isso, elaborou um anúncio que, quando o cliente clica sobre ele, é direcionado  
+para a página de vendas do produto. Esse anúncio foi divulgado em duas redes sociais, A e B, e foram obtidos os seguintes resultados:
+
+• rede social A: o anúncio foi visualizado por 3 000 pessoas; 10% delas clicaram sobre o anúncio e foram redirecionadas para o site; 3% das que clicaram sobre o anúncio compraram o produto. O investimento feito para a publicação do anúncio nessa rede foi de R$ 100,00;
+
+• rede social B: o anúncio foi visualizado por 1 000 pessoas; 30% delas clicaram sobre o anúncio e foram redirecionadas para o site; 2% das que  
+clicaram sobre o anúncio compraram o produto. O investimento feito para a publicação do anúncio nessa rede foi de R$ 200,00.
+
+Por experiência, o pessoal da equipe de marketing considera que a quantidade de novas pessoas que verão o anúncio é diretamente proporcional ao investimento realizado, e que a quantidade de pessoas que comprarão o produto também se manterá proporcional à quantidade de pessoas que clicarão sobre o anúncio.  
+O responsável pelo produto decidiu, então, investir mais R$ 300,00 em cada uma das duas redes sociais para a divulgação desse anúncio e obteve, de fato, o aumento proporcional esperado na quantidade de clientes que compraram esse produto. Para classificar o aumento obtido na quantidade (Q) de compradores desse produto, em consequência dessa segunda divulgação, em relação aos resultados observados na primeira divulgação, o responsável pelo produto adotou o seguinte critério:
+
+• Q ≤ 60%: não satisfatório;
+• 60% < Q ≤ 100%: regular;
+• 100% < Q ≤ 150%: bom;
+• 150% < Q ≤ 190%: muito bom;
+• 190% < Q ≤ 200%: excelente.
+
+O aumento na quantidade de compradores, em consequência dessa segunda divulgação, em relação ao que foi registrado com a primeira divulgação, foi classificado como', updated_at = now() where code = 'ENEM-2022-147';
 update public.questions set statement = 'Um atleta iniciou seu treinamento visando as competições de fim de ano. Seu treinamento consiste em cinco tipos diferentes de treinos: treino ![](conteudo/enem/2022/159-1de0b45e.webp),  treino ![](conteudo/enem/2022/159-0ab1a35f.webp), treino  ![](conteudo/enem/2022/159-8b00bc00.webp), treino ![](conteudo/enem/2022/159-14be4d1d.webp) e treino ![](conteudo/enem/2022/159-136e1c72.webp). A sequência dos treinamentos deve seguir esta ordem:
 
 ![](conteudo/enem/2022/159-1c8945f7.webp)

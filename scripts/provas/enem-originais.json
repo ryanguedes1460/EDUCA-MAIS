@@ -1,4 +1,7 @@
 {
+ "ENEM-2010-139": {
+  "enunciado": "Uma fábrica produz barras de chocolates no formato de paralelepípedos e de cubos, com o mesmo volume. As arestas da barra de chocolate no formato de paralelepípedo medem 3 cm de largura, 18 cm de comprimento e 4 cm de espessura.\n\nAnalisando as características das figuras geométricas descritas, a medida das arestas dos chocolates que têm o formato de cubo é igual a"
+ },
  "ENEM-2011-136": {
   "enunciado": "Para colocar o pistão no motor que está sendo consertado, o dono da oficina terá de adquirir aquele que tenha o diâmetro mais próximo do que precisa.\n\nNessa condição, o dono da oficina deverá comprar o pistão de diâmetro"
  },
@@ -43,6 +46,9 @@
  },
  "ENEM-2013-143": {
   "enunciado": "![](conteudo/enem/2013/143-99ee084f.webp)\n\nQuantos quilômetros esse aluno percorreu na fase de implantação do programa?"
+ },
+ "ENEM-2013-145": {
+  "enunciado": "![](conteudo/enem/2013/145-e171ead9.webp)\n\nA razão que representa a quantidade de cadeiras reservadas do setor 3 em relação ao total de cadeiras desse mesmo setor é"
  },
  "ENEM-2013-147": {
   "enunciado": "![](conteudo/enem/2013/147-3167f5c3.webp)\n\nA quantidade mínima de rolos que deve ser comprada para cercar esse terreno é"
@@ -251,6 +257,9 @@
  "ENEM-2015-179": {
   "enunciado": "Comparando-se essas probabilidades, obtém-se"
  },
+ "ENEM-2015-180": {
+  "enunciado": "![](conteudo/enem/2015/180-0718a550.webp)\n\nonde _x_ representa o mês do ano, sendo _x_ = 1 associado ao mês de janeiro, _x_ = 2 ao mês de fevereiro, e assim sucessivamente, até _x_ = 12 associado ao mês de dezembro.\n\nNa safra, o mês de produção máxima desse produto é"
+ },
  "ENEM-2016-136": {
   "enunciado": "![](conteudo/enem/2016/136-27018caf.webp)\n\nUtilize 3 como aproximação para π.\nO número mínimo de viagens que o caminhão precisará fazer para transportar todo o volume de grãos armazenados no silo é"
  },
@@ -280,6 +289,9 @@
  },
  "ENEM-2016-150": {
   "enunciado": "Uma expressão que fornece o custo para revestir uma parede de área A (em metro quadrado), situada a D metros da fonte sonora, é"
+ },
+ "ENEM-2016-151": {
+  "enunciado": "![](conteudo/enem/2016/151-b9e723b5.webp)\n\nUma menina aos 3 anos de idade tinha altura de 85 centímetros e aos 4 anos e 4 meses sua altura chegou a um valor que corresponde a um ponto exatamente sobre a curva p50.\n\nQual foi o aumento percentual da altura dessa menina, descrito com uma casa decimal, no período considerado?"
  },
  "ENEM-2016-152": {
   "enunciado": "![](conteudo/enem/2016/152-b9f02657.webp)\n\nSuponha que relativamente a cada ramificação, as opções existentes de percurso pelos caminhos apresentem iguais probabilidades de escolha, que a caminhada foi feita escolhendo ao acaso os caminhos existentes e que, ao tomar um caminho que chegue a uma área distinta da IV, o adolescente necessariamente passa por ela ou retorna.\n\nNessas condições, a probabilidade de ele chegar à área IV sem passar por outras áreas e sem\nretornar é igual a"
@@ -355,6 +367,27 @@
  },
  "ENEM-2017-180": {
   "enunciado": "O instante em que a água dessa piscina terminar de escoar completamente está compreendido entre"
+ },
+ "ENEM-2020-140": {
+  "enunciado": "O proprietário de um apartamento decidiu instalar porcelanato no piso da sala. Essa sala tem formato retangular com 3,2 m de largura e 3,6 m de comprimento. As peças do porcelanato têm formato de um quadrado com lado medindo 80 cm. Esse porcelanato é vendido em dois tipos de caixas, com os preços indicados a seguir.\n\n*   Caixas do tipo A: 4 unidades de piso, R$ 35,00;\n*   Caixas do tipo B: 3 unidades de piso, R$ 27,00.\n\nNa instalação do porcelanato, as peças podem ser recortadas e devem ser assentadas sem espaçamento entre elas, aproveitando-se ao máximo os recortes feitos.\n\nA compra que atende às necessidades do proprietário, proporciona a menor sobra de pisos e resulta no menor preço é"
+ },
+ "ENEM-2021-139": {
+  "enunciado": "Uma rede de hamburgueria tem três franquias em  \ncidades distintas. Visando incluir um novo tipo de lanche  \nno cardápio, o gerente de marketing da rede sugeriu que  \nfossem colocados à venda cinco novos tipos de lanche,  \nem edições especiais. Os lanches foram oferecidos pelo  \nmesmo período de tempo em todos os franqueados,  \nO tipo que apresentasse a maior média por franquia  \nseria incluído definitivamente no cardápio. Terminado o  \nperíodo de experiência, a gerência recebeu um relatório  \ndescrevendo as quantidades vendidas, em unidade, de  \ncada um dos cinco tipos de lanche nas três franquias\n\n![](conteudo/enem/2021/139-0c2cb7d1.webp)\n\nCom base nessas informações, a gerência decidiu incluir no cardápio o lanche de tipo"
+ },
+ "ENEM-2021-145": {
+  "enunciado": "Em um estudo realizado pelo IBGE em quatro estados e no Distrito Federal, com mais de 5 mil pessoas com 10 anos ou mais, observou-se que a leitura ocupa, em média, apenas seis minutos do dia de cada pessoa.  \nNa faixa de idade de 10 a 24 anos, a média diária é de três minutos. No entanto, no grupo de idades entre 24 e 60 anos, o tempo médio diário dedicado à leitura é de 5 minutos. Entre os mais velhos, com 60 anos ou mais, a média é de 12 minutos.  \nA quantidade de pessoas entrevistadas de cada faixa de idade seguiu a distribuição percentual descrita no quadro.\n\n![](conteudo/enem/2021/145-9fa287d2.webp)\n\nOs valores de x e y do quadro são, respectivamente, iguais a"
+ },
+ "ENEM-2021-152": {
+  "enunciado": "Para a comunicação entre dois navios é utilizado um sistema de codificação com base em valores numéricos. Para isso, são consideradas as operações triângulo ![](conteudo/enem/2021/152-566c5d72.webp) e estrela \\*, definidas sobre o conjunto dos números reais por x![](conteudo/enem/2021/152-60957aae.webp)y = x² + xy – y² e x \\* y = xy + x.\n\nO navio que deseja enviar uma mensagem deve fornecer um valor de entrada b, que irá gerar um valor de saída, a ser enviado ao navio receptor, dado pela soma da duas maiores soluções da equação (a![](conteudo/enem/2021/152-b78eb0e6.webp)b)\\*(b![](conteudo/enem/2021/152-54a56c94.webp)a) = 0. Cada valor possível de entrada e saída representa uma mensagem diferente já conhecida pelos dois navios.\n\nUm navio deseja enviar ao outro a mensagem “ATENÇÃO!”. Para isso, deve utilizar o valor de entrada b=1.\n\nDessa forma, o valor recebido pelo navio receptor será"
+ },
+ "ENEM-2021-165": {
+  "enunciado": "Um automóvel apresenta um desempenho médio de 16 km/L. Um engenheiro desenvolveu um novo motor a combustão que economiza, em relação ao consumo do motor anterior, 0,1 L de combustível a cada 10 km percorridos.\n\nO valor do desempenho médio do automóvel com o novo motor, em quilômetro por litro, expresso com uma casa decimal, é"
+ },
+ "ENEM-2022-143": {
+  "enunciado": "Dentre as diversas planificações possíveis para o cubo, uma delas é a que se encontra apresentada na Figura 1.\n\n![](conteudo/enem/2022/143-4da64c40.webp)\n\nEm um cubo, foram pintados, em três de suas faces, quadrados de cor cinza escura, que ocupam um quarto dessas faces, tendo esses três quadrados um vértice em comum, conforme ilustrado na Figura 2.\n\n![](conteudo/enem/2022/143-a05cd294.webp)\n\nA planificação do cubo da Figura 2, conforme o tipo de planificação apresentada na Figura 1, é"
+ },
+ "ENEM-2022-147": {
+  "enunciado": "Uma equipe de marketing digital foi contratada para aumentar as vendas de um produto ofertado em um site de comércio eletrônico. Para isso, elaborou um anúncio que, quando o cliente clica sobre ele, é direcionado  \npara a página de vendas do produto. Esse anúncio foi divulgado em duas redes sociais, A e B, e foram obtidos os seguintes resultados:\n\n• rede social A: o anúncio foi visualizado por 3 000 pessoas; 10% delas clicaram sobre o anúncio e foram redirecionadas para o site; 3% das que clicaram sobre o anúncio compraram o produto. O investimento feito para a publicação do anúncio nessa rede foi de R$ 100,00;\n\n• rede social B: o anúncio foi visualizado por 1 000 pessoas; 30% delas clicaram sobre o anúncio e foram redirecionadas para o site; 2% das que  \nclicaram sobre o anúncio compraram o produto. O investimento feito para a publicação do anúncio nessa rede foi de R$ 200,00.\n\nPor experiência, o pessoal da equipe de marketing considera que a quantidade de novas pessoas que verão o anúncio é diretamente proporcional ao investimento realizado, e que a quantidade de pessoas que comprarão o produto também se manterá proporcional à quantidade de pessoas que clicarão sobre o anúncio.  \nO responsável pelo produto decidiu, então, investir mais R$ 300,00 em cada uma das duas redes sociais para a divulgação desse anúncio e obteve, de fato, o aumento proporcional esperado na quantidade de clientes que compraram esse produto. Para classificar o aumento obtido na quantidade (Q) de compradores desse produto, em consequência dessa segunda divulgação, em relação aos resultados observados na primeira divulgação, o  \nresponsável pelo produto adotou o seguinte critério:\n\n• Q ≤ 60%: não satisfatório;  \n• 60% < Q ≤ 100%: regular;  \n• 100% < Q ≤ 150%: bom;  \n• 150% < Q ≤ 190%: muito bom;  \n• 190% < Q ≤ 200%: excelente\n\nO aumento na quantidade de compradores, em consequência dessa segunda divulgação, em relação\nao que foi registrado com a primeira divulgação, foi classificado como"
  },
  "ENEM-2022-159": {
   "enunciado": "Um atleta iniciou seu treinamento visando as competições de fim de ano. Seu treinamento consiste em cinco tipos diferentes de treinos: treino ![](conteudo/enem/2022/159-1de0b45e.webp),  treino ![](conteudo/enem/2022/159-0ab1a35f.webp), treino  ![](conteudo/enem/2022/159-8b00bc00.webp), treino ![](conteudo/enem/2022/159-14be4d1d.webp) e treino ![](conteudo/enem/2022/159-136e1c72.webp). A sequência dos treinamentos deve seguir esta ordem:\n\n![](conteudo/enem/2022/159-1c8945f7.webp)\n\nA letra R significa repouso. Após completar a sequência de treinamentos, o atleta começa novamente a sequência a partir do treino ![](conteudo/enem/2022/159-660fa349.webp), e segue a ordem descrita. Após 24 semanas completas de treinamento, se dará o inicio das competições.\n\nPlease select text to grab.\n\nCopyfish\n\nestöes20112Fonteestões2011\n\nOCR successful\n\n##### OCR Result(Auto-Detect)\n\nN/A\n\n##### Translated(English)\n\nRedo OCR Recapture Re-Translate Copy to clipboard\n\nA sequência de treinamentos que o atleta realizará na 24ª semana de treinos é"

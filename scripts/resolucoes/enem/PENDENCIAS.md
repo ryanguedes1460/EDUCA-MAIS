@@ -1,34 +1,22 @@
 # Questões do ENEM separadas (sem explicação por enquanto)
 
 Problemas encontrados no banco de provas (conteudo/provas.json) ao escrever as explicações.
-Nada foi mudado no banco: cada caso precisa de conferência com a prova oficial.
+Os gabaritos de 2009 a 2025 foram conferidos com os gabaritos oficiais do INEP em 16/12/2026. As correções ficam em scripts/provas/enem-correcoes.json.
 
-| Questão | Problema |
-|---|---|
-| ENEM-2010-139 | Gabarito do banco é A (5 cm), mas a conta dá 6 cm (3 × 18 × 4 = 216 = 6³), alternativa B. |
-| ENEM-2012-157 | Conferir gabarito: o banco diz 88 viagens (C), mas a conta dá 89. |
-| ENEM-2013-145 | Alternativa A aparece como 17/10, mas a contagem dá 17/70 (17 reservadas de 70). Conferir texto da alternativa. |
 - ENEM-2014-159: o enunciado está completo, mas a conta com 3 m das laterais dá 6 mudas e o gabarito diz 9. Conferir a interpretação.
-- ENEM-2015-180: com P(x) = 8 + 5cos((πx − π)/6), o máximo é em x = 1 (janeiro), mas o gabarito diz D (julho, que é o mínimo). Conferir a fórmula ou o gabarito.
-- ENEM-2016-151: lendo a curva p50 aos 4 anos e 4 meses dá cerca de 103 cm (aumento de 21,2%, letra B), mas o gabarito diz A (23,5%, que pede 105 cm). Conferir a figura original.
 - ENEM-2017-145, 150, 160, 164, 173: figura difícil de descrever (ficam para depois).
 - ENEM-2018-159, 170, 173, 179: falta o gráfico do enunciado ou a figura é difícil de descrever (ficam para depois).
 - ENEM-2019-136, 146, 178, 179: falta figura no enunciado ou a figura é difícil de descrever (ficam para depois).
 - ENEM-2020-164, 166, 171, 175, 176, 177: figura difícil de ler ou descrever (ficam para depois).
-- ENEM-2020-140: a sala precisa de 18 peças (16 inteiras + 4 meias), mas o gabarito C dá só 15 peças (3 caixas A + 1 B). Conferir as medidas do enunciado.
 - ENEM-2021-137, 138, 156, 161, 162, 168: figura difícil de descrever (ficam para depois).
-- ENEM-2021-139: pela "maior média" o lanche V vence (média ≈ 426,7), mas o gabarito diz I. Conferir o critério.
-- ENEM-2021-145: as contas dão x = 20 e y = 60 (letra C), mas o gabarito diz A (10 e 80).
-- ENEM-2021-152: as duas maiores soluções somam (3 + √5)/2 (letra E), mas o gabarito diz D.
-- ENEM-2021-165: com 0,1 L economizado a cada 10 km dá cerca de 19 km/L; o gabarito (17,4) pede 0,05 L. Conferir o enunciado.
-- ENEM-2022-143, 148, 156, 159, 160, 168, 180: figura difícil de descrever ou faltam dados da figura (ficam para depois).
+- ENEM-2022-148, 156, 159, 160, 168, 180: figura difícil de descrever ou faltam dados da figura (ficam para depois).
 - ENEM-2022-152: falta a largura da tela (L) no enunciado; sem ela não dá para contar as fileiras.
-- ENEM-2022-157: as alternativas D e E aparecem com "625 + 5q", mas com parcela fixa de 675 o certo é 675 + 5q. Conferir a imagem das alternativas.
-- ENEM-2022-145: mantendo 2 000 gemas para 100 000 moedas, o pacote com 10 000 gemas leva 500 000 moedas (ou 300 000 a mais que dois pacotes básicos); o gabarito diz E (400 000). Conferir o texto.
-- ENEM-2022-147: as contas dão 15 compradores antes e 36 a mais depois (aumento de 240%), fora de todas as faixas; o gabarito diz C (bom). Conferir o enunciado.
 - ENEM-2023-163: figura difícil de descrever (fica para depois).
 - ENEM-2024-147, 150 e ENEM-2025-157: o texto das fórmulas veio embaralhado do PDF (ex.: "k 2 3 24" em vez de k²√3/24). A explicação escreve a fórmula certa, mas o texto da questão precisa ser corrigido.
 - ENEM-2025-143: faltam as imagens dos rótulos dos alimentos.
+- ENEM-2012-157: o gabarito oficial do INEP confirma C (88 viagens), mas a conta pelo enunciado dá 89. Questão polêmica; ficou sem explicação.
+- ENEM-2022-145: o gabarito oficial do INEP confirma E (400 000), mas a conta pelo enunciado dá 500 000 moedas (não está nas alternativas). Ficou sem explicação.
+- Anuladas pelo INEP (o banco ainda mostra um gabarito): ENEM-2018-163, 2020-157, 2021-138, 2022-157, 2023-164. Avaliar se devem sair do banco ou ganhar um aviso.
 
 ## Enunciados completados pelo caderno oficial do INEP
 As questões completadas ficam em scripts/provas/enem-correcoes.json (aplicadas por scripts/aplicar-correcoes-enem.mjs). Saem desta lista à medida que são completadas e explicadas.

@@ -95,6 +95,33 @@
   },
   "resumo": "Eficiência é uma razão, não um total."
  },
+ "ENEM-2020-140": {
+  "pede": "A compra mais barata com menor sobra.",
+  "saber": "Área da sala ÷ área da peça, aproveitando os recortes.",
+  "passos": [
+   {
+    "t": "Peças.",
+    "d": "3,2 × 3,6 = 11,52 m². Cada peça: 0,64 m². 11,52 ÷ 0,64 = **18 peças**.",
+    "devagar": "Na faixa de 0,4 m, cada peça cortada ao meio cobre dois lugares."
+   },
+   {
+    "t": "Combinações de 18.",
+    "d": "6 B: 162 reais. 3 A + 2 B: 105 + 54 = **159 reais**."
+   },
+   {
+    "t": "Escolha.",
+    "d": "**3 caixas A e 2 caixas B**."
+   }
+  ],
+  "alternativas": {
+   "A": "Só 20 peças, com sobra.",
+   "B": "16 peças, falta.",
+   "C": "Correta.",
+   "D": "Sobra demais.",
+   "E": "Também dá 18, mas custa 162."
+  },
+  "resumo": "Conte as peças pela área e compare preços."
+ },
  "ENEM-2020-141": {
   "pede": "Quantas peças do algarismo 2 para numerar de 100 a 399.",
   "saber": "Conte o 2 em cada posição separadamente.",

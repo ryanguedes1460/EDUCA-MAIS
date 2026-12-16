@@ -196,6 +196,33 @@
   },
   "resumo": "Cada item que pode entrar ou não dobra as possibilidades."
  },
+ "ENEM-2022-143": {
+  "pede": "A planificação certa.",
+  "saber": "Os três quadrados escuros estão nos cantos das faces que se encontram num mesmo vértice do cubo.",
+  "passos": [
+   {
+    "t": "Monte a caixa.",
+    "d": "Chame o 3º quadrado (do alto para baixo) de frente. O 2º vira o topo, o 1º a lateral esquerda, o 4º a direita, o 5º o fundo de baixo e o 6º a face de trás."
+   },
+   {
+    "t": "Vértice.",
+    "d": "Os dois quadrados escuros do alto ficam no canto **topo–esquerda–trás**."
+   },
+   {
+    "t": "Terceiro.",
+    "d": "Na face de trás (último quadrado), esse canto é o **inferior direito**.",
+    "devagar": "Dobre um papel com o desenho se ficar difícil de imaginar."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Siga as dobras até o vértice comum."
+ },
  "ENEM-2022-146": {
   "pede": "O maior número de voltas para correr 5 000 m.",
   "saber": "Monte um sistema com as duas voltas e depois use mais voltas no circuito menor.",
@@ -226,6 +253,33 @@
    "E": "Correta. 2 voltas grandes e 14 pequenas."
   },
   "resumo": "Para ter mais voltas, use o circuito menor o máximo possível."
+ },
+ "ENEM-2022-147": {
+  "pede": "A classificação do aumento.",
+  "saber": "Pessoas proporcionais ao dinheiro; compradores proporcionais aos cliques.",
+  "passos": [
+   {
+    "t": "1ª divulgação.",
+    "d": "A: 3 000 · 10% · 3% = 9. B: 1 000 · 30% · 2% = 6. Total **15**."
+   },
+   {
+    "t": "2ª divulgação.",
+    "d": "A: 300 reais = 3 × 100 → 27 compradores. B: 300 = 1,5 × 200 → 9. Total **36**."
+   },
+   {
+    "t": "Q.",
+    "d": "(36 − 15) ÷ 15 = 1,4 = **140%** → **bom**.",
+    "devagar": "Compare o resultado da segunda divulgação com o da primeira."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Soma tudo e compara com 15."
+  },
+  "resumo": "Monte cada rede e compare."
  },
  "ENEM-2022-149": {
   "pede": "A mediana de crianças por família.",

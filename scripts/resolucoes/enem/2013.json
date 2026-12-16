@@ -233,6 +233,33 @@
   },
   "resumo": "Diferença entre maior e menor: ache os extremos antes de subtrair."
  },
+ "ENEM-2013-145": {
+  "pede": "Reservadas ÷ total do setor 3.",
+  "saber": "Conte as cadeiras escuras e o total.",
+  "passos": [
+   {
+    "t": "Total.",
+    "d": "7 fileiras de 10 = **70** cadeiras."
+   },
+   {
+    "t": "Reservadas.",
+    "d": "Por fileira: 1, 2, 2, 4, 5, 3, 0 → **17**."
+   },
+   {
+    "t": "Razão.",
+    "d": "**17/70**.",
+    "devagar": "A razão pedida é parte ÷ todo, nessa ordem."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Reservadas ÷ não vendidas.",
+   "C": "Não vendidas ÷ total.",
+   "D": "Inverte e usa as não vendidas.",
+   "E": "Inverte a razão."
+  },
+  "resumo": "Parte sobre o todo."
+ },
  "ENEM-2013-146": {
   "pede": "A chance de os dois sorteados (um do produto A e um do B) terem comprado em fevereiro.",
   "saber": "Os dois sorteios são independentes: **multiplique** as probabilidades.",

@@ -68,6 +68,29 @@
   },
   "resumo": "Planificação: conte as faces do sólido e confira se o desenho tem todas, com a forma certa."
  },
+ "ENEM-2010-139": {
+  "pede": "A aresta do cubo de chocolate.",
+  "saber": "Mesmo volume: aresta³ = volume da barra.",
+  "passos": [
+   {
+    "t": "Volume da barra.",
+    "d": "3 · 18 · 4 = **216 cm³**."
+   },
+   {
+    "t": "Aresta.",
+    "d": "a³ = 216 → a = **6 cm**.",
+    "devagar": "6 · 6 · 6 = 216."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Correta.",
+   "C": "Não sai das contas certas.",
+   "D": "Não sai das contas certas.",
+   "E": "Soma 3 + 18 + 4."
+  },
+  "resumo": "Volume igual: iguale e tire a raiz cúbica."
+ },
  "ENEM-2010-140": {
   "pede": "Em que posição o Brasil ficaria no quadro de medalhas com as medalhas a mais.",
   "saber": "O quadro de medalhas ordena primeiro pelo **ouro**. Empatou no ouro, desempata pela **prata**, depois pelo bronze. O total de medalhas não decide.",

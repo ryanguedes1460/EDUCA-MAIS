@@ -22,6 +22,29 @@
   },
   "resumo": "Reduza potências usando a equação que define o número."
  },
+ "ENEM-2021-139": {
+  "pede": "O lanche com maior média.",
+  "saber": "Média = soma das três franquias ÷ 3.",
+  "passos": [
+   {
+    "t": "Somas.",
+    "d": "I: 1 245. II: 1 230. III: 1 220. IV: 1 233. V: **1 280**."
+   },
+   {
+    "t": "Maior.",
+    "d": "V tem a maior soma, logo a maior média (≈ 426,7).",
+    "devagar": "Com o mesmo número de franquias, basta comparar as somas."
+   }
+  ],
+  "alternativas": {
+   "A": "Média 415.",
+   "B": "Média 410.",
+   "C": "Média ≈ 406,7.",
+   "D": "Média 411.",
+   "E": "Correta."
+  },
+  "resumo": "Compare as somas."
+ },
  "ENEM-2021-140": {
   "pede": "A comissão do supermercado.",
   "saber": "Média mensal = soma dos faturamentos ÷ 12 meses.",
@@ -136,6 +159,32 @@
   },
   "resumo": "Gráfico de frequência: use as alturas como pesos."
  },
+ "ENEM-2021-145": {
+  "pede": "Os valores de x e y.",
+  "saber": "Percentuais somam 100. A média geral é a média ponderada das faixas.",
+  "passos": [
+   {
+    "t": "Soma.",
+    "d": "x + y + x = 100 → **2x + y = 100**."
+   },
+   {
+    "t": "Média.",
+    "d": "(3x + 5y + 12x)/100 = 6 → **15x + 5y = 600** → 3x + y = 120."
+   },
+   {
+    "t": "Resolva.",
+    "d": "Subtraindo: x = **20**; y = **60**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Correta.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Média ponderada + soma dos percentuais."
+ },
  "ENEM-2021-146": {
   "pede": "A média mínima de massa para trocar de ração.",
   "saber": "CV = desvio padrão ÷ média. Menor CV é melhor.",
@@ -245,6 +294,36 @@
    "E": "Serve, mas não é o menor."
   },
   "resumo": "Use a frequência acumulada para achar a mediana."
+ },
+ "ENEM-2021-152": {
+  "pede": "O valor recebido com b = 1.",
+  "saber": "x * y = xy + x = x(y + 1). Um produto é zero quando um fator é zero.",
+  "passos": [
+   {
+    "t": "Monte.",
+    "d": "a Δ 1 = a² + a − 1. 1 Δ a = 1 + a − a²."
+   },
+   {
+    "t": "Fator 1 = 0.",
+    "d": "a² + a − 1 = 0 → a = (−1 ± √5)/2."
+   },
+   {
+    "t": "Fator 2 = 0.",
+    "d": "1 + a − a² + 1 = 0 → a² − a − 2 = 0 → a = 2 ou −1."
+   },
+   {
+    "t": "Duas maiores.",
+    "d": "2 e (−1 + √5)/2 ≈ 0,62. Soma: **(3 + √5)/2**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "É só uma das raízes.",
+   "E": "Correta."
+  },
+  "resumo": "Fatore o * e resolva cada fator."
  },
  "ENEM-2021-153": {
   "pede": "A escala da réplica.",
@@ -455,6 +534,32 @@
    "E": "Não sai das contas certas."
   },
   "resumo": "Às vezes não é preciso achar cada valor, só a combinação pedida."
+ },
+ "ENEM-2021-165": {
+  "pede": "O novo desempenho em km/L.",
+  "saber": "Calcule quanto se gasta em 20 km antes e depois.",
+  "passos": [
+   {
+    "t": "Antes.",
+    "d": "20 km ÷ 16 km/L = **1,25 L**."
+   },
+   {
+    "t": "Depois.",
+    "d": "1,25 − 0,1 = **1,15 L** para 20 km."
+   },
+   {
+    "t": "Desempenho.",
+    "d": "20 ÷ 1,15 ≈ **17,4 km/L**."
+   }
+  ],
+  "alternativas": {
+   "A": "Não sai das contas certas.",
+   "B": "Não sai das contas certas.",
+   "C": "Não sai das contas certas.",
+   "D": "Correta.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Trabalhe com o consumo numa distância fixa."
  },
  "ENEM-2021-166": {
   "pede": "O fornecedor certo.",

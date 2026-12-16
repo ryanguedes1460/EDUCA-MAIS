@@ -371,6 +371,33 @@
   },
   "resumo": "Monte a proporção e ache a constante com o dado."
  },
+ "ENEM-2016-151": {
+  "pede": "O aumento percentual da altura.",
+  "saber": "Leia no gráfico a curva p50 em 4 anos e 4 meses.",
+  "passos": [
+   {
+    "t": "Leitura.",
+    "d": "Em 4 anos e 4 meses a p50 marca **105 cm**."
+   },
+   {
+    "t": "Aumento.",
+    "d": "105 − 85 = 20 cm."
+   },
+   {
+    "t": "Percentual.",
+    "d": "20 ÷ 85 ≈ 0,235 → **23,5%**.",
+    "devagar": "Divida pelo valor inicial (85), não pelo final."
+   }
+  ],
+  "alternativas": {
+   "A": "Correta.",
+   "B": "Não sai das contas certas.",
+   "C": "Divide pelo valor final.",
+   "D": "Não sai das contas certas.",
+   "E": "Não sai das contas certas."
+  },
+  "resumo": "Aumento ÷ valor inicial."
+ },
  "ENEM-2016-152": {
   "pede": "A chance de chegar em IV sem passar por outras áreas.",
   "saber": "Em cada bifurcação todos os caminhos têm a mesma chance.",

@@ -1,4 +1,8 @@
 {
+ "ENEM-2010-139": {
+  "correta": 1,
+  "fonte": "Gabarito oficial do INEP, 2º dia, caderno azul"
+ },
  "ENEM-2011-136": {
   "antes": "O dono de uma oficina mecânica precisa de um pistão das partes de um motor, de 68 mm de diâmetro, para o conserto de um carro. Para conseguir um, esse dono vai até um ferro velho e lá encontra pistões com diâmetros iguais a 68,21 mm; 68,102 mm; 68,001 mm; 68,02 mm e 68,012 mm.",
   "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 136"
@@ -58,6 +62,17 @@
  "ENEM-2013-143": {
   "antes": "A Secretaria de Saúde de um município avalia um programa que disponibiliza, para cada aluno de uma escola municipal, uma bicicleta, que deve ser usada no trajeto de ida e volta, entre sua casa e a escola. Na fase de implantação do programa, o aluno que morava mais distante da escola realizou sempre o mesmo trajeto, representado na figura, na  escala 1 : 25 000, por um período de cinco dias.",
   "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 143"
+ },
+ "ENEM-2013-145": {
+  "antes": "Em um certo teatro, as poltronas são divididas em setores. A figura apresenta a vista do setor 3 desse teatro, no qual as cadeiras escuras estão reservadas e as claras não foram vendidas.",
+  "alternativas": [
+   "17/70",
+   "17/53",
+   "53/70",
+   "53/17",
+   "70/17"
+  ],
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 145"
  },
  "ENEM-2013-147": {
   "antes": "Para o reflorestamento de uma área, deve-se cercar totalmente, com tela, os lados de um terreno, exceto o lado margeado pelo rio, conforme a figura. Cada rolo de tela que será comprado para confecção da cerca contém 48 metros de comprimento.",
@@ -342,6 +357,10 @@
   "antes": "Uma competição esportiva envolveu 20 equipes com 10 atletas cada. Uma denúncia à organização dizia que um dos atletas havia utilizado substância proibida. Os organizadores, então, decidiram fazer um exame antidoping. Foram propostos três modos diferentes para escolher os atletas que irão realizá-lo:\n\nModo I: sortear três atletas dentre todos os participantes;\n\nModo II: sortear primeiro uma das equipes e, desta, sortear três atletas;\n\nModo III: sortear primeiro três equipes e, então, sortear um atleta de cada uma dessas três equipes.\n\nConsidere que todos os atletas têm igual probabilidade de serem sorteados e que P(I), P(II) e P(III) sejam as probabilidades de o atleta que utilizou a substância proibida seja um dos escolhidos para o exame no caso do sorteio ser feito pelo modo I, II ou III.",
   "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 179"
  },
+ "ENEM-2015-180": {
+  "antes": "Segundo o Instituto Brasileiro de Geografia e Estatística (IBGE), produtos sazonais são aqueles que apresentam ciclos bem definidos de produção, consumo e preço. Resumidamente, existem épocas do ano em que a sua disponibilidade nos mercados varejistas ora é escassa, com preços elevados, ora é abundante, com preços mais baixos, o que ocorre no mês de produção máxima da safra.\n\nA partir de uma série histórica, observou-se que o preço P, em reais, do quilograma de um certo produto sazonal pode ser descrito pela função",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 180"
+ },
  "ENEM-2016-136": {
   "antes": "Em regiões agrícolas, é comum a presença de silos para armazenamento e secagem da produção de grãos, no formato de um cilindro reto, sobreposto por um cone, e dimensões indicadas na figura. O silo fica cheio e o transporte dos grãos é feito em caminhões de carga cuja capacidade é de 20 m³. Uma região possui um silo cheio e apenas um caminhão para transportar os grãos para a usina de beneficiamento.",
   "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 136"
@@ -381,6 +400,10 @@
  "ENEM-2016-150": {
   "antes": "Para a construção de isolamento acústico numa parede cuja área mede 9 m², sabe-se que, se a fonte sonora estiver a 3 m do plano da parede, o custo é de R$ 500,00. Nesse tipo de isolamento, a espessura do material que reveste a parede é inversamente proporcional ao quadrado da distância até a fonte sonora, e o custo é diretamente proporcional ao volume do material do revestimento.",
   "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 150"
+ },
+ "ENEM-2016-151": {
+  "antes": "A fim de acompanhar o crescimento de crianças, foram criadas pela Organização Mundial da Saúde (OMS) tabelas de altura, também adotadas pelo Ministério da Saúde do Brasil. Além de informar os dados referentes ao índice de crescimento, a tabela traz gráficos com curvas, apresentando padrões de crescimento estipulados pela OMS.\n\nO gráfico apresenta o crescimento de meninas, cuja análise se dá pelo ponto de intersecção entre o comprimento, em centímetro, e a idade, em mês completo e ano, da criança.",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 151"
  },
  "ENEM-2016-152": {
   "antes": "Um adolescente vai a um parque de diversões tendo, prioritariamente, o desejo de ir a um brinquedo que se encontra na área IV, dentre as áreas I, II, III, IV e V existentes. O esquema ilustra o mapa do parque, com a localização da entrada, das cinco áreas com os brinquedos disponíveis e dos possíveis caminhos para se chegar a cada área. O adolescente não tem conhecimento do mapa do parque e decide ir caminhando da entrada até chegar à área IV.",
@@ -495,6 +518,40 @@
  "ENEM-2017-180": {
   "antes": "Às 17 h 15 min começa uma forte chuva, que cai com intensidade constante. Uma piscina em forma de um paralelepípedo retângulo, que se encontrava inicialmente vazia, começa a acumular a água da chuva e, às 18 horas, o nível da água em seu interior alcança 20 cm de altura. Nesse instante, é aberto o registro que libera o escoamento da água por um ralo localizado no fundo dessa piscina, cuja vazão é constante. Às 18 h 40 min a chuva cessa e, nesse exato instante, o nível da água na piscina baixou para 15 cm.",
   "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 180"
+ },
+ "ENEM-2020-140": {
+  "alternativas": [
+   "5 caixas do tipo A.",
+   "1 caixa do tipo A e 4 caixas do tipo B.",
+   "3 caixas do tipo A e 2 caixas do tipo B.",
+   "5 caixas do tipo A e 1 caixa do tipo B.",
+   "6 caixas do tipo B."
+  ],
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 140"
+ },
+ "ENEM-2021-139": {
+  "correta": 4,
+  "fonte": "Gabarito oficial do INEP, 2º dia, caderno azul"
+ },
+ "ENEM-2021-145": {
+  "correta": 2,
+  "fonte": "Gabarito oficial do INEP, 2º dia, caderno azul"
+ },
+ "ENEM-2021-152": {
+  "correta": 4,
+  "fonte": "Gabarito oficial do INEP, 2º dia, caderno azul"
+ },
+ "ENEM-2021-165": {
+  "enunciado": "Um automóvel apresenta um desempenho médio de 16 km/L. Um engenheiro desenvolveu um novo motor a combustão que economiza, em relação ao consumo do motor anterior, 0,1 L de combustível a cada 20 km percorridos.\n\nO valor do desempenho médio do automóvel com o novo motor, em quilômetro por litro, expresso com uma casa decimal, é",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 165"
+ },
+ "ENEM-2022-143": {
+  "correta": 3,
+  "fonte": "Gabarito oficial do INEP, 2º dia, caderno azul"
+ },
+ "ENEM-2022-147": {
+  "enunciado": "Uma equipe de marketing digital foi contratada para aumentar as vendas de um produto ofertado em um site de comércio eletrônico. Para isso, elaborou um anúncio que, quando o cliente clica sobre ele, é direcionado  \npara a página de vendas do produto. Esse anúncio foi divulgado em duas redes sociais, A e B, e foram obtidos os seguintes resultados:\n\n• rede social A: o anúncio foi visualizado por 3 000 pessoas; 10% delas clicaram sobre o anúncio e foram redirecionadas para o site; 3% das que clicaram sobre o anúncio compraram o produto. O investimento feito para a publicação do anúncio nessa rede foi de R$ 100,00;\n\n• rede social B: o anúncio foi visualizado por 1 000 pessoas; 30% delas clicaram sobre o anúncio e foram redirecionadas para o site; 2% das que  \nclicaram sobre o anúncio compraram o produto. O investimento feito para a publicação do anúncio nessa rede foi de R$ 200,00.\n\nPor experiência, o pessoal da equipe de marketing considera que a quantidade de novas pessoas que verão o anúncio é diretamente proporcional ao investimento realizado, e que a quantidade de pessoas que comprarão o produto também se manterá proporcional à quantidade de pessoas que clicarão sobre o anúncio.  \nO responsável pelo produto decidiu, então, investir mais R$ 300,00 em cada uma das duas redes sociais para a divulgação desse anúncio e obteve, de fato, o aumento proporcional esperado na quantidade de clientes que compraram esse produto. Para classificar o aumento obtido na quantidade (Q) de compradores desse produto, em consequência dessa segunda divulgação, em relação aos resultados observados na primeira divulgação, o responsável pelo produto adotou o seguinte critério:\n\n• Q ≤ 60%: não satisfatório;\n• 60% < Q ≤ 100%: regular;\n• 100% < Q ≤ 150%: bom;\n• 150% < Q ≤ 190%: muito bom;\n• 190% < Q ≤ 200%: excelente.\n\nO aumento na quantidade de compradores, em consequência dessa segunda divulgação, em relação ao que foi registrado com a primeira divulgação, foi classificado como",
+  "fonte": "Caderno oficial do INEP, 2º dia, caderno azul, questão 147"
  },
  "ENEM-2022-159": {
   "enunciado": "Um atleta iniciou seu treinamento visando as competições de fim de ano. Seu treinamento consiste em cinco tipos diferentes de treinos: treino ![](conteudo/enem/2022/159-1de0b45e.webp),  treino ![](conteudo/enem/2022/159-0ab1a35f.webp), treino  ![](conteudo/enem/2022/159-8b00bc00.webp), treino ![](conteudo/enem/2022/159-14be4d1d.webp) e treino ![](conteudo/enem/2022/159-136e1c72.webp). A sequência dos treinamentos deve seguir esta ordem:\n\n![](conteudo/enem/2022/159-1c8945f7.webp)\n\nA letra R significa repouso. Após completar a sequência de treinamentos, o atleta começa novamente a sequência a partir do treino ![](conteudo/enem/2022/159-660fa349.webp), e segue a ordem descrita. Após 24 semanas completas de treinamento, se dará o inicio das competições.\n\nA sequência de treinamentos que o atleta realizará na 24ª semana de treinos é",
