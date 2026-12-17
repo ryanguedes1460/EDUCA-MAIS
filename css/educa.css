@@ -909,3 +909,10 @@ summary > .ico { color: var(--accent); }
 .prof-alts li.ok .L { background: var(--ok); color: #fff; }
 .prof-alts li.sua:not(.ok) { border-color: var(--danger); }
 .prof-resumo { padding: 10px 12px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+
+/* ---------- Planos e assinatura ---------- */
+.planos .plano { position: relative; }
+.planos .plano.destaque { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.pix-qr { width: min(240px, 70vw); background: #fff; border-radius: 12px; padding: 6px; }
+.pix-qr svg { display: block; width: 100%; height: auto; }
+.plano-link { color: var(--accent); font-weight: 600; }

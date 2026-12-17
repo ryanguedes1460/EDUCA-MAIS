@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 3.2.0 (em desenvolvimento) · Planos e assinaturas
+**Novo**
+- **Planos e assinatura** (`#planos`): Grátis, Escola, Passe CNH, ENEM, Concursos, Meu Vestibular, Duo, Família e Escolas. Pagamento por Pix com QR Code e copia e cola; pedidos acompanhados na mesma tela.
+- **Limites do plano grátis**: 20 questões por dia, 1 simulado por mês, e o mesmo para a CNH (1 simulado por semana). Ao chegar no limite, o app oferece os planos.
+- **Duo e Família**: quem paga adiciona as outras contas pelo e-mail.
+- **Administração > Vendas e assinaturas**: confirmar Pix, assinantes, histórico, plano de cortesia, chave Pix e liberação das contas novas.
+- Banco: migração `20261215001600_planos_assinaturas.sql`. Detalhes em [ASSINATURAS.md](ASSINATURAS.md).
+
 ## 3.1.0 (em desenvolvimento, branch do PR da Formação de Condutores, sobre a 3.0)
 **Novo**
 - **Educa Mais — Formação de Condutores** (`#condutores`): área para a prova teórica do DETRAN e a CNH, com painel, 9 assuntos, resumos, aulas, 63 placas desenhadas pela plataforma, simulado completo (30 questões, mínimo de 20 acertos, regra da Resolução CONTRAN nº 1.020/2025), simulado por assunto, revisão inteligente, plano de estudos, cronograma da CNH e regras por estado. Detalhes em [FORMACAO_CONDUTORES.md](FORMACAO_CONDUTORES.md).

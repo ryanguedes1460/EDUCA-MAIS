@@ -6,7 +6,7 @@
 //  * Supabase (dados, login, arquivos privados): NUNCA passa pelo cache. Dados pessoais
 //    ficam no IndexedDB de cada conta, e credenciais só no armazenamento do Supabase.
 //  * Atualização controlada: a versão nova espera o usuário tocar em "Atualizar agora".
-const VERSION = '60de54b5e522';
+const VERSION = '7645616cebd6';
 const CACHE = 'educa-mais-' + VERSION;
 const ASSETS = [
   './',
@@ -28,6 +28,7 @@ const ASSETS = [
   './js/app/telas/inicio.js',
   './js/app/telas/objetivo.js',
   './js/app/telas/perfil.js',
+  './js/app/telas/planos.js',
   './js/app/telas/praticar.js',
   './js/app/telas/progresso.js',
   './js/app/telas/provas.js',
@@ -44,6 +45,7 @@ const ASSETS = [
   './js/core/conteudo.js',
   './js/core/controles.js',
   './js/core/icones.js',
+  './js/core/plano.js',
   './js/core/protecao.js',
   './js/core/resolucoes.js',
   './js/core/store.js',
@@ -61,12 +63,14 @@ const ASSETS = [
   './js/lib/graficos.js',
   './js/lib/migrar-v02.js',
   './js/lib/objetivo.js',
+  './js/lib/pix.js',
   './js/lib/srs.js',
   './js/lib/stats.js',
   './js/lib/tri.js',
   './js/main.js',
   './js/views/admin-alunos.js',
   './js/views/admin-condutores.js',
+  './js/views/admin-vendas.js',
   './js/views/admin.js',
   './js/views/aulas.js',
   './js/views/conta.js',
@@ -77,6 +81,7 @@ const ASSETS = [
   './js/views/redacao.js',
   './js/views/turmas.js',
   './vendor/preact-htm.js',
+  './vendor/qrcode.js',
   './vendor/supabase.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
