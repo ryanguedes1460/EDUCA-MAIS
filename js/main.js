@@ -17,6 +17,7 @@ import * as protecao from './core/protecao.js';
 import * as atividade from './core/atividade.js';
 import { startWorlds, applyWorld, WORLDS, worldOf, setWorld } from './app/mundos.js';
 import { Busca } from './app/busca.js';
+import { EntradaArte } from './app/entrada.js';
 
 export const VERSION = '3.1.0-dev';
 
@@ -189,12 +190,8 @@ function App() {
   const content = gate || (def.legacy ? html`<${Legacy} key=${key} load=${def.legacy} params=${params} />` : html`<${Screen} key=${key} def=${def} params=${params} view=${key} />`);
 
   if (def.bare) {
-    return html`<${AppCtx.Provider} value=${app}><div class="auth-wrap">
-      <section class="auth-art"><${Brand} />
-        <div class="auth-pitch"><span class="eyebrow">ENEM · vestibulares · fundamental e médio</span><h1>Estude com <span class="hl">tudo num só lugar</span>.</h1>
-          <p class="lead hide-sm">Questões oficiais do ENEM, simulados com nota estilo TRI, trilhas com resumos e mapas mentais, flashcards e o seu progresso salvo em qualquer aparelho. Funciona até sem internet.</p>
-          <ul class="auth-list hide-sm">${[['list', 'Mais de 21 mil questões com gabarito comentado'], ['route', 'Trilhas do ensino médio com o que mais cai'], ['chart', 'Progresso, metas e cronograma automático']].map(([ic, t]) => html`<li><${Icon} name=${ic} size=${16} />${t}</li>`)}</ul></div>
-        <span class="tiny faint hide-sm">© Educa Mais · plataforma de estudos</span></section>
+    return html`<${AppCtx.Provider} value=${app}><div class="auth-wrap entrada">
+      <${EntradaArte} />
       <section class="auth-side">${content}</section></div>${modal}</${AppCtx.Provider}>`;
   }
   const [sIc, sLabel, sTitle, sCls] = SYNC[sst.state] || SYNC.idle;
