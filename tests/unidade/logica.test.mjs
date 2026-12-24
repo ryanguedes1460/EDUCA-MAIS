@@ -479,3 +479,62 @@ describe('Pix copia e cola (assinaturas)', async () => {
     assert.throws(() => brCode({ chave: '', nome: 'x', cidade: 'y' }));
   });
 });
+
+describe('Meu Vestibular', async () => {
+  const V = await import('../../js/lib/vestibular.js');
+  const { expandir } = await import('../../js/core/banco.js');
+  const ler = f => JSON.parse(readFileSync(new URL('../../conteudo/' + f, import.meta.url)));
+  const partes = [['banco.json', 'e1'], ['provas.json', 'e2'], ['colecao.json', 'e3']].map(([f, p]) => expandir(ler(f), p));
+  const questions = partes.flatMap(p => p.questions), porId = new Map(questions.map(q => [q.id, q]));
+  const cat = { bank: questions, questions, question: id => porId.get(id), boards: [...seed.exam_boards || seed.boards, ...partes.flatMap(p => p.boards)], subjects: [...seed.subjects, ...partes.flatMap(p => p.subjects)], topics: [...seed.topics, ...partes.flatMap(p => p.topics)] };
+  const perfil = V.normalizarPerfil({ faculdades: ['USP', 'UNICAMP', 'UEMA', 'UFMA', 'ITA'], questoes_dia: 40 });
+  const dia = '2026-12-24', ontem = '2026-12-23T12:00:00';
+  const resp = (q, ok, em = ontem) => ({ question_id: q.id, is_correct: ok, answered_at: new Date(em).toISOString() });
+
+  test('faculdades têm sigla única e todo estilo citado existe no banco', () => {
+    assert.equal(new Set(V.FACULDADES.map(f => f.id)).size, V.FACULDADES.length);
+    const nomes = new Set(cat.boards.map(b => b.name));
+    for (const f of V.FACULDADES) for (const e of f.estilos) assert.ok(nomes.has(e), `${f.id}: ${e}`);
+  });
+  test('perfil aceita no máximo 5 faculdades conhecidas, sem repetir', () => {
+    const p = V.normalizarPerfil({ faculdades: ['USP', 'USP', 'NADA', 'UFMA', 'UFC', 'UnB', 'ITA', 'IME'], questoes_dia: 7 });
+    assert.deepEqual(p.faculdades, ['USP', 'UFMA', 'UFC', 'UnB', 'ITA']); assert.equal(p.questoes_dia, 20);
+  });
+  test('o dia vem completo, sem repetir, igual em outro aparelho e diferente amanhã', () => {
+    const a = V.montarDia({ cat, perfil, dia, semente: 'x' }), b = V.montarDia({ cat: { ...cat, bank: cat.bank.slice().reverse() }, perfil, dia, semente: 'x' });
+    assert.equal(a.length, 40); assert.equal(new Set(a.map(x => x.q.id)).size, 40);
+    assert.deepEqual(a.map(x => x.q.id), b.map(x => x.q.id));
+    const c = V.montarDia({ cat, perfil, dia: '2026-12-25', semente: 'x' });
+    assert.ok(c.filter(x => a.some(y => y.q.id === x.q.id)).length < 5);
+    for (const f of perfil.faculdades) assert.equal(a.filter(x => x.fac === f).length, 8, f);
+  });
+  test('ITA e IME só recebem exatas; nenhuma questão é de fundamental ou concurso', () => {
+    const p = V.normalizarPerfil({ faculdades: ['ITA', 'IME'], questoes_dia: 30 });
+    for (const { q } of V.montarDia({ cat, perfil: p, dia })) { assert.ok([3, 6, 7].includes(q.subject_id)); assert.ok(['enem', 'medio'].includes(q.level)); }
+  });
+  test('respostas de hoje não mudam a lista; erros de ontem voltam e viram reforço', () => {
+    const base = V.montarDia({ cat, perfil, dia, semente: 'x' });
+    const hoje = base.slice(0, 5).map(x => resp(x.q, false, '2026-12-24T09:00:00'));
+    assert.deepEqual(V.montarDia({ cat, perfil, dia, semente: 'x', answers: hoje }).map(x => x.q.id), base.map(x => x.q.id));
+    const bio = questions.filter(q => q.subject_id === 5 && q.level === 'enem' && q.board_id === 2);
+    const topico = bio[0].topic_id, erros = bio.filter(q => q.topic_id === topico).slice(0, 5).map(q => resp(q, false));
+    const d = V.montarDia({ cat, perfil, dia, semente: 'x', answers: erros });
+    assert.ok(d.some(x => x.tipo === 'revisao'));
+    const ref = d.filter(x => x.tipo === 'reforco'); assert.ok(ref.length > 0); assert.ok(ref.every(x => x.q.topic_id === topico));
+    assert.ok(V.montarIntensivo({ cat, perfil, answers: erros }).every(q => q.topic_id === topico));
+  });
+  test('sem histórico, o reforço usa as matérias marcadas como difíceis', () => {
+    const p = { ...perfil, dificuldades: ['História'] };
+    const qs = V.montarIntensivo({ cat, perfil: p, n: 15 });
+    assert.equal(qs.length, 15); assert.ok(qs.every(q => q.subject_id === 8));
+  });
+  test('simulado usa o estilo da faculdade', () => {
+    const qs = V.montarSimulado({ cat, fac: 'UERJ', n: 30 });
+    assert.equal(qs.length, 30); assert.ok(qs.every(q => [29, 2, 20].includes(q.board_id))); assert.ok(qs.some(q => q.board_id === 29));
+  });
+  test('flashcards: matéria difícil vem antes e só entram as matérias das faculdades', () => {
+    const cs = ['Matemática', 'Química', 'História'].flatMap(s => Array.from({ length: 10 }, (_, i) => ({ code: `${s}-${i}`, subject: s })));
+    const o = V.ordenarCartoes(cs, { faculdades: ['ITA'], dificuldades: ['Química'] });
+    assert.equal(o.length, 20); assert.ok(o.slice(0, 10).filter(c => c.subject === 'Química').length >= 5);
+  });
+});

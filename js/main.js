@@ -51,12 +51,13 @@ export const VIEWS = {
   objetivo: { load: T('objetivo'), title: 'Meu objetivo' },
   trilhas: { load: T('trilhas'), title: 'Trilhas e resumos' },
   provas: { load: T('provas'), title: 'Provas e bancas', feature: 'questoes' },
+  vestibular: { load: T('vestibular'), title: 'Meu Vestibular', feature: 'questoes' },
   condutores: { load: T('condutores'), title: 'Formação de Condutores', feature: 'condutores' },
   resumo: { load: T('trilhas'), title: 'Resumo', props: { modo: 'resumo' } },
   admin: { legacy: L('admin'), title: 'Painel da professora', needs: 'admin.access' }
 };
 // Endereços da versão anterior continuam funcionando
-const ALIAS = { assinatura: 'planos', assinar: 'planos', plano: 'cronograma', cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', aparencia: 'perfil', inicio: 'inicio' };
+const ALIAS = { 'meu-vestibular': 'vestibular', assinatura: 'planos', assinar: 'planos', plano: 'cronograma', cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', aparencia: 'perfil', inicio: 'inicio' };
 
 export function parseHash() {
   const raw = location.hash.slice(1);
@@ -70,7 +71,7 @@ export function parseHash() {
 export const NAV = [['inicio', 'home', 'Início'], ['estudar', 'bookOpen', 'Estudar'], ['praticar', 'target', 'Praticar'], ['progresso', 'chart', 'Progresso']];
 // Menu lateral, agrupado como nas plataformas de estudo
 const MENU = [
-  [null, [['inicio', 'home', 'Início']]],
+  [null, [['inicio', 'home', 'Início'], ['vestibular', 'graduation', 'Meu Vestibular']]],
   ['Estudar', [['estudar', 'bookOpen', 'Matérias'], ['trilhas', 'route', 'Trilhas e resumos'], ['aulas', 'play', 'Aulas'], ['redacao', 'feather', 'Redação'], ['anotacoes', 'note', 'Anotações'], ['materiais', 'folder', 'Materiais']]],
   ['Praticar', [['praticar', 'target', 'Treinos'], ['questoes', 'list', 'Banco de questões'], ['provas', 'landmark', 'Provas e bancas'], ['erros', 'bandage', 'Caderno de erros'], ['flashcards', 'cards', 'Flashcards']]],
   ['Habilitação', [['condutores', 'car', 'Formação de Condutores']]],
