@@ -26,6 +26,8 @@ export const USER_TABLES = {
   exam_attempts: { kind: 'mutable', conflict: 'id', cols: ['id', 'title', 'filters', 'total', 'correct', 'started_at', 'finished_at', 'assignment_id', 'updated_at', 'deleted_at'] },
   answers: { kind: 'append', conflict: 'id', cols: ['id', 'question_id', 'option_id', 'time_spent_ms', 'used_hint', 'mode', 'exam_attempt_id', 'answered_at'] },
   study_sessions: { kind: 'append', conflict: 'id', cols: ['id', 'kind', 'subject', 'started_at', 'duration_sec'] },
+  // Períodos com o app aberto e fazendo questões (js/core/uso.js). opcional: o app funciona se o servidor ainda não tiver a tabela.
+  app_usage: { kind: 'mutable', opcional: true, conflict: 'id', cols: ['id', 'kind', 'started_at', 'ended_at', 'created_at', 'updated_at', 'deleted_at'] },
   lesson_progress: {
     kind: 'mutable', conflict: 'user_id,lesson_id', cols: ['lesson_id', 'completed_at', 'created_at', 'updated_at', 'deleted_at'],
     toRemote: r => ({ ...r, lesson_id: r.id }), fromRemote: r => ({ ...r, id: r.lesson_id })
@@ -33,7 +35,7 @@ export const USER_TABLES = {
 };
 
 // Ordem de envio respeita as chaves estrangeiras (baralho antes do cartão etc.)
-export const PUSH_ORDER = ['user_settings', 'decks', 'flashcards', 'flashcard_reviews', 'notes', 'plan_tasks', 'goals', 'favorites', 'exam_attempts', 'answers', 'study_sessions', 'lesson_progress'];
+export const PUSH_ORDER = ['user_settings', 'decks', 'flashcards', 'flashcard_reviews', 'notes', 'plan_tasks', 'goals', 'favorites', 'exam_attempts', 'answers', 'study_sessions', 'app_usage', 'lesson_progress'];
 
 // Conteúdo (somente leitura para alunos), guardado no aparelho para uso offline
 export const CONTENT_TABLES = ['areas', 'subjects', 'topics', 'exam_boards', 'questions', 'driver_materials'];

@@ -1,4 +1,4 @@
--- Educa Mais · instalação leve, estrutura 16 de 17 (gerado por scripts/gerar-sql-leve.mjs)
+-- Educa Mais · instalação leve, estrutura 16 de 18 (gerado por scripts/gerar-sql-leve.mjs)
 -- Rode os arquivos desta pasta na ordem dos números. Inclui: 20261215001600_planos_assinaturas.sql
 
 -- >>>>>>>>>> 20261215001600_planos_assinaturas.sql

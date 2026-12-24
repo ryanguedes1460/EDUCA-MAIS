@@ -14,6 +14,7 @@ import { SimuladoModal } from './praticar.js';
 import { registrar } from '../../core/atividade.js';
 import { aprovado as aprovadoCnh } from '../../lib/condutores.js';
 import { resolucao } from '../../core/resolucoes.js';
+import * as uso from '../../core/uso.js';
 
 const PAGE = 20;
 // Telas que abrem uma lista pronta e recebem a pessoa de volta no fim
@@ -212,6 +213,7 @@ function Resolver({ run, setRun, cat, onFinish, onQuit }) {
   const [fav, setFav] = useState(false);
   const [, tick] = useState(0);
   const tq = useRef(Date.now());
+  useEffect(() => { uso.emQuestao(true); return () => uso.emQuestao(false); }, []);
   useEffect(() => { setSel(run.chosen[run.i] || null); setCut(new Set()); setHint(false); setImg(null); tq.current = Date.now(); store.get('favorites', q.id).then(x => setFav(!!x && !x.deleted_at)); if (q.image_path) imageUrl(q.image_path).then(setImg); }, [run.i, q.id]);
   useEffect(() => { const t = setInterval(() => { tick(x => x + 1); if (run.limitMs && Date.now() - run.t0 >= run.limitMs) { clearInterval(t); toast('O tempo acabou! Sem resposta conta como erro.', 4000); onFinish(); } }, 1000); return () => clearInterval(t); }, [run.t0]);
   const elapsed = Date.now() - run.t0;

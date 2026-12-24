@@ -15,6 +15,7 @@ import * as controles from './core/controles.js';
 import * as plano from './core/plano.js';
 import * as protecao from './core/protecao.js';
 import * as atividade from './core/atividade.js';
+import * as uso from './core/uso.js';
 import { iniciarVisual, aplicar as aplicarVisual, telaEscura, alternarLuz } from './app/visual.js';
 import { Busca } from './app/busca.js';
 
@@ -338,6 +339,7 @@ async function boot() {
   await iniciarVisual();
   protecao.start();
   atividade.iniciar();
+  uso.iniciar();
   on('auth:change', async ({ event }) => {
     if (event === 'SIGNED_IN' && auth.state.user && store.currentScope() !== auth.state.user.id) await enterAccount();
     if (event === 'SIGNED_OUT') await leaveAccount();

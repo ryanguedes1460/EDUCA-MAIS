@@ -1,4 +1,4 @@
--- Educa Mais · instalação leve, estrutura 6 de 17 (gerado por scripts/gerar-sql-leve.mjs)
+-- Educa Mais · instalação leve, estrutura 6 de 18 (gerado por scripts/gerar-sql-leve.mjs)
 -- Rode os arquivos desta pasta na ordem dos números. Inclui: 20261124000600_admin_questoes.sql
 
 -- >>>>>>>>>> 20261124000600_admin_questoes.sql

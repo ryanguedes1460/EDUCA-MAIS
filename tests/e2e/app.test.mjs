@@ -377,3 +377,51 @@ describe('telas de estudo', () => {
     await context.close();
   });
 });
+
+describe('tempo de estudo', () => {
+  const abrirQuestao = async page => { await go(page, 'questoes'); await page.click('[data-action=open]'); await page.waitForSelector('.opt'); };
+
+  test('mede o app aberto e as questões, mostra na Sala de foco e guarda na conta', async () => {
+    const { context, page } = await newPage();
+    await entrarAluno(page);
+    await abrirQuestao(page);
+    await page.waitForTimeout(7000);
+    await go(page, 'foco');
+    await page.click('.seg button:has-text("Tempo de estudo")');
+    await page.waitForSelector('#tempoTotais');
+    const hoje = await page.innerText('#tempoTotais tbody tr:first-child');
+    assert.match(hoje, /Hoje\s+(\d+ s|\d+ min)\s+([7-9]|[1-5]\d) s\s+([7-9]|[1-5]\d) s\s+1/);
+    assert.match(await page.innerText('#tempoHorarios'), /aberto agora/);
+    await page.click('.seg button:has-text("2 anos")');
+    await page.waitForSelector('.tg-col');
+    await waitSynced(page, 20000);
+    const id = await page.evaluate(() => Object.keys(localStorage).find(k => k.startsWith('em:uso:')).split(':')[2]);
+    assert.equal(sql(`select count(*) from public.app_usage where user_id = '${id}' and kind = 'questoes'`), '1');
+    // Sair da conta envia o que faltava e não deixa os dados neste aparelho
+    await go(page, 'conta');
+    await page.click('[data-action=logout]');
+    await page.waitForSelector('html[data-view="entrar"]');
+    assert.equal(sql(`select count(*) from public.app_usage where user_id = '${id}' and kind = 'aberto'`), '1');
+    assert.ok(!(await page.evaluate(async () => (await indexedDB.databases()).map(d => d.name))).includes('educa-mais:' + id));
+    assert.deepEqual(page.errors, []);
+    await context.close();
+  });
+
+  test('servidor ainda sem a tabela: o resto sincroniza e o tempo continua no aparelho', async () => {
+    const { context, page } = await newPage();
+    await page.route('**/rest/v1/app_usage*', r => r.fulfill({ status: 404, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ code: 'PGRST205', message: "Could not find the table 'public.app_usage' in the schema cache" }) }));
+    await entrarAluno(page);
+    await abrirQuestao(page);
+    await page.waitForTimeout(6000);
+    await go(page, 'foco');           // sem o service worker, a tela precisa ter sido aberta antes
+    await context.setOffline(true);   // também funciona sem internet
+    await go(page, 'foco/tempo');
+    assert.match(await page.innerText('#tempoTotais'), /Hoje/);
+    await context.setOffline(false);
+    await waitSynced(page, 30000);
+    await go(page, 'anotacoes');
+    await go(page, 'foco/tempo');
+    assert.match(await page.innerText('#tempoResumo'), /([6-9]|[1-9]\d) s\s+fazendo questões/);
+    await context.close();
+  });
+});

@@ -1,4 +1,4 @@
--- Educa Mais · instalação leve, estrutura 12 de 17 (gerado por scripts/gerar-sql-leve.mjs)
+-- Educa Mais · instalação leve, estrutura 12 de 18 (gerado por scripts/gerar-sql-leve.mjs)
 -- Rode os arquivos desta pasta na ordem dos números. Inclui: 20261128001200_catalogo_provas.sql
 
 -- >>>>>>>>>> 20261128001200_catalogo_provas.sql

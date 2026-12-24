@@ -40,7 +40,7 @@ Detalhes e regras: [SISTEMA_PROFESSORES.md](SISTEMA_PROFESSORES.md).
 **Estudo do aluno** (cada um só vê as próprias linhas)
 - `answers`: cada resposta (questão, alternativa, acerto **corrigido pelo servidor**, tempo, dica usada, modo, simulado). Só pode ser acrescentada, nunca alterada.
 - `exam_attempts`: simulados (questões, acertos, início, fim).
-- `favorites`, `decks` (coleções), `flashcards` (com dados da revisão espaçada), `flashcard_reviews` (histórico de revisões), `notes`, `plan_tasks` (cronograma), `goals` (metas), `study_sessions` (tempo de estudo).
+- `favorites`, `decks` (coleções), `flashcards` (com dados da revisão espaçada), `flashcard_reviews` (histórico de revisões), `notes`, `plan_tasks` (cronograma), `goals` (metas), `study_sessions` (tempo de estudo), `app_usage` (períodos com o app aberto e fazendo questões).
 
 **Segurança**
 - `audit_log` (ações administrativas), `security_events`, `rate_counters` (limites de uso).
