@@ -39,7 +39,7 @@ export function limpar(v) {
 }
 
 let daPlataforma = null;               // visual que a administração definiu para todos
-const fotos = new Map();               // id da foto > endereço blob:
+const fotos = new Map();               // id da foto > { blob, url: endereço blob: }
 const pessoal = s => limpar((Array.isArray(s.custom_themes) ? s.custom_themes : []).find(t => t?.nexus));
 
 export const altoContraste = (s = aparencia.settings()) => s.theme === 'contrast';
@@ -77,7 +77,7 @@ export function aplicar(previa) {
         '--text': c.text, '--muted': c.muted, '--faint': c.faint, '--accent': c.accent, '--accent2': c.accent, '--accent-ink': tinta(c.accent), '--glow': rgba(c.accent, 0.25), '--fundo-cor2': c.cor2 };
       for (const [k, x] of Object.entries(vars)) st.setProperty(k, x);
     }
-    if (root.dataset.fundo === 'foto') { st.setProperty('--fundo-foto', `url("${fotos.get(v.foto)}")`); st.setProperty('--fundo-veu', rgba(c.bg, c.veu)); }
+    if (root.dataset.fundo === 'foto') { st.setProperty('--fundo-foto', `url("${fotos.get(v.foto).url}")`); st.setProperty('--fundo-veu', rgba(c.bg, c.veu)); }
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim() || ESCURO.bg;
@@ -134,7 +134,7 @@ function paraBlob(data) {
 function registrar(f) {
   if (!f?.id || fotos.has(f.id)) return;
   const b = paraBlob(f.data);
-  if (b) fotos.set(f.id, URL.createObjectURL(b));
+  if (b) fotos.set(f.id, { blob: b, url: URL.createObjectURL(b) });
 }
 /** Usa uma foto da pessoa como plano de fundo. A foto fica só neste aparelho. */
 export async function usarFoto(arquivo) {
@@ -171,7 +171,7 @@ export async function publicarVisual() {
   const v = visualAtual();
   if (v.fundo === 'foto') {
     if (!fotoDisponivel(v)) throw new Error('A foto de fundo não está neste aparelho. Escolha a foto de novo e publique.');
-    const data = await reduzir(await (await fetch(fotos.get(v.foto))).blob(), 1600, 400000);
+    const data = await reduzir(fotos.get(v.foto).blob, 1600, 400000);
     const { error } = await sb.from('app_settings').upsert({ key: 'visual.foto', value: { id: v.foto, data }, description: 'Foto de fundo da plataforma (Perfil > Visual da plataforma).', is_public: true });
     if (error) throw error;
   }

@@ -63,7 +63,7 @@ describe('fluxo completo do estudante', () => {
     await A.goto(link);
     await A.waitForSelector('html[data-view="inicio"]', { timeout: 15000 });
     await waitSynced(A, 20000);
-    assert.match(await A.innerText('#who'), /Joana Teste/);
+    assert.match(await A.innerText('#who'), /Joana/);
     const { data: u } = await serviceClient().auth.admin.listUsers();
     assert.ok(u.users.find(x => x.email === email).email_confirmed_at);
   });

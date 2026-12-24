@@ -99,7 +99,7 @@ describe('professores, turmas e listas', () => {
     await login(page, alunoEmail, 'alunoSenha1');
     // a questão privada não aparece no banco geral
     await go(page, 'questoes');
-    await page.fill('[name=q]', `lista e2e ${tag}`);
+    await page.fill('input[type=search]', `lista e2e ${tag}`);
     await page.waitForSelector('text=Nenhuma questão com esses filtros');
 
     await go(page, 'turmas');
@@ -145,7 +145,7 @@ describe('professores, turmas e listas', () => {
     await login(page, alunoEmail, 'alunoSenha1');
     // sem service worker neste contexto: carrega antes o código das telas usadas
     await go(page, 'questoes');
-    await page.waitForSelector('#filters');
+    await page.waitForSelector('input[type=search]');
     await go(page, 'turmas');
     await page.waitForSelector(`text=Lista ${tag}`);
     await context.setOffline(true);

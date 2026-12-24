@@ -7,6 +7,7 @@ import * as auth from '../core/auth.js';
 
 const TELAS = [
   ['objetivo', '🎯', 'Meu objetivo', 'nota de corte, prova, plano para passar, vestibular, concurso'],
+  ['vestibular', '🎓', 'Meu Vestibular', 'minhas 5 faculdades, questões do dia, treino intensivo, flashcards exclusivos, FUVEST, Unicamp, UEMA, ENEM'],
   ['trilhas', '🧠', 'Trilhas, resumos e mapas mentais', 'ensino médio completo, revisão, conteúdos que mais caem'],
   ['condutores', '🚗', 'Formação de Condutores (CNH)', 'DETRAN, habilitação, carteira de motorista, placas de trânsito, legislação, direção defensiva, simulado'],
   ['provas', '🏛️', 'Provas e bancas', 'ENEM oficial, vestibulares, concursos de Imperatriz, saúde, educação'],

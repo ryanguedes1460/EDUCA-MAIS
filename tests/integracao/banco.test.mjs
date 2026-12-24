@@ -48,7 +48,7 @@ describe('cadastro e perfil', () => {
       assert.ok(error || data.length === 0, `anon leu ${t}`);
     }
     const { data } = await c.from('app_settings').select('key');
-    assert.ok(data.length > 0 && data.every(x => ['aviso_geral', 'cadastro_aberto', 'questoes_por_simulado', 'comentarios_ativos'].includes(x.key)));
+    assert.ok(data.length > 0 && data.every(x => ['aviso_geral', 'cadastro_aberto', 'questoes_por_simulado', 'comentarios_ativos', 'cnh_regras', 'planos.limites_gratis'].includes(x.key)));
   });
 });
 

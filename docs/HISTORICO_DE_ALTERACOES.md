@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 3.3.0 · Meu Vestibular
+**Novo**
+- **Meu Vestibular** (`#vestibular`): até 5 faculdades, questões do dia, treino intensivo, simulado por faculdade e flashcards exclusivos do plano. Detalhes em [MEU_VESTIBULAR.md](MEU_VESTIBULAR.md).
+- Banco: migração `20261224001700_meu_vestibular.sql`.
+
+**Corrigido**
+- Nas práticas, o botão "Confirmar resposta" parava de funcionar a partir da segunda questão.
+
 ## 3.2.0 (em desenvolvimento) · Planos e assinaturas
 **Novo**
 - **Planos e assinatura** (`#planos`): Grátis, Escola, Passe CNH, ENEM, Concursos, Meu Vestibular, Duo, Família e Escolas. Pagamento por Pix com QR Code e copia e cola; pedidos acompanhados na mesma tela.
