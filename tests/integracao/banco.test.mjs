@@ -48,7 +48,7 @@ describe('cadastro e perfil', () => {
       assert.ok(error || data.length === 0, `anon leu ${t}`);
     }
     const { data } = await c.from('app_settings').select('key');
-    assert.ok(data.length > 0 && data.every(x => ['aviso_geral', 'cadastro_aberto', 'questoes_por_simulado', 'comentarios_ativos'].includes(x.key)));
+    assert.ok(data.length > 0 && data.every(x => ['aviso_geral', 'cadastro_aberto', 'questoes_por_simulado', 'comentarios_ativos', 'cnh_regras', 'planos.limites_gratis'].includes(x.key)));
   });
 });
 
@@ -307,6 +307,17 @@ describe('administração', () => {
     const { data } = await ana.client.from('app_settings').select('value').eq('key', 'aviso_geral').single();
     assert.equal(data.value, 'Manutenção às 22h');
     await ryan.client.from('app_settings').update({ value: '' }).eq('key', 'aviso_geral');
+  });
+
+  test('só a administração define o visual da plataforma; todos conseguem ler', async () => {
+    const linha = { key: 'visual.padrao', value: { bg: '#0b1530', accent: '#22c55e', fundo: 'pontos' }, description: 'Visual', is_public: true };
+    assert.ok((await ana.client.from('app_settings').upsert(linha)).error, 'aluna não pode definir');
+    assert.ifError((await ryan.client.from('app_settings').upsert(linha)).error);
+    assert.ifError((await ryan.client.from('app_settings').upsert({ ...linha, value: { ...linha.value, bg: '#1b1035' } })).error);
+    const { data } = await ana.client.from('app_settings').select('value').eq('key', 'visual.padrao').single();
+    assert.equal(data.value.bg, '#1b1035');
+    assert.ifError((await ryan.client.from('app_settings').delete().in('key', ['visual.padrao', 'visual.foto'])).error);
+    assert.equal((await ana.client.from('app_settings').select('key').eq('key', 'visual.padrao')).data.length, 0);
   });
 });
 

@@ -262,7 +262,7 @@ export default {
 
       async config(box) {
         const draw = async () => {
-          const rows = await q(sb.from('app_settings').select('*').order('key'));
+          const rows = await q(sb.from('app_settings').select('*').not('key', 'like', 'visual.%').order('key'));
           setHTML(box, html`<div class="stack">${rows.map(r => html`<form class="card stack" data-key="${r.key}"><div class="row between"><b class="mono">${r.key}</b><span class="muted small">${r.updated_at ? 'alterado ' + fmtDateTime(r.updated_at) : ''}</span></div><p class="muted small">${r.description || ''}</p>
             ${typeof r.value === 'boolean' ? html`<label class="check"><input type="checkbox" name="v" ${r.value ? 'checked' : ''}> Ativado</label>` : typeof r.value === 'number' ? html`<input class="input" type="number" name="v" value="${r.value}" style="max-width:160px">` : html`<input class="input" name="v" value="${typeof r.value === 'string' ? r.value : JSON.stringify(r.value)}" maxlength="500">`}
             <div><button class="btn sm" type="submit">Salvar</button></div></form>`)}</div>`);

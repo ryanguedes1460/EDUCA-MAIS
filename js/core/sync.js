@@ -148,7 +148,7 @@ export async function pullContent() {
     if (error) throw error;
     await store.clearRaw('driver_materials'); await store.putRaw('driver_materials', data);
   } catch (e) { console.warn('materiais da Formação de Condutores', e); }
-  const { data: settings } = await sb.from('app_settings').select('key, value');
+  const { data: settings } = await sb.from('app_settings').select('key, value').neq('key', 'visual.foto');   // a foto é grande: só vem quando muda
   if (settings) await store.meta.set('app_settings', Object.fromEntries(settings.map(s => [s.key, s.value])));
   await store.meta.set('content_synced_at', new Date().toISOString());
   emit('content:change');
