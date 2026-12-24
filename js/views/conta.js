@@ -3,6 +3,7 @@ import { html, setHTML, actions, toast, confirmDialog, formDialog, friendlyError
 import * as auth from '../core/auth.js';
 import * as store from '../core/store.js';
 import * as sync from '../core/sync.js';
+import * as uso from '../core/uso.js';
 import { sb, configured } from '../core/backend.js';
 import { USER_TABLES } from '../core/tabelas.js';
 import { on } from '../core/bus.js';
@@ -15,7 +16,7 @@ export default {
   async render(el, params, ctx) {
     const draw = async () => {
       const p = auth.state.profile;
-      const [pending, rejected] = [await store.pendingCount(), await store.allRaw('rejected')];
+      const [pending, rejected] = [await sync.pendentes(), await store.allRaw('rejected')];
       let sessions = [];
       if (auth.isLogged() && navigator.onLine) sessions = await auth.listLoginSessions().catch(() => []);
       const curSession = auth.currentLoginSessionId();
@@ -89,7 +90,7 @@ export default {
       async logout() {
         // antes de sair, tenta enviar o que ainda falta
         if (navigator.onLine) await sync.syncNow().catch(() => {});
-        const pending = await store.pendingCount();
+        const pending = await sync.pendentes();
         if (pending && !(await confirmDialog(`Há ${pending} alteração(ões) ainda não enviadas (sem internet?). Se sair agora, elas ficam guardadas neste aparelho até você entrar de novo. Sair mesmo assim?`, { ok: 'Sair' }))) return;
         try { await auth.signOut('local'); } catch (e) { toast(friendlyError(e)); }
         await ctx.leaveAccount(); toast('Você saiu da conta');
@@ -116,11 +117,12 @@ export default {
       async retry() { await sync.retryRejected(); draw(); },
       async discard() { if (await confirmDialog('Descartar os registros recusados? Eles não serão enviados.', { ok: 'Descartar', danger: true })) { await sync.discardRejected(); draw(); } },
       async resetData() {
-        if (!(await confirmDialog('Apagar todo o seu histórico de estudo (respostas, flashcards, revisões, anotações, cronograma, metas e sessões)? A conta continua existindo.', { ok: 'Apagar histórico', danger: true, typed: 'APAGAR' }))) return;
+        if (!(await confirmDialog('Apagar todo o seu histórico de estudo (respostas, flashcards, revisões, anotações, cronograma, metas, sessões e tempo de uso)? A conta continua existindo.', { ok: 'Apagar histórico', danger: true, typed: 'APAGAR' }))) return;
         if (auth.isLogged()) {
           const { error } = await sb.rpc('reset_my_study_data');
           if (error) return toast(friendlyError(error));
         }
+        uso.zerar();
         for (const t of Object.keys(USER_TABLES)) if (t !== 'user_settings') await store.clearRaw(t);
         await store.clearRaw('outbox'); await store.clearRaw('rejected');
         for (const t of Object.keys(USER_TABLES)) await store.meta.set('cur:' + t, '1970-01-01T00:00:00Z');

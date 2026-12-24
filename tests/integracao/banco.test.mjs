@@ -48,7 +48,7 @@ describe('cadastro e perfil', () => {
       assert.ok(error || data.length === 0, `anon leu ${t}`);
     }
     const { data } = await c.from('app_settings').select('key');
-    assert.ok(data.length > 0 && data.every(x => ['aviso_geral', 'cadastro_aberto', 'questoes_por_simulado', 'comentarios_ativos'].includes(x.key)));
+    assert.ok(data.length > 0 && data.every(x => ['aviso_geral', 'cadastro_aberto', 'questoes_por_simulado', 'comentarios_ativos', 'cnh_regras', 'planos.limites_gratis'].includes(x.key)));
   });
 });
 
@@ -350,6 +350,26 @@ describe('limites de uso', () => {
       if (r.error) { blocked = /Limite/.test(r.error.message); break; }
     }
     assert.ok(blocked);
+  });
+});
+
+describe('tempo de uso', () => {
+  test('cada pessoa só vê e grava o seu; períodos inválidos são recusados; exporta e apaga', async () => {
+    const [a, b] = [await newUser('Tempo A'), await newUser('Tempo B')];
+    const t = Date.now() - 3600e3, iso = ms => new Date(ms).toISOString();
+    const linha = { id: uuid(), kind: 'aberto', started_at: iso(t), ended_at: iso(t + 600e3), updated_at: iso(t + 600e3) };
+    assert.ifError((await a.client.from('app_usage').upsert(linha)).error);
+    assert.ifError((await a.client.from('app_usage').upsert({ ...linha, ended_at: iso(t + 900e3), updated_at: iso(t + 900e3) })).error);
+    const { data } = await a.client.from('app_usage').select('*');
+    assert.equal(data.length, 1);
+    assert.equal(new Date(data[0].ended_at).getTime(), t + 900e3);
+    assert.equal((await b.client.from('app_usage').select('*')).data.length, 0);
+    assert.ok((await b.client.from('app_usage').insert({ ...linha, id: uuid(), user_id: a.id })).error);
+    assert.ok((await a.client.from('app_usage').insert({ ...linha, id: uuid(), ended_at: iso(t - 1000) })).error);
+    assert.ok((await a.client.from('app_usage').insert({ ...linha, id: uuid(), kind: 'outro' })).error);
+    assert.equal((await a.client.rpc('export_my_data')).data.tempo_de_uso.length, 1);
+    assert.ifError((await a.client.rpc('reset_my_study_data')).error);
+    assert.equal((await a.client.from('app_usage').select('*')).data.length, 0);
   });
 });
 

@@ -18,6 +18,8 @@ export async function teardown() { await browser?.close(); server?.close(); }
 /** Novo contexto (como outro navegador/aparelho), com coleta de erros. */
 export async function newPage(opts = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 850 }, serviceWorkers: opts.sw ? 'allow' : 'block', ...opts.context });
+  // Pula a pergunta do objetivo no primeiro acesso (como quem toca em "Responder depois")
+  await context.addInitScript(() => { try { localStorage.setItem('em:objetivo-depois', String(Date.now())); } catch {} });
   const page = await context.newPage();
   page.errors = [];
   page.on('pageerror', e => page.errors.push('pageerror: ' + e.message));

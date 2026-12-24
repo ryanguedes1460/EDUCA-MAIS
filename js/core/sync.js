@@ -17,9 +17,20 @@ function publish(patch) { Object.assign(status, patch); emit('sync:status', { ..
 
 const isNetworkError = e => !e || e instanceof TypeError || /Failed to fetch|NetworkError|Load failed|fetch/i.test(String(e?.message)) || e.status === 0 || e.status >= 500;
 
+// Tabelas opcionais que o servidor ainda não tem (migração não aplicada): os dados esperam no aparelho.
+// A lista vale até recarregar a página.
+const semTabela = new Set();
+function faltaTabela(table, e) {
+  if (!USER_TABLES[table].opcional || !(e?.code === 'PGRST205' || e?.code === '42P01')) return false;
+  semTabela.add(table); return true;
+}
+
+/** Alterações que ainda podem ser enviadas (sem contar as que esperam uma tabela que o servidor não tem). */
+export const pendentes = async () => (await store.outboxAll()).filter(e => !semTabela.has(e.table)).length;
+
 async function refreshCounts() {
   if (!store.currentScope()) return;
-  const [pending, rej] = [await store.pendingCount(), (await store.allRaw('rejected')).length];
+  const [pending, rej] = [await pendentes(), (await store.allRaw('rejected')).length];
   publish({ pending, rejected: rej });
 }
 
@@ -40,7 +51,7 @@ export async function push() {
   let sent = 0;
   for (const table of PUSH_ORDER) {
     const mine = entries.filter(e => e.table === table);
-    if (!mine.length) continue;
+    if (!mine.length || semTabela.has(table)) continue;
     const ids = [...new Set(mine.map(e => e.id))];
     const rows = (await Promise.all(ids.map(id => store.get(table, id)))).filter(Boolean);
     for (let i = 0; i < rows.length; i += 200) {
@@ -48,6 +59,7 @@ export async function push() {
       try {
         await sendBatch(table, chunk);
       } catch (e) {
+        if (faltaTabela(table, e)) break;
         if (isNetworkError(e)) throw e;
         // Erro de validação/permissão: isola a linha problemática para não travar a fila
         for (const r of chunk) {
@@ -62,6 +74,7 @@ export async function push() {
       await store.deleteRaw('outbox', mine.filter(e => done.has(e.id)).map(e => e.seq));
       sent += chunk.length;
     }
+    if (semTabela.has(table)) continue;
     // Entradas cuja linha não existe mais no aparelho
     const missing = new Set(ids.filter(id => !rows.some(r => r.id === id)));
     if (missing.size) await store.deleteRaw('outbox', mine.filter(e => missing.has(e.id)).map(e => e.seq));
@@ -73,10 +86,12 @@ export async function pull() {
   const outbox = await store.outboxAll();
   let got = 0;
   for (const table of Object.keys(USER_TABLES)) {
+    if (semTabela.has(table)) continue;
     const pend = new Set(outbox.filter(e => e.table === table).map(e => e.id));
     let cursor = await store.meta.get('cur:' + table, '1970-01-01T00:00:00Z');
     for (;;) {
       const { data, error } = await sb.from(table).select('*').gt('synced_at', cursor).order('synced_at').limit(500);
+      if (error && faltaTabela(table, error)) break;
       if (error) throw error;
       if (!data.length) break;
       const rows = [];

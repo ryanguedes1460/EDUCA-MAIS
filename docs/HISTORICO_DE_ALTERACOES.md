@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 3.3.0 (em desenvolvimento) · Tempo de estudo
+**Novo**
+- **Sala de foco > Tempo de estudo** (`#foco/tempo`): tempo com o app aberto, tempo fazendo questões, horas de estudo e quantas vezes abriu; totais de hoje, da semana, do mês e do ano; gráfico por dia, semana, mês ou ano; horários em que abriu e fechou; período à escolha (de 1 dia a 10 anos). Funciona sem internet e junta os aparelhos da conta.
+- A medição fica em `js/core/uso.js` e as contas em `js/lib/tempo.js`. O que acontece ao mesmo tempo (Pomodoro e questões, dois aparelhos) conta uma vez só.
+- Banco: migração `20261224001700_tempo_de_uso.sql` (tabela `app_usage`; entra na exportação de dados e em "apagar histórico"). Enquanto ela não roda no servidor, o tempo fica guardado só no aparelho e o resto sincroniza normalmente.
+
 ## 3.2.0 (em desenvolvimento) · Planos e assinaturas
 **Novo**
 - **Planos e assinatura** (`#planos`): Grátis, Escola, Passe CNH, ENEM, Concursos, Meu Vestibular, Duo, Família e Escolas. Pagamento por Pix com QR Code e copia e cola; pedidos acompanhados na mesma tela.

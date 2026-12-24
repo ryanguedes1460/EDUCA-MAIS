@@ -479,3 +479,48 @@ describe('Pix copia e cola (assinaturas)', async () => {
     assert.throws(() => brCode({ chave: '', nome: 'x', cidade: 'y' }));
   });
 });
+
+describe('tempo de uso e de estudo', async () => {
+  const { unir, preparar, resumo, faixas, ultimos, comecoDe, fimDe, agrupamentos, duracao } = await import('../../js/lib/tempo.js');
+  const em = (d, h, m = 0) => new Date(2026, 11, d, h, m).getTime();
+  const uso = (kind, a, b) => ({ kind, started_at: new Date(a).toISOString(), ended_at: new Date(b).toISOString() });
+  const MIN = 60e3;
+
+  test('períodos que se cruzam contam uma vez só', () => {
+    assert.deepEqual(unir([[5, 9], [0, 6], [20, 30]]), [[0, 9], [20, 30]]);
+    assert.deepEqual(unir([[0, 10], [12, 20]], 3), [[0, 20]]);
+  });
+  test('sair por menos de 5 minutos é a mesma abertura, mas o tempo fora não conta', () => {
+    const d = preparar({ usos: [uso('aberto', em(10, 8), em(10, 8, 20)), uso('aberto', em(10, 8, 24), em(10, 8, 40)), uso('aberto', em(10, 9), em(10, 9, 10))] });
+    const r = resumo(d, comecoDe('dia', em(10, 12)), fimDe('dia', em(10, 12)));
+    assert.equal(r.vezes, 2); assert.equal(r.aberto, 46 * MIN);
+    assert.equal(d.visitas[0].inicio, em(10, 8)); assert.equal(d.visitas[0].fim, em(10, 8, 40));
+  });
+  test('uso que passa da meia-noite é dividido entre os dois dias', () => {
+    const d = preparar({ usos: [uso('aberto', em(10, 23, 30), em(11, 0, 45))] });
+    const f = faixas(em(10, 0), em(12, 0), 'dia').map(x => resumo(d, x.de, x.ate));
+    assert.deepEqual(f.map(x => [x.aberto / MIN, x.vezes]), [[30, 1], [45, 0]]);
+  });
+  test('questões durante o Pomodoro não contam em dobro; sessões antigas entram, novas não repetem', () => {
+    const s = (kind, a, seg) => ({ kind, started_at: new Date(a).toISOString(), duration_sec: seg });
+    const d = preparar({
+      usos: [uso('aberto', em(10, 8), em(10, 9)), uso('questoes', em(10, 8, 10), em(10, 8, 30))],
+      sessoes: [s('foco', em(10, 8), 25 * 60), s('questoes', em(10, 8, 10), 1100), s('questoes', em(5, 8), 600)]
+    });
+    const r = resumo(d, em(10, 0), em(11, 0));
+    assert.equal(r.questoes, 20 * MIN); assert.equal(r.estudo, 30 * MIN);
+    assert.equal(resumo(d, em(5, 0), em(6, 0)).questoes, 10 * MIN);
+  });
+  test('período escolhido: 5 dias, 2 anos e meses curtos', () => {
+    const t = new Date(2026, 11, 24, 15).getTime();
+    const cinco = ultimos(5, 'dia', t);
+    assert.equal(cinco.de, em(20, 0)); assert.equal(cinco.ate, em(25, 0));
+    assert.equal(faixas(cinco.de, cinco.ate, 'dia').length, 5);
+    const dois = ultimos(2, 'ano', t);
+    assert.equal(dayKey(dois.de), '2024-12-25');
+    assert.equal(faixas(dois.de, dois.ate, 'mes').length, 25);
+    assert.deepEqual(agrupamentos(dois.de, dois.ate), ['semana', 'mes', 'ano']);
+    assert.equal(dayKey(ultimos(1, 'mes', new Date(2027, 2, 31, 9).getTime()).de), '2027-03-01');
+  });
+  test('duração em texto', () => { assert.equal(duracao(40e3), '40 s'); assert.equal(duracao(59.7 * MIN), '1 h 00'); assert.equal(duracao(185 * MIN), '3 h 05'); });
+});

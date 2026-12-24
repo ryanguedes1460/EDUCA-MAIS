@@ -5,12 +5,20 @@ import { ALL_STORES, USER_TABLES } from './tabelas.js';
 import { emit } from './bus.js';
 import { nowISO, uuid } from './util.js';
 
-const DB_VERSION = 3; // 2: progresso das aulas · 3: materiais da Formação de Condutores
+const DB_VERSION = 4; // 2: progresso das aulas · 3: materiais da Formação de Condutores · 4: tempo de uso
 let db = null, scope = null;
 
-function openDB(name) {
+async function openDB(name) {
+  const d = await openVersion(name, DB_VERSION);
+  if (ALL_STORES.every(s => d.objectStoreNames.contains(s))) return d;
+  // Banco local de uma versão mais nova, sem alguma das tabelas desta: cria as que faltam
+  const v = d.version; d.close();
+  return openVersion(name, v + 1);
+}
+
+function openVersion(name, version) {
   return new Promise((res, rej) => {
-    const req = indexedDB.open(name, DB_VERSION);
+    const req = indexedDB.open(name, version);
     req.onupgradeneeded = () => {
       const d = req.result;
       for (const s of ALL_STORES) {
@@ -22,7 +30,7 @@ function openDB(name) {
       }
     };
     req.onsuccess = () => res(req.result);
-    req.onerror = () => rej(req.error);
+    req.onerror = () => (req.error?.name === 'VersionError' && version ? openVersion(name).then(res, rej) : rej(req.error));
     req.onblocked = () => rej(new Error('Banco local bloqueado por outra aba.'));
   });
 }

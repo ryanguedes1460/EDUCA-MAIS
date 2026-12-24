@@ -5,6 +5,7 @@ import * as store from '../../core/store.js';
 import * as aparencia from '../../core/aparencia.js';
 import { catalog } from '../../core/conteudo.js';
 import { dayKey, fmtMin } from '../../core/util.js';
+import Tempo, { Abas } from './tempo.js';
 
 const MODES = [['foco', 'Foco'], ['curta', 'Pausa curta'], ['longa', 'Pausa longa']];
 // O estado do timer sobrevive à troca de tela
@@ -68,7 +69,9 @@ function toggle() {
   run(); notify();
 }
 
-export default function Foco() {
+export default function Foco({ params = [] }) { return params[0] === 'tempo' ? html`<${Tempo} />` : html`<${Sala} />`; }
+
+function Sala() {
   const [, force] = useState(0);
   const [som2, setSom] = useState(somId);
   const [todo, setTodo] = useState('');
@@ -87,6 +90,7 @@ export default function Foco() {
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
   return html`<div class="room fade-in">
     <section class="room-stage">
+      <${Abas} atual="timer" />
       <div class="row wrap" style="justify-content:center">
         <button class="btn ghost sm" onClick=${() => go('inicio')}>← Sair da sala</button>
         <div class="seg">${MODES.map(([k, n]) => html`<button class=${T.mode === k ? 'on' : ''} onClick=${() => setMode(k)}>${n}</button>`)}</div>
