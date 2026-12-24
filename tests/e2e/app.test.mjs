@@ -86,8 +86,9 @@ describe('fluxo completo do estudante', () => {
 
   test('personalização e dados aparecem em outro aparelho (memória na conta)', async () => {
     await go(A, 'perfil');
-    await A.click('button.world:has-text("Noite (padrão)")');
-    await A.click('button.swatch[aria-label="Cor #22c55e"]');
+    await A.click('button.swatch[aria-label="Cor de fundo: #0b1530"]');
+    await A.click('button.swatch[aria-label="Cor de destaque: #22c55e"]');
+    await A.click('.fundo-op:has-text("Pontinhos")');
     await go(A, 'anotacoes');
     await A.click('[data-action=new]');
     await A.fill('#noteTitle', 'Resumo de Biologia');
@@ -101,6 +102,8 @@ describe('fluxo completo do estudante', () => {
     assert.equal(await B.getAttribute('html', 'data-theme'), 'dark');
     const brand = await B.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
     assert.equal(brand, '#22c55e');
+    assert.equal(await B.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()), '#0b1530');
+    assert.equal(await B.getAttribute('html', 'data-fundo'), 'pontos');
     await go(B, 'anotacoes');
     assert.match(await B.innerText('#view'), /Resumo de Biologia/);
     await go(B, 'flashcards');
@@ -207,6 +210,35 @@ describe('administração e permissões', () => {
     assert.equal(await page.locator('#nav a[data-v=admin]').count(), 0);
     await go(page, 'admin');
     assert.equal(await page.getAttribute('html', 'data-view'), 'inicio');
+    await context.close();
+  });
+
+  test('Ryan publica cores e foto de fundo para todos; quem não escolheu o seu visual recebe', async () => {
+    const { context, page } = await newPage();
+    await login(page, adminEmail, 'adminSenha1');
+    await waitSynced(page, 60000);
+    await go(page, 'perfil');
+    await page.click('button.swatch[aria-label="Cor de fundo: #1b1035"]');
+    const png = await page.screenshot({ clip: { x: 0, y: 0, width: 400, height: 300 } });
+    await page.setInputFiles('#visual input[type=file]', { name: 'fundo.png', mimeType: 'image/png', buffer: png });
+    await page.waitForSelector('html[data-fundo="foto"]');
+    await page.click('button:has-text("Publicar meu visual para todos")');
+    await page.click('dialog [data-ok]');
+    await page.waitForSelector('button:has-text("Voltar ao original")', { timeout: 15000 });
+
+    const { context: c2, page: s } = await newPage();
+    await login(s, studentEmail, 'alunoSenha1');
+    await s.waitForSelector('html[data-fundo="foto"]', { timeout: 60000 });
+    assert.equal(await s.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()), '#1b1035');
+    await go(s, 'perfil');
+    assert.equal(await s.locator('button:has-text("Publicar meu visual para todos")').count(), 0, 'aluno não vê a parte da administração');
+    await c2.close();
+
+    await page.click('button:has-text("Voltar ao original")');
+    await page.click('dialog [data-ok]');
+    await page.waitForSelector('button:has-text("Voltar ao original")', { state: 'detached', timeout: 15000 });
+    assert.equal(sql(`select count(*) from public.app_settings where key like 'visual.%'`), '0');
+    assert.deepEqual(page.errors, []);
     await context.close();
   });
 

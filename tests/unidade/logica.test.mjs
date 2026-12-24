@@ -9,6 +9,7 @@ import { mergeRemote, toRemote, fromRemote, USER_TABLES, PUSH_ORDER } from '../.
 import { esc, html, raw, norm, dayKey } from '../../js/core/util.js';
 import { render as renderSW, renderInstaller, renderPostRestore } from '../../scripts/build.mjs';
 import seed from '../../js/data/conteudo-inicial.js';
+import { derivar, contraste, espelho, ehEscuro, mesmoLado } from '../../js/lib/cores.js';
 import { normalizar, montarPlano, notaAtual, corteSugerido } from '../../js/lib/objetivo.js';
 
 const DAY = 864e5;
@@ -523,6 +524,27 @@ describe('tempo de uso e de estudo', async () => {
     assert.equal(dayKey(ultimos(1, 'mes', new Date(2027, 2, 31, 9).getTime()).de), '2027-03-01');
   });
   test('duração em texto', () => { assert.equal(duracao(40e3), '40 s'); assert.equal(duracao(59.7 * MIN), '1 h 00'); assert.equal(duracao(185 * MIN), '3 h 05'); });
+});
+
+describe('cores escolhidas pela pessoa', () => {
+  const canais = ['00', '40', '80', 'c0', 'ff'], cores = canais.flatMap(r => canais.flatMap(g => canais.map(b => '#' + r + g + b)));
+  test('qualquer cor de fundo, com qualquer destaque, continua legível', () => {
+    for (const bg of cores) for (const accent of ['#000000', '#ffffff', '#e0a83b', '#ef4444', '#6366f1', bg]) for (const fundo of ['none', 'degrade', 'foto']) {
+      const c = derivar({ bg, accent, cor2: accent, fundo, veu: 0.5 }), fundos = [c.bg, c.bg2, c.panel, c.panel2, ...(fundo === 'degrade' ? [c.cor2] : [])];
+      for (const f of fundos) {
+        assert.ok(contraste(c.text, f) >= 4.5, `texto ${c.text} em ${f} (fundo ${bg})`);
+        assert.ok(contraste(c.muted, f) >= 4.4, `texto secundário ${c.muted} em ${f} (fundo ${bg})`);
+        assert.ok(contraste(c.accent, f) >= 3, `destaque ${c.accent} em ${f} (fundo ${bg})`);
+      }
+    }
+  });
+  test('sol e lua: o espelho de uma cor escura é claro e vice-versa', () => {
+    for (const c of cores) assert.notEqual(ehEscuro(espelho(c)), ehEscuro(c), c);
+  });
+  test('a segunda cor do degradê fica do mesmo lado do fundo', () => {
+    assert.equal(ehEscuro(mesmoLado('#ffffff', '#0b1530')), true);
+    assert.equal(ehEscuro(mesmoLado('#000000', '#ffeef4')), false);
+  });
 });
 
 describe('Meu Vestibular', async () => {
