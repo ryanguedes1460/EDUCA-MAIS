@@ -1,5 +1,5 @@
 -- =====================================================================
--- Versão 3.3: tempo de uso (Sala de foco > Tempo de estudo)
+-- Versão 3.4: tempo de uso (Sala de foco > Tempo de estudo)
 --  * app_usage guarda cada período com o app aberto ("aberto") e cada período
 --    fazendo questões ("questoes"), com a hora em que começou e terminou.
 --  * Só o dono lê e grava, como nas outras tabelas pessoais.

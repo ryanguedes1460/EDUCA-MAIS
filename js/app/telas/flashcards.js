@@ -51,7 +51,7 @@ function TemaForm({ cat, onClose }) {
   </${Modal}>`;
 }
 
-function Revisao({ cards, title, onDone }) {
+export function Revisao({ cards, title, onDone, voltar = 'Voltar às coleções' }) {
   const [queue, setQueue] = useState(() => cards.slice().sort((a, b) => (a.due_at || '').localeCompare(b.due_at || '')));
   const [flip, setFlip] = useState(false);
   const [done, setDone] = useState(0);
@@ -72,7 +72,7 @@ function Revisao({ cards, title, onDone }) {
   });
   useEffect(() => () => { const secs = Math.round((Date.now() - t0.current) / 1000); if (secs >= 30) store.append('study_sessions', { kind: 'revisao', subject: null, started_at: new Date(t0.current).toISOString(), duration_sec: Math.min(secs, 86400) }); }, []);
   const total = done + queue.length;
-  if (!c) return html`<div class="card hero center fade-in" style="max-width:640px;margin:0 auto;display:grid;justify-items:center;gap:10px"><div style="font-size:56px"><${Icon} name="trophy" size=${40} stroke=${1.5} /></div><h1>Revisão concluída!</h1><p>${done} ${done === 1 ? 'cartão revisado' : 'cartões revisados'}. Eles voltam na hora certa para você não esquecer.</p><button class="btn primary" onClick=${onDone}>Voltar às coleções</button></div>`;
+  if (!c) return html`<div class="card hero center fade-in" style="max-width:640px;margin:0 auto;display:grid;justify-items:center;gap:10px"><div style="font-size:56px"><${Icon} name="trophy" size=${40} stroke=${1.5} /></div><h1>Revisão concluída!</h1><p>${done} ${done === 1 ? 'cartão revisado' : 'cartões revisados'}. Eles voltam na hora certa para você não esquecer.</p><button class="btn primary" onClick=${onDone}>${voltar}</button></div>`;
   return html`<div class="col fade-in" style="gap:16px;max-width:760px;margin:0 auto">
     <div class="row between"><button class="btn ghost sm" onClick=${onDone}>✕ Sair</button><b>${title}</b><span class="chip num">${done}/${total}</span></div>
     <${Bar} value=${done} max=${total} />

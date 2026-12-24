@@ -1,4 +1,4 @@
--- Educa Mais · instalação leve, estrutura 2 de 17 (gerado por scripts/gerar-sql-leve.mjs)
+-- Educa Mais · instalação leve, estrutura 2 de 18 (gerado por scripts/gerar-sql-leve.mjs)
 -- Rode os arquivos desta pasta na ordem dos números. Inclui: 20261124000200_funcoes.sql
 
 -- >>>>>>>>>> 20261124000200_funcoes.sql

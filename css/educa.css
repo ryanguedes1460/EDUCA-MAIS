@@ -943,3 +943,16 @@ summary > .ico { color: var(--accent); }
 .tempo-dia { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .tempo-dia:last-child { border-bottom: 0; }
 .tempo-visita { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0 4px 12px; }
+
+/* ---------- Meu Vestibular ---------- */
+.mv-vagas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.mv-vaga { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 6px 8px; border: 1px dashed var(--line2); border-radius: var(--radius-sm); color: var(--faint); font-size: 13px; background: none; font-family: inherit; }
+.mv-vaga.on { border: 1px solid var(--accent); color: inherit; background: color-mix(in srgb, var(--accent) 10%, var(--panel)); cursor: pointer; }
+.mv-vaga b { overflow-wrap: anywhere; }
+.mv-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 380px; overflow-y: auto; }
+.mv-fac { display: flex; align-items: center; gap: 10px; padding: 10px 12px; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+.mv-fac:hover { border-color: var(--line2); }
+.mv-fac.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+.mv-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .mv-tres { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .mv-lista { grid-template-columns: 1fr; } .mv-vagas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

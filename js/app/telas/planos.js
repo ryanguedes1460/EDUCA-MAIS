@@ -62,6 +62,7 @@ function MeuPlano({ p, onChange }) {
   if (plano.pago()) return html`<section class="card pad col" style="gap:10px">
     <div class="row between wrap"><div><span class="eyebrow">Seu plano</span><h2>${p.name}</h2></div><span class="chip ok"><${Icon} name="checkCircle" size=${16} />Ativo até ${fmtDate(p.ends_at)}</span></div>
     <p class="small muted">${p.origin === 'cortesia' ? 'Plano de cortesia da Educa Mais.' : p.origin === 'escola' ? 'Plano liberado pela sua escola.' : 'Para continuar depois dessa data, pague um novo período: os dias são somados ao que ainda falta.'}</p>
+    ${(p.features || []).includes('vestibular') && html`<div><button class="btn primary" onClick=${() => go('vestibular')}><${Icon} name="graduation" size=${16} />Abrir Meu Vestibular</button></div>`}
     ${p.seats > 1 && html`<${Membros} p=${p} onChange=${onChange} />`}</section>`;
   return html`<section class="card pad col" style="gap:10px">
     <div class="row between wrap"><div><span class="eyebrow">Seu plano</span><h2>Grátis</h2></div><span class="chip">Sem limite de tempo</span></div>
@@ -73,7 +74,7 @@ function MeuPlano({ p, onChange }) {
     <p class="small muted">Flashcards, sala de foco, cronograma, trilhas e resumos continuam livres no plano grátis.</p></section>`;
 }
 
-export default function Planos() {
+export default function Planos({ params = [] }) {
   const app = useApp();
   const [p, setP] = useState(plano.plano());
   const [lista, setLista] = useState(null);
@@ -89,7 +90,7 @@ export default function Planos() {
     if (!navigator.onLine) { setErro('Sem internet. Os planos e o pagamento aparecem quando a conexão voltar.'); return; }
     const [pl, pg] = await Promise.all([sb.from('plans').select('*').eq('active', true).order('position'), sb.from('payments').select('id, plan_id, amount_cents, days, txid, status, created_at, paid_at').order('created_at', { ascending: false }).limit(20)]);
     if (pl.error) { setErro(friendlyError(pl.error)); return; }
-    setErro(''); setLista(pl.data); setPedidos(pg.data || []);
+    setErro(''); setLista(pl.data.slice().sort((a, b) => (b.id === params[0]) - (a.id === params[0]) || a.position - b.position)); setPedidos(pg.data || []);
   };
   useEffect(() => { carregar(); return on('plano:change', d => setP(d)); }, []);
 
@@ -119,7 +120,7 @@ export default function Planos() {
       <div class="grid g3 planos">${lista.map(pl => {
         const cents = periodo === 'short' ? pl.short_cents : pl.long_cents, rot = periodo === 'short' ? pl.short_label : pl.long_label;
         const pm = mensal(pl, periodo), atual = p.plan_id === pl.id;
-        return html`<article class=${'card pad col plano' + (pl.highlight ? ' destaque' : '')} style="gap:8px">
+        return html`<article class=${'card pad col plano' + ((params[0] ? pl.id === params[0] : pl.highlight) ? ' destaque' : '')} style="gap:8px">
           ${pl.highlight && html`<span class="chip accent" style="align-self:flex-start">Mais escolhido</span>`}
           <h3>${pl.name}</h3><p class="tiny faint">${pl.audience}${pl.seats > 1 ? ` · ${pl.seats} contas` : ''}</p>
           ${pl.self_service ? html`<div><span class="big-score num" style="font-size:30px">${reais(cents)}</span> <span class="small muted">${rot}</span></div>

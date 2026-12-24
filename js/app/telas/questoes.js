@@ -17,6 +17,8 @@ import { resolucao } from '../../core/resolucoes.js';
 import * as uso from '../../core/uso.js';
 
 const PAGE = 20;
+// Telas que abrem uma lista pronta e recebem a pessoa de volta no fim
+const VOLTAS = { vestibular: 'Meu Vestibular' };
 const EMPTY = { origem: '', area: '', subject: '', topic: '', level: '', difficulty: '', board: '', year: '', qtype: '', situacao: '', q: '' };
 /** Questão de prova oficial (ENEM aplicado pelo INEP), com referência real. */
 export const oficial = q => /Prova oficial/.test(q.source || '');
@@ -226,7 +228,7 @@ function Resolver({ run, setRun, cat, onFinish, onQuit }) {
     if (!run.assignment && !exam && !(await plano.podeResponder(cat, q))) { run.busy = false; return; }
     const ok = q.options.find(o => o.id === sel)?.is_correct === true;
     const res = [...run.res]; res[run.i] = ok; const chosen = [...run.chosen]; chosen[run.i] = sel;
-    setRun({ ...run, res, chosen });
+    setRun({ ...run, res, chosen, busy: false });   // libera a próxima questão
     await store.append('answers', { question_id: q.id, option_id: sel, is_correct: ok, time_spent_ms: spent(), used_hint: hint, mode: run.mode === 'revisao' ? 'revisao' : 'pratica', exam_attempt_id: run.attempt?.id || null, answered_at: nowISO() });
     registrar('questao.responder', q.code, { certa: ok, modo: run.mode });
     if (!ok && await wrongToFlashcard(q)) toast('Erro guardado como flashcard e no caderno de erros');
@@ -312,7 +314,7 @@ function Resultado({ run, cat, onBack }) {
     <section class="card pad col"><h3>Por matéria</h3>${Object.entries(by).map(([k, [a, b]]) => html`<div class="hbar"><div class="row between small"><span>${subjectIcon(k)} ${k}</span><span class="num muted">${a}/${b}</span></div><${Bar} value=${a} max=${b} ok=${a === b} /></div>`)}
       ${weak.length > 0 && html`<p class="small mt">Vale reforçar <b>${weak.join(', ')}</b>. Os erros já estão no <a href="#erros">caderno de erros</a> e nos flashcards.</p>`}</section>
     <div class="row wrap" style="justify-content:center">
-      ${run.assignment ? html`<button class="btn primary" onClick=${() => go('turmas')}>Voltar para Minhas turmas</button>` : run.cnh ? html`<button class="btn primary" onClick=${() => go('condutores', run.mode === 'simulado' ? 'simulados' : 'revisao')}>Voltar à Formação de Condutores</button>` : html`<button class="btn primary" onClick=${onBack}>Continuar praticando</button>`}
+      ${run.assignment ? html`<button class="btn primary" onClick=${() => go('turmas')}>Voltar para Minhas turmas</button>` : run.cnh ? html`<button class="btn primary" onClick=${() => go('condutores', run.mode === 'simulado' ? 'simulados' : 'revisao')}>Voltar à Formação de Condutores</button>` : VOLTAS[run.volta] ? html`<button class="btn primary" onClick=${() => go(run.volta)}>Voltar ao ${VOLTAS[run.volta]}</button>` : html`<button class="btn primary" onClick=${onBack}>Continuar praticando</button>`}
       <button class="btn" onClick=${() => setVer(!ver)}>${ver ? 'Esconder' : 'Ver'} correção</button>
       ${weak.length > 0 && html`<button class="btn ghost" onClick=${() => go('erros')}>Refazer os erros</button>`}
       <button class="btn ghost" onClick=${() => go('progresso')}>Ver progresso</button></div>
@@ -341,7 +343,7 @@ export default function Questoes({ params = [], modo }) {
     setFim(null);
     // cnh = simulado ou prática da Formação de Condutores ({ minimo: acertos para aprovar })
     const cnh = extra.cnh || att?.filters?.cnh || null;
-    setRun({ mode, qs, i: 0, res: res || [], chosen: chosen || [], t0: att ? new Date(att.started_at).getTime() : t, active: 0, attempt: att, title, limitMs, assignment, cnh });
+    setRun({ mode, qs, i: 0, res: res || [], chosen: chosen || [], t0: att ? new Date(att.started_at).getTime() : t, active: 0, attempt: att, title, limitMs, assignment, cnh, volta: extra.volta || att?.filters?.volta || null });
     window.scrollTo(0, 0);
   };
 
@@ -386,6 +388,7 @@ export default function Questoes({ params = [], modo }) {
     setRun(null);
     if (r?.assignment) return go('turmas');
     if (r?.cnh) return go('condutores');
+    if (r?.volta && VOLTAS[r.volta]) return go(r.volta);
     if (modo === 'desafio' || r?.mode === 'revisao') return go('praticar');
     history.replaceState(null, '', '#questoes');
   };
@@ -417,13 +420,13 @@ export default function Questoes({ params = [], modo }) {
         if (!(att && !att.finished_at && await resume(att, 'simulado'))) history.replaceState(null, '', '#questoes');
       } else if (p0 === 'novo-simulado') {
         const cfg = JSON.parse(sessionStorage.getItem('em:novoSimulado') || 'null'); sessionStorage.removeItem('em:novoSimulado');
-        if (cfg) await begin({ mode: 'simulado', qs: cfg.ids.map(id => c.question(id)).filter(Boolean), title: cfg.title, limitMs: cfg.min * 60e3, extra: cfg.cnh ? { cnh: cfg.cnh } : {} });
+        if (cfg) await begin({ mode: 'simulado', qs: cfg.ids.map(id => c.question(id)).filter(Boolean), title: cfg.title, limitMs: cfg.min * 60e3, extra: { ...(cfg.cnh ? { cnh: cfg.cnh } : {}), ...(cfg.volta ? { volta: cfg.volta } : {}) } });
         else history.replaceState(null, '', '#questoes');
       } else if (p0 === 'nova-pratica') {
         // prática com uma lista pronta (ex.: revisão inteligente da Formação de Condutores)
         const cfg = JSON.parse(sessionStorage.getItem('em:novaPratica') || 'null'); sessionStorage.removeItem('em:novaPratica');
         const qs = cfg ? cfg.ids.map(id => c.question(id)).filter(Boolean) : [];
-        if (qs.length) await begin({ mode: 'pratica', qs, title: cfg.title, extra: cfg.cnh ? { cnh: cfg.cnh } : {} }); else history.replaceState(null, '', '#questoes');
+        if (qs.length) await begin({ mode: 'pratica', qs, title: cfg.title, extra: { ...(cfg.cnh ? { cnh: cfg.cnh } : {}), ...(cfg.volta ? { volta: cfg.volta } : {}) } }); else history.replaceState(null, '', '#questoes');
       } else if (p0 === 'materia' && p1) setInitial({ ...EMPTY, subject: p1 });
       else if (p0 === 'banca' && p1) setInitial({ ...EMPTY, board: p1, ...(params[2] ? { year: params[2] } : {}) });
       else if (p0 === 'conteudo' && p1) { const t = c.topic(+p1); setInitial({ ...EMPTY, subject: t ? String(t.subject_id) : '', topic: p1 }); }
