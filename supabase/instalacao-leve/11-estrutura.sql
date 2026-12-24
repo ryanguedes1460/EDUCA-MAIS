@@ -1,4 +1,4 @@
--- Educa Mais · instalação leve, estrutura 11 de 16 (gerado por scripts/gerar-sql-leve.mjs)
+-- Educa Mais · instalação leve, estrutura 11 de 17 (gerado por scripts/gerar-sql-leve.mjs)
 -- Rode os arquivos desta pasta na ordem dos números. Inclui: 20261127001100_banco_grande.sql
 
 -- >>>>>>>>>> 20261127001100_banco_grande.sql

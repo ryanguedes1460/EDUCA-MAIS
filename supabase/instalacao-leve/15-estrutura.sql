@@ -1,4 +1,4 @@
--- Educa Mais · instalação leve, estrutura 15 de 16 (gerado por scripts/gerar-sql-leve.mjs)
+-- Educa Mais · instalação leve, estrutura 15 de 17 (gerado por scripts/gerar-sql-leve.mjs)
 -- Rode os arquivos desta pasta na ordem dos números. Inclui: 20261202001500_formacao_condutores.sql
 
 -- >>>>>>>>>> 20261202001500_formacao_condutores.sql
