@@ -1,11 +1,68 @@
-// Perfil: mundos visuais, cor de destaque, letra e atalhos da conta.
-import { html, useState, useApp, useData, go, PageHead, Field, Select, Bar, toast, Icon } from '../ui.js';
+// Perfil: cores, plano de fundo, letra e atalhos da conta.
+import { html, useState, useEffect, useApp, useData, go, PageHead, Field, Select, Bar, toast, Icon } from '../ui.js';
 import * as aparencia from '../../core/aparencia.js';
 import * as store from '../../core/store.js';
 import * as auth from '../../core/auth.js';
-import { WORLDS, ACCENTS, worldOf, setWorld } from '../mundos.js';
+import { on } from '../../core/bus.js';
+import { confirmDialog, friendlyError } from '../../core/util.js';
+import * as visual from '../visual.js';
 import { xpTotal, level, streakOf } from '../jogo.js';
 import { VERSION } from '../../main.js';
+
+/** Cor livre (seletor do aparelho) com atalhos. Enquanto a pessoa arrasta, a tela já muda; ao soltar, salva. */
+function Cor({ nome, dica, valor, atalhos, campo, atual }) {
+  return html`<div class="cor-campo"><label class="cor-livre"><input type="color" value=${valor} aria-label=${nome} onInput=${e => visual.aplicar({ ...atual, [campo]: e.target.value })} onChange=${e => visual.mudar({ [campo]: e.target.value })} />
+      <span><b>${nome}</b><span class="tiny muted">${dica}</span></span></label>
+    <div class="swatches">${atalhos.map(c => html`<button class="swatch" aria-pressed=${valor === c} style=${{ background: c }} aria-label=${`${nome}: ${c}`} onClick=${() => visual.mudar({ [campo]: c })}></button>`)}</div></div>`;
+}
+
+function Cores() {
+  const [, force] = useState(0);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { const f = () => force(x => x + 1), a = on('aparencia:change', f), b = on('visual:change', f); return () => { a(); b(); visual.aplicar(); }; }, []);
+  const v = visual.visualAtual(), contraste = visual.altoContraste(), origem = visual.origem();
+  const foto = async e => {
+    const arq = e.target.files?.[0]; e.target.value = '';
+    if (!arq) return;
+    setBusy(true);
+    try { await visual.usarFoto(arq); toast('Foto aplicada ao fundo'); } catch (err) { toast(err.message || 'Não consegui usar essa foto.', 4000); }
+    setBusy(false);
+  };
+  const temFoto = visual.fotoDisponivel(v);
+  return html`<section class="card pad col" id="visual"><h2>Cores e plano de fundo</h2>
+    <p class="small muted">Escolha qualquer cor. A tela muda na hora, os textos se ajustam sozinhos para continuar fáceis de ler e fica tudo salvo na sua conta.</p>
+    ${contraste ? html`<p class="banner">O alto contraste está ligado. Desligue abaixo para usar as suas cores.</p>` : html`
+    <div class="grid g2">
+      <${Cor} nome="Cor de fundo" dica="Clara ou escura, como preferir" campo="bg" valor=${v.bg} atual=${v} atalhos=${visual.CORES_FUNDO} />
+      <${Cor} nome="Cor de destaque" dica="Botões, links e ícones" campo="accent" valor=${v.accent} atual=${v} atalhos=${visual.CORES_DESTAQUE} />
+    </div>
+    <h3 style="margin-top:6px">Plano de fundo</h3>
+    <div class="fundo-grid">${visual.FUNDOS.map(([id, nome]) => id === 'foto'
+      ? html`<label class=${'fundo-op' + (v.fundo === id ? ' on' : '')}><input type="file" class="sr-only" accept="image/*" disabled=${busy} onChange=${foto} /><span class="amostra foto"><${Icon} name="plus" size=${20} /></span><span class="nm">${busy ? 'Preparando…' : v.fundo === 'foto' && temFoto ? 'Trocar foto' : nome}</span></label>`
+      : html`<button class=${'fundo-op' + (v.fundo === id ? ' on' : '')} aria-pressed=${v.fundo === id} onClick=${() => visual.mudar({ fundo: id })}><span class="amostra" data-amostra=${id}></span><span class="nm">${nome}</span></button>`)}</div>
+    ${v.fundo === 'degrade' && html`<label class="cor-livre"><input type="color" value=${v.cor2 || v.accent} aria-label="Segunda cor do degradê" onInput=${e => visual.aplicar({ ...v, cor2: e.target.value })} onChange=${e => visual.mudar({ cor2: e.target.value })} /><span><b>Segunda cor do degradê</b><span class="tiny muted">Ela é escurecida ou clareada se atrapalhar a leitura</span></span></label>`}
+    ${v.fundo === 'foto' && html`<label class="f" style="max-width:420px">Quanto a cor de fundo cobre a foto<input type="range" min="50" max="95" step="5" value=${Math.round(v.veu * 100)} onInput=${e => visual.aplicar({ ...v, veu: e.target.value / 100 })} onChange=${e => visual.mudar({ veu: e.target.value / 100 })} /></label>
+      <p class="tiny faint">${temFoto ? 'A sua foto fica só neste aparelho e sai dele quando você sai da conta. As cores vão com a sua conta para qualquer aparelho.' : 'A foto não está neste aparelho. Escolha de novo em "Minha foto" para ela aparecer aqui.'}</p>`}`}
+    <div class="row wrap" style="gap:16px;margin-top:4px">
+      <button class="btn" disabled=${origem === 'plataforma' || (origem === 'padrao' && !contraste)} onClick=${() => visual.restaurar().then(() => toast('Visual da plataforma de volta'))}>Voltar ao visual da plataforma</button>
+      <label class="check"><input type="checkbox" checked=${contraste} onChange=${e => visual.usarAltoContraste(e.target.checked)} /> Alto contraste (acessibilidade)</label></div></section>`;
+}
+
+/** Só para quem administra: define o visual de quem ainda não escolheu o seu. */
+function Plataforma() {
+  const [busy, setBusy] = useState(false);
+  const tem = !!visual.visualDaPlataforma();
+  const rodar = async (pergunta, ok, fn, feito) => {
+    if (!await confirmDialog(pergunta, { ok })) return;
+    setBusy(true);
+    try { await fn(); toast(feito); } catch (e) { toast(friendlyError(e), 4000); }
+    setBusy(false);
+  };
+  return html`<section class="card pad col"><h2>Visual da plataforma</h2>
+    <p class="small muted">Só você, que administra, vê esta parte. Monte o visual acima e publique para todos. Quem já escolheu as próprias cores continua com elas.</p>
+    <div class="row wrap"><button class="btn primary" disabled=${busy || visual.altoContraste()} onClick=${() => rodar('Usar as cores e o plano de fundo que você está vendo agora como visual da plataforma para todos? Se houver foto, ela aparece para os alunos.', 'Publicar para todos', visual.publicarVisual, 'Visual publicado para todos')}>${busy ? 'Publicando…' : 'Publicar meu visual para todos'}</button>
+      ${tem && html`<button class="btn" disabled=${busy} onClick=${() => rodar('Voltar a plataforma ao visual original do Educa Mais?', 'Voltar ao original', visual.restaurarPlataforma, 'Visual original de volta')}>Voltar ao original</button>`}</div></section>`;
+}
 
 export default function Perfil() {
   const app = useApp();
@@ -15,7 +72,6 @@ export default function Perfil() {
   const [d] = useData(async () => { const [answers, reviews, sessions, lessons, attempts] = await Promise.all(['answers', 'flashcard_reviews', 'study_sessions', 'lesson_progress', 'exam_attempts'].map(t => store.all(t))); return { answers, reviews, sessions, lessons, attempts }; }, []);
   const lv = d ? level(xpTotal(d)) : null;
   const nome = app.profile?.display_name || app.user?.email || 'Estudante';
-  const cur = worldOf(s.theme);
   const links = [
     ['🎯', 'Meu objetivo', 'Prova, meta de nota e o plano para chegar lá', 'objetivo', true],
     ['👤', 'Minha conta', 'Nome, senha, aparelhos conectados e seus dados', 'conta', auth.isLogged() || !app.configured],
@@ -33,14 +89,8 @@ export default function Perfil() {
 
     <div class="grid feature-grid">${links.map(([ic, a, b, v]) => html`<button class="card feature" onClick=${() => go(...v.split('/'))}><div class="ic"><${Icon} name=${ic} /></div><div><div class="bold">${a}</div><div class="small muted">${b}</div></div></button>`)}</div>
 
-    <section class="card pad col"><h2>Mundo visual</h2><p class="small muted">Cada mundo muda as cores, o fundo e as letras dos títulos. Fica salvo na sua conta.</p>
-      <div class="world-grid">${WORLDS.map(w => html`<button class=${'world' + (cur === w.id && s.theme !== 'auto' ? ' on' : '')} onClick=${() => { setWorld(w.id).then(() => force(x => x + 1)); }}><div class="prev" style=${{ background: `radial-gradient(circle at 80% 0%, ${w.prev[1]}55, transparent 60%), ${w.prev[0]}` }}>${w.icon}<i style=${{ background: w.prev[1] }}></i></div><div class="nm">${w.label}</div></button>`)}
-        <button class=${'world' + (s.theme === 'auto' ? ' on' : '')} onClick=${() => save({ theme: 'auto' })}><div class="prev" style="background:linear-gradient(90deg,#0e0b09 50%,#f5f7fb 50%)"><${Icon} name="moon" size=${16} /></div><div class="nm">Automático</div></button></div></section>
-
-    <section class="card pad col"><h2>Cor de destaque</h2>
-      <div class="swatches"><button class="swatch" aria-pressed=${!s.color_primary} title="Cor do mundo" style="background:conic-gradient(#e0a83b,#38bdf8,#22c55e,#ec4899,#e0a83b)" onClick=${() => save({ color_primary: null })}></button>
-        ${ACCENTS.map(c => html`<button class="swatch" aria-pressed=${s.color_primary === c} style=${{ background: c }} aria-label=${'Cor ' + c} onClick=${() => save({ color_primary: c })}></button>`)}
-        <input type="color" class="input" style="width:52px" value=${s.color_primary || '#e0a83b'} onChange=${e => save({ color_primary: e.target.value })} aria-label="Escolher outra cor" /></div></section>
+    <${Cores} />
+    ${app.logged && app.can('settings.manage') && html`<${Plataforma} />`}
 
     <section class="card pad col"><h2>Leitura e conforto</h2>
       <div class="grid g3">

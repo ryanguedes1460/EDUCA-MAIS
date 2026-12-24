@@ -14,7 +14,7 @@ const TELAS = [
   ['praticar', '🎯', 'Praticar', 'modos de treino'], ['questoes', '✏️', 'Banco de questões', 'filtros por prova, matéria, dificuldade'], ['desafio', '🔥', 'Desafio do dia', '5 questões novas todo dia'],
   ['erros', '🩹', 'Caderno de erros', 'refazer o que errou'], ['flashcards', '🃏', 'Flashcards', 'revisão espaçada'], ['foco', '⏱️', 'Sala de foco', 'pomodoro, sons, meta'],
   ['progresso', '📈', 'Progresso', 'horas, acertos, conquistas'], ['cronograma', '🗓️', 'Cronograma e metas', 'plano semanal automático'], ['anotacoes', '📝', 'Anotações', 'caderno digital'],
-  ['redacao', '✍️', 'Redação', 'temas e folha cronometrada'], ['perfil', '🎨', 'Perfil e mundos', 'tema, cor, letra'], ['conta', '👤', 'Minha conta', 'senha, aparelhos, dados'],
+  ['redacao', '✍️', 'Redação', 'temas e folha cronometrada'], ['perfil', '🎨', 'Perfil e visual', 'cores, plano de fundo, letra'], ['conta', '👤', 'Minha conta', 'senha, aparelhos, dados'],
   ['duvidas', '💬', 'Fale conosco', 'dúvidas para o professor, erros para o desenvolvedor'], ['materiais', '📄', 'Materiais', 'PDFs protegidos'], ['turmas', '🏫', 'Minhas turmas', 'listas do professor']
 ];
 

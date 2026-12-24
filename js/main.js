@@ -15,7 +15,7 @@ import * as controles from './core/controles.js';
 import * as plano from './core/plano.js';
 import * as protecao from './core/protecao.js';
 import * as atividade from './core/atividade.js';
-import { startWorlds, applyWorld, WORLDS, worldOf, setWorld } from './app/mundos.js';
+import { iniciarVisual, aplicar as aplicarVisual, telaEscura, alternarLuz } from './app/visual.js';
 import { Busca } from './app/busca.js';
 
 export const VERSION = '3.1.0-dev';
@@ -152,7 +152,9 @@ function App() {
       on('plano:change', () => force(x => x + 1)),
       on('shell:refresh', () => { force(x => x + 1); setRoute(parseHash()); }),
       on('app:update', () => setUpd(true)),
-      on('content:change', () => loadAviso())
+      on('content:change', () => loadAviso()),
+      on('aparencia:change', () => force(x => x + 1)),
+      on('visual:change', () => force(x => x + 1))
     ];
     const loadAviso = () => store.meta.get('app_settings', {}).then(s => setAviso(s?.aviso_geral || '')).catch(() => {});
     loadAviso();
@@ -199,8 +201,8 @@ function App() {
   }
   const [sIc, sLabel, sTitle, sCls] = SYNC[sst.state] || SYNC.idle;
   const nome = auth.state.profile?.display_name || auth.state.user?.email || '';
-  const w = WORLDS.find(x => x.id === worldOf(aparencia.settings().theme)) || WORLDS[0];
-  const toggleLuz = () => { const n = w.dark ? 'aurora' : 'noite'; setWorld(n); toast(w.dark ? 'Tema claro' : 'Tema escuro'); };
+  const escura = telaEscura();
+  const toggleLuz = () => alternarLuz().then(e => toast(e ? 'Visual escuro' : 'Visual claro'));
   const atual = PARENT[view] || view;
   const active = k => atual === k;
   const activeBottom = k => k === atual || (k === 'estudar' && ['trilhas', 'aulas', 'anotacoes', 'materiais', 'redacao'].includes(atual)) || (k === 'praticar' && ['questoes', 'provas', 'erros', 'flashcards'].includes(atual)) || (k === 'progresso' && ['cronograma', 'objetivo'].includes(atual));
@@ -229,7 +231,7 @@ function App() {
           <span class="spacer"></span>
           <button class="searchbtn" onClick=${() => setBusca(true)} aria-label="Buscar (Ctrl+K)"><${Icon} name="search" size=${16} /><span class="txt">Buscar questões, matérias, telas…</span><span class="kbd">Ctrl K</span></button>
           ${syncChip}
-          <button class="btn ghost icon" onClick=${toggleLuz} title=${w.dark ? 'Usar tema claro' : 'Usar tema escuro'} aria-label="Trocar tema claro ou escuro"><${Icon} name=${w.dark ? 'sun' : 'moon'} /></button>
+          <button class="btn ghost icon" onClick=${toggleLuz} title=${escura ? 'Usar visual claro' : 'Usar visual escuro'} aria-label="Trocar entre visual claro e escuro"><${Icon} name=${escura ? 'sun' : 'moon'} /></button>
           <button class="btn primary sm hide-sm" onClick=${() => go('foco')}><${Icon} name="timer" size=${16} />Estudar agora</button>
         </header>
         ${configError && html`<div class="banner-top bad" role="alert">${configError}</div>`}
@@ -283,13 +285,13 @@ async function enterAccount() {
       await sync.refreshCounts();
     } else await store.meta.set('local_rows_asked', guestRows);
   }
-  await aparencia.load(); applyWorld();
+  await aparencia.load(); aplicarVisual();
   await controles.load().catch(() => {});
   await plano.load().catch(() => {});
   chooseGuest(false);
   emit('shell:refresh');
   await sync.syncNow({ content: true });
-  await aparencia.load(); applyWorld();
+  await aparencia.load(); aplicarVisual();
   if (parseHash().view === 'entrar' || !location.hash) location.hash = '#inicio'; else emit('shell:refresh');
 }
 
@@ -300,7 +302,7 @@ async function leaveAccount() {
   if (uid && uid !== 'local' && !pending) await store.deleteScope(uid);
   await store.useScope('local');
   await ensureSeed();
-  await aparencia.load(); applyWorld();
+  await aparencia.load(); aplicarVisual();
   await controles.load();
   await plano.load().catch(() => {});
   location.hash = '#entrar';
@@ -332,7 +334,7 @@ async function boot() {
   await ensureSeed();
   await aparencia.load();
   aparencia.startWatchers();
-  startWorlds();
+  await iniciarVisual();
   protecao.start();
   atividade.iniciar();
   on('auth:change', async ({ event }) => {
