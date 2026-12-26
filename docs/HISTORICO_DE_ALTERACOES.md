@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 3.5.0 (em desenvolvimento) · Página de apresentação
+**Novo**
+- Visitante sem conta vê uma página com o que é o Educa Mais, 3 questões para experimentar, preços, garantia e perguntas frequentes. Quem já tem conta continua indo direto ao app. Detalhes em [APRESENTACAO.md](APRESENTACAO.md).
+- Título, descrição e imagem de compartilhamento para o Google e as redes, e `sitemap.xml`.
+
+**Corrigido**
+- Tela de entrada: número de questões atualizado para 23 mil, sem dizer que todas têm gabarito comentado, e link para a apresentação.
+
 ## 3.4.0 (em desenvolvimento) · Tempo de estudo
 **Novo**
 - **Sala de foco > Tempo de estudo** (`#foco/tempo`): tempo com o app aberto, tempo fazendo questões, horas de estudo e quantas vezes abriu; totais de hoje, da semana, do mês e do ano; gráfico por dia, semana, mês ou ano; horários em que abriu e fechou; período à escolha (de 1 dia a 10 anos). Funciona sem internet e junta os aparelhos da conta.

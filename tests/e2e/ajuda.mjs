@@ -28,7 +28,7 @@ export async function newPage(opts = {}) {
 }
 
 export async function open(page, hash = '') {
-  await page.goto(BASE + (hash ? '#' + hash : ''));
+  await page.goto(BASE + '#' + (hash || 'inicio'));
   await page.waitForSelector('html[data-ready="1"]', { timeout: 15000 });
 }
 

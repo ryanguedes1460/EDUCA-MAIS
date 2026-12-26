@@ -197,8 +197,8 @@ function App() {
       <section class="auth-art"><${Brand} />
         <div class="auth-pitch"><span class="eyebrow">ENEM · vestibulares · fundamental e médio</span><h1>Estude com <span class="hl">tudo num só lugar</span>.</h1>
           <p class="lead hide-sm">Questões oficiais do ENEM, simulados com nota estilo TRI, trilhas com resumos e mapas mentais, flashcards e o seu progresso salvo em qualquer aparelho. Funciona até sem internet.</p>
-          <ul class="auth-list hide-sm">${[['list', 'Mais de 21 mil questões com gabarito comentado'], ['route', 'Trilhas do ensino médio com o que mais cai'], ['chart', 'Progresso, metas e cronograma automático']].map(([ic, t]) => html`<li><${Icon} name=${ic} size=${16} />${t}</li>`)}</ul></div>
-        <span class="tiny faint hide-sm">© Educa Mais · plataforma de estudos</span></section>
+          <ul class="auth-list hide-sm">${[['list', 'Mais de 23 mil questões com gabarito'], ['route', 'Trilhas do ensino médio com o que mais cai'], ['chart', 'Progresso, metas e cronograma automático']].map(([ic, t]) => html`<li><${Icon} name=${ic} size=${16} />${t}</li>`)}</ul></div>
+        <span class="tiny faint">© Educa Mais · <a href="./">conheça a plataforma e os preços</a></span></section>
       <section class="auth-side">${content}</section></div>${modal}</${AppCtx.Provider}>`;
   }
   const [sIc, sLabel, sTitle, sCls] = SYNC[sst.state] || SYNC.idle;
@@ -330,6 +330,7 @@ async function registerSW() {
 
 // ---------------- Início ----------------
 async function boot() {
+  await window.EDUCA_PORTA;   // js/porta.js: enquanto o visitante lê a apresentação, o app espera
   try { await auth.init(); } catch (e) { console.warn(e); }
   await store.useScope('local');
   await migrateV02().catch(e => console.warn('migração v0.2', e));
