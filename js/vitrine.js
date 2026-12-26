@@ -52,4 +52,19 @@ function precos() {
     }).catch(() => {});
 }
 
-if (raiz && document.documentElement.dataset.porta === 'vitrine') { questoes(); precos(); }
+// Roleta de matérias: só é baixada quando a pessoa chega perto dela.
+function roleta() {
+  const lugar = raiz.querySelector('.v-roleta');
+  if (!lugar) return;
+  const obs = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    obs.disconnect();
+    try {
+      const [{ html, render }, { RoletaVisitante }] = await Promise.all([import('./app/ui.js'), import('./app/roleta.js')]);
+      render(html`<${RoletaVisitante} aoEscolher=${() => { location.hash = '#entrar/cadastro'; }} />`, lugar);
+    } catch (erro) { console.warn(erro); document.getElementById('v-roleta').hidden = true; }
+  }, { rootMargin: '300px' });
+  obs.observe(lugar);
+}
+
+if (raiz && document.documentElement.dataset.porta === 'vitrine') { questoes(); precos(); roleta(); }

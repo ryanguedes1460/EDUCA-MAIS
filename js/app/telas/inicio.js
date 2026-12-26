@@ -72,6 +72,8 @@ export default function Inicio() {
         .map(([ic, k, v, sub]) => html`<div class="kpi"><span class="k"><${Icon} name=${ic} size=${14} />${k}</span><span class="v">${v}</span><span class="s">${sub}</span></div>`)}
     </section>
 
+    <button class="card continue" onClick=${() => go('roleta')}><span class="ic"><${Icon} name="roleta" /></span><span class="grow"><b style="display:block;font-size:15px">Roleta de matérias</b><span class="small muted">Gire, escolha o assunto e comece a responder.</span></span><span class="btn primary sm">Girar</span></button>
+
     <div class="home-cols">
       <div class="col" style="gap:20px">
         <section class="card panel">

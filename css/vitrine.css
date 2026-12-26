@@ -99,3 +99,7 @@ html[data-porta="app"] #vitrine { display: none; }
   .v-topo .brand-name { display: none; }
   .v-seg button { padding-inline: 9px; }
 }
+
+.v-roleta { min-height: min(640px, 82vh); }
+#vitrine .roleta-lista h2 { font: 650 17px/1.3 var(--font); }
+@media (max-width: 720px) { .v-roleta { min-height: min(520px, 128vw); } #vitrine .roleta { margin: 0 -20px; } }
