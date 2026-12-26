@@ -847,6 +847,7 @@ CREATE UNIQUE INDEX questions_code ON questions (code);
 CREATE INDEX questions_data ON questions (updated_at);
 CREATE INDEX questions_dono ON questions (owner_id) WHERE owner_id IS NOT NULL;
 CREATE INDEX questions_fora ON questions (id) WHERE status <> 'published' OR visibility <> 'public';
+CREATE INDEX questions_imagem ON questions (image_path) WHERE image_path IS NOT NULL;
 CREATE INDEX questions_disciplina ON questions (subject_id);
 CREATE INDEX grupo_pessoa ON student_group_members (user_id);
 CREATE INDEX turmas_dono ON classes (owner_id);

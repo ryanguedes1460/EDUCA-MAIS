@@ -6,7 +6,7 @@
   window.EDUCA_PORTA = new Promise(function (ok) { abrir = ok; });
 
   var cfg = window.EDUCA_CONFIG || {};
-  var semServidor = !cfg.supabaseUrl || !cfg.supabaseAnonKey;   // modo local: não há conta para criar
+  var semServidor = !cfg.servidor;   // modo local: não há conta para criar
   var instalado = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   function temConta() { try { return !!localStorage.getItem('educa-mais-auth'); } catch (e) { return false; } }
   function daPagina(hash) { return !hash || hash === '#' || hash.indexOf('#v-') === 0; }   // #v-... são as seções da apresentação

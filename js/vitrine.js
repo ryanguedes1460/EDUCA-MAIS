@@ -38,8 +38,8 @@ function precos() {
   desenhar();
   // Os preços escritos na página são os do lançamento; se mudarem no banco, a página acompanha.
   const c = window.EDUCA_CONFIG || {};
-  if (!c.supabaseUrl) return;
-  fetch(`${c.supabaseUrl.replace(/\/+$/, '')}/rest/v1/plans?select=id,short_cents,long_cents,long_days&active=eq.true&self_service=eq.true`, { headers: { apikey: c.supabaseAnonKey } })
+  if (!c.servidor) return;
+  fetch(`${c.servidor}/rest/v1/plans?select=id,short_cents,long_cents,long_days&active=eq.true&self_service=eq.true`)
     .then(r => (r.ok ? r.json() : []))
     .then(lista => {
       if (!lista.length) return;

@@ -7,7 +7,7 @@ import { assinar, abrir } from './contas.js';
 const MB = 1048576, IMAGEM = /^image\/(png|jpeg|webp|gif)$/;
 const BALDES = {
   'question-images': { max: 2 * MB, tipo: IMAGEM },
-  materials: { max: 24 * MB, tipo: /^(application\/(pdf|zip|epub\+zip|msword|vnd\.[\w.+-]+)|image\/(png|jpeg|webp|gif)|text\/(plain|csv)|audio\/[\w.+-]+)$/ },
+  materials: { max: 24 * MB, tipo: /^(application\/(pdf|zip|epub\+zip|msword|vnd\.[\w.+-]+)|image\/(png|jpeg|webp|gif)|text\/(plain|csv)|audio\/[\w.+-]+|video\/(mp4|webm))$/ },
   aulas: { max: 24 * MB, tipo: /^(video\/(mp4|webm|quicktime|ogg)|audio\/[\w.+-]+|application\/pdf)$/ }
 };
 const NOME = /^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9/_.-]{1,199}$/;

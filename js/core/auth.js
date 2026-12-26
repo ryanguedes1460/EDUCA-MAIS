@@ -1,11 +1,11 @@
-// Contas: cadastro, login, logout, recuperação e troca de senha, sessões.
-// As senhas são enviadas por HTTPS ao Supabase Auth, que guarda apenas o hash (bcrypt).
-// O site nunca grava senhas.
-import { sb, configured, appUrl } from './backend.js';
+// Contas: cadastro, login, logout, ajuda e troca de senha, sessões.
+// A senha digitada não sai do aparelho: vai para o servidor só um código calculado a partir dela (senha.js).
+import { sb, configured } from './backend.js';
+import { derivarSenha } from './senha.js';
 import { emit } from './bus.js';
 import { uuid } from './util.js';
 
-export const state = { user: null, profile: null, recovery: false, urlError: '' };
+export const state = { user: null, profile: null, recovery: false };   // recovery: entrou com senha provisória e precisa criar a sua
 
 export const isLogged = () => !!state.user;
 export const isBlocked = () => state.profile?.status === 'blocked';
@@ -25,31 +25,17 @@ function registerFail() {
   setFails(f);
 }
 
-function readUrlError() {
-  const h = location.hash.slice(1), q = location.search.slice(1);
-  const p = new URLSearchParams(h.includes('=') ? h : q);
-  const d = p.get('error_description');
-  if (d) {
-    state.urlError = /expired|invalid/i.test(d) ? 'O link expirou ou já foi usado. Peça um novo.' : 'Não foi possível validar o link do e-mail.';
-    history.replaceState(null, '', appUrl());
-  }
-}
-
 export async function init() {
   if (!configured) return;
-  readUrlError();
-  const isRecoveryLink = /type=recovery/.test(location.hash);
   sb.auth.onAuthStateChange((event, session) => {
-    if (event === 'PASSWORD_RECOVERY') { state.recovery = true; emit('auth:recovery'); }
-    if (event === 'SIGNED_OUT') { state.user = null; state.profile = null; emit('auth:change', { event }); }
+    if (event === 'SIGNED_OUT') { state.user = null; state.profile = null; state.recovery = false; emit('auth:change', { event }); }
     if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') state.user = session?.user || state.user;
     if (event === 'SIGNED_IN' && session?.user && state.user?.id !== session.user.id) {
-      // Executa fora do callback (recomendação do Supabase para evitar travas)
+      // Executa fora do callback (a biblioteca trava se ele fizer pedidos)
       setTimeout(async () => { state.user = session.user; await loadProfile(); emit('auth:change', { event }); }, 0);
     }
   });
   const { data } = await sb.auth.getSession();
-  if (isRecoveryLink && data.session) state.recovery = true;
   if (data.session?.user) { state.user = data.session.user; await loadProfile().catch(() => {}); }
 }
 
@@ -58,24 +44,25 @@ export async function loadProfile() {
   const { data, error } = await sb.rpc('my_profile');
   if (error) throw error;
   state.profile = data;
+  const antes = state.recovery; state.recovery = !!data?.trocar_senha;
+  if (state.recovery && !antes) emit('auth:recovery');
   emit('auth:profile', data);
   return data;
 }
 
 export async function signUp({ email, password, name, studyProfile, accountType = 'aluno', captchaToken }) {
-  const { data, error } = await sb.auth.signUp({
-    email, password,
+  const { error } = await sb.auth.signUp({
+    email, password: await derivarSenha(email, password),
     // account_type só registra o pedido: quem decide se a conta é de professor é a administração
-    options: { emailRedirectTo: appUrl(), data: { display_name: name, study_profile: studyProfile, account_type: accountType === 'professor' ? 'professor' : 'aluno' }, captchaToken }
+    options: { data: { display_name: name, study_profile: studyProfile, account_type: accountType === 'professor' ? 'professor' : 'aluno' }, captchaToken }
   });
   if (error) throw error;
-  return { needsConfirmation: !data.session };
 }
 
 export async function signIn({ email, password, captchaToken }) {
   const wait = lockRemaining();
   if (wait) throw new Error(`Muitas tentativas. Aguarde ${wait} s para tentar de novo.`);
-  const { data, error } = await sb.auth.signInWithPassword({ email, password, options: { captchaToken } });
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: await derivarSenha(email, password), options: { captchaToken } });
   if (error) { if (/Invalid login/i.test(error.message)) registerFail(); throw error; }
   setFails({ n: 0, until: 0 });
   state.user = data.user;
@@ -94,26 +81,27 @@ export async function signOut(scope = 'local') {
   if (error && !/session/i.test(error.message)) throw error;
 }
 
+/** Avisa a administração que a pessoa esqueceu a senha (não há envio de e-mail). */
 export async function requestPasswordReset(email, captchaToken) {
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: appUrl(), captchaToken });
+  const { error } = await sb.auth.resetPasswordForEmail(email, { captchaToken });
   if (error) throw error;
 }
 
-/** Troca de senha. Fora do fluxo de recuperação, exige a senha atual (verificação de identidade). */
+/** Troca de senha. Quem entrou com senha provisória não precisa informar a atual. */
 export async function changePassword(newPassword, currentPassword) {
   if (!state.recovery) {
-    const { error: e1 } = await sb.auth.signInWithPassword({ email: state.user.email, password: currentPassword || '' });
+    const { error: e1 } = await sb.auth.signInWithPassword({ email: state.user.email, password: await derivarSenha(state.user.email, currentPassword || '') });
     if (e1) { registerFail(); throw new Error('A senha atual está incorreta.'); }
   }
-  const { error } = await sb.auth.updateUser({ password: newPassword });
+  const { error } = await sb.auth.updateUser({ password: await derivarSenha(state.user.email, newPassword) });
   if (error) throw error;
-  state.recovery = false;
+  await loadProfile();
   // Por segurança, desconecta os outros aparelhos depois de trocar a senha
   await sb.auth.signOut({ scope: 'others' }).catch(() => {});
 }
 
 export async function verifyPassword(password) {
-  const { error } = await sb.auth.signInWithPassword({ email: state.user.email, password });
+  const { error } = await sb.auth.signInWithPassword({ email: state.user.email, password: await derivarSenha(state.user.email, password) });
   if (error) throw new Error('Senha incorreta.');
 }
 
@@ -145,15 +133,17 @@ export async function startLoginSession() {
   if (!state.user) return;
   const id = uuid();
   const row = { id, device: deviceName(), user_agent: navigator.userAgent.slice(0, 300), device_id: deviceId(), platform: platform() };
-  let { error } = await sb.from('login_sessions').insert(row);
-  // servidor ainda sem as colunas novas (versão anterior do banco): grava sem elas
-  if (error && /device_id|platform|column/i.test(error.message || '')) ({ error } = await sb.from('login_sessions').insert({ id, device: row.device, user_agent: row.user_agent }));
+  const { error } = await sb.from('login_sessions').insert(row);
   if (!error) try { localStorage.setItem(lsKey(), id); } catch {}
 }
 
+let vistoEm = 0;
+/** "Visto por último" deste aparelho: no máximo uma vez a cada 10 minutos. */
 export async function touchLoginSession() {
   const id = currentLoginSessionId();
   if (!id) return startLoginSession();
+  if (Date.now() - vistoEm < 6e5) return;
+  vistoEm = Date.now();
   await sb.from('login_sessions').update({ last_seen_at: new Date().toISOString() }).eq('id', id);
 }
 

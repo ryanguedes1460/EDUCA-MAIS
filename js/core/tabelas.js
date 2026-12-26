@@ -1,4 +1,4 @@
-// Definição das tabelas sincronizadas entre o aparelho (IndexedDB) e o banco (Supabase).
+// Definição das tabelas sincronizadas entre o aparelho (IndexedDB) e o servidor (servidor/tabelas.js).
 // Cada linha local tem "id". Algumas tabelas do banco usam outra chave
 // (ex.: favoritos = user_id + question_id), por isso há conversões.
 
@@ -26,8 +26,8 @@ export const USER_TABLES = {
   exam_attempts: { kind: 'mutable', conflict: 'id', cols: ['id', 'title', 'filters', 'total', 'correct', 'started_at', 'finished_at', 'assignment_id', 'updated_at', 'deleted_at'] },
   answers: { kind: 'append', conflict: 'id', cols: ['id', 'question_id', 'option_id', 'time_spent_ms', 'used_hint', 'mode', 'exam_attempt_id', 'answered_at'] },
   study_sessions: { kind: 'append', conflict: 'id', cols: ['id', 'kind', 'subject', 'started_at', 'duration_sec'] },
-  // Períodos com o app aberto e fazendo questões (js/core/uso.js). opcional: o app funciona se o servidor ainda não tiver a tabela.
-  app_usage: { kind: 'mutable', opcional: true, conflict: 'id', cols: ['id', 'kind', 'started_at', 'ended_at', 'created_at', 'updated_at', 'deleted_at'] },
+  // Períodos com o app aberto e fazendo questões (js/core/uso.js).
+  app_usage: { kind: 'mutable', conflict: 'id', cols: ['id', 'kind', 'started_at', 'ended_at', 'created_at', 'updated_at', 'deleted_at'] },
   lesson_progress: {
     kind: 'mutable', conflict: 'user_id,lesson_id', cols: ['lesson_id', 'completed_at', 'created_at', 'updated_at', 'deleted_at'],
     toRemote: r => ({ ...r, lesson_id: r.id }), fromRemote: r => ({ ...r, id: r.lesson_id })

@@ -30,7 +30,7 @@ export function views(cat) {
       };
       const secoes = {
         async questoes(el) {
-          if (!subs().length) { setHTML(el, html`<div class="card"><p>A área de Formação de Condutores ainda não está instalada no servidor.</p><p class="small muted">Rode a migração <span class="mono">20261202001500_formacao_condutores.sql</span> e depois <span class="mono">banco-de-questoes/condutores-01.sql</span> no SQL Editor do Supabase.</p></div>`); return; }
+          if (!subs().length) { setHTML(el, html`<div class="card"><p>A área de Formação de Condutores ainda não está instalada no servidor.</p></div>`); return; }
           const f = box._cnhF || (box._cnhF = { s: '', subject: '', status: '' });
           let query = sb.from('questions').select('id, code, statement, subject_id, topic_id, difficulty, status, board_id, source, updated_at').in('subject_id', subs().map(s => s.id)).order('code').limit(1000);
           if (f.subject) query = query.eq('subject_id', +f.subject);

@@ -103,8 +103,7 @@ export function friendlyError(e) {
   const m = String(e?.message || e || '');
   if (/Failed to fetch|NetworkError|network/i.test(m)) return 'Sem conexão com o servidor. Tente de novo quando a internet voltar.';
   if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
-  if (/Email not confirmed/i.test(m)) return 'Confirme seu e-mail antes de entrar. Procure a mensagem na sua caixa de entrada (e no spam).';
-  if (/User already registered|already been registered/i.test(m)) return 'Já existe uma conta com este e-mail. Tente entrar ou recuperar a senha.';
+  if (/User already registered|already been registered/i.test(m)) return 'Já existe uma conta com este e-mail. Tente entrar ou use "Esqueci a senha".';
   if (/Password should be|weak|at least/i.test(m)) return 'Senha fraca: use pelo menos 8 caracteres, com letras e números.';
   if (/rate limit|too many|429|Limite/i.test(m)) return 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.';
   if (/New password should be different/i.test(m)) return 'A nova senha precisa ser diferente da atual.';

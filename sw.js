@@ -3,10 +3,10 @@
 // Regras:
 //  * Arquivos do app: guardados na instalação; servidos do cache e atualizados em segundo plano.
 //  * Página: tenta a rede primeiro (versão nova), senão usa a guardada.
-//  * Supabase (dados, login, arquivos privados): NUNCA passa pelo cache. Dados pessoais
-//    ficam no IndexedDB de cada conta, e credenciais só no armazenamento do Supabase.
+//  * Servidor (/auth, /rest e /storage: login, dados e arquivos privados): NUNCA passa pelo cache.
+//    Dados pessoais ficam no IndexedDB de cada conta.
 //  * Atualização controlada: a versão nova espera o usuário tocar em "Atualizar agora".
-const VERSION = 'bfe8ac6c7b54';
+const VERSION = 'b469fbfc60db';
 const CACHE = 'educa-mais-' + VERSION;
 const ASSETS = [
   './',
@@ -54,6 +54,7 @@ const ASSETS = [
   './js/core/plano.js',
   './js/core/protecao.js',
   './js/core/resolucoes.js',
+  './js/core/senha.js',
   './js/core/store.js',
   './js/core/sync.js',
   './js/core/tabelas.js',
@@ -68,6 +69,7 @@ const ASSETS = [
   './js/lib/condutores.js',
   './js/lib/cores.js',
   './js/lib/cronograma.js',
+  './js/lib/duplicadas.js',
   './js/lib/editor-questao.js',
   './js/lib/graficos.js',
   './js/lib/migrar-v02.js',
@@ -183,7 +185,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === location.origin;
   const fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (!sameOrigin && !fonts) return; // Supabase e outros: direto na rede, sem cache
+  if ((!sameOrigin && !fonts) || (sameOrigin && /^\/(auth|rest|storage)\/v1\//.test(url.pathname))) return; // servidor e outros: direto na rede, sem cache
   if (sameOrigin && url.pathname.endsWith('/config.js')) { // configuração: rede primeiro
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req)));
     return;

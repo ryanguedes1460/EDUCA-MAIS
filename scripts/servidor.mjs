@@ -35,6 +35,6 @@ export function startServer(port = PORT, env = null) {
 }
 export async function ambienteLocal() {
   const { abrirBanco, abrirArquivos } = await import('../tests/apoio/d1.mjs');
-  return { DB: abrirBanco(), ARQUIVOS: abrirArquivos(), SEGREDO: 'segredo-so-para-testes-no-computador-0123456789' };
+  return { DB: abrirBanco({ grande: true }), ARQUIVOS: abrirArquivos(), SEGREDO: 'segredo-so-para-testes-no-computador-0123456789' };
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) startServer(PORT, await ambienteLocal()).then(() => console.log(`Educa Mais em http://127.0.0.1:${PORT} (banco na memória)`));

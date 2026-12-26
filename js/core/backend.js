@@ -1,29 +1,17 @@
-// Conexão com o Supabase (banco, login e arquivos).
-// A URL e a chave "anon/publishable" ficam em config.js. Essa chave é PÚBLICA por natureza:
-// ela só permite o que as regras de segurança do banco (RLS) autorizam.
-// Nunca coloque a chave "service_role"/"secret" no site.
+// Conexão com o servidor do Educa Mais (contas, dados e arquivos). O código dele está em servidor/.
+// A biblioteca vendor/supabase.js é só a "forma de pedir": o servidor entende o mesmo formato, mas é nosso, no Cloudflare.
 const cfg = window.EDUCA_CONFIG || {};
 
 export const config = {
-  url: String(cfg.supabaseUrl || '').trim().replace(/\/+$/, ''),
-  key: String(cfg.supabaseAnonKey || '').trim(),
+  url: String(cfg.servidor || '').trim().replace(/\/+$/, ''),
   turnstile: String(cfg.turnstileSiteKey || '').trim()
 };
 
-const looksSecret = k => /service_role/.test(atobSafe(k.split('.')[1] || '')) || /^sb_secret_/.test(k);
-function atobSafe(s) { try { return atob(s.replace(/-/g, '+').replace(/_/g, '/')); } catch { return ''; } }
-
-export const configError = config.key && looksSecret(config.key)
-  ? 'A chave colocada em config.js é a chave SECRETA. Troque pela chave pública (anon/publishable) imediatamente e gere uma nova chave secreta no Supabase.'
-  : '';
-
-export const configured = !!(config.url && config.key && /^https?:\/\//.test(config.url) && !configError && window.supabase?.createClient);
+export const configured = !!(/^https?:\/\//.test(config.url) && window.supabase?.createClient);
 
 export const sb = configured
-  ? window.supabase.createClient(config.url, config.key, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit', storageKey: 'educa-mais-auth' },
+  ? window.supabase.createClient(config.url, 'educa-mais', {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'educa-mais-auth' },
       global: { headers: { 'x-client-info': 'educa-mais-web' } }
     })
   : null;
-
-export const appUrl = () => location.origin + location.pathname;

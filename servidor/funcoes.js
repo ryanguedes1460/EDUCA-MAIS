@@ -90,10 +90,10 @@ const F = {
     const v = `${(await linha(c.db, "SELECT valor FROM guardados WHERE chave = 'versao'")).valor}:${c.perfil.role}:${c.perfil.pending || 0}:${c.perfil.blocked_features.join()}`;
     if (a.p_versao === v) return { versao: v, igual: true };
     const pular = num(a.p_pular, 0, 1e6, 0), desde = data(a.p_desde || 0), P = 300, banco = `BETWEEN ${lit(BANCO_MIN)} AND ${lit(BANCO_MAX)}`;
-    const arquivo = a.p_arquivo ? `(q.id < ${lit(BANCO_MIN)} OR q.id > ${lit(BANCO_MAX)} OR q.updated_at > ${lit(data(a.p_arquivo))})` : '1';
+    const arquivo = a.p_arquivo ? `q.id IN (SELECT id FROM questions WHERE id < ${lit(BANCO_MIN)} UNION ALL SELECT id FROM questions WHERE id > ${lit(BANCO_MAX)} UNION ALL SELECT id FROM questions WHERE updated_at > ${lit(data(a.p_arquivo))})` : '1';   // cada parte usa um índice: sem isso, o banco inteiro seria lido a cada pedido
     const visivel = `q.status = 'published' AND ${lerQuestao(c, 'q')}`;
     const cs = [cmd(c.db, `SELECT id, code, subject_id, topic_id, level, difficulty, board_id, year, qtype, theme, statement, image_path, image_alt, explanation, hint, source, status, visibility, updated_at, opcoes
-      FROM questions q WHERE ${arquivo} AND +q.updated_at >= ?1 AND ${visivel} ORDER BY q.updated_at, q.id LIMIT ${P} OFFSET ${pular}`, desde)];
+      FROM questions q WHERE ${arquivo} AND ${a.p_arquivo ? '+' : ''}q.updated_at >= ?1 AND ${visivel} ORDER BY q.updated_at, q.id LIMIT ${P} OFFSET ${pular}`, desde)];
     if (!pular) {
       for (const t of ['areas', 'subjects', 'topics', 'exam_boards']) cs.push(cmd(c.db, `SELECT * FROM ${t}`));
       cs.push(cmd(c.db, `SELECT id, kind, subject_id, uf, title, summary, body, video_url, legal_basis, source_url, reviewed_at, duration_min, position, status, updated_at FROM driver_materials a WHERE status = 'published' AND ${TABELAS.driver_materials.ler(c, 'a')}`),

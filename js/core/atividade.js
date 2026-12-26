@@ -21,7 +21,7 @@ export function registrar(action, target = null, details = {}) {
   fila.push({ action, target: target == null ? null : String(target).slice(0, 160), details: details || {}, screen: telaAtual.slice(0, 40) || null, device_id: auth.deviceId(), at: new Date().toISOString() });
   if (fila.length > MAX) fila = fila.slice(-MAX);
   salvar();
-  clearTimeout(timer); timer = setTimeout(enviar, fila.length >= 20 ? 500 : 8000);
+  clearTimeout(timer); timer = setTimeout(enviar, fila.length >= 40 ? 500 : 45000);
 }
 
 export async function enviar() {

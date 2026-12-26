@@ -17,16 +17,8 @@ function publish(patch) { Object.assign(status, patch); emit('sync:status', { ..
 
 const isNetworkError = e => !e || e instanceof TypeError || /Failed to fetch|NetworkError|Load failed|fetch/i.test(String(e?.message)) || e.status === 0 || e.status >= 500;
 
-// Tabelas opcionais que o servidor ainda não tem (migração não aplicada): os dados esperam no aparelho.
-// A lista vale até recarregar a página.
-const semTabela = new Set();
-function faltaTabela(table, e) {
-  if (!USER_TABLES[table].opcional || !(e?.code === 'PGRST205' || e?.code === '42P01')) return false;
-  semTabela.add(table); return true;
-}
-
-/** Alterações que ainda podem ser enviadas (sem contar as que esperam uma tabela que o servidor não tem). */
-export const pendentes = async () => (await store.outboxAll()).filter(e => !semTabela.has(e.table)).length;
+/** Quantas alterações ainda não foram enviadas. */
+export const pendentes = async () => (await store.outboxAll()).length;
 
 async function refreshCounts() {
   if (!store.currentScope()) return;
@@ -51,7 +43,7 @@ export async function push() {
   let sent = 0;
   for (const table of PUSH_ORDER) {
     const mine = entries.filter(e => e.table === table);
-    if (!mine.length || semTabela.has(table)) continue;
+    if (!mine.length) continue;
     const ids = [...new Set(mine.map(e => e.id))];
     const rows = (await Promise.all(ids.map(id => store.get(table, id)))).filter(Boolean);
     for (let i = 0; i < rows.length; i += 200) {
@@ -59,7 +51,6 @@ export async function push() {
       try {
         await sendBatch(table, chunk);
       } catch (e) {
-        if (faltaTabela(table, e)) break;
         if (isNetworkError(e)) throw e;
         // Erro de validação/permissão: isola a linha problemática para não travar a fila
         for (const r of chunk) {
@@ -74,7 +65,6 @@ export async function push() {
       await store.deleteRaw('outbox', mine.filter(e => done.has(e.id)).map(e => e.seq));
       sent += chunk.length;
     }
-    if (semTabela.has(table)) continue;
     // Entradas cuja linha não existe mais no aparelho
     const missing = new Set(ids.filter(id => !rows.some(r => r.id === id)));
     if (missing.size) await store.deleteRaw('outbox', mine.filter(e => missing.has(e.id)).map(e => e.seq));
@@ -84,27 +74,24 @@ export async function push() {
 
 export async function pull() {
   const outbox = await store.outboxAll();
-  let got = 0;
-  for (const table of Object.keys(USER_TABLES)) {
-    if (semTabela.has(table)) continue;
-    const pend = new Set(outbox.filter(e => e.table === table).map(e => e.id));
-    let cursor = await store.meta.get('cur:' + table, '1970-01-01T00:00:00Z');
-    for (;;) {
-      const { data, error } = await sb.from(table).select('*').gt('synced_at', cursor).order('synced_at').limit(500);
-      if (error && faltaTabela(table, error)) break;
-      if (error) throw error;
-      if (!data.length) break;
-      const rows = [];
-      for (const rr of data) {
+  let got = 0, desde = {};
+  for (const table of Object.keys(USER_TABLES)) desde[table] = await store.meta.get('cur:' + table, '1970-01-01T00:00:00Z');
+  // Um pedido só para todas as tabelas; repete apenas as que vieram cheias (500 linhas).
+  while (Object.keys(desde).length) {
+    const { data, error } = await sb.rpc('sync_pull', { p_desde: desde });
+    if (error) throw error;
+    desde = {};
+    for (const [table, linhas] of Object.entries(data || {})) {
+      const pend = new Set(outbox.filter(e => e.table === table).map(e => e.id)), rows = [];
+      for (const rr of linhas) {
         const remote = fromRemote(table, rr);
-        const local = await store.get(table, remote.id);
-        rows.push(mergeRemote(local, remote, pend.has(remote.id)));
+        rows.push(mergeRemote(await store.get(table, remote.id), remote, pend.has(remote.id)));
       }
       await store.putRaw(table, rows);
       got += rows.length;
-      cursor = data[data.length - 1].synced_at;
+      const cursor = linhas[linhas.length - 1].synced_at;
       await store.meta.set('cur:' + table, cursor);
-      if (data.length < 500) break;
+      if (linhas.length >= 500) desde[table] = cursor;
     }
   }
   if (got) emit('store:change', { table: '*', source: 'remote' });
@@ -113,58 +100,37 @@ export async function pull() {
 
 /** Copia o conteúdo publicado para o aparelho (para estudar offline). */
 export async function pullContent() {
-  for (const t of ['areas', 'subjects', 'topics', 'exam_boards']) {
-    const { data, error } = await sb.from(t).select('*').limit(5000);
-    if (error) throw error;
-    await store.clearRaw(t);
-    await store.putRaw(t, data);
-  }
-  // Paginação por (updated_at, id): muitas questões podem ter o mesmo updated_at
-  // (ex.: o banco de questões é inserido de uma vez), então não dá para usar só "maior que".
   // Primeira vez no aparelho: o banco grande vem do arquivo do site (um download só, comprimido),
-  // em vez de milhares de linhas pela API. Depois só vem do servidor o que foi editado.
+  // em vez de milhares de linhas pelo servidor. Depois só vem do servidor o que foi editado.
   if ((await store.meta.get('banco_versao', 0)) < banco.VERSAO) {
     try {
       const b = await banco.baixar();
       for (let i = 0; i < b.questions.length; i += 1000) await store.putRaw('questions', b.questions.slice(i, i + 1000));
       await store.meta.set('banco_versao', banco.VERSAO);
+      await store.meta.set('content_versao', null);   // conferir tudo de novo com o servidor
     } catch (e) { console.warn('banco de questões pelo arquivo', e); }
   }
   const temArquivo = (await store.meta.get('banco_versao', 0)) >= banco.VERSAO;
-  const cursor = await store.meta.get('cur:questions', '1970-01-01T00:00:00Z');
-  let maxSeen = cursor;
-  for (let from = 0; ; from += 500) {
-    let q = sb.from('questions')
-      .select('id, code, subject_id, topic_id, level, difficulty, board_id, year, qtype, theme, statement, image_path, image_alt, explanation, hint, source, status, visibility, updated_at, question_options(id, question_id, position, body, is_correct)')
-      .eq('status', 'published').gte('updated_at', cursor);
-    if (temArquivo) q = q.or(`id.lt.${banco.ID_MIN},id.gt.${banco.ID_MAX},updated_at.gt.${banco.DATA}`);
-    const { data, error } = await q.order('updated_at').order('id').range(from, from + 499);
+  let cursor = await store.meta.get('cur:questions', '1970-01-01T00:00:00Z');
+  const base = { p_versao: await store.meta.get('content_versao', null), p_arquivo: temArquivo ? banco.DATA : null, p_desde: cursor };
+  let primeira = null;
+  for (let pular = 0; ;) {
+    const { data, error } = await sb.rpc('content_pull', { ...base, p_pular: pular, ...(pular ? { p_versao: null } : {}) });
     if (error) throw error;
-    if (!data.length) break;
-    await store.putRaw('questions', data.map(q => ({ ...q, options: (q.question_options || []).sort((a, b) => a.position - b.position), question_options: undefined })));
-    maxSeen = data[data.length - 1].updated_at;
-    if (data.length < 500) break;
+    if (data.igual) { await store.meta.set('content_synced_at', new Date().toISOString()); return; }
+    primeira ||= data;
+    if (data.questions.length) { await store.putRaw('questions', data.questions); cursor = data.questions[data.questions.length - 1].updated_at; }
+    if (!data.mais) break;
+    pular += data.questions.length;
   }
-  await store.meta.set('cur:questions', maxSeen);
+  for (const t of ['areas', 'subjects', 'topics', 'exam_boards', 'driver_materials']) { await store.clearRaw(t); await store.putRaw(t, primeira[t]); }
+  await store.meta.set('cur:questions', cursor);
   // Remove do aparelho questões que deixaram de estar publicadas
-  const ids = new Set();
-  for (let from = 0; ; from += 1000) {
-    const { data, error } = await sb.from('questions').select('id').eq('status', 'published').range(from, from + 999);
-    if (error) throw error;
-    data.forEach(r => ids.add(r.id));
-    if (data.length < 1000) break;
-  }
-  const local = await store.allRaw('questions');
-  const gone = local.filter(q => !ids.has(q.id)).map(q => q.id);
+  const fora = new Set(primeira.fora), retiradas = new Set(primeira.retiradas);
+  const gone = (await store.allRaw('questions')).filter(q => temArquivo && q.id >= banco.ID_MIN && q.id <= banco.ID_MAX ? retiradas.has(q.id) : !fora.has(q.id)).map(q => q.id);
   if (gone.length) await store.deleteRaw('questions', gone);
-  // Resumos, aulas e regras da Formação de Condutores (servidor sem a migração 15: mantém o que veio no arquivo)
-  try {
-    const { data, error } = await sb.from('driver_materials').select('id, kind, subject_id, uf, title, summary, body, video_url, legal_basis, source_url, reviewed_at, duration_min, position, status, updated_at').eq('status', 'published').limit(3000);
-    if (error) throw error;
-    await store.clearRaw('driver_materials'); await store.putRaw('driver_materials', data);
-  } catch (e) { console.warn('materiais da Formação de Condutores', e); }
-  const { data: settings } = await sb.from('app_settings').select('key, value').neq('key', 'visual.foto');   // a foto é grande: só vem quando muda
-  if (settings) await store.meta.set('app_settings', Object.fromEntries(settings.map(s => [s.key, s.value])));
+  await store.meta.set('app_settings', primeira.app_settings);   // sem a foto de fundo, que é grande: ela só vem quando muda
+  await store.meta.set('content_versao', primeira.versao);
   await store.meta.set('content_synced_at', new Date().toISOString());
   emit('content:change');
 }
@@ -203,7 +169,7 @@ export function start() {
   addEventListener('online', () => syncNow({ content: true }));
   addEventListener('offline', () => publish({ state: 'offline' }));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
-  setInterval(() => { if (document.visibilityState === 'visible') syncNow(); }, 60e3);
+  setInterval(() => { if (document.visibilityState === 'visible') syncNow(); }, 120e3);
   setInterval(() => { if (document.visibilityState === 'visible') syncNow({ content: true }); }, 30 * 60e3);
 }
 
