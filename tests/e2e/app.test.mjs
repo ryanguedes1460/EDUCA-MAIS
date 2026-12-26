@@ -134,7 +134,7 @@ describe('fluxo completo do estudante', () => {
     assert.equal(sql(`select count(*) from plan_tasks where title = 'Revisar química offline ${email}'`), '1');
   });
 
-  test('alterar senha exige a senha atual; recuperação por e-mail funciona', async () => {
+  test('alterar senha exige a senha atual; senha provisória pela administração funciona', async () => {
     await go(A, 'conta');
     await A.click('[data-action=password]');
     await A.fill('dialog input[name=cur]', 'senhaErrada1');

@@ -2,6 +2,10 @@
 
 ## Hospedagem no Cloudflare (em preparação)
 - `npm run publicar` monta em `dist/` só os arquivos do site (sem banco, testes e scripts), com o endereço novo no canonical, no compartilhamento e no sitemap. Passo a passo em [HOSPEDAGEM.md](HOSPEDAGEM.md).
+- Servidor próprio em `servidor/` (Pages Functions + D1 + KV) no lugar do Supabase: contas, regras de acesso, dados e arquivos. Detalhes em [SERVIDOR.md](SERVIDOR.md).
+- A senha digitada não sai mais do aparelho. Recuperação de senha pela administração, com senha provisória, no lugar do e-mail.
+- A sincronização usa um pedido só, e o app envia o registro de atividades com menos frequência, para caber no plano grátis.
+- Arquivos enviados: até 24 MB cada.
 
 ## 3.6.0 (no ar desde 26/12/2026) · Roleta de matérias
 **Novo**
