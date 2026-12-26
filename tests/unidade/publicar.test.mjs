@@ -11,7 +11,10 @@ test('pacote do Cloudflare tem todos os arquivos do app, o endereço novo e nada
   try {
     publicar(d, 'https://exemplo.test');
     for (const a of [...listAssets(), 'sw.js', 'config.js', 'conteudo/banco.json']) assert.ok(existsSync(join(d, a)), a);
-    for (const a of ['supabase', 'tests', 'scripts', 'docs', 'legado']) assert.ok(!existsSync(join(d, a)), a);
+    for (const a of ['index.js', 'contas.js', 'rest.js']) assert.ok(existsSync(join(d, '_worker.js', a)), a);
+    assert.ok(!existsSync(join(d, '_worker.js', 'semente.sql')));
+    assert.deepEqual(JSON.parse(readFileSync(join(d, '_routes.json'), 'utf8')).include, ['/auth/v1/*', '/rest/v1/*', '/storage/v1/*'], 'só o servidor conta no limite de pedidos');
+    for (const a of ['supabase', 'servidor', 'tests', 'scripts', 'docs', 'legado']) assert.ok(!existsSync(join(d, a)), a);
     for (const f of ['index.html', 'sitemap.xml', 'robots.txt']) {
       const t = readFileSync(join(d, f), 'utf8');
       assert.ok(t.includes('https://exemplo.test/'), f);

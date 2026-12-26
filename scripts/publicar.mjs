@@ -1,8 +1,8 @@
-// Monta em dist/ só o que o site precisa para ir ao ar (sem banco, testes e scripts).
+// Monta em dist/ só o que precisa ir ao ar: os arquivos do site e o servidor (sem testes e scripts).
 //   node scripts/publicar.mjs
 // O Cloudflare Pages roda este comando a cada mudança na main e publica a pasta dist/.
 // SITE_URL (opcional) é o endereço público, usado no canonical, no compartilhamento e no sitemap.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,6 +30,11 @@ export function publicar(destino = join(ROOT, 'dist'), siteUrl = process.env.SIT
 /config.js
   Cache-Control: no-cache
 `);
+  // O servidor: o Pages junta os arquivos de _worker.js/ em um programa só.
+  mkdirSync(join(destino, '_worker.js'));
+  for (const f of readdirSync(join(ROOT, 'servidor')).filter(f => f.endsWith('.js'))) cpSync(join(ROOT, 'servidor', f), join(destino, '_worker.js', f));
+  // Só estes endereços contam no limite de pedidos do servidor; o resto são arquivos, sem limite.
+  writeFileSync(join(destino, '_routes.json'), JSON.stringify({ version: 1, include: ['/auth/v1/*', '/rest/v1/*', '/storage/v1/*'], exclude: [] }));
   return url;
 }
 
