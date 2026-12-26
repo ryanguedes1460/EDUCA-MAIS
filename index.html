@@ -6,8 +6,20 @@
 <!-- Política de segurança de conteúdo: só executa scripts deste site; conexões só com o Supabase. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://pt.wikipedia.org; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob: https://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Educa Mais</title>
-<meta name="description" content="Educa Mais: plataforma de estudos com mais de 21 mil questões, simulados com nota estilo TRI, flashcards, aulas, sala de foco, redação e progresso. Funciona online e offline.">
+<title>Educa Mais: questões do ENEM, simulados e flashcards para começar grátis</title>
+<meta name="description" content="Treine com questões do ENEM, simulados com nota estimada, flashcards e cronograma. Também tem PAES UEMA, escola, concursos e CNH. Funciona sem internet. Comece grátis, sem cartão.">
+<!-- Ao trocar de domínio, atualize este endereço aqui e no sitemap.xml -->
+<link rel="canonical" href="https://ryanguedes1460.github.io/EDUCA-MAIS/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Educa Mais">
+<meta property="og:title" content="Educa Mais: questões do ENEM, simulados e flashcards para começar grátis">
+<meta property="og:description" content="Treine com questões do ENEM, simulados com nota estimada, flashcards e cronograma. Também tem PAES UEMA, escola, concursos e CNH. Funciona sem internet. Comece grátis, sem cartão.">
+<meta property="og:url" content="https://ryanguedes1460.github.io/EDUCA-MAIS/">
+<meta property="og:image" content="https://ryanguedes1460.github.io/EDUCA-MAIS/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e0b09">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/marca.svg" type="image/svg+xml">
@@ -18,14 +30,157 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;700&family=Literata:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/educa.css">
+<link rel="stylesheet" href="css/vitrine.css">
 <script src="config.js"></script>
+<script src="js/porta.js"></script>
 <script src="vendor/supabase.js" defer></script>
 <script src="vendor/preact-htm.js" defer></script>
+<script type="module" src="js/vitrine.js"></script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
+<div id="vitrine">
+  <header class="v-topo"><div class="v-larg">
+    <a class="brand" href="#v-inicio"><img class="mark" src="icons/marca.svg" width="32" height="32" alt=""><span class="brand-name">EDUCA <b>MAIS</b></span></a>
+    <nav aria-label="Seções"><a href="#v-dia">Como funciona</a><a href="#v-publicos">Para quem</a><a href="#v-precos">Preços</a><a href="#v-duvidas">Dúvidas</a></nav>
+    <a class="btn ghost v-entrar" href="#entrar">Entrar</a><a class="btn primary" href="#entrar/cadastro">Criar conta</a>
+  </div></header>
+  <main>
+    <section class="v-larg v-hero" id="v-inicio">
+      <div class="v-hero-texto">
+        <h1>Saiba o que estudar hoje</h1>
+        <p>O Educa Mais monta o seu plano do dia com questões do ENEM, simulados, flashcards e cronograma. Você abre, faz e vê onde melhorou, até sem internet.</p>
+        <div class="v-acoes"><a class="btn primary lg" href="#entrar/cadastro">Criar conta grátis</a><a class="btn lg" href="#v-precos">Ver preços</a></div>
+        <p class="v-nota">Sem cartão para começar. Nos planos pagos, 7 dias para desistir.</p>
+      </div>
+      <div class="v-prova">
+        <div class="v-prova-topo"><h3>Experimente agora</h3>
+          <div class="v-seg" role="group" aria-label="Matéria da questão"><button type="button" data-aba="mat" aria-pressed="true">Matemática</button><button type="button" data-aba="bio" aria-pressed="false">Biologia</button><button type="button" data-aba="cnh" aria-pressed="false">CNH</button></div></div>
+        <div data-questao="mat" data-certa="B">
+          <p class="v-enun">Um tênis custava R$ 240. Em novembro o preço subiu 25%. Em dezembro, a loja deu 20% de desconto sobre o novo preço. Quanto o tênis passou a custar?</p>
+          <div class="v-ops">
+            <button type="button" class="v-op" data-op="A"><b>A</b><span>R$ 228</span></button>
+            <button type="button" class="v-op" data-op="B"><b>B</b><span>R$ 240</span></button>
+            <button type="button" class="v-op" data-op="C"><b>C</b><span>R$ 252</span></button>
+            <button type="button" class="v-op" data-op="D"><b>D</b><span>R$ 288</span></button>
+            <button type="button" class="v-op" data-op="E"><b>E</b><span>R$ 300</span></button>
+          </div>
+          <div class="v-fim" role="status" hidden><b></b><p>Subir 25% é multiplicar por 1,25: 240 × 1,25 = 300. Dar 20% de desconto é multiplicar por 0,80: 300 × 0,80 = 240. O preço voltou ao início. Quem faz 25% − 20% = 5% marca R$ 252 e erra, porque cada porcentagem é sobre um valor diferente.</p></div>
+        </div>
+        <div data-questao="bio" data-certa="D" hidden>
+          <p class="v-enun">Uma lagoa recebeu esgoto sem tratamento. A água ficou verde e, semanas depois, muitos peixes morreram. O que causou diretamente a morte dos peixes?</p>
+          <div class="v-ops">
+            <button type="button" class="v-op" data-op="A"><b>A</b><span>O excesso de luz no fundo da lagoa</span></button>
+            <button type="button" class="v-op" data-op="B"><b>B</b><span>O aumento do oxigênio liberado pelas algas</span></button>
+            <button type="button" class="v-op" data-op="C"><b>C</b><span>A falta de nutrientes na água</span></button>
+            <button type="button" class="v-op" data-op="D"><b>D</b><span>A queda do oxigênio, consumido por bactérias decompositoras</span></button>
+            <button type="button" class="v-op" data-op="E"><b>E</b><span>A competição com as algas por alimento</span></button>
+          </div>
+          <div class="v-fim" role="status" hidden><b></b><p>O esgoto leva nutrientes, e as algas se multiplicam. Elas cobrem a superfície, barram a luz e morrem. As bactérias que decompõem esse material consomem o oxigênio da água, e os peixes ficam sem respirar. É a eutrofização.</p></div>
+        </div>
+        <div data-questao="cnh" data-certa="A" hidden>
+          <p class="v-enun">Dois carros chegam ao mesmo tempo a um cruzamento sem sinalização. Eles vêm de ruas que se cruzam, sem rodovia nem rotatória. Quem tem a preferência?</p>
+          <div class="v-ops">
+            <button type="button" class="v-op" data-op="A"><b>A</b><span>O que vem pela direita do outro condutor</span></button>
+            <button type="button" class="v-op" data-op="B"><b>B</b><span>O que vem pela esquerda do outro condutor</span></button>
+            <button type="button" class="v-op" data-op="C"><b>C</b><span>O que estiver em maior velocidade</span></button>
+            <button type="button" class="v-op" data-op="D"><b>D</b><span>O veículo maior</span></button>
+          </div>
+          <div class="v-fim" role="status" hidden><b></b><p>Sem sinalização, passa primeiro quem vem pela direita do condutor. Está no Código de Trânsito Brasileiro, artigo 29, inciso III. Numa rodovia ou numa rotatória a regra é outra.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="v-bloco" id="v-roleta"><div class="v-larg">
+      <div class="v-cab"><h2>Gire e escolha a matéria</h2><p>Toque em uma matéria para abrir os assuntos dela. O ENEM e os vestibulares também estão aqui.</p></div>
+      <div class="v-roleta"></div>
+    </div></section>
+    <section class="v-bloco" id="v-dia"><div class="v-larg v-dia">
+      <div class="v-cab"><h2>Um dia de estudo já organizado</h2>
+        <ul>
+          <li><h3>O plano de hoje</h3><p>Diga o seu objetivo e quanto tempo tem. O cronograma da semana sai pronto.</p></li>
+          <li><h3>O erro vira revisão</h3><p>Toda questão errada vira um flashcard, que volta antes de você esquecer.</p></li>
+          <li><h3>O tempo que rendeu</h3><p>A sala de foco marca as suas horas, e o progresso mostra o acerto por matéria.</p></li>
+        </ul></div>
+      <picture><source srcset="img/inicio-claro.webp" media="(prefers-color-scheme: light)"><img src="img/inicio-escuro.webp" width="1280" height="850" loading="lazy" alt="Tela inicial do Educa Mais, com o plano de hoje, a sequência de dias e o cronograma"></picture>
+    </div></section>
+    <section class="v-bloco" id="v-publicos"><div class="v-larg">
+      <div class="v-cab"><h2>Uma conta para cada prova da sua vida</h2><p>São mais de 23 mil questões com gabarito, do ensino fundamental ao concurso.</p></div>
+      <div class="v-publicos">
+        <div><h3>ENEM</h3><p>Mais de 2.900 questões oficiais, de 2009 a 2025, e simulados com nota estimada no estilo TRI. Quase toda a Matemática tem resolução passo a passo.</p></div>
+        <div><h3>PAES UEMA e vestibulares</h3><p>Mais de 1.300 questões próprias no estilo da UEMA e da UEMASUL. Também há treino no estilo de Fuvest, Unicamp e outras.</p></div>
+        <div><h3>Fundamental e médio</h3><p>Exercícios por matéria, trilhas, 101 resumos com mapa mental e reforço para a prova da escola.</p></div>
+        <div><h3>CNH</h3><p>Simulado de 30 questões como no Detran, 63 placas de trânsito e 351 questões explicadas.</p></div>
+        <div><h3>Concursos</h3><p>Português, raciocínio lógico, informática, direito e conhecimentos do Maranhão, com questões no estilo das provas.</p></div>
+      </div>
+    </div></section>
+    <section class="v-bloco" id="v-precos"><div class="v-larg">
+      <div class="v-cab"><h2>Preços</h2><p>Pagamento por Pix, sem fidelidade. Você tem 7 dias para desistir e receber o dinheiro de volta.</p></div>
+      <div class="v-gratis"><div><h3>Grátis, sem prazo para acabar</h3><p>20 questões por dia e 1 simulado por mês. Flashcards, cronograma, sala de foco, trilhas e resumos são livres.</p></div><a class="btn primary" href="#entrar/cadastro">Criar conta grátis</a></div>
+      <div class="v-seg" role="group" aria-label="Período do plano"><button type="button" data-periodo="curto" aria-pressed="false">Mensal</button><button type="button" data-periodo="longo" aria-pressed="true">Período longo, mais barato</button></div>
+      <div class="v-planos">
+        <article class="v-plano destaque" data-plano="enem" data-curto="2490" data-longo="19900" data-dias="365">
+          <h3>ENEM</h3>
+          <div><span class="v-valor">R$ 199</span> <span class="v-tempo">por ano</span></div>
+          <span class="v-por-mes">dá R$ 16,58 por mês</span>
+          <p>Questões e simulados sem limite, nota estimada e revisão dos seus erros.</p>
+        </article>
+        <article class="v-plano" data-plano="vestibular" data-curto="3490" data-longo="28900" data-dias="365">
+          <h3>Meu Vestibular</h3>
+          <div><span class="v-valor">R$ 289</span> <span class="v-tempo">por ano</span></div>
+          <span class="v-por-mes">dá R$ 24,08 por mês</span>
+          <p>Tudo do plano ENEM, mais treino para até 5 faculdades, com questões do dia e simulado de cada uma.</p>
+        </article>
+        <article class="v-plano" data-plano="familia" data-curto="4490" data-longo="39900" data-dias="365">
+          <h3>Família</h3>
+          <div><span class="v-valor">R$ 399</span> <span class="v-tempo">por ano</span></div>
+          <span class="v-por-mes">dá R$ 33,25 por mês</span>
+          <p>Até 4 contas da casa, cada uma com o próprio progresso. Inclui escola, ENEM, concursos e CNH.</p>
+        </article>
+      </div>
+      <div class="v-planos v-outros">
+        <article class="v-plano" data-plano="escola" data-curto="1490" data-longo="11900" data-dias="365">
+          <h3>Escola</h3>
+          <div><span class="v-valor">R$ 119</span> <span class="v-tempo">por ano</span></div>
+          <span class="v-por-mes">dá R$ 9,92 por mês</span>
+          <p>Fundamental e médio.</p>
+        </article>
+        <article class="v-plano" data-plano="cnh" data-curto="1490" data-longo="2990" data-dias="90">
+          <h3>Passe CNH</h3>
+          <div><span class="v-valor">R$ 29,90</span> <span class="v-tempo">por 90 dias</span></div>
+          <span class="v-por-mes"></span>
+          <p>Prova teórica do Detran.</p>
+        </article>
+        <article class="v-plano" data-plano="concursos" data-curto="2990" data-longo="24900" data-dias="365">
+          <h3>Concursos</h3>
+          <div><span class="v-valor">R$ 249</span> <span class="v-tempo">por ano</span></div>
+          <span class="v-por-mes">dá R$ 20,75 por mês</span>
+          <p>Por matéria e estilo de prova.</p>
+        </article>
+        <article class="v-plano" data-plano="duo" data-curto="3490" data-longo="28900" data-dias="365">
+          <h3>Duo</h3>
+          <div><span class="v-valor">R$ 289</span> <span class="v-tempo">por ano</span></div>
+          <span class="v-por-mes">dá R$ 24,08 por mês</span>
+          <p>Duas contas, com CNH incluída.</p>
+        </article>
+      </div>
+    </div></section>
+    <section class="v-bloco v-faq" id="v-duvidas"><div class="v-larg">
+      <div class="v-cab"><h2>Perguntas frequentes</h2></div>
+      <details><summary>O que está incluído no plano grátis?</summary><p>20 questões e 20 questões de CNH por dia, 1 simulado por mês e 1 simulado de CNH por semana. Flashcards, sala de foco, cronograma, trilhas e resumos ficam livres. Não pedimos cartão.</p></details>
+      <details><summary>Como eu pago?</summary><p>Por Pix, com QR Code ou copia e cola. Nossa equipe confere o pagamento e libera o plano, normalmente no mesmo dia. A assinatura não renova sozinha.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para desistir e receber o dinheiro de volta.</p></details>
+      <details><summary>Funciona sem internet?</summary><p>Sim. Depois de abrir com internet uma vez, você estuda sem conexão. O progresso vai para a sua conta quando a internet voltar.</p></details>
+      <details><summary>Preciso baixar algum aplicativo?</summary><p>Não. Abre no navegador do celular, do tablet ou do computador. Se quiser, dá para instalar o Educa Mais na tela inicial.</p></details>
+      <details><summary>Quando posso começar?</summary><p>Crie a conta e confirme o seu e-mail. Depois a nossa equipe libera o acesso.</p></details>
+      <details><summary>As questões são oficiais?</summary><p>As do ENEM são das provas oficiais. As de vestibulares, concursos e CNH foram escritas por nós no estilo de cada prova.</p></details>
+      <details><summary>Menores de 18 anos podem usar?</summary><p>Podem, com autorização do responsável, que também deve fazer o pagamento.</p></details>
+    </div></section>
+    <section class="v-bloco"><div class="v-larg v-final"><h2>Comece com 20 questões hoje</h2><a class="btn primary lg" href="#entrar/cadastro">Criar conta grátis</a></div></section>
+  </main>
+  <footer class="v-rodape"><div class="v-larg"><p>© 2026 Educa Mais</p><p>A nota dos simulados é uma estimativa. O Educa Mais não tem ligação com o INEP, as universidades nem o Detran.</p></div></footer>
+</div>
 <div id="app"><div class="boot"><div><img src="icons/marca.svg" width="56" height="56" alt="" class="boot-mark"><div class="small">Carregando a Educa Mais…</div></div></div></div>
-<noscript><p style="padding:24px">A Educa Mais precisa de JavaScript ativado.</p></noscript>
+<noscript><p style="padding:24px">Para responder às questões e entrar na conta, ative o JavaScript no navegador.</p></noscript>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

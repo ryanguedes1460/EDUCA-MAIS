@@ -914,7 +914,6 @@ summary > .ico { color: var(--accent); }
 /* ---------- Roleta de matérias ---------- */
 .roleta { position: relative; height: min(640px, 82vh); min-height: 500px; border-radius: var(--radius); overflow: hidden; }
 .roleta canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.roleta.aberta canvas { -webkit-mask-image: linear-gradient(transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(transparent, #000 4%, #000 96%, transparent); }
 .roleta-centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 180px; display: grid; justify-items: center; gap: 4px; text-align: center; pointer-events: none; }
 .roleta-centro > b { font-size: 22px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
 .roleta-centro > span { font-size: 13px; color: var(--muted); min-height: 1.5em; }

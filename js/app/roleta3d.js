@@ -66,17 +66,17 @@ async function figuras(itens, cores, fonte) {
   itens.forEach((it, i) => tons(it).forEach(([fundo, tinta], k) => {
     const x = (i % COLS) * CW, y = (Math.floor(i / COLS) + k * lin) * CH;
     g.fillStyle = fundo; g.fillRect(x, y, CW, CH);
-    if (icones[i * 2 + k]) g.drawImage(icones[i * 2 + k], x + 70, y + 58, 116, 116);
+    if (icones[i * 2 + k] && !it.sigla) g.drawImage(icones[i * 2 + k], x + 70, y + 58, 116, 116);
     g.fillStyle = tinta; g.textAlign = 'center'; g.textBaseline = 'middle';
     const escrever = tam => { g.font = `600 ${tam}px ${fonte}`; };
     // nome em até 2 linhas, sem passar da largura do cartão
-    const palavras = it.nome.split(' '); let linhas = [it.nome], tam = 38; escrever(tam);
+    const palavras = it.nome.split(' '); let linhas = [it.nome], tam = it.sigla ? 54 : 38; escrever(tam);
     if (palavras.length > 1 && g.measureText(it.nome).width > CW - 34) {
       let melhor = Infinity;
       for (let c = 1; c < palavras.length; c++) { const l = [palavras.slice(0, c).join(' '), palavras.slice(c).join(' ')], m = Math.max(...l.map(t => g.measureText(t).width)); if (m < melhor) { melhor = m; linhas = l; } }
     }
     while (tam > 20 && Math.max(...linhas.map(t => g.measureText(t).width)) > CW - 34) escrever(--tam);
-    linhas.forEach((t, j) => g.fillText(t, x + CW / 2, y + 242 + (j - (linhas.length - 1) / 2) * tam * 1.12));
+    linhas.forEach((t, j) => g.fillText(t, x + CW / 2, y + (it.sigla ? CH / 2 : 242) + (j - (linhas.length - 1) / 2) * tam * 1.12));
   }));
   return { cv, lin };
 }
@@ -139,7 +139,7 @@ export function criarRoleta(canvas, { reduzir = () => false, aoMudar, aoParar, a
 
   // ---------- medidas ----------
   function medidas(nome) {
-    const u = Math.min(W, 560), t = aberta;
+    const u = Math.min(W, H * .86), t = aberta;
     if (nome === 'fora') return { R: lerp(u * .375, u * .48, t), w: lerp(u * .165, u * .132, t), apaga: t * .5, z: -40 * t, salto: 1 - t * .8 };
     const s = A.dentro.esc; return { R: u * .262 * lerp(.4, 1, s), w: u * .12 * s, apaga: 0, z: 40, salto: 1 };
   }

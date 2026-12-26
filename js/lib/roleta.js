@@ -123,7 +123,7 @@ const JUNTO = { 'paes-uema': ['Estilo UEMA'] };
 const oficial = q => /Prova oficial/.test(q.source || '');
 const itens = m => {
   if (m.tipo === 'enem') return Object.keys(ICONE).map(n => ({ id: slug(n), nome: n, icone: ICONE[n], materia: n }));
-  if (m.tipo === 'vestibulares') return VESTIBULARES_BR.filter(v => CURTO[v.id]).map(v => ({ id: v.id, nome: CURTO[v.id], icone: 'building', estilos: [v.banca, ...(JUNTO[v.id] || [])], sub: v.uf }));
+  if (m.tipo === 'vestibulares') return VESTIBULARES_BR.filter(v => CURTO[v.id]).map(v => ({ id: v.id, nome: CURTO[v.id], icone: 'building', sigla: true, estilos: [v.banca, ...(JUNTO[v.id] || [])], sub: v.uf }));
   return ASSUNTOS[m.nome].map(([nome, icone, conteudos, sub]) => ({ id: slug(nome), nome, icone, conteudos, sub }));
 };
 
