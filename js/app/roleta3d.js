@@ -70,12 +70,12 @@ async function figuras(itens, cores, fonte) {
     g.fillStyle = tinta; g.textAlign = 'center'; g.textBaseline = 'middle';
     const escrever = tam => { g.font = `600 ${tam}px ${fonte}`; };
     // nome em até 2 linhas, sem passar da largura do cartão
-    const palavras = it.nome.split(' '); let linhas = [it.nome], tam = it.sigla ? 54 : 38; escrever(tam);
+    const palavras = it.nome.split(' '); let linhas = [it.nome], tam = it.sigla ? 48 : 38; escrever(tam);
     if (palavras.length > 1 && g.measureText(it.nome).width > CW - 34) {
       let melhor = Infinity;
       for (let c = 1; c < palavras.length; c++) { const l = [palavras.slice(0, c).join(' '), palavras.slice(c).join(' ')], m = Math.max(...l.map(t => g.measureText(t).width)); if (m < melhor) { melhor = m; linhas = l; } }
     }
-    while (tam > 20 && Math.max(...linhas.map(t => g.measureText(t).width)) > CW - 34) escrever(--tam);
+    while (tam > 20 && Math.max(...linhas.map(t => g.measureText(t).width)) > CW - (it.sigla ? 56 : 34)) escrever(--tam);
     linhas.forEach((t, j) => g.fillText(t, x + CW / 2, y + (it.sigla ? CH / 2 : 242) + (j - (linhas.length - 1) / 2) * tam * 1.12));
   }));
   return { cv, lin };
