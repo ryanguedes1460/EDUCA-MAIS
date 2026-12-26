@@ -53,6 +53,7 @@ export const VIEWS = {
   trilhas: { load: T('trilhas'), title: 'Trilhas e resumos' },
   provas: { load: T('provas'), title: 'Provas e bancas', feature: 'questoes' },
   vestibular: { load: T('vestibular'), title: 'Meu Vestibular', feature: 'questoes' },
+  roleta: { load: T('roleta'), title: 'Roleta de matérias', feature: 'questoes' },
   condutores: { load: T('condutores'), title: 'Formação de Condutores', feature: 'condutores' },
   resumo: { load: T('trilhas'), title: 'Resumo', props: { modo: 'resumo' } },
   admin: { legacy: L('admin'), title: 'Painel da professora', needs: 'admin.access' }
@@ -72,7 +73,7 @@ export function parseHash() {
 export const NAV = [['inicio', 'home', 'Início'], ['estudar', 'bookOpen', 'Estudar'], ['praticar', 'target', 'Praticar'], ['progresso', 'chart', 'Progresso']];
 // Menu lateral, agrupado como nas plataformas de estudo
 const MENU = [
-  [null, [['inicio', 'home', 'Início'], ['vestibular', 'graduation', 'Meu Vestibular']]],
+  [null, [['inicio', 'home', 'Início'], ['roleta', 'roleta', 'Roleta de matérias'], ['vestibular', 'graduation', 'Meu Vestibular']]],
   ['Estudar', [['estudar', 'bookOpen', 'Matérias'], ['trilhas', 'route', 'Trilhas e resumos'], ['aulas', 'play', 'Aulas'], ['redacao', 'feather', 'Redação'], ['anotacoes', 'note', 'Anotações'], ['materiais', 'folder', 'Materiais']]],
   ['Praticar', [['praticar', 'target', 'Treinos'], ['questoes', 'list', 'Banco de questões'], ['provas', 'landmark', 'Provas e bancas'], ['erros', 'bandage', 'Caderno de erros'], ['flashcards', 'cards', 'Flashcards']]],
   ['Habilitação', [['condutores', 'car', 'Formação de Condutores']]],
@@ -207,7 +208,7 @@ function App() {
   const toggleLuz = () => alternarLuz().then(e => toast(e ? 'Visual escuro' : 'Visual claro'));
   const atual = PARENT[view] || view;
   const active = k => atual === k;
-  const activeBottom = k => k === atual || (k === 'estudar' && ['trilhas', 'aulas', 'anotacoes', 'materiais', 'redacao'].includes(atual)) || (k === 'praticar' && ['questoes', 'provas', 'erros', 'flashcards'].includes(atual)) || (k === 'progresso' && ['cronograma', 'objetivo'].includes(atual));
+  const activeBottom = k => k === atual || (k === 'estudar' && ['trilhas', 'aulas', 'anotacoes', 'materiais', 'redacao'].includes(atual)) || (k === 'praticar' && ['questoes', 'provas', 'erros', 'flashcards', 'roleta'].includes(atual)) || (k === 'progresso' && ['cronograma', 'objetivo'].includes(atual));
   const extra = [auth.can('teacher.area') && ['professor', 'teacher', 'Área do professor'], auth.can('teacher.area') && ['ferramentas', 'tools', 'Ferramentas'], auth.can('admin.access') && ['admin', 'shield', 'Painel']].filter(Boolean);
   const grupos = extra.length ? [...MENU, ['Gestão', extra]] : MENU;
   const link = ([k, ic, l]) => html`<a href=${'#' + k} data-v=${k} class=${active(k) ? 'active' : ''} aria-current=${active(k) ? 'page' : null} onClick=${() => setMenu(false)}><${Icon} name=${ic} />${l}</a>`;

@@ -6,7 +6,7 @@
 //  * Supabase (dados, login, arquivos privados): NUNCA passa pelo cache. Dados pessoais
 //    ficam no IndexedDB de cada conta, e credenciais só no armazenamento do Supabase.
 //  * Atualização controlada: a versão nova espera o usuário tocar em "Atualizar agora".
-const VERSION = '40e8fa4ee627';
+const VERSION = '6900592f10a9';
 const CACHE = 'educa-mais-' + VERSION;
 const ASSETS = [
   './',
@@ -16,6 +16,8 @@ const ASSETS = [
   './js/app/busca.js',
   './js/app/icones.js',
   './js/app/jogo.js',
+  './js/app/roleta.js',
+  './js/app/roleta3d.js',
   './js/app/telas/anotacoes.js',
   './js/app/telas/condutores.js',
   './js/app/telas/cronograma.js',
@@ -33,6 +35,7 @@ const ASSETS = [
   './js/app/telas/provas.js',
   './js/app/telas/questoes.js',
   './js/app/telas/redacao.js',
+  './js/app/telas/roleta.js',
   './js/app/telas/tempo.js',
   './js/app/telas/trilhas.js',
   './js/app/telas/vestibular.js',
@@ -69,6 +72,7 @@ const ASSETS = [
   './js/lib/migrar-v02.js',
   './js/lib/objetivo.js',
   './js/lib/pix.js',
+  './js/lib/roleta.js',
   './js/lib/srs.js',
   './js/lib/stats.js',
   './js/lib/tempo.js',

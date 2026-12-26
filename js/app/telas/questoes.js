@@ -18,7 +18,10 @@ import * as uso from '../../core/uso.js';
 
 const PAGE = 20;
 // Telas que abrem uma lista pronta e recebem a pessoa de volta no fim
-const VOLTAS = { vestibular: 'Meu Vestibular' };
+const VOLTAS = { vestibular: 'ao Meu Vestibular', roleta: 'à roleta' };
+// "volta" pode ter o caminho completo da tela: roleta/fisica/mecanica
+const nomeVolta = v => VOLTAS[(v || '').split('/')[0]];
+const irVolta = v => go(...v.split('/'));
 const EMPTY = { origem: '', area: '', subject: '', topic: '', level: '', difficulty: '', board: '', year: '', qtype: '', situacao: '', q: '' };
 /** Questão de prova oficial (ENEM aplicado pelo INEP), com referência real. */
 export const oficial = q => /Prova oficial/.test(q.source || '');
@@ -314,7 +317,7 @@ function Resultado({ run, cat, onBack }) {
     <section class="card pad col"><h3>Por matéria</h3>${Object.entries(by).map(([k, [a, b]]) => html`<div class="hbar"><div class="row between small"><span>${subjectIcon(k)} ${k}</span><span class="num muted">${a}/${b}</span></div><${Bar} value=${a} max=${b} ok=${a === b} /></div>`)}
       ${weak.length > 0 && html`<p class="small mt">Vale reforçar <b>${weak.join(', ')}</b>. Os erros já estão no <a href="#erros">caderno de erros</a> e nos flashcards.</p>`}</section>
     <div class="row wrap" style="justify-content:center">
-      ${run.assignment ? html`<button class="btn primary" onClick=${() => go('turmas')}>Voltar para Minhas turmas</button>` : run.cnh ? html`<button class="btn primary" onClick=${() => go('condutores', run.mode === 'simulado' ? 'simulados' : 'revisao')}>Voltar à Formação de Condutores</button>` : VOLTAS[run.volta] ? html`<button class="btn primary" onClick=${() => go(run.volta)}>Voltar ao ${VOLTAS[run.volta]}</button>` : html`<button class="btn primary" onClick=${onBack}>Continuar praticando</button>`}
+      ${run.assignment ? html`<button class="btn primary" onClick=${() => go('turmas')}>Voltar para Minhas turmas</button>` : run.cnh ? html`<button class="btn primary" onClick=${() => go('condutores', run.mode === 'simulado' ? 'simulados' : 'revisao')}>Voltar à Formação de Condutores</button>` : nomeVolta(run.volta) ? html`<button class="btn primary" onClick=${() => irVolta(run.volta)}>Voltar ${nomeVolta(run.volta)}</button>` : html`<button class="btn primary" onClick=${onBack}>Continuar praticando</button>`}
       <button class="btn" onClick=${() => setVer(!ver)}>${ver ? 'Esconder' : 'Ver'} correção</button>
       ${weak.length > 0 && html`<button class="btn ghost" onClick=${() => go('erros')}>Refazer os erros</button>`}
       <button class="btn ghost" onClick=${() => go('progresso')}>Ver progresso</button></div>
@@ -388,7 +391,7 @@ export default function Questoes({ params = [], modo }) {
     setRun(null);
     if (r?.assignment) return go('turmas');
     if (r?.cnh) return go('condutores');
-    if (r?.volta && VOLTAS[r.volta]) return go(r.volta);
+    if (nomeVolta(r?.volta)) return irVolta(r.volta);
     if (modo === 'desafio' || r?.mode === 'revisao') return go('praticar');
     history.replaceState(null, '', '#questoes');
   };
