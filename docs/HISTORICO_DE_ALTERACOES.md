@@ -1,5 +1,8 @@
 # Histórico de alterações
 
+## Hospedagem no Cloudflare (em preparação)
+- `npm run publicar` monta em `dist/` só os arquivos do site (sem banco, testes e scripts), com o endereço novo no canonical, no compartilhamento e no sitemap. Passo a passo em [HOSPEDAGEM.md](HOSPEDAGEM.md).
+
 ## 3.6.0 (no ar desde 26/12/2026) · Roleta de matérias
 **Novo**
 - **Roleta de matérias** (`#roleta`): roleta 3D com 11 matérias, ENEM e vestibulares. Ao tocar em uma matéria, abre outra roleta dentro dela, com os assuntos (por exemplo, `#roleta/fisica/mecanica`). O assunto mostra as questões, com dificuldade e origem, e a revisão (erros e resumos).

@@ -8,6 +8,7 @@
     "conteudo": "node scripts/gerar-conteudo.mjs",
     "resolucoes:enem": "node scripts/gerar-resolucoes-enem.mjs",
     "build": "node scripts/build.mjs",
+    "publicar": "node scripts/publicar.mjs",
     "servir": "node scripts/servidor.mjs",
     "test": "node --test tests/unidade/*.test.mjs",
     "test:banco": "node --test --test-concurrency=1 tests/integracao/*.test.mjs",
