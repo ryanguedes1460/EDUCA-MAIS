@@ -1,9 +1,9 @@
-// Testes de integração do banco: rodam contra um Supabase real (local),
+// Testes de integração do banco: rodam contra o servidor novo (servidor/),
 // passando pela mesma API que o site usa. Verificam permissões (RLS),
 // correção no servidor, sincronização, administração e auditoria.
 import { test, describe, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { anonClient, newUser, newAdmin, sql, uuid, Q1, Q1_OK, Q1_BAD, serviceClient } from './ambiente.mjs';
+import { anonClient, newUser, newAdmin, sql, uuid, Q1, Q1_OK, Q1_BAD, criarUsuario, entrar } from './ambiente.mjs';
 
 let ana, bia, ryan;
 before(async () => {
@@ -26,8 +26,8 @@ describe('cadastro e perfil', () => {
   test('ninguém vira admin pelos metadados do cadastro', async () => {
     const c = anonClient();
     const email = `hack-${uuid().slice(0, 6)}@teste.educamais.dev`;
-    await serviceClient().auth.admin.createUser({ email, password: 'senhaTeste123', email_confirm: true, user_metadata: { display_name: 'X', role: 'admin' } });
-    await c.auth.signInWithPassword({ email, password: 'senhaTeste123' });
+    await criarUsuario('X', email, 'senhaTeste123', { role: 'admin' });
+    await entrar(c, email, 'senhaTeste123');
     const { data } = await c.rpc('my_profile');
     assert.equal(data.role, 'student');
   });
@@ -255,12 +255,13 @@ describe('administração', () => {
 
   test('admin cadastra questão; publicação exige exatamente 1 alternativa correta', async () => {
     const c = ryan.client;
-    const { data: q, error } = await c.from('questions').insert({ subject_id: 3, topic_id: 2, level: 'enem', statement: 'Quanto é 2 + 2?', explanation: '2 + 2 = 4.', status: 'draft' }).select().single();
+    const base = { subject_id: 3, topic_id: 2, level: 'enem', statement: 'Quanto é 2 + 2?', explanation: '2 + 2 = 4.' };
+    const { data: id, error } = await c.rpc('save_question', { p_question: { ...base, status: 'draft' }, p_options: [{ body: '3' }, { body: '4' }] });
     assert.ifError(error);
-    assert.ifError((await c.from('question_options').insert([{ question_id: q.id, position: 0, body: '3' }, { question_id: q.id, position: 1, body: '4' }])).error);
+    const q = { id };
     const pub = await c.from('questions').update({ status: 'published' }).eq('id', q.id);
     assert.ok(pub.error, 'sem alternativa correta não publica');
-    await c.from('question_options').update({ is_correct: true }).eq('question_id', q.id).eq('position', 1);
+    assert.ifError((await c.rpc('save_question', { p_question: { ...base, id, status: 'draft' }, p_options: [{ body: '3' }, { body: '4', is_correct: true }] })).error);
     assert.ifError((await c.from('questions').update({ status: 'published' }).eq('id', q.id)).error);
     const seen = await ana.client.from('questions').select('id').eq('id', q.id);
     assert.equal(seen.data.length, 1);
@@ -281,7 +282,7 @@ describe('administração', () => {
     assert.ok(acts.includes('user.block') && acts.includes('user.unblock') && acts.includes('insert'));
     const d = await ryan.client.from('audit_log').delete().gt('id', 0).select();
     assert.ok(d.error || d.data.length === 0);
-    assert.ok(sql(`select count(*) from public.audit_log where action = 'admin.bootstrap'`) >= '1');
+    assert.ok(sql(`select count(*) from audit_log where action = 'admin.bootstrap'`) >= '1');
   });
 
   test('categorias: admin muda categoria de outro; a categoria admin não perde acesso total', async () => {
@@ -396,12 +397,12 @@ describe('dados pessoais (LGPD)', () => {
     const { count } = await u.client.from('answers').select('*', { count: 'exact', head: true });
     assert.equal(count, 0);
     assert.ifError((await u.client.rpc('delete_my_account')).error);
-    assert.equal(sql(`select count(*) from auth.users where id = '${u.id}'`), '0');
-    assert.equal(sql(`select count(*) from public.profiles where id = '${u.id}'`), '0');
+    assert.equal(sql(`select count(*) from usuarios where id = '${u.id}'`), '0');
+    assert.equal(sql(`select count(*) from profiles where id = '${u.id}'`), '0');
   });
 
   test('o único administrador não consegue se excluir por engano', async () => {
-    const admins = +sql(`select count(*) from public.profiles where role = 'admin' and status = 'active'`);
+    const admins = +sql(`select count(*) from profiles where role = 'admin' and status = 'active'`);
     if (admins === 1) assert.ok((await ryan.client.rpc('delete_my_account')).error);
   });
 });
