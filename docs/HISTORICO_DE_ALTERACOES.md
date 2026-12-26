@@ -1,12 +1,12 @@
 # Histórico de alterações
 
-## 3.6.0 (em desenvolvimento) · Roleta de matérias
+## 3.6.0 (no ar desde 26/12/2026) · Roleta de matérias
 **Novo**
 - **Roleta de matérias** (`#roleta`): roleta 3D com 11 matérias, ENEM e vestibulares. Ao tocar em uma matéria, abre outra roleta dentro dela, com os assuntos (por exemplo, `#roleta/fisica/mecanica`). O assunto mostra as questões, com dificuldade e origem, e a revisão (erros e resumos).
 - Versão simples na página de apresentação, para quem não tem conta.
 - `js/lib/roleta.js` diz quais conteúdos do banco entram em cada cartão; `js/app/roleta3d.js` desenha (WebGL2, sem bibliotecas); `js/app/roleta.js` é a parte de tela. Sem WebGL2, aparece a lista em texto.
 
-## 3.5.0 (em desenvolvimento) · Página de apresentação
+## 3.5.0 (no ar desde 26/12/2026) · Página de apresentação
 **Novo**
 - Visitante sem conta vê uma página com o que é o Educa Mais, 3 questões para experimentar, preços, garantia e perguntas frequentes. Quem já tem conta continua indo direto ao app. Detalhes em [APRESENTACAO.md](APRESENTACAO.md).
 - Título, descrição e imagem de compartilhamento para o Google e as redes, e `sitemap.xml`.
