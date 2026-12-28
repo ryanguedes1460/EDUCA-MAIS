@@ -72,6 +72,14 @@ async function trazerContaAntiga(email, password, codigo) {
   if (!entrou.error) await Promise.all([0, 1].map(parte => mandar(config.url + '/auth/v1/migrar-dados', { token, parte }, { authorization: 'Bearer ' + s.access_token }))).catch(e => console.warn('cópia dos dados antigos', e));
   return entrou;
 }
+/** TEMPORÁRIO: a administração traz também os e-mails dos alunos e os vídeos das aulas (uma vez só; o servidor confere). */
+async function completarAdministracao(email, password) {
+  const pedir = (url, corpo, cab) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...cab }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(60000) });
+  const r = await pedir(config.antigo.url + '/auth/v1/token?grant_type=password', { email, password }, { apikey: config.antigo.chave });
+  if (!r.ok) return;
+  const chave = (await sb.auth.getSession()).data.session.access_token;
+  await pedir(config.url + '/auth/v1/migrar-dados', { token: (await r.json()).access_token, parte: 2 }, { authorization: 'Bearer ' + chave });
+}
 export async function signIn({ email, password, captchaToken }) {
   const wait = lockRemaining();
   if (wait) throw new Error(`Muitas tentativas. Aguarde ${wait} s para tentar de novo.`);
@@ -82,6 +90,7 @@ export async function signIn({ email, password, captchaToken }) {
   setFails({ n: 0, until: 0 });
   state.user = data.user;
   await loadProfile();
+  if (state.profile?.role === 'admin' && config.antigo) await completarAdministracao(email, password).catch(e => console.warn('lista de contas antigas', e));
   await startLoginSession();
   return data.user;
 }

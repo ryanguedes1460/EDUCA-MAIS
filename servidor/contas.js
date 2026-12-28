@@ -2,7 +2,7 @@
 //
 // Senha: o aparelho faz o cálculo pesado (js/core/senha.js) e manda só o resultado. Aqui guardamos sal + resumo dele.
 // Sessão: uma chave de acesso que vale 1 hora (assinada com SEGREDO) e uma de renovação, que muda a cada uso.
-import { donoAntigo, manterPapel, guardarCopia } from './migracao.js';
+import { donoAntigo, manterPapel, guardarCopia, AGUARDANDO } from './migracao.js';
 import { Erro, responder, linha, cmd, agora, daqui, uuid, contarUso, cortar, UUID, DIA } from './comum.js';
 
 const HORA = 3600, txt = new TextEncoder();
@@ -182,6 +182,9 @@ export async function contas(env, caminho, url, req) {
   if (rota === 'POST migrar') {
     if (await passou(env, await quem(env, req) + ':migrar', 10, HORA)) return muitas();
     const b = await req.json(), dono = await donoAntigo(b.token);
+    // Já está na lista (trazida com a conta da administração), com liberações e grupos: falta só o e-mail e a senha.
+    const senha = await guardarSenha(b.password), espera = await linha(env.DB, 'UPDATE OR IGNORE usuarios SET email = ?, senha = ? WHERE id = ? AND senha = ? RETURNING *', String(dono.email).toLowerCase(), senha, dono.id, AGUARDANDO);
+    if (espera) return abrirSessao(env, espera);
     if (await linha(env.DB, 'SELECT 1 FROM usuarios WHERE email = ? OR id = ?', String(dono.email).toLowerCase(), dono.id)) return falha(400, 'invalid_credentials', 'Invalid login credentials');
     const u = await criarConta(env.DB, { id: dono.id, email: dono.email, senha: b.password, dados: dono.perfil });
     await manterPapel(env.DB, dono);
