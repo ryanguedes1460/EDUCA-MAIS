@@ -1,6 +1,6 @@
 // Contas: cadastro, login, logout, ajuda e troca de senha, sessões.
 // A senha digitada não sai do aparelho: vai para o servidor só um código calculado a partir dela (senha.js).
-import { sb, configured } from './backend.js';
+import { sb, configured, config } from './backend.js';
 import { derivarSenha } from './senha.js';
 import { emit } from './bus.js';
 import { uuid } from './util.js';
@@ -59,10 +59,25 @@ export async function signUp({ email, password, name, studyProfile, accountType 
   if (error) throw error;
 }
 
+/** TEMPORÁRIO: primeira entrada de quem tinha conta no Supabase. Confirma a senha lá e cria a mesma conta aqui (servidor/migracao.js). */
+async function trazerContaAntiga(email, password, codigo) {
+  if (!config.antigo) return null;
+  const mandar = (url, corpo, cab = {}) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...cab }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(30000) });
+  const r = await mandar(config.antigo.url + '/auth/v1/token?grant_type=password', { email, password }, { apikey: config.antigo.chave });
+  if (!r.ok) return null;
+  const token = (await r.json()).access_token;
+  const n = await mandar(config.url + '/auth/v1/migrar', { token, password: codigo });
+  if (!n.ok) return null;
+  const s = await n.json(), entrou = await sb.auth.setSession({ access_token: s.access_token, refresh_token: s.refresh_token });
+  if (!entrou.error) await Promise.all([0, 1].map(parte => mandar(config.url + '/auth/v1/migrar-dados', { token, parte }, { authorization: 'Bearer ' + s.access_token }))).catch(e => console.warn('cópia dos dados antigos', e));
+  return entrou;
+}
 export async function signIn({ email, password, captchaToken }) {
   const wait = lockRemaining();
   if (wait) throw new Error(`Muitas tentativas. Aguarde ${wait} s para tentar de novo.`);
-  const { data, error } = await sb.auth.signInWithPassword({ email, password: await derivarSenha(email, password), options: { captchaToken } });
+  const codigo = await derivarSenha(email, password);
+  let { data, error } = await sb.auth.signInWithPassword({ email, password: codigo, options: { captchaToken } });
+  if (error && /Invalid login/i.test(error.message)) { const antiga = await trazerContaAntiga(email, password, codigo).catch(e => console.warn('conta antiga', e)); if (antiga) ({ data, error } = antiga); }
   if (error) { if (/Invalid login/i.test(error.message)) registerFail(); throw error; }
   setFails({ n: 0, until: 0 });
   state.user = data.user;

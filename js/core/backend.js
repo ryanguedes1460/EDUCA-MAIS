@@ -4,6 +4,7 @@ const cfg = window.EDUCA_CONFIG || {};
 
 export const config = {
   url: String(cfg.servidor || '').trim().replace(/\/+$/, ''),
+  antigo: cfg.antigo || null,
   turnstile: String(cfg.turnstileSiteKey || '').trim()
 };
 

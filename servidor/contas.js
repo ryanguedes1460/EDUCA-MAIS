@@ -2,6 +2,7 @@
 //
 // Senha: o aparelho faz o cálculo pesado (js/core/senha.js) e manda só o resultado. Aqui guardamos sal + resumo dele.
 // Sessão: uma chave de acesso que vale 1 hora (assinada com SEGREDO) e uma de renovação, que muda a cada uso.
+import { donoAntigo, manterPapel, guardarCopia } from './migracao.js';
 import { Erro, responder, linha, cmd, agora, daqui, uuid, contarUso, cortar, UUID, DIA } from './comum.js';
 
 const HORA = 3600, txt = new TextEncoder();
@@ -80,14 +81,14 @@ async function usos(env, chave, seg) {
 const muitas = () => falha(429, 'over_request_rate_limit', 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.');
 
 // ---------- cadastro ----------
-export async function criarConta(db, { email, senha, dados = {} }) {
+export async function criarConta(db, { id = uuid(), email, senha, dados = {} }) {
   email = String(email || '').trim().toLowerCase();
   if (!EMAIL.test(email) || email.length > 254) throw new Erro('E-mail inválido.', 'validation_failed', 422);
   let nome = cortar(String(dados.display_name || '').replace(/[<>\u0000-\u001f]/g, '').trim(), 60);
   if (!nome) nome = cortar(email.split('@')[0], 60);
   const perfil = ['enem', 'medio', 'fundamental', 'concurso'].includes(dados.study_profile) ? dados.study_profile : 'enem';
   const pedido = dados.account_type === 'professor' ? 'teacher' : 'student';
-  const u = { id: uuid(), email, senha: await guardarSenha(senha), criado_em: agora(), ultimo_login: null, dados: JSON.stringify({ display_name: nome, study_profile: perfil, account_type: pedido === 'teacher' ? 'professor' : 'aluno' }) };
+  const u = { id, email, senha: await guardarSenha(senha), criado_em: agora(), ultimo_login: null, dados: JSON.stringify({ display_name: nome, study_profile: perfil, account_type: pedido === 'teacher' ? 'professor' : 'aluno' }) };
   await db.batch([
     cmd(db, 'INSERT INTO usuarios (id, email, senha, dados, criado_em) VALUES (?1, ?2, ?3, ?4, ?5)', u.id, u.email, u.senha, u.dados, u.criado_em),
     // Sempre "student": ninguém vira administrador nem professor pelo cadastro.
@@ -156,6 +157,14 @@ export async function contas(env, caminho, url, req) {
     await cmd(env.DB, 'INSERT INTO pedidos_senha (user_id, criado_em) SELECT id, ?1 FROM usuarios WHERE email = ?2 ON CONFLICT (user_id) DO UPDATE SET criado_em = excluded.criado_em', agora(), String(email || '').trim().toLowerCase()).run();
     return responder({});
   }
+  if (rota === 'POST migrar') {
+    if (await passou(env, await quem(env, req) + ':migrar', 10, HORA)) return muitas();
+    const b = await req.json(), dono = await donoAntigo(b.token);
+    if (await linha(env.DB, 'SELECT 1 FROM usuarios WHERE email = ? OR id = ?', String(dono.email).toLowerCase(), dono.id)) return falha(400, 'invalid_credentials', 'Invalid login credentials');
+    const u = await criarConta(env.DB, { id: dono.id, email: dono.email, senha: b.password, dados: dono.perfil });
+    await manterPapel(env.DB, dono);
+    return abrirSessao(env, u);
+  }
   const d = await identificar(env, req);
   if (!d) return falha(401, 'no_authorization', 'This endpoint requires a valid Bearer token');
   if (rota === 'POST logout') {
@@ -165,6 +174,7 @@ export async function contas(env, caminho, url, req) {
   }
   const u = await linha(env.DB, 'SELECT * FROM usuarios WHERE id = ?', d.sub);
   if (!u) return falha(403, 'user_not_found', 'User from sub claim in JWT does not exist');
+  if (rota === 'POST migrar-dados') { await guardarCopia(env, d.sub, await req.json()); return responder({}); }
   if (rota === 'GET user') return responder(publico(u));
   if (rota === 'PUT user') {
     const b = await req.json();

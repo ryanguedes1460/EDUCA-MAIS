@@ -27,6 +27,9 @@ UPDATE profiles SET role = 'admin', status = 'active' WHERE id = (SELECT id FROM
 DELETE FROM student_controls WHERE user_id = (SELECT id FROM usuarios WHERE email = 'EMAIL');
 ```
 
+## Contas que vieram do Supabase (temporário)
+Quem tinha conta no Supabase só precisa entrar com o e-mail e a senha de antes. O aparelho confirma a senha lá, e o servidor cria a mesma conta aqui, com o mesmo papel (`servidor/migracao.js`). Uma cópia do que a conta podia ler fica no KV em `migracao/<id>/0` e `/1`, para ser colocada no banco. Depois da troca, apague esse arquivo, `antigo` no `config.js`, o endereço do Supabase na política de segurança do `index.html` e as cópias no KV.
+
 ## Limites do plano grátis
 | Limite por dia | Quanto |
 |---|---|

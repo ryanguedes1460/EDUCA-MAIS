@@ -131,3 +131,37 @@ test('a lista de colunas do servidor é igual à do banco', async () => {
     assert.deepEqual((typeof cols === 'string' ? cols.split(' ').map(c => c.split(':')[0]) : Object.keys(cols)).filter(c => !reais.includes(c)), [], t);
   }
 });
+
+describe('contas trazidas do Supabase', () => {
+  const T = 'aaa.bbb.ccc', id = uuid(), email = `antiga-${id.slice(0, 8)}@teste.educamais.dev`, original = globalThis.fetch;
+  let papel = 'admin';
+  const falso = async (url, op) => {
+    if (!String(url).startsWith('https://aisordjzjqxomwoenymj.')) return original(url, op);
+    const j = (x, s = 200) => new Response(JSON.stringify(x), { status: s, headers: { 'content-range': '0-0/1' } });
+    if (op.headers.authorization !== 'Bearer ' + T) return j({}, 401);
+    if (String(url).endsWith('/auth/v1/user')) return j({ id, email });
+    if (String(url).includes('/profiles?id=eq.')) return j([{ display_name: 'Dona', study_profile: 'enem', role: papel, status: 'active' }]);
+    return j([{ tabela: String(url) }]);
+  };
+  test('só entra com chave confirmada pelo Supabase, mantém papel e id e guarda a cópia dos dados', async () => {
+    globalThis.fetch = falso;
+    try {
+      const password = await derivarSenha(email, 'senhaAntiga1');
+      assert.equal((await auth('migrar', { token: 'x.y.z', password })).status, 400);
+      assert.equal((await auth('migrar', { token: 'http://x', password })).status, 422);
+      assert.equal((await auth('migrar', { token: T, password: 'senhaAntiga1' })).status, 422);
+      const r = await auth('migrar', { token: T, password }); assert.equal(r.status, 200);
+      const s = await r.json(); assert.equal(s.user.id, id);
+      assert.equal(sql(`select role from profiles where id = '${id}'`), 'admin');
+      assert.equal(sql(`select count(*) from student_controls where user_id = '${id}'`), '0');
+      assert.equal((await entrarCom(email, 'senhaAntiga1')).status, 200);
+      assert.equal((await auth('migrar', { token: T, password: await derivarSenha(email, 'outra12345') })).status, 400, 'não troca a senha de conta que já existe');
+      const cab = { authorization: 'Bearer ' + s.access_token };
+      for (const parte of [0, 1]) assert.equal((await auth('migrar-dados', { token: T, parte }, cab)).status, 200);
+      const copia = JSON.parse(await servidor.ARQUIVOS.get(`migracao/${id}/1`)); assert.equal(copia.notes.situacao, 200);
+      const outro = await newUser('Outro'), so = await (await entrarCom(outro.email, outro.password)).json();
+      assert.equal((await auth('migrar-dados', { token: T, parte: 0 }, { authorization: 'Bearer ' + so.access_token })).status, 403);
+      assert.equal((await auth('migrar-dados', { token: T, parte: 0 })).status, 401);
+    } finally { globalThis.fetch = original; }
+  });
+});
