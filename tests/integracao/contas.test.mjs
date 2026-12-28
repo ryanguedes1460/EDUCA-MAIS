@@ -132,6 +132,24 @@ test('a lista de colunas do servidor é igual à do banco', async () => {
   }
 });
 
+test('link pessoal: mostra de quem é, troca a senha uma vez só e respeita a validade', async () => {
+  const u = await newUser('Convidada'), token = 'c'.repeat(43), s = await (await entrarCom(u.email, u.password)).json();
+  const { createHash } = await import('node:crypto'), chave = 'convite:' + createHash('sha256').update(token).digest('base64url');
+  const gravar = em => servidor.DB.direto.prepare('INSERT INTO guardados VALUES (?, ?, ?)').run(chave, u.id, em);
+  gravar('2020-01-01T00:00:00.000000Z');
+  assert.equal((await auth('convite', { token })).status, 404, 'vencido');
+  sql(`delete from guardados where chave = '${chave}'`); gravar('2999-01-01T00:00:00.000000Z');
+  assert.deepEqual(await (await auth('convite', { token })).json(), { email: u.email, nome: 'Convidada' });
+  assert.equal((await auth('convite', { token: 'errado' })).status, 404);
+  assert.equal((await auth('convite', { token, password: 'crua12345' })).status, 422, 'senha sem o cálculo não gasta o link');
+  const password = await derivarSenha(u.email, 'escolhida123');
+  assert.equal((await auth('convite', { token, password })).status, 200);
+  assert.equal((await auth('convite', { token, password })).status, 404, 'uso único');
+  assert.equal((await entrarCom(u.email, u.password)).status, 400);
+  assert.equal((await renovar(s.refresh_token)).status, 400);
+  assert.equal((await entrarCom(u.email, 'escolhida123')).status, 200);
+});
+
 describe('contas trazidas do Supabase', () => {
   const T = 'aaa.bbb.ccc', id = uuid(), email = `antiga-${id.slice(0, 8)}@teste.educamais.dev`, original = globalThis.fetch;
   let papel = 'admin';

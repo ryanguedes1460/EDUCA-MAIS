@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ENDERECO_NO_CODIGO = 'https://ryanguedes1460.github.io/EDUCA-MAIS/';
-const ITENS = ['index.html', 'sw.js', 'config.js', 'manifest.webmanifest', 'sitemap.xml', 'css', 'js', 'vendor', 'icons', 'img', 'conteudo'];
+const ITENS = ['index.html', 'criar-senha.html', 'sw.js', 'config.js', 'manifest.webmanifest', 'sitemap.xml', 'css', 'js', 'vendor', 'icons', 'img', 'conteudo'];
 
 export function publicar(destino = join(ROOT, 'dist'), siteUrl = process.env.SITE_URL || 'https://educa-mais.pages.dev/') {
   const url = siteUrl.replace(/\/*$/, '/');

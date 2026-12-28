@@ -27,6 +27,9 @@ UPDATE profiles SET role = 'admin', status = 'active' WHERE id = (SELECT id FROM
 DELETE FROM student_controls WHERE user_id = (SELECT id FROM usuarios WHERE email = 'EMAIL');
 ```
 
+## Link pessoal para criar a senha
+Quando a administração não consegue entrar, crie um link de uso único: sorteie um código, grave em `guardados` a chave `convite:` + SHA-256 do código (base64url), com o id da pessoa em `valor` e a validade em `em`, e entregue `https://ENDERECO/criar-senha#CODIGO` só a ela. O link só troca a senha uma vez, e a senha não passa por mais ninguém.
+
 ## Contas que vieram do Supabase (temporário)
 Quem tinha conta no Supabase só precisa entrar com o e-mail e a senha de antes. O aparelho confirma a senha lá, e o servidor cria a mesma conta aqui, com o mesmo papel (`servidor/migracao.js`). Uma cópia do que a conta podia ler fica no KV em `migracao/<id>/0` e `/1`, para ser colocada no banco. Depois da troca, apague esse arquivo, `antigo` no `config.js`, o endereço do Supabase na política de segurança do `index.html` e as cópias no KV.
 

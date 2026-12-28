@@ -33,7 +33,8 @@ const TABELAS = Object.keys(COLUNAS), PARTES = [TABELAS.slice(0, 26), TABELAS.sl
 /** Guarda uma cópia do que a conta antiga consegue ler, para ser conferida e colocada no banco novo. */
 export async function guardarCopia(env, uid, { token, parte }) {
   if (!PARTES[parte]) throw new Erro('Parte inválida.', '22023');
-  if ((await donoAntigo(token)).id !== uid) throw new Erro('A chave é de outra conta.', 'forbidden', 403);
+  const dono = await donoAntigo(token), u = await linha(env.DB, 'SELECT email FROM usuarios WHERE id = ?', uid);
+  if (dono.id !== uid && String(dono.email).toLowerCase() !== u?.email) throw new Erro('A chave é de outra conta.', 'forbidden', 403);
   const nome = `migracao/${uid}/${parte}`;
   if (await linha(env.DB, 'SELECT 1 FROM guardados WHERE chave = ?', nome)) return;
   const fora = '(id.lt.e1000000-0000-4000-a000-000000000000,id.gt.e4000000-0000-4000-a000-ffffffffffff)';

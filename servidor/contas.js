@@ -136,6 +136,27 @@ async function renovar(env, req) {
   return entregarSessao(env, { id: s.user_id, email: s.email, dados: s.dados, criado_em: s.criado_em, ultimo_login: s.ultimo_login }, id, nova);
 }
 
+/**
+ * Link pessoal de uso único para criar a senha (criar-senha.html). Em "guardados": chave 'convite:' + resumo do código,
+ * valor = id da pessoa, em = até quando vale. Sem "password", só diz de quem é; com ela, gasta o link e troca a senha.
+ */
+async function convite(env, req) {
+  if (await passou(env, await quem(env, req) + ':convite', 30, HORA)) return muitas();
+  const b = await req.json(), chave = 'convite:' + await resumo(String(b.token || ''));
+  const vencido = () => falha(404, 'invite_not_found', 'Este link já foi usado ou venceu. Peça um novo à administração.');
+  if (b.password === undefined) {
+    const u = await linha(env.DB, 'SELECT u.email, p.display_name AS nome FROM guardados g JOIN usuarios u ON u.id = g.valor JOIN profiles p ON p.id = u.id WHERE g.chave = ? AND g.em > ?', chave, agora());
+    return u ? responder(u) : vencido();
+  }
+  const senha = await guardarSenha(b.password);
+  const gasto = await linha(env.DB, 'DELETE FROM guardados WHERE chave = ? AND em > ? RETURNING valor', chave, agora());
+  if (!gasto) return vencido();
+  const u = await linha(env.DB, 'UPDATE usuarios SET senha = ?, trocar_senha = 0 WHERE id = ? RETURNING email', senha, gasto.valor);
+  if (!u) return vencido();
+  await env.DB.batch([cmd(env.DB, 'DELETE FROM sessoes WHERE user_id = ?', gasto.valor), cmd(env.DB, 'DELETE FROM pedidos_senha WHERE user_id = ?', gasto.valor), cmd(env.DB, 'DELETE FROM limites WHERE chave = ?', 'senha:' + u.email)]);
+  return responder({});
+}
+
 /** Quem é o dono da chave de acesso enviada no pedido (ou null, para visitante). */
 export async function identificar(env, req) {
   const t = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
@@ -157,6 +178,7 @@ export async function contas(env, caminho, url, req) {
     await cmd(env.DB, 'INSERT INTO pedidos_senha (user_id, criado_em) SELECT id, ?1 FROM usuarios WHERE email = ?2 ON CONFLICT (user_id) DO UPDATE SET criado_em = excluded.criado_em', agora(), String(email || '').trim().toLowerCase()).run();
     return responder({});
   }
+  if (rota === 'POST convite') return convite(env, req);
   if (rota === 'POST migrar') {
     if (await passou(env, await quem(env, req) + ':migrar', 10, HORA)) return muitas();
     const b = await req.json(), dono = await donoAntigo(b.token);
