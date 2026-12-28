@@ -192,6 +192,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (req.mode === 'navigate') {
+    if (url.pathname.includes('/criar-senha')) return; // página do link pessoal: só com internet, e não pode virar a página inicial guardada
     e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put('./', c)); } return r; })
       .catch(() => caches.match('./').then(r => r || caches.match('./index.html'))));
     return;
