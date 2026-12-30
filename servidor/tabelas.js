@@ -84,7 +84,7 @@ const TABELAS = {
   },
   question_comments: {
     ler: (c, a) => c.pode('content.manage') ? '1' : !c.ativo ? '0' : `((${a}.status = 'visible' OR ${meu(c, a)}) AND ${lerQuestaoId(c, a + '.question_id')})`,
-    inserir: async (c, n) => c.ativo && n.user_id === c.uid && (await config(c, 'comentarios_ativos')) !== false, alterar: c => se(c, 'content.manage'), colunasAlterar: ['status'],
+    inserir: async (c, n) => c.ativo && !(c.perfil.role === 'student' && c.perfil.pending) && n.user_id === c.uid && (await config(c, 'comentarios_ativos')) !== false, alterar: c => se(c, 'content.manage'), colunasAlterar: ['status'],
     apagar: (c, a) => c.pode('content.manage') ? '1' : meu(c, a), limite: ['comments', 30, 3600], padrao: { id: uuid, user_id: c => c.uid }, relacoes: { questions: ['um', (p, e) => `${e}.id = ${p}.question_id`] }
   },
   app_settings: {

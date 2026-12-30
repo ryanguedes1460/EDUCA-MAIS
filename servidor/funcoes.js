@@ -10,6 +10,8 @@ const id = v => { const s = String(v ?? '').toLowerCase(); if (!UUID.test(s)) th
 const idOuNulo = v => v == null || v === '' ? null : id(v);
 const num = (v, min, max, padrao) => Math.min(Math.max(Number.isFinite(+v) && v != null ? Math.trunc(+v) : padrao, min), max);
 const entrou = c => c.ativo || negar('Faça login.');
+/** Conta ativa e já liberada pela administração. */
+const liberada = c => { entrou(c); if (c.perfil.role === 'student' && c.perfil.pending) negar('Sua conta ainda aguarda a liberação da administração.'); };
 /** Converte as colunas de sim/não e de JSON das linhas devolvidas. */
 const tratar = (ls, { sn = [], json = [] } = {}) => ls.map(l => { for (const k of sn) if (l[k] != null) l[k] = !!l[k]; for (const k of json) if (l[k] != null) l[k] = JSON.parse(l[k]); return l; });
 const auditar = (c, acao, tab, alvo, detalhes = {}) => cmd(c.db, 'INSERT INTO audit_log (actor_id, action, target_table, target_id, details, created_at) VALUES (?, ?, ?, ?, ?, ?)', c.uid, acao, tab, alvo, J(detalhes), agora());
@@ -132,7 +134,7 @@ const F = {
 
   // ---------- turmas e listas ----------
   async join_class(c, a) {
-    entrou(c); await limitar(c, 'join_class', 20, 3600);
+    liberada(c); await limitar(c, 'join_class', 20, 3600);
     const t = await linha(c.db, 'SELECT * FROM classes WHERE join_code = ? AND archived_at IS NULL', String(a.p_code ?? '').trim().toUpperCase());
     if (!t) throw new Erro('Código de turma não encontrado.', 'P0002');
     if (!t.is_open) negar('Esta turma não está aceitando novos alunos.');
@@ -344,7 +346,7 @@ const F = {
 
   // ---------- planos e pagamentos ----------
   async request_payment(c, a) {
-    if (!c.uid) negar('Entre na sua conta para assinar.');
+    if (!c.ativo) negar('Entre na sua conta para assinar.');
     const p = await linha(c.db, 'SELECT * FROM plans WHERE id = ? AND active = 1 AND self_service = 1', String(a.p_plan));
     if (!p) throw new Erro('Plano indisponível.', '22023');
     if (!['short', 'long'].includes(a.p_period)) throw new Erro('Período inválido.', '22023');

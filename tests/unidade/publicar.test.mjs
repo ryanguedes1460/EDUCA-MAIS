@@ -15,6 +15,7 @@ test('pacote do Cloudflare tem todos os arquivos do app, o endereço novo e nada
     assert.ok(!existsSync(join(d, '_worker.js', 'semente.sql')));
     assert.deepEqual(JSON.parse(readFileSync(join(d, '_routes.json'), 'utf8')).include, ['/auth/v1/*', '/rest/v1/*', '/storage/v1/*'], 'só o servidor conta no limite de pedidos');
     for (const a of ['supabase', 'servidor', 'tests', 'scripts', 'docs', 'legado']) assert.ok(!existsSync(join(d, a)), a);
+    assert.match(readFileSync(join(d, '_headers'), 'utf8'), /Strict-Transport-Security[\s\S]*frame-ancestors 'none'/);
     for (const f of ['index.html', 'sitemap.xml', 'robots.txt']) {
       const t = readFileSync(join(d, f), 'utf8');
       assert.ok(t.includes('https://exemplo.test/'), f);

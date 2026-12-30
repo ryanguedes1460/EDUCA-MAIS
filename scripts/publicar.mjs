@@ -25,6 +25,9 @@ export function publicar(destino = join(ROOT, 'dist'), siteUrl = process.env.SIT
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: frame-ancestors 'none'
 /sw.js
   Cache-Control: no-cache
 /config.js
