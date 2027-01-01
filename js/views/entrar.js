@@ -1,6 +1,6 @@
-// Tela de entrada: login, cadastro, recuperação de senha e nova senha.
+// Tela de entrada: login, cadastro, ajuda com a senha e nova senha.
 import { html, setHTML, $, toast, friendlyError } from '../core/util.js';
-import { configured, config } from '../core/backend.js';
+import { sb, configured, config } from '../core/backend.js';
 import * as auth from '../core/auth.js';
 import { registrar } from '../core/atividade.js';
 import * as store from '../core/store.js';
@@ -35,7 +35,6 @@ export default {
     if (!configured) {
       setHTML(el, html`<div class="auth"><div class="card stack"><h1>Modo local</h1>
         <p>O servidor da Educa Mais ainda não foi configurado, então não há login. Você pode estudar normalmente: os dados ficam guardados neste aparelho.</p>
-        <p class="muted small">Administração: siga o guia <b>docs/CONFIGURACAO.md</b> para ligar o banco de dados e as contas.</p>
         <a class="btn" href="#inicio">Começar a estudar</a></div></div>`);
       return;
     }
@@ -49,10 +48,9 @@ export default {
         <div class="hero"><span class="eyebrow" style="color:var(--mark)">Educa Mais</span>
           <h1>Estude com <span class="hl">tudo num só lugar</span>.</h1>
           <p>Questões, flashcards, metas e desempenho salvos na sua conta, em qualquer aparelho.</p></div>
-        ${auth.state.urlError ? html`<div class="banner bad" role="alert">${auth.state.urlError}</div>` : ''}
         <div class="card stack">
           ${tab !== 'nova-senha' ? html`<div class="auth-head"><h2>${tab === 'cadastro' ? 'Crie sua conta' : tab === 'recuperar' ? 'Recuperar acesso' : 'Bem-vindo de volta'}</h2>
-            <p class="muted small">${tab === 'cadastro' ? 'Leva menos de um minuto. Depois, a equipe libera o seu acesso.' : tab === 'recuperar' ? 'Enviaremos um link para o seu e-mail.' : 'Entre para continuar de onde parou.'}</p></div>
+            <p class="muted small">${tab === 'cadastro' ? 'Leva menos de um minuto. Depois, a equipe libera o seu acesso.' : tab === 'recuperar' ? 'A nossa equipe ajuda você a entrar de novo.' : 'Entre para continuar de onde parou.'}</p></div>
           <div class="tabs" role="tablist">
             <button type="button" role="tab" aria-selected="${tab === 'entrar'}" data-tab="entrar">Entrar</button>
             ${signupOpen ? html`<button type="button" role="tab" aria-selected="${tab === 'cadastro'}" data-tab="cadastro">Criar conta</button>` : ''}
@@ -60,7 +58,7 @@ export default {
           <div id="authBody"></div>
         </div>
       </div>`);
-      el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; auth.state.urlError = ''; draw(); });
+      el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
       forms[tab]($('#authBody', el));
     };
 
@@ -106,38 +104,35 @@ export default {
           if (!form.terms.checked) return msg(box, 'É preciso aceitar os termos para criar a conta.');
           busy(form, true); msg(box, '');
           try {
-            const r = await auth.signUp({ email, password, name, studyProfile: form.perfil.value, accountType: form.tipo.value, captchaToken: token() });
-            if (r.needsConfirmation) {
-              setHTML(box, html`<div class="stack" role="status"><h2>Confira seu e-mail</h2><p>Se <b>${email}</b> ainda não tiver conta, enviamos um link de confirmação. Abra o e-mail (veja também o spam), clique no link e depois entre aqui com sua senha.</p><button class="btn ghost" type="button" data-tab2="entrar">Ir para Entrar</button></div>`);
-              box.querySelector('[data-tab2]').onclick = () => { tab = 'entrar'; draw(); };
-            } else { await auth.loadProfile(); await auth.startLoginSession(); await ctx.enterAccount(); }
+            await auth.signUp({ email, password, name, studyProfile: form.perfil.value, accountType: form.tipo.value, captchaToken: token() });
+            auth.state.user = (await sb.auth.getSession()).data.session.user; await auth.loadProfile(); await auth.startLoginSession(); await ctx.enterAccount();
           } catch (err) { msg(box, friendlyError(err)); busy(form, false); }
         };
       },
       async recuperar(box) {
         setHTML(box, html`<form class="stack" novalidate>
-          <p class="muted">Informe o e-mail da sua conta. Enviaremos um link para você criar uma nova senha.</p>
+          <p class="muted">Informe o e-mail da sua conta. A administração recebe o seu pedido, confirma que é você e entrega uma senha provisória. Ao entrar com ela, você cria a sua senha nova.</p>
           <label class="f">E-mail<input class="input" name="email" type="email" autocomplete="email" required maxlength="254"></label>
           <div data-captcha></div><p data-msg hidden role="alert"></p>
-          <button class="btn" type="submit">Enviar link</button></form>`);
+          <button class="btn" type="submit">Pedir ajuda</button></form>`);
         const form = box.querySelector('form'); const token = await captchaWidget(box.querySelector('[data-captcha]'));
         form.onsubmit = async e => {
           e.preventDefault();
           const email = form.email.value.trim();
           if (!validEmail(email)) return msg(box, 'E-mail inválido.');
           busy(form, true);
-          try { await auth.requestPasswordReset(email, token()); msg(box, 'Se existir uma conta com este e-mail, o link foi enviado. Ele vale por 1 hora.', true); }
+          try { await auth.requestPasswordReset(email, token()); msg(box, 'Pedido enviado. Se existir uma conta com este e-mail, a administração vai entrar em contato com você.', true); }
           catch (err) { msg(box, friendlyError(err)); }
           busy(form, false);
         };
       },
       'nova-senha'(box) {
         if (!auth.isLogged()) {
-          setHTML(box, html`<div class="stack"><h2>Link inválido</h2><p>Este link de recuperação expirou ou já foi usado. Peça um novo.</p><button class="btn" type="button" data-t="recuperar">Pedir novo link</button></div>`);
-          box.querySelector('[data-t]').onclick = () => { tab = 'recuperar'; draw(); };
+          setHTML(box, html`<div class="stack"><h2>Entre primeiro</h2><p>Para criar uma senha nova, entre com a senha provisória que a administração entregou.</p><button class="btn" type="button" data-t="entrar">Ir para Entrar</button></div>`);
+          box.querySelector('[data-t]').onclick = () => { tab = 'entrar'; draw(); };
           return;
         }
-        setHTML(box, html`<form class="stack" novalidate><h2>Crie uma nova senha</h2>
+        setHTML(box, html`<form class="stack" novalidate><h2>Crie uma nova senha</h2><p class="muted small">Você entrou com uma senha provisória. Escolha agora a sua.</p>
           <label class="f">Nova senha<input class="input" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
           <label class="f">Repita a nova senha<input class="input" name="password2" type="password" autocomplete="new-password" required maxlength="72"></label>
           <p data-msg hidden role="alert"></p><button class="btn" type="submit">Salvar nova senha</button></form>`);

@@ -5,8 +5,8 @@ Três níveis, todos rodados de verdade (nada simulado no lugar do banco ou do n
 | Comando | O que testa | Precisa de |
 |---|---|---|
 | `npm test` | Lógica pura: revisão espaçada, estatísticas, regras de sincronização, escape de HTML, conteúdo inicial, `sw.js` e instaladores atualizados, ausência de chave secreta no código | Node 22 |
-| `npm run test:banco` | Banco real (Supabase local): cadastro, isolamento entre alunos, correção no servidor, sincronização, permissões de admin, bloqueio, auditoria, arquivos, limites de uso, LGPD, editor de questões | Docker + `npx supabase start` |
-| `npm run test:e2e` | Navegador Chromium real contra o Supabase local, com e-mails de verdade (Mailpit) | O mesmo + Playwright |
+| `npm run test:banco` | Servidor novo com o banco na memória (o SQLite do Node, com os limites do D1): senhas e sessões, cadastro, isolamento entre alunos, correção no servidor, sincronização, permissões de admin, bloqueio, auditoria, arquivos, limites de uso, LGPD, editor de questões | Node 22 |
+| `npm run test:e2e` | Navegador Chromium real contra o servidor novo, com as 23 mil questões | O mesmo + Playwright |
 | `npm run test:tudo` | Os três em sequência | |
 
 O workflow `.github/workflows/testes.yml` foi feito para rodar os três a cada envio, mas **até 24/11/2026 ele nunca rodou** no GitHub (o GitHub Actions parece estar desligado no repositório). Os resultados abaixo são de execuções feitas no ambiente de desenvolvimento.
@@ -35,10 +35,10 @@ Revisão espaçada (5), estatísticas do painel (4), sincronização (4), prote�
 
 ### Navegador: 12/12
 1. Sem conta: estuda, erra uma questão e ela vira flashcard; dados persistem ao recarregar
-2. Cadastro com confirmação por e-mail e entrada na conta, levando os dados do aparelho
+2. Cadastro e entrada na conta
 3. Personalização e dados aparecem em outro aparelho (e não afetam outro usuário)
 4. Offline: grava sem internet e sincroniza quando a conexão volta
-5. Alterar senha exige a senha atual; recuperação por e-mail funciona
+5. Alterar senha exige a senha atual; senha provisória pela administração funciona
 6. Sair da conta remove os dados pessoais do aparelho
 7. Estudante não vê nem acessa a administração
 8. Ryan acessa o painel, vê estatísticas, publica questão e bloqueia um usuário
@@ -51,8 +51,6 @@ Os testes de navegador encontraram e ajudaram a corrigir 2 falhas reais: anotaç
 
 
 ## O que não foi testado aqui
-- O projeto Supabase real (`dvzmcvuvpcnfcxjnmvev`), que hoje roda a versão 0.3: o ambiente de desenvolvimento não consegue acessá-lo, e nada da 1.x foi instalado nele. Os testes usam o mesmo software rodando localmente.
-- Envio de e-mail por SMTP real (os testes usam o Mailpit local).
 - Turnstile (precisa das chaves da Cloudflare).
 - Safari/iPhone e Firefox: só Chromium foi automatizado. Recomenda-se abrir o site num iPhone após publicar.
 - Os workflows do GitHub Actions rodam depois do envio.

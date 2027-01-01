@@ -3,7 +3,7 @@
 // em js/core; as telas novas ficam em js/app/telas.
 import { html, render, useState, useEffect, useRef, AppCtx, Modal, Loading, ErrorBox, go, Icon, Brand, Mark } from './app/ui.js';
 import { toast, confirmDialog, debounce } from './core/util.js';
-import { configured, configError } from './core/backend.js';
+import { configured } from './core/backend.js';
 import * as auth from './core/auth.js';
 import * as store from './core/store.js';
 import * as sync from './core/sync.js';
@@ -237,7 +237,6 @@ function App() {
           <button class="btn ghost icon" onClick=${toggleLuz} title=${escura ? 'Usar visual claro' : 'Usar visual escuro'} aria-label="Trocar entre visual claro e escuro"><${Icon} name=${escura ? 'sun' : 'moon'} /></button>
           <button class="btn primary sm hide-sm" onClick=${() => go('foco')}><${Icon} name="timer" size=${16} />Estudar agora</button>
         </header>
-        ${configError && html`<div class="banner-top bad" role="alert">${configError}</div>`}
         ${aviso && html`<div class="banner-top" role="status"><${Icon} name="sparkles" size=${16} /> ${aviso}</div>`}
         ${upd && html`<div class="banner-top">Uma nova versão da Educa Mais está pronta. <button class="btn sm primary" onClick=${() => updateReady?.postMessage('SKIP_WAITING')}>Atualizar agora</button></div>`}
         <main class=${'main' + (full ? ' full' : '')} id="view" tabindex="-1">${content}</main>
@@ -346,6 +345,7 @@ async function boot() {
     if (event === 'SIGNED_IN' && auth.state.user && store.currentScope() !== auth.state.user.id) await enterAccount();
     if (event === 'SIGNED_OUT') await leaveAccount();
   });
+  on('conta:trazida', () => sync.syncNow({ content: true }));   // TEMPORÁRIO: os dados antigos acabaram de chegar ao servidor
   on('auth:recovery', () => { location.hash = '#entrar/nova-senha'; });
   sync.start();
   if (auth.isLogged()) await enterAccount();

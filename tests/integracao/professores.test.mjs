@@ -1,7 +1,8 @@
-// Professores, bancos de questões individuais, turmas e listas (Supabase local real).
+// Professores, bancos de questões individuais, turmas e listas (banco na memória).
 import { test, describe, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { newUser, newAdmin, sql, uuid, Q1 } from './ambiente.mjs';
+import { parecidas } from '../../js/lib/duplicadas.js';
 
 const opts = (correct = 1) => [0, 1, 2, 3].map(i => ({ body: 'Alternativa ' + i, is_correct: i === correct }));
 const question = (statement, extra = {}) => ({ subject_id: 5, level: 'medio', difficulty: 3, statement, explanation: 'Resolução da questão de teste.', status: 'published', ...extra });
@@ -33,7 +34,7 @@ describe('professores e bancos individuais', () => {
     assert.ok(reqs.some(r => r.user_id === u.id && r.status === 'pending'));
     assert.ifError((await ryan.client.rpc('admin_decide_teacher', { p_user: u.id, p_approve: true, p_note: 'ok' })).error);
     assert.equal((await u.client.rpc('has_permission', { perm: 'teacher.area' })).data, true);
-    assert.equal(sql(`select count(*) from public.audit_log where action = 'teacher.approve' and target_id = '${u.id}'`), '1');
+    assert.equal(sql(`select count(*) from audit_log where action = 'teacher.approve' and target_id = '${u.id}'`), '1');
     profA = await makeTeacher(ryan, 'Professora A');
     profB = await makeTeacher(ryan, 'Professor B');
   });
@@ -42,7 +43,7 @@ describe('professores e bancos individuais', () => {
     const { data, error } = await profA.client.rpc('save_question', { p_question: question('Qual organela faz fotossíntese? (banco da A)', { visibility: 'public' }), p_options: opts(2) });
     assert.ifError(error);
     qA = data;
-    assert.equal(sql(`select owner_id || '|' || visibility from public.questions where id = '${qA}'`), `${profA.id}|private`, 'professor não publica no banco geral sozinho');
+    assert.equal(sql(`select owner_id || '|' || visibility from questions where id = '${qA}'`), `${profA.id}|private`, 'professor não publica no banco geral sozinho');
     const own = await profA.client.from('questions').select('id, question_options(id, is_correct)').eq('id', qA).single();
     assert.ifError(own.error); assert.equal(own.data.question_options.length, 4);
 
@@ -54,31 +55,31 @@ describe('professores e bancos individuais', () => {
     assert.equal(upd.data.length, 0);
     const del = await profB.client.from('questions').delete().eq('id', qA).select();
     assert.equal(del.data.length, 0);
-    assert.match(sql(`select statement from public.questions where id = '${qA}'`), /banco da A/);
+    assert.match(sql(`select statement from questions where id = '${qA}'`), /banco da A/);
 
     // aluno também não vê a questão privada
     assert.equal((await aluno.client.from('questions').select('id').eq('id', qA)).data.length, 0);
     // nem consegue responder a ela
-    const opt = sql(`select id from public.question_options where question_id = '${qA}' and position = 0`);
+    const opt = sql(`select id from question_options where question_id = '${qA}' and position = 0`);
     const ans = await aluno.client.from('answers').insert({ id: uuid(), question_id: qA, option_id: opt, answered_at: new Date().toISOString() });
     assert.ok(ans.error, 'resposta a questão privada é recusada');
   });
 
   test('professor não troca o dono nem torna a questão pública pela API', async () => {
     await profA.client.from('questions').update({ owner_id: profB.id, visibility: 'public' }).eq('id', qA);
-    assert.equal(sql(`select owner_id || '|' || visibility from public.questions where id = '${qA}'`), `${profA.id}|private`);
+    assert.equal(sql(`select owner_id || '|' || visibility from questions where id = '${qA}'`), `${profA.id}|private`);
   });
 
   test('Ryan vê e corrige o banco de qualquer professor, com versão e autor registrados', async () => {
     const seen = await ryan.client.from('questions').select('id, owner_id').eq('id', qA).single();
     assert.equal(seen.data.owner_id, profA.id);
     assert.ifError((await ryan.client.rpc('save_question', { p_question: question('Qual organela faz fotossíntese? (corrigida pelo Ryan)', { id: qA, visibility: 'private' }), p_options: opts(1) })).error);
-    const revs = sql(`select string_agg(version || ':' || changed_by, ',' order by version) from public.question_revisions where question_id = '${qA}'`);
+    const revs = sql(`select string_agg(version || ':' || changed_by, ',' order by version) from question_revisions where question_id = '${qA}'`);
     assert.equal(revs, `1:${profA.id},2:${ryan.id}`);
-    assert.equal(sql(`select snapshot->'options'->1->>'is_correct' from public.question_revisions where question_id = '${qA}' and version = 2`), 'true');
-    assert.equal(sql(`select updated_by from public.questions where id = '${qA}'`), ryan.id);
-    assert.equal(sql(`select owner_id from public.questions where id = '${qA}'`), profA.id, 'continua no banco da professora');
-    assert.ok(Number(sql(`select count(*) from public.audit_log where actor_id = '${ryan.id}' and target_table = 'questions' and target_id = '${qA}'`)) >= 1);
+    assert.equal(sql(`select snapshot->'options'->1->>'is_correct' from question_revisions where question_id = '${qA}' and version = 2`), '1');
+    assert.equal(sql(`select updated_by from questions where id = '${qA}'`), ryan.id);
+    assert.equal(sql(`select owner_id from questions where id = '${qA}'`), profA.id, 'continua no banco da professora');
+    assert.ok(Number(sql(`select count(*) from audit_log where actor_id = '${ryan.id}' and target_table = 'questions' and target_id = '${qA}'`)) >= 1);
     // a professora vê o histórico da própria questão; o B não
     assert.equal((await profA.client.from('question_revisions').select('version').eq('question_id', qA)).data.length, 2);
     assert.equal((await profB.client.from('question_revisions').select('version').eq('question_id', qA)).data.length, 0);
@@ -143,7 +144,7 @@ describe('professores e bancos individuais', () => {
     r = await profA.client.rpc('class_results', { p_class: classId });
     assert.equal(r.data.filter(x => x.user_id === aluno.id).length, 0);
     await profA.client.from('class_members').update({ share_progress: true }).eq('class_id', classId).eq('user_id', aluno.id);
-    assert.equal(sql(`select share_progress from public.class_members where class_id = '${classId}' and user_id = '${aluno.id}'`), 'f');
+    assert.equal(sql(`select share_progress from class_members where class_id = '${classId}' and user_id = '${aluno.id}'`), '0');
 
     // professor remove o aluno; ele não volta sozinho
     assert.ifError((await profA.client.from('class_members').update({ status: 'removed' }).eq('class_id', classId).eq('user_id', aluno.id)).error);
@@ -160,7 +161,7 @@ describe('professores e bancos individuais', () => {
     assert.equal((await profA.client.from('correction_requests').select('status').eq('id', c.data.id).single()).data.status, 'resolved');
 
     assert.ifError((await profA.client.rpc('request_public', { p_question: qA })).error);
-    assert.equal(sql(`select visibility from public.questions where id = '${qA}'`), 'pending_public');
+    assert.equal(sql(`select visibility from questions where id = '${qA}'`), 'pending_public');
     assert.equal((await outro.client.from('questions').select('id').eq('id', qA)).data.length, 0, 'ainda não está no banco geral');
     assert.ok((await profA.client.rpc('admin_set_visibility', { p_question: qA, p_visibility: 'public' })).error);
     assert.ifError((await ryan.client.rpc('admin_set_visibility', { p_question: qA, p_visibility: 'public' })).error);
@@ -171,10 +172,10 @@ describe('professores e bancos individuais', () => {
 
   test('Ryan encontra duplicadas e lista professores; questão respondida não é apagada', async () => {
     await ryan.client.rpc('save_question', { p_question: question('Qual organela faz fotossintese? (corrigida pelo Ryan!)', { visibility: 'private' }), p_options: opts() });
-    const dup = await ryan.client.rpc('admin_find_duplicates', { p_min: 0.6 });
-    assert.ifError(dup.error);
-    assert.ok(dup.data.some(d => d.a === qA || d.b === qA));
-    assert.ok((await profA.client.rpc('admin_find_duplicates', { p_min: 0.6 })).error);
+    const minhas = await ryan.client.rpc('admin_own_questions');
+    assert.ifError(minhas.error);
+    assert.ok(parecidas(minhas.data, [], 0.6).some(d => d.a === qA || d.b === qA));
+    assert.ok((await profA.client.rpc('admin_own_questions')).error);
 
     const t = await ryan.client.rpc('admin_list_users', { p_search: '', p_limit: 200, p_offset: 0, p_role: 'teacher' });
     assert.ifError(t.error);

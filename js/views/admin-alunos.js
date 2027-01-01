@@ -173,7 +173,7 @@ export function views(cat) {
           <label class="f">Ordem<input class="input" name="position" type="number" min="0" max="9999" value="${l.position ?? 0}"></label>
           <label class="f">Tipo de vídeo<select class="input" name="video_provider">${Object.entries(PROVIDERS).map(([k, n]) => html`<option value="${k}" ${(l.video_provider || '') === k ? 'selected' : ''}>${n}</option>`)}</select></label>
           <label class="f">Link ou código do vídeo<input class="input" name="video_ref" maxlength="500" value="${l.video_ref || ''}" placeholder="Cole o link do YouTube/Vimeo"></label>
-          <label class="f">Ou envie o vídeo (MP4, até 500 MB)<input class="input" type="file" name="file" accept="video/mp4,video/webm"></label>
+          <label class="f">Ou envie um vídeo curto (MP4, até 24 MB). Para vídeos maiores, use um link do YouTube ou do Vimeo<input class="input" type="file" name="file" accept="video/mp4,video/webm"></label>
           <label class="f">Duração (min)<input class="input" name="duration_min" type="number" min="1" max="600" value="${l.duration_min || ''}"></label>
           <label class="f">Material (PDF) desta aula<select class="input" name="material_id"><option value="">Nenhum</option>${materiais.map(m => html`<option value="${m.id}" ${l.material_id === m.id ? 'selected' : ''}>${m.title}</option>`)}</select></label>
           <label class="f">Quem pode assistir<select class="input" name="access"><option value="liberados" ${l.access !== 'todos' ? 'selected' : ''}>Só quem eu liberar</option><option value="todos" ${l.access === 'todos' ? 'selected' : ''}>Todos os alunos liberados na plataforma</option></select></label>
@@ -199,7 +199,7 @@ export function views(cat) {
         let ref = prov ? videoRef(prov, fd.get('video_ref')) : null;
         const file = fd.get('file');
         if (file && file.size) {
-          if (file.size > 500 * 1048576) throw new Error('Vídeo maior que 500 MB.');
+          if (file.size > 24 * 1048576) throw new Error('Vídeo maior que 24 MB. Coloque no YouTube (não listado) e use o link.');
           const path = `v/${uuid()}-${file.name.normalize('NFD').replace(/[^A-Za-z0-9._-]/g, '_').slice(-60)}`;
           const up = await sb.storage.from('aulas').upload(path, file, { contentType: file.type });
           if (up.error) throw up.error;

@@ -3,10 +3,10 @@
 // Regras:
 //  * Arquivos do app: guardados na instalação; servidos do cache e atualizados em segundo plano.
 //  * Página: tenta a rede primeiro (versão nova), senão usa a guardada.
-//  * Supabase (dados, login, arquivos privados): NUNCA passa pelo cache. Dados pessoais
-//    ficam no IndexedDB de cada conta, e credenciais só no armazenamento do Supabase.
+//  * Servidor (/auth, /rest e /storage: login, dados e arquivos privados): NUNCA passa pelo cache.
+//    Dados pessoais ficam no IndexedDB de cada conta.
 //  * Atualização controlada: a versão nova espera o usuário tocar em "Atualizar agora".
-const VERSION = 'bfe8ac6c7b54';
+const VERSION = '432ba41c6314';
 const CACHE = 'educa-mais-' + VERSION;
 const ASSETS = [
   './',
@@ -42,6 +42,8 @@ const ASSETS = [
   './js/app/telas/vestibular.js',
   './js/app/ui.js',
   './js/app/visual.js',
+  './js/core/antiga-chave.js',
+  './js/core/antiga.js',
   './js/core/aparencia.js',
   './js/core/atividade.js',
   './js/core/auth.js',
@@ -54,12 +56,14 @@ const ASSETS = [
   './js/core/plano.js',
   './js/core/protecao.js',
   './js/core/resolucoes.js',
+  './js/core/senha.js',
   './js/core/store.js',
   './js/core/sync.js',
   './js/core/tabelas.js',
   './js/core/uso.js',
   './js/core/util.js',
   './js/core/vestibular.js',
+  './js/criar-senha.js',
   './js/data/conteudo-inicial.js',
   './js/data/curriculo.js',
   './js/data/instituicoes.js',
@@ -68,6 +72,7 @@ const ASSETS = [
   './js/lib/condutores.js',
   './js/lib/cores.js',
   './js/lib/cronograma.js',
+  './js/lib/duplicadas.js',
   './js/lib/editor-questao.js',
   './js/lib/graficos.js',
   './js/lib/migrar-v02.js',
@@ -183,12 +188,13 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === location.origin;
   const fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (!sameOrigin && !fonts) return; // Supabase e outros: direto na rede, sem cache
+  if ((!sameOrigin && !fonts) || (sameOrigin && /^\/(auth|rest|storage)\/v1\//.test(url.pathname))) return; // servidor e outros: direto na rede, sem cache
   if (sameOrigin && url.pathname.endsWith('/config.js')) { // configuração: rede primeiro
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req)));
     return;
   }
   if (req.mode === 'navigate') {
+    if (url.pathname.includes('/criar-senha')) return; // página do link pessoal: só com internet, e não pode virar a página inicial guardada
     e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put('./', c)); } return r; })
       .catch(() => caches.match('./').then(r => r || caches.match('./index.html'))));
     return;

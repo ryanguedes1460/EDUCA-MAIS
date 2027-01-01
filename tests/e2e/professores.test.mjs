@@ -1,10 +1,10 @@
 // Ponta a ponta do sistema de professores: pedido, aprovação pelo Ryan,
 // banco próprio, turma, lista enviada, aluno entra pelo código e faz a lista,
-// professor vê o resultado. Navegador real + Supabase local. Dados fictícios.
+// professor vê o resultado. navegador real + servidor novo. Dados fictícios.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { setup, teardown, newPage, open, go, waitSynced, login, createConfirmedUser, sql } from './ajuda.mjs';
+import { setup, teardown, newPage, open, go, waitSynced, login, createConfirmedUser, sql, tornarAdmin } from './ajuda.mjs';
 
 const uid = () => randomUUID().slice(0, 8);
 before(setup);
@@ -18,7 +18,7 @@ describe('professores, turmas e listas', () => {
 
   before(async () => {
     await createConfirmedUser('Ryan', ryanEmail, 'adminSenha1');
-    sql(`select public.bootstrap_admin('${ryanEmail}', 'Ryan')`);
+    tornarAdmin(ryanEmail, 'Ryan');
     profId = await createConfirmedUser('Professora Teste', profEmail, 'profSenha12');
     alunoId = await createConfirmedUser('Aluno Teste', alunoEmail, 'alunoSenha1');
   });
@@ -34,7 +34,7 @@ describe('professores, turmas e listas', () => {
     await page.fill('dialog [name=message]', 'Dou aula no ensino médio.');
     await page.click('dialog button[type=submit]');
     await page.waitForSelector('text=aguarda a aprovação');
-    assert.equal(sql(`select status from public.teacher_requests where user_id = '${profId}'`), 'pending');
+    assert.equal(sql(`select status from teacher_requests where user_id = '${profId}'`), 'pending');
     assert.deepEqual(page.errors, []);
 
     const { context: c2, page: R } = await newPage();
@@ -42,7 +42,7 @@ describe('professores, turmas e listas', () => {
     await go(R, 'admin/professores');
     await R.click(`[data-action=tApprove][data-id="${profId}"]`);
     await R.waitForSelector(`[data-action=tReject][data-id="${profId}"]`);
-    assert.equal(sql(`select role from public.profiles where id = '${profId}'`), 'teacher');
+    assert.equal(sql(`select role from profiles where id = '${profId}'`), 'teacher');
     assert.deepEqual(R.errors, []);
     await c2.close();
     await context.close();
@@ -64,14 +64,15 @@ describe('professores, turmas e listas', () => {
     await page.click('dialog button[type=submit]');
     await page.waitForSelector('dialog', { state: 'detached' });
     await page.waitForSelector(`#myQ >> text=lista e2e ${tag}`);
-    assert.equal(sql(`select owner_id || '|' || visibility from public.questions where statement = '${statement}'`), `${profId}|private`);
+    assert.equal(sql(`select owner_id || '|' || visibility from questions where statement = '${statement}'`), `${profId}|private`);
 
     await go(page, 'professor/turmas');
     await page.click('[data-action=newClass]');
     await page.fill('dialog [name=name]', `Turma ${tag}`);
     await page.click('dialog button[type=submit]');
-    await page.waitForSelector('text=Código para os alunos');
-    code = sql(`select join_code from public.classes where name = 'Turma ${tag}'`);
+    await page.waitForSelector(`text=Turma ${tag}`);
+    for (let i = 0; i < 40 && !sql(`select join_code from classes where name = 'Turma ${tag}'`); i++) await page.waitForTimeout(100);
+    code = sql(`select join_code from classes where name = 'Turma ${tag}'`);
     assert.match(code, /^[0-9A-F]{8}$/);
 
     await go(page, 'professor/listas');
@@ -89,7 +90,7 @@ describe('professores, turmas e listas', () => {
     await page.click('[data-action=assign]');
     await page.click('dialog button[type=submit]');
     await page.waitForSelector('[data-action=unassign]');
-    assert.equal(sql(`select count(*) from public.list_assignments a join public.lists l on l.id = a.list_id where l.title = 'Lista ${tag}' and l.status = 'published'`), '1');
+    assert.equal(sql(`select count(*) from list_assignments a join lists l on l.id = a.list_id where l.title = 'Lista ${tag}' and l.status = 'published'`), '1');
     assert.deepEqual(page.errors, []);
     await context.close();
   });
@@ -117,7 +118,7 @@ describe('professores, turmas e listas', () => {
     await page.click('text=Voltar para Minhas turmas');
     await page.waitForSelector('text=Feita: 1/1');
     await waitSynced(page);
-    assert.equal(sql(`select count(*) from public.exam_attempts e join public.list_assignments a on a.id = e.assignment_id where e.user_id = '${alunoId}' and e.finished_at is not null and e.correct = 1`), '1');
+    assert.equal(sql(`select count(*) from exam_attempts e join list_assignments a on a.id = e.assignment_id where e.user_id = '${alunoId}' and e.finished_at is not null and e.correct = 1`), '1');
 
     // aluno desliga o compartilhamento: professora deixa de ver
     const { context: c2, page: P } = await newPage();
@@ -130,7 +131,7 @@ describe('professores, turmas e listas', () => {
 
     await page.uncheck('[data-onchange=share]');
     await page.waitForSelector('text=O professor não vê seus resultados');
-    assert.equal(sql(`select share_progress from public.class_members where user_id = '${alunoId}'`), 'f');
+    assert.equal(sql(`select share_progress from class_members where user_id = '${alunoId}'`), '0');
     await P.click('[data-action=back]');
     await P.click('[data-action=openClass]');
     await P.waitForSelector('text=Participantes');
@@ -152,7 +153,7 @@ describe('professores, turmas e listas', () => {
     await page.evaluate(() => dispatchEvent(new Event('offline')));
     await go(page, 'inicio');
     await go(page, 'turmas');
-    await page.waitForSelector('text=Sem internet');
+    await page.waitForSelector('text=mostrando a última cópia');
     await page.click('[data-action=start]');
     await page.waitForSelector('.opt');
     await page.click('.opt:has-text("O átomo")');
@@ -162,7 +163,7 @@ describe('professores, turmas e listas', () => {
     await page.waitForSelector('text=Voltar para Minhas turmas');
     await context.setOffline(false);
     await waitSynced(page, 30000);
-    assert.equal(sql(`select count(*) from public.exam_attempts where user_id = '${alunoId}' and assignment_id is not null and finished_at is not null`), '2');
+    assert.equal(sql(`select count(*) from exam_attempts where user_id = '${alunoId}' and assignment_id is not null and finished_at is not null`), '2');
     await context.close();
   });
 });

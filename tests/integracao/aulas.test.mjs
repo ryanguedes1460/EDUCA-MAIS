@@ -14,7 +14,7 @@ before(async () => {
   const r2 = await ryan.client.from('lessons').insert({ title: 'Boas-vindas', access: 'todos', status: 'published' }).select().single();
   assert.ifError(r2.error); aulaTodos = r2.data;
 });
-after(() => sql("update public.app_settings set value = 'false'::jsonb where key = 'liberacao_manual'"));
+after(() => sql("update app_settings set value = 'false' where key = 'liberacao_manual'"));
 
 const minhasAulas = async c => (await c.from('lessons').select('id')).data.map(l => l.id);
 
@@ -67,18 +67,20 @@ describe('aulas e liberação', () => {
 
 describe('contas novas e partes do app', () => {
   test('com liberação manual, conta nova entra "aguardando" e aparece para o Ryan', async () => {
-    sql("update public.app_settings set value = 'true'::jsonb where key = 'liberacao_manual'");
+    sql("update app_settings set value = 'true' where key = 'liberacao_manual'");
     const nova = await newUser('Carla Nova');
     const mc = (await nova.client.rpc('my_controls')).data;
     assert.equal(mc.pending, true);
     assert.ok((await nova.client.from('lessons').select('id')).data.length === 0, 'não vê nem as aulas abertas');
+    assert.equal((await nova.client.rpc('join_class', { p_code: 'QUALQUER1' })).error?.code, '42501', 'não entra em turma antes da liberação');
+    assert.equal((await nova.client.from('question_comments').insert({ question_id: 'e0000000-0000-4000-a000-000000000001', body: 'Comentário de teste' })).error?.code, '42501', 'não comenta antes da liberação');
     const pend = (await ryan.client.rpc('admin_pending_students')).data;
     assert.ok(pend.some(p => p.id === nova.id));
     assert.ifError((await ryan.client.rpc('admin_approve_student', { p_user: nova.id, p_blocked: ['materiais'], p_group: null, p_all_content: true })).error);
     const mc2 = (await nova.client.rpc('my_controls')).data;
     assert.equal(mc2.pending, false); assert.deepEqual(mc2.blocked, ['materiais']);
     assert.ok((await minhasAulas(nova.client)).includes(aula.id), '"liberar tudo" libera as aulas publicadas');
-    sql("update public.app_settings set value = 'false'::jsonb where key = 'liberacao_manual'");
+    sql("update app_settings set value = 'false' where key = 'liberacao_manual'");
   });
 
   test('parte "aulas" desligada esconde as aulas até no banco', async () => {

@@ -4,6 +4,9 @@
 import { html, setHTML, $, actions, toast, formDialog, confirmDialog, friendlyError, fmtDateTime, uuid, norm } from '../core/util.js';
 import { sb } from '../core/backend.js';
 import * as auth from '../core/auth.js';
+import * as store from '../core/store.js';
+import { derivarSenha, senhaProvisoria } from '../core/senha.js';
+import { parecidas } from '../lib/duplicadas.js';
 import { editQuestion, STATUS_Q, VISIBILITY } from '../lib/editor-questao.js';
 import { columns, percentBars } from '../lib/graficos.js';
 import { views as viewsAlunos } from './admin-alunos.js';
@@ -48,15 +51,17 @@ export default {
       async usuarios(box) {
         let search = box.dataset.s || '', offset = 0, role = '';
         const draw = async () => {
+          const pedidos = auth.can('users.manage') ? await q(sb.rpc('admin_password_requests')) : [];
           const rows = await q(sb.rpc('admin_list_users', { p_search: search, p_limit: 50, p_offset: offset, p_role: role }));
           const total = rows[0]?.total || 0;
-          setHTML(box, html`<div class="stack"><form class="row" id="us"><input class="input" name="s" type="search" placeholder="Buscar por nome ou e-mail" value="${search}" style="max-width:320px"><select class="input" name="role" style="max-width:180px" aria-label="Categoria"><option value="">Todas as categorias</option>${cat.roles.map(r => html`<option value="${r.id}" ${role === r.id ? 'selected' : ''}>${r.name}</option>`)}</select><button class="btn" type="submit">Buscar</button><span class="muted small">${total} usuário(s)</span></form>
+          setHTML(box, html`<div class="stack">${pedidos.length ? html`<div class="card stack" id="pedidosSenha"><h3>Esqueceram a senha (${pedidos.length})</h3><p class="muted small">Antes de entregar uma senha provisória, confirme que é a própria pessoa que está pedindo.</p>
+              ${pedidos.map(p => html`<div class="row between"><span><b>${p.display_name}</b> · ${p.email}<br><span class="muted small">pediu em ${fmtDateTime(p.created_at)}</span></span><span class="row"><button class="btn sm" type="button" data-action="senha" data-id="${p.id}" data-n="${p.display_name}" data-e="${p.email}">Criar senha provisória</button><button class="btn ghost sm" type="button" data-action="semSenha" data-id="${p.id}">Dispensar</button></span></div>`)}</div>` : ''}<form class="row" id="us"><input class="input" name="s" type="search" placeholder="Buscar por nome ou e-mail" value="${search}" style="max-width:320px"><select class="input" name="role" style="max-width:180px" aria-label="Categoria"><option value="">Todas as categorias</option>${cat.roles.map(r => html`<option value="${r.id}" ${role === r.id ? 'selected' : ''}>${r.name}</option>`)}</select><button class="btn" type="submit">Buscar</button><span class="muted small">${total} usuário(s)</span></form>
             <div class="table-wrap card" style="padding:0"><table class="t"><thead><tr><th>Nome</th><th>E-mail</th><th>Categoria</th><th>Situação</th><th>Respostas</th><th>Último acesso</th><th>Ações</th></tr></thead><tbody>
             ${rows.map(u => html`<tr><td><b>${u.display_name}</b><br><span class="muted small">desde ${fmtDateTime(u.created_at)}</span></td><td>${u.email}</td>
               <td>${auth.can('roles.manage') && u.id !== auth.state.user.id ? html`<select class="input" data-onchange="role" data-id="${u.id}" aria-label="Categoria de ${u.display_name}">${cat.roles.map(r => html`<option value="${r.id}" ${r.id === u.role ? 'selected' : ''}>${r.name}</option>`)}</select>` : cat.roles.find(r => r.id === u.role)?.name}</td>
               <td><span class="chip ${u.status === 'blocked' ? 'bad' : 'good'}">${u.status === 'blocked' ? 'Bloqueado' : 'Ativo'}</span>${u.blocked_reason ? html`<br><span class="muted small">${u.blocked_reason}</span>` : ''}</td>
               <td class="num">${u.answers}</td><td>${u.last_sign_in_at ? fmtDateTime(u.last_sign_in_at) : '–'}</td>
-              <td>${auth.can('users.manage') && u.id !== auth.state.user.id ? (u.status === 'blocked' ? html`<button class="btn ghost sm" type="button" data-action="unblock" data-id="${u.id}">Desbloquear</button>` : html`<button class="btn ghost sm" type="button" data-action="block" data-id="${u.id}" data-n="${u.display_name}">Bloquear</button>`) : ''}</td></tr>`)}
+              <td class="row" style="gap:4px">${auth.can('users.manage') && u.id !== auth.state.user.id ? html`<button class="btn ghost sm" type="button" data-action="senha" data-id="${u.id}" data-n="${u.display_name}" data-e="${u.email}">Senha provisória</button>` : ''}${auth.can('users.manage') && u.id !== auth.state.user.id ? (u.status === 'blocked' ? html`<button class="btn ghost sm" type="button" data-action="unblock" data-id="${u.id}">Desbloquear</button>` : html`<button class="btn ghost sm" type="button" data-action="block" data-id="${u.id}" data-n="${u.display_name}">Bloquear</button>`) : ''}</td></tr>`)}
             </tbody></table></div>
             <div class="row" style="justify-content:center"><button class="btn ghost sm" type="button" data-action="uprev" ${offset ? '' : 'disabled'}>Anterior</button><button class="btn ghost sm" type="button" data-action="unext" ${offset + 50 < total ? '' : 'disabled'}>Próxima</button></div></div>`);
           $('#us', box).onsubmit = e => { e.preventDefault(); search = e.target.s.value.trim(); role = e.target.role.value; box.dataset.s = search; offset = 0; draw(); };
@@ -69,6 +74,14 @@ export default {
           };
         };
         box._h = {
+          async senha(b) {
+            if (!(await confirmDialog(`Criar uma senha provisória para ${b.dataset.n}? A senha atual deixa de valer e a pessoa sai de todos os aparelhos.`, { ok: 'Criar senha' }))) return;
+            const senha = senhaProvisoria();
+            try { await q(sb.rpc('admin_set_password', { p_user: b.dataset.id, p_senha: await derivarSenha(b.dataset.e, senha) })); } catch (e) { return toast(friendlyError(e)); }
+            await formDialog('Senha provisória criada', html`<p>Entregue esta senha para <b>${b.dataset.n}</b> (${b.dataset.e}). Ela não aparece de novo.</p><p class="mono" id="senhaProvisoria" style="font-size:1.6rem;text-align:center;user-select:all">${senha}</p><p class="muted small">Ao entrar com ela, a pessoa precisa criar uma senha nova.</p>`, { ok: 'Já anotei' });
+            draw();
+          },
+          async semSenha(b) { try { await q(sb.rpc('admin_dismiss_password_request', { p_user: b.dataset.id })); } catch (e) { toast(friendlyError(e)); } draw(); },
           async block(b) {
             const fd = await formDialog(`Bloquear ${b.dataset.n}`, html`<p>A pessoa perde o acesso aos dados imediatamente e todas as sessões são encerradas.</p><label class="f">Motivo (a pessoa verá)<input class="input" name="r" maxlength="300" required></label>`, { ok: 'Bloquear', validate: f => String(f.get('r')).trim() ? null : 'Informe o motivo.' });
             if (!fd) return;
@@ -119,7 +132,8 @@ export default {
           approvePub: b => setVis(b.dataset.id, 'public'),
           rejectPub: b => setVis(b.dataset.id, 'private'),
           async dups() {
-            const rows = await q(sb.rpc('admin_find_duplicates', { p_min: 0.6 }));
+            toast('Comparando os textos...');
+            const rows = parecidas(await q(sb.rpc('admin_own_questions')), await store.allRaw('questions'), 0.6);
             await formDialog('Possíveis questões duplicadas', rows.length ? html`<p class="small muted">Pares com texto parecido (60% ou mais). Abra cada uma para arquivar a repetida.</p><div class="stack" style="max-height:60vh;overflow:auto">${rows.map(d => html`<div class="card small"><b>${Math.round(d.similarity * 100)}% parecidas</b>
               <p><span class="mono">${d.a_code || ''}</span> ${d.a_statement}</p><p><span class="mono">${d.b_code || ''}</span> ${d.b_statement}</p></div>`)}</div>` : html`<p>Nenhuma questão parecida encontrada.</p>`, { ok: 'Fechar' });
           }
@@ -210,7 +224,7 @@ export default {
           const logs = await q(sb.from('material_access_log').select('material_id').gte('accessed_at', new Date(Date.now() - 30 * 864e5).toISOString()).limit(5000));
           const cnt = {}; logs.forEach(l => cnt[l.material_id] = (cnt[l.material_id] || 0) + 1);
           setHTML(box, html`<div class="stack"><form class="card stack" id="mf"><h3>Enviar material</h3>
-            <div class="form-grid"><label class="f">Arquivo (PDF, imagem, MP3 ou MP4, até 50 MB)<input class="input" type="file" name="file" required accept="application/pdf,image/png,image/jpeg,audio/mpeg,video/mp4"></label>
+            <div class="form-grid"><label class="f">Arquivo (PDF, imagem, MP3 ou MP4, até 24 MB)<input class="input" type="file" name="file" required accept="application/pdf,image/png,image/jpeg,audio/mpeg,video/mp4"></label>
             <label class="f">Título<input class="input" name="title" required maxlength="160"></label>
             <label class="f">Disciplina<select class="input" name="subject_id"><option value="">Nenhuma</option>${cat.subjects.map(s => html`<option value="${s.id}">${s.name}</option>`)}</select></label>
             <label class="f">Quem pode abrir<select class="input" name="access"><option value="authenticated">Alunos</option><option value="staff">Só a equipe</option></select></label>
@@ -223,7 +237,7 @@ export default {
             </tbody></table></div></div>`);
           $('#mf', box).onsubmit = async e => {
             e.preventDefault(); const fm = e.target, file = fm.file.files[0], err = fm.querySelector('[data-e]');
-            if (!file) return; if (file.size > 50 * 1048576) { err.textContent = 'Arquivo maior que 50 MB.'; err.hidden = false; return; }
+            if (!file) return; if (file.size > 24 * 1048576) { err.textContent = 'Arquivo maior que 24 MB.'; err.hidden = false; return; }
             const safe = file.name.normalize('NFD').replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
             const path = `m/${uuid()}-${safe}`;
             fm.querySelector('button').disabled = true;

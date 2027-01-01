@@ -1,11 +1,11 @@
-// Testes de ponta a ponta: navegador Chromium de verdade + Supabase local.
-// Cobrem cadastro, confirmação por e-mail, login, recuperação de senha, persistência,
+// Testes de ponta a ponta: navegador Chromium de verdade + servidor novo.
+// Cobrem cadastro, login, senha provisória, persistência,
 // memória entre aparelhos, offline e sincronização, personalização, modos de tela,
 // permissões de administrador e proteção contra XSS.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { setup, teardown, newPage, open, go, waitSynced, lastEmail, linkFrom, login, createConfirmedUser, serviceClient, sql, BASE } from './ajuda.mjs';
+import { setup, teardown, newPage, open, go, waitSynced, login, createConfirmedUser, tornarAdmin, sql, BASE } from './ajuda.mjs';
 
 async function until(fn, timeout = 15000) {
   const t0 = Date.now();
@@ -46,7 +46,7 @@ describe('fluxo completo do estudante', () => {
     assert.equal(await A.locator('#guest').count(), 0, 'não existe mais "usar sem conta"');
   });
 
-  test('cadastro com confirmação por e-mail e entrada na conta', async () => {
+  test('cadastro e entrada na conta', async () => {
     await go(A, 'entrar');
     await A.click('[data-tab=cadastro]');
     await A.fill('input[name=name]', 'Joana Teste');
@@ -54,18 +54,11 @@ describe('fluxo completo do estudante', () => {
     await A.fill('input[name=password]', pass1);
     await A.fill('input[name=password2]', pass1);
     await A.check('input[name=terms]');
-    const t0 = Date.now() - 2000;
     await A.click('form button[type=submit]');
-    await A.waitForSelector('text=Confira seu e-mail');
-    const mail = await lastEmail(email, { after: t0 });
-    const link = linkFrom(mail);
-    assert.match(link, /type=signup/);
-    await A.goto(link);
     await A.waitForSelector('html[data-view="inicio"]', { timeout: 15000 });
     await waitSynced(A, 20000);
     assert.match(await A.innerText('#who'), /Joana/);
-    const { data: u } = await serviceClient().auth.admin.listUsers();
-    assert.ok(u.users.find(x => x.email === email).email_confirmed_at);
+    assert.doesNotMatch(sql(`select senha from usuarios where email = '${email}'`), /primeira/);
   });
 
   test('erra uma questão e ela vira flashcard; os dados persistem e vão para a nuvem', async () => {
@@ -77,11 +70,10 @@ describe('fluxo completo do estudante', () => {
     assert.match(await A.innerText('#view'), /Questões que errei/);
     await go(A, 'resultados/respostas');
     assert.match(await A.innerText('#view'), /questões respondidas/);
-    const { data: u } = await serviceClient().auth.admin.listUsers();
-    const me = u.users.find(x => x.email === email);
-    await until(() => sql(`select count(*) from public.answers where user_id = '${me.id}'`) === '1');
-    assert.equal(sql(`select count(*) from public.flashcards where user_id = '${me.id}' and source_question_id is not null`), '1');
-    assert.equal(sql(`select is_correct from public.answers where user_id = '${me.id}'`), 'f');
+    const me = { id: sql(`select id from usuarios where email = '${email}'`) };
+    await until(() => sql(`select count(*) from answers where user_id = '${me.id}'`) === '1');
+    assert.equal(sql(`select count(*) from flashcards where user_id = '${me.id}' and source_question_id is not null`), '1');
+    assert.equal(sql(`select is_correct from answers where user_id = '${me.id}'`), '0');
   });
 
   test('personalização e dados aparecem em outro aparelho (memória na conta)', async () => {
@@ -134,15 +126,15 @@ describe('fluxo completo do estudante', () => {
     await A.waitForFunction(() => /Offline.*pendente/.test(document.querySelector('#syncLabel')?.textContent || ''));
     const label = await A.innerText('#syncLabel');
     assert.match(label, /pendente/);
-    const before = sql(`select count(*) from public.plan_tasks where title = 'Revisar química offline ${email}'`);
+    const before = sql(`select count(*) from plan_tasks where title = 'Revisar química offline ${email}'`);
     assert.equal(before, '0');
     await ctxA.setOffline(false);
     await A.evaluate(() => dispatchEvent(new Event('online')));
     await waitSynced(A, 20000);
-    assert.equal(sql(`select count(*) from public.plan_tasks where title = 'Revisar química offline ${email}'`), '1');
+    assert.equal(sql(`select count(*) from plan_tasks where title = 'Revisar química offline ${email}'`), '1');
   });
 
-  test('alterar senha exige a senha atual; recuperação por e-mail funciona', async () => {
+  test('alterar senha exige a senha atual; senha provisória pela administração funciona', async () => {
     await go(A, 'conta');
     await A.click('[data-action=password]');
     await A.fill('dialog input[name=cur]', 'senhaErrada1');
@@ -158,13 +150,26 @@ describe('fluxo completo do estudante', () => {
     await open(R, 'entrar');
     await R.click('[data-tab=recuperar]');
     await R.fill('input[name=email]', email);
-    const t0 = Date.now() - 2000;
     await R.click('form button[type=submit]');
     await R.waitForSelector('[data-msg].ok');
-    const mail = await lastEmail(email, { after: t0, subject: 'Reset' }).catch(() => lastEmail(email, { after: t0 }));
-    const link = linkFrom(mail);
-    assert.match(link, /type=recovery/);
-    await R.goto(link);
+
+    // A administração vê o pedido e cria a senha provisória
+    const adm = `adm-${uid()}@teste.educamais.dev`;
+    await createConfirmedUser('Ryan', adm, 'adminSenha1'); tornarAdmin(adm, 'Ryan');
+    const { context: ctxM, page: M } = await newPage();
+    await login(M, adm, 'adminSenha1');
+    await go(M, 'admin/usuarios');
+    await M.click('#pedidosSenha [data-action=senha]');
+    await M.click('dialog [data-ok]');
+    const provisoria = await M.innerText('#senhaProvisoria');
+    assert.match(provisoria, /^[a-z]{4}-\d{4}-[a-z]{4}$/);
+    await M.click('dialog button[type=submit]');
+    await M.waitForSelector('#pedidosSenha', { state: 'detached' });
+    await ctxM.close();
+
+    await R.click('[data-tab=entrar]');
+    await R.fill('input[name=email]', email); await R.fill('input[name=password]', provisoria);
+    await R.click('form button[type=submit]');
     await R.waitForSelector('text=Crie uma nova senha', { timeout: 15000 });
     await R.fill('input[name=password]', pass2);
     await R.fill('input[name=password2]', pass2);
@@ -200,7 +205,7 @@ describe('administração e permissões', () => {
   let studentId;
   before(async () => {
     await createConfirmedUser('Ryan', adminEmail, 'adminSenha1');
-    sql(`select public.bootstrap_admin('${adminEmail}', 'Ryan')`);
+    tornarAdmin(adminEmail, 'Ryan');
     studentId = await createConfirmedUser('Estudante', studentEmail, 'alunoSenha1');
   });
 
@@ -237,7 +242,7 @@ describe('administração e permissões', () => {
     await page.click('button:has-text("Voltar ao original")');
     await page.click('dialog [data-ok]');
     await page.waitForSelector('button:has-text("Voltar ao original")', { state: 'detached', timeout: 15000 });
-    assert.equal(sql(`select count(*) from public.app_settings where key like 'visual.%'`), '0');
+    assert.equal(sql(`select count(*) from app_settings where key like 'visual.%'`), '0');
     assert.deepEqual(page.errors, []);
     await context.close();
   });
@@ -263,7 +268,7 @@ describe('administração e permissões', () => {
     await page.selectOption('dialog [name=status]', 'published');
     await page.click('dialog button[type=submit]');
     await page.waitForSelector('dialog', { state: 'detached' });
-    assert.equal(sql(`select count(*) from public.questions where statement like '%(teste e2e ${tag})' and status = 'published'`), '1');
+    assert.equal(sql(`select count(*) from questions where statement like '%(teste e2e ${tag})' and status = 'published'`), '1');
 
     // Bloqueio
     await go(page, 'admin/usuarios');
@@ -274,8 +279,8 @@ describe('administração e permissões', () => {
     await page.fill('dialog input[name=r]', 'Teste de bloqueio');
     await page.click('dialog button[type=submit]');
     await page.waitForSelector(`[data-action=unblock][data-id="${studentId}"]`);
-    assert.equal(sql(`select status from public.profiles where id = '${studentId}'`), 'blocked');
-    assert.ok(+sql(`select count(*) from public.audit_log where action = 'user.block' and target_id = '${studentId}'`) >= 1);
+    assert.equal(sql(`select status from profiles where id = '${studentId}'`), 'blocked');
+    assert.ok(+sql(`select count(*) from audit_log where action = 'user.block' and target_id = '${studentId}'`) >= 1);
 
     // Estudante bloqueado vê o aviso
     const { context: c2, page: s } = await newPage();
@@ -396,20 +401,19 @@ describe('tempo de estudo', () => {
     await page.waitForSelector('.tg-col');
     await waitSynced(page, 20000);
     const id = await page.evaluate(() => Object.keys(localStorage).find(k => k.startsWith('em:uso:')).split(':')[2]);
-    assert.equal(sql(`select count(*) from public.app_usage where user_id = '${id}' and kind = 'questoes'`), '1');
+    assert.equal(sql(`select count(*) from app_usage where user_id = '${id}' and kind = 'questoes'`), '1');
     // Sair da conta envia o que faltava e não deixa os dados neste aparelho
     await go(page, 'conta');
     await page.click('[data-action=logout]');
     await page.waitForSelector('html[data-view="entrar"]');
-    assert.equal(sql(`select count(*) from public.app_usage where user_id = '${id}' and kind = 'aberto'`), '1');
+    assert.equal(sql(`select count(*) from app_usage where user_id = '${id}' and kind = 'aberto'`), '1');
     assert.ok(!(await page.evaluate(async () => (await indexedDB.databases()).map(d => d.name))).includes('educa-mais:' + id));
     assert.deepEqual(page.errors, []);
     await context.close();
   });
 
-  test('servidor ainda sem a tabela: o resto sincroniza e o tempo continua no aparelho', async () => {
+  test('sem internet o tempo continua sendo contado no aparelho e sincroniza na volta', async () => {
     const { context, page } = await newPage();
-    await page.route('**/rest/v1/app_usage*', r => r.fulfill({ status: 404, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ code: 'PGRST205', message: "Could not find the table 'public.app_usage' in the schema cache" }) }));
     await entrarAluno(page);
     await abrirQuestao(page);
     await page.waitForTimeout(6000);
