@@ -1158,3 +1158,25 @@ summary > .ico { color: var(--accent); }
   .cm-grade { grid-template-columns: repeat(2, 1fr); }
   .cm-quadro.grande { height: 42vh; }
 }
+.mv-pedido { display: flex; gap: 10px; padding: 12px; border: 1px solid var(--line2); border-radius: var(--radius-sm); }
+.mv-pedido svg { flex: none; margin-top: 2px; }
+/* Área particular */
+.ap-conta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.ap-dias { font-size: clamp(64px, 12vw, 112px); font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.ap-lista { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.ap-filtros { grid-template-columns: 2fr 1fr 1fr; }
+.ap-ficha summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
+.ap-ficha summary::-webkit-details-marker { display: none; }
+.ap-ess { font-size: 17px; line-height: 1.6; }
+.ap-link { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; text-align: left; font: inherit; font-size: 14px; color: inherit; background: none; border: 0; cursor: pointer; }
+.ap-link:hover { color: var(--accent); }
+.ap-link svg { flex: none; margin-top: 2px; color: var(--accent); }
+.ap-dia { padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); align-content: start; }
+.ap-vid { display: flex; align-items: center; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); min-width: 0; }
+.ap-vid.visto .ap-capa b { color: var(--muted); font-weight: 500; }
+.ap-vid .on { color: var(--ok); }
+.ap-capa { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; font-size: 14px; color: inherit; background: none; border: 0; cursor: pointer; }
+.ap-capa b { overflow-wrap: anywhere; }
+.ap-video { aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius-sm); overflow: hidden; }
+.ap-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 720px) { .ap-filtros { grid-template-columns: 1fr 1fr; } .ap-filtros > :first-child { grid-column: 1 / -1; } .ap-conta { gap: 12px; } }

@@ -8,7 +8,7 @@ import { COLUNAS } from './colunas.js';
 import { Erro, agora, uuid, lit, linhas, linha, negar, paraBusca, limitar, data } from './comum.js';
 import { PARTES, meu, meuAtivo, se, listaVisivel, naTurma, donoDaTurma, lerQuestao, editarQuestao, lerQuestaoId, editarQuestaoId, liberado, planoInclui } from './contexto.js';
 
-const COR = /^#[0-9a-fA-F]{6}$/, LINK = /^https:\/\/[^\s<>"]{4,490}$/, CAMINHO = /^[A-Za-z0-9/_.-]{3,200}$/, APARELHO = /^[A-Za-z0-9-]{8,64}$/, CODIGO = /^[a-z][a-z0-9_]{1,30}$/;
+const COR = /^#[0-9a-fA-F]{6}$/, LINK = /^https:\/\/[^\s<>"]{4,490}$/, CAMINHO = /^[A-Za-z0-9/_.-]{3,200}$/, APARELHO = /^[A-Za-z0-9-]{8,64}$/, CODIGO = /^[a-z][a-z0-9_]{1,30}$/, FACULDADE = /^ies:[1-9][0-9]{0,6}$/;
 const lista = max => v => Array.isArray(v) && v.length <= max && v.every(x => typeof x === 'string' && x.length <= 80);
 const objeto = max => v => v && typeof v === 'object' && !Array.isArray(v) && JSON.stringify(v).length <= max;
 
@@ -161,6 +161,23 @@ const TABELAS = {
   vestibular_profiles: {
     pk: ['user_id'], ler: meu, inserir: async (c, n) => n.user_id === c.uid && planoInclui(c, 'vestibular'), alterar: meu, aceitar: c => planoInclui(c, 'vestibular'), apagar: meu, toca: true,
     padrao: { user_id: c => c.uid }, confere: { faculdades: v => lista(5)(v) && v.length >= 1, dificuldades: lista(12) }
+  },
+  // Faculdades que ainda não têm treino próprio: a pessoa pede, e o prazo é marcado aqui.
+  faculty_requests: {
+    pk: ['user_id', 'faculdade'], ler: (c, a) => c.pode('content.manage') ? '1' : meu(c, a), inserir: async (c, n) => n.user_id === c.uid && planoInclui(c, 'vestibular'), apagar: meu, limite: ['faculdades', 30, 86400],
+    padrao: { user_id: c => c.uid, created_at: agora, due_at: agora }, confere: { faculdade: FACULDADE },
+    antes: (c, ls) => { for (const { novo: n } of ls) { n.created_at = agora(); n.due_at = data(Date.now() + 864e5); } }
+  },
+  faculty_kits: catalogo({
+    pk: ['faculdade'], ler: async c => c.pode('content.manage') || await planoInclui(c, 'vestibular') ? '1' : '0', conteudo: false,
+    confere: { faculdade: FACULDADE, situacao: /^(pronta|sem_material)$/, estilos: lista(10) }, padrao: { estilos: () => [] },
+    aceitar: (c, n) => n.situacao !== 'pronta' || n.estilos.length > 0, antes: (c, ls) => { for (const l of ls) l.novo.updated_by = c.uid; }
+  }),
+  // Área particular: só a própria conta lê, nem outra administração vê. Pela internet só muda a parte "estado".
+  private_area: {
+    pk: ['owner_id', 'part'], ler: (c, a) => c.ativo ? meu(c, a, 'owner_id') : '0', alterar: (c, a) => c.ativo ? `(${meu(c, a, 'owner_id')} AND ${a}.part = 'estado')` : '0', toca: true,
+    inserir: async (c, n) => n.owner_id === c.uid && n.part === 'estado' && !!(await linha(c.db, "SELECT 1 FROM private_area WHERE owner_id = ? AND part = 'geral'", c.uid)),
+    aceitar: (c, n) => n.owner_id === c.uid && n.part === 'estado', padrao: { owner_id: c => c.uid }, confere: { body: objeto(60000) }
   },
 
   // ---------- registros ----------

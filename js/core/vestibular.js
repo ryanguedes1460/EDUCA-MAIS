@@ -5,7 +5,7 @@ import { sb, configured } from './backend.js';
 import * as auth from './auth.js';
 import * as store from './store.js';
 import { dayKey, nowISO } from './util.js';
-import { normalizarPerfil, ordenarCartoes, CARTOES_DIA } from '../lib/vestibular.js';
+import { normalizarPerfil, ordenarCartoes, registrarFaculdades, aplicarKits, porPedido, CARTOES_DIA } from '../lib/vestibular.js';
 
 const online = () => configured && sb && auth.isLogged() && navigator.onLine;
 export const semente = () => auth.state.user?.id || 'local';
@@ -30,7 +30,49 @@ export async function salvarPerfil(dados) {
   const p = normalizarPerfil({ ...dados, updated_at: nowISO() });
   await store.meta.set('mv:perfil', p); await store.meta.set('mv:dia', null);
   await enviarPerfil(p);
+  await sincronizarPedidos(p);
   return p;
+}
+
+// ---------- faculdades por pedido ----------
+let lista = null;
+/** Todas as faculdades do Brasil (Censo do INEP). O arquivo fica guardado no aparelho depois da primeira vez. */
+export async function faculdades() {
+  lista ||= fetch(new URL('../../conteudo/faculdades.json', import.meta.url)).then(r => { if (!r.ok) throw new Error('lista indisponível'); return r.json(); })
+    .then(x => registrarFaculdades(x.faculdades)).catch(e => { lista = null; throw e; });
+  return lista;
+}
+/** Faz os pedidos novos e retira os das faculdades que saíram da escolha. Devolve { "ies:1": { due_at } }. */
+async function sincronizarPedidos(p) {
+  let meus = await store.meta.get('mv:pedidos', {});
+  if (online()) {
+    const { data, error } = await sb.from('faculty_requests').select('faculdade, due_at').eq('user_id', auth.state.user.id);
+    if (!error) {
+      const querem = p.faculdades.filter(porPedido), tem = new Set(data.map(x => x.faculdade));
+      const novos = querem.filter(id => !tem.has(id)), sobram = data.map(x => x.faculdade).filter(id => !querem.includes(id));
+      const r = novos.length ? await sb.from('faculty_requests').insert(novos.map(faculdade => ({ faculdade }))).select('faculdade, due_at') : { data: [] };
+      if (sobram.length) await sb.from('faculty_requests').delete().eq('user_id', auth.state.user.id).in('faculdade', sobram);
+      meus = Object.fromEntries([...data.filter(x => querem.includes(x.faculdade)), ...(r.data || [])].map(x => [x.faculdade, { due_at: x.due_at }]));
+      await store.meta.set('mv:pedidos', meus);
+    }
+  }
+  return meus;
+}
+/** Antes de montar o treino: nomes das faculdades, o que a administração preparou e os prazos. */
+export async function prepararFaculdades(p) {
+  if (!p?.faculdades.some(porPedido)) return {};
+  await faculdades().catch(() => {});
+  let kits = await store.meta.get('mv:kits', []);
+  if (online()) {
+    const { data, error } = await sb.from('faculty_kits').select('faculdade, situacao, estilos, recado, updated_at').in('faculdade', p.faculdades.filter(porPedido));
+    if (!error) {
+      // treino novo para uma faculdade escolhida: a lista de hoje é refeita, se ainda não foi começada
+      if (JSON.stringify(data) !== JSON.stringify(kits)) await store.meta.set('mv:refazer', true);
+      kits = data; await store.meta.set('mv:kits', kits);
+    }
+  }
+  aplicarKits(kits);
+  return sincronizarPedidos(p);
 }
 
 /** Flashcards exclusivos. Sem plano, o servidor devolve uma lista vazia. */
@@ -44,7 +86,7 @@ export async function cartoes() {
 }
 
 /** Id estável por conta: o mesmo cartão liberado em dois aparelhos não duplica. */
-async function idDe(chave) {
+export async function idDe(chave) {
   const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`mv:${semente()}:${chave}`))).slice(0, 16);
   b[6] = (b[6] & 0x0f) | 0x80; b[8] = (b[8] & 0x3f) | 0x80;
   const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');

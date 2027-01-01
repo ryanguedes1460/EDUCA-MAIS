@@ -37,12 +37,49 @@ export const FACULDADES = [
   montar('PARTICULAR', 'Faculdade particular (ENEM, ProUni ou Fies)', null)
 ];
 const porId = new Map(FACULDADES.map(f => [f.id, f]));
-export const faculdade = id => porId.get(id);
-export const siglaDe = f => (f.id === 'PARTICULAR' ? 'Particular' : f.id);
+
+// As outras faculdades do Brasil (conteudo/faculdades.json, Censo do INEP) têm id "ies:<código>".
+// Elas entram por pedido: até alguém preparar o treino, valem o ENEM e o estilo do estado.
+const PEDIDO = /^ies:[1-9]\d{0,6}$/;
+export const porPedido = id => PEDIDO.test(id);
+const ESTILO_UF = {
+  SP: 'Estilo Unesp', RJ: 'Estilo UERJ', PR: 'Estilo UFPR', RS: 'Estilo UFRGS', SC: 'Estilo UFSC', CE: 'Estilo UECE', MA: 'Estilo PAES/UEMA', AM: 'Estilo UEA', TO: 'Estilo UNITINS', DF: 'Estilo PAS/UnB',
+  ...Object.fromEntries(Object.entries(UNIVERSIDADES).flatMap(([uf, l]) => l.filter(([s]) => REGIONAL[s]).map(([s]) => [uf, REGIONAL[s]])))
+};
+const daUf = uf => [...ENEM, ...(ESTILO_UF[uf] ? [ESTILO_UF[uf]] : [])];
+const avulsas = new Map();
+const nova = (id, x = {}) => ({ id, sigla: '', nome: 'Faculdade escolhida', uf: null, cidade: '', proprio: false, exatas: false, ...x, estilos: daUf(x.uf), pedido: true });
+/** Recebe a lista do INEP: [[código, sigla, nome, uf, cidade, pública], ...]. Devolve as faculdades. */
+export function registrarFaculdades(linhas) {
+  return linhas.map(([cod, sigla, nome, uf, cidade, publica]) => {
+    const id = `ies:${cod}`, f = Object.assign(avulsas.get(id) || {}, nova(id, { sigla, nome, uf, cidade, publica: !!publica }));
+    avulsas.set(id, f); return f;
+  });
+}
+/** O que a administração já preparou: [{ faculdade, situacao, estilos, recado }]. */
+export function aplicarKits(kits) {
+  for (const f of avulsas.values()) if (f.kit) Object.assign(f, { kit: null, proprio: false, estilos: daUf(f.uf) });
+  for (const k of kits) {
+    const f = faculdade(k.faculdade); if (!f?.pedido) continue;
+    f.kit = k;
+    if (k.situacao === 'pronta' && k.estilos?.length) { f.estilos = k.estilos; f.proprio = true; }
+  }
+}
+export const faculdade = id => porId.get(id) || avulsas.get(id) || (porPedido(id) ? avulsas.set(id, nova(id)).get(id) : undefined);
+export const siglaDe = f => (f.id === 'PARTICULAR' ? 'Particular' : f.pedido ? f.sigla || f.nome : f.id);
+/**
+ * Em que ponto está o treino de uma faculdade:
+ * disponivel (já faz parte do app) · pronta · sem_material · preparando (dentro de um dia) · geral (o dia passou: valem ENEM e estilo do estado)
+ */
+export function situacao(f, pedido, agora = Date.now()) {
+  if (!f.pedido) return 'disponivel';
+  if (f.kit) return f.kit.situacao;
+  return !pedido || Date.parse(pedido.due_at) > agora ? 'preparando' : 'geral';
+}
 
 /** Só faculdades conhecidas, sem repetir, no máximo 5; quantidade dentro das opções. */
 export function normalizarPerfil(p = {}) {
-  const facs = [...new Set(Array.isArray(p.faculdades) ? p.faculdades : [])].filter(id => porId.has(id)).slice(0, MAX_FACULDADES);
+  const facs = [...new Set(Array.isArray(p.faculdades) ? p.faculdades : [])].filter(id => porId.has(id) || porPedido(id)).slice(0, MAX_FACULDADES);
   const mats = (Array.isArray(p.dificuldades) ? p.dificuldades : []).filter(m => PESOS[m]).slice(0, 12);
   return { faculdades: facs, questoes_dia: QUESTOES_DIA.includes(+p.questoes_dia) ? +p.questoes_dia : 20, dificuldades: mats, updated_at: p.updated_at || new Date().toISOString() };
 }

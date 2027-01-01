@@ -6,7 +6,7 @@
 //  * Supabase (dados, login, arquivos privados): NUNCA passa pelo cache. Dados pessoais
 //    ficam no IndexedDB de cada conta, e credenciais só no armazenamento do Supabase.
 //  * Atualização controlada: a versão nova espera o usuário tocar em "Atualizar agora".
-const VERSION = '5218db0f7370';
+const VERSION = '5d2c5fbe7809';
 const CACHE = 'educa-mais-' + VERSION;
 const ASSETS = [
   './',
@@ -21,6 +21,7 @@ const ASSETS = [
   './js/app/roleta.js',
   './js/app/roleta3d.js',
   './js/app/telas/anotacoes.js',
+  './js/app/telas/area-particular.js',
   './js/app/telas/comunidade.js',
   './js/app/telas/condutores.js',
   './js/app/telas/cronograma.js',
@@ -48,6 +49,7 @@ const ASSETS = [
   './js/core/antiga-chave.js',
   './js/core/antiga.js',
   './js/core/aparencia.js',
+  './js/core/area-particular.js',
   './js/core/atividade.js',
   './js/core/auth.js',
   './js/core/backend.js',
@@ -73,6 +75,7 @@ const ASSETS = [
   './js/data/instituicoes.js',
   './js/data/placas-cnh.js',
   './js/data/resumos.js',
+  './js/lib/area-particular.js',
   './js/lib/condutores.js',
   './js/lib/cores.js',
   './js/lib/cronograma.js',
@@ -92,6 +95,7 @@ const ASSETS = [
   './js/porta.js',
   './js/views/admin-alunos.js',
   './js/views/admin-condutores.js',
+  './js/views/admin-faculdades.js',
   './js/views/admin-vendas.js',
   './js/views/admin.js',
   './js/views/aulas.js',
@@ -191,6 +195,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === location.origin;
+  if (sameOrigin && /^\/(auth|rest|storage)\/v1\//.test(url.pathname)) return;   // servidor: sempre direto na rede
   const fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !fonts) return; // Supabase e outros: direto na rede, sem cache
   if (sameOrigin && url.pathname.endsWith('/config.js')) { // configuração: rede primeiro

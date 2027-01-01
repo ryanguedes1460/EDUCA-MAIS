@@ -192,6 +192,7 @@ describe('idade, videochamada e banco que já existe', () => {
       if (c) velho.prepare('INSERT INTO student_controls (user_id, blocked_features, updated_at) VALUES (?, ?, ?)').run(i, c, t);
     }
     velho.exec(ler('mudancas/20270101_comunidade_e_contato.sql'));
+    velho.exec(ler('mudancas/20270101_meu_vestibular_pedidos.sql'));
     assert.deepEqual(tabelas(velho), tabelas(novo));
     assert.deepEqual(velho.prepare('SELECT blocked_features AS b FROM student_controls ORDER BY user_id').all().map(x => x.b), ['["foco","comunidade"]', '["comunidade"]']);
     assert.equal(velho.prepare("SELECT count(*) AS n FROM app_settings WHERE key LIKE 'contato.%'").get().n, 5);

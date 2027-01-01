@@ -1,5 +1,16 @@
 # Histórico de alterações
 
+## 4.3.0 (01/01/2027) · Todas as faculdades do Brasil no Meu Vestibular
+**Novo**
+- **Meu Vestibular** lista todas as faculdades do país (Censo do INEP 2024: 2.561 instituições). Quem assina escolhe qualquer uma; se ela ainda não tiver treino, o pedido é feito e a tela mostra o prazo de um dia e a situação.
+- **Administração > Faculdades pedidas**: fila com prazo, escolha dos estilos de questão e aviso de "não há prova pública".
+- **Área particular** dentro de Meu Vestibular: aparece só para a conta que tem conteúdo próprio no banco. Detalhes em [MEU_VESTIBULAR.md](MEU_VESTIBULAR.md).
+
+**Corrigido**
+- O aplicativo instalado guardava em cache respostas do servidor e podia devolver dados antigos, ou de outra conta no mesmo aparelho, no endereço do Cloudflare.
+
+**Banco**: aplicar `servidor/mudancas/20270101_meu_vestibular_pedidos.sql` **antes** de publicar esta versão.
+
 ## 4.1.0 (01/01/2027) · Comunidade, privacidade e entrada nova
 **Novo**
 - **Comunidade** (`#comunidade`): amigos, salas de estudo, conversa, bloqueio e denúncia; videochamada quando a administração colar a chave do LiveKit. Detalhes em [COMUNIDADE.md](COMUNIDADE.md).

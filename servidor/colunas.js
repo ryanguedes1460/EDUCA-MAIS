@@ -52,5 +52,8 @@ export const COLUNAS = {
   security_events: 'id:i! user_id:u kind:t! details:j! created_at:d!',
   vestibular_cards: 'code:t! subject:t! front:t! back:t! updated_at:d!',
   vestibular_profiles: 'user_id:u! faculdades:j! questoes_dia:i! dificuldades:j! updated_at:d!',
+  faculty_requests: 'user_id:u! faculdade:t! created_at:d! due_at:d!',
+  faculty_kits: 'faculdade:t! situacao:t! estilos:j! recado:t updated_by:u updated_at:d!',
+  private_area: 'owner_id:u! part:t! body:j! updated_at:d!',
   question_options: 'id:u! question_id:u! position:i! body:t! is_correct:b! updated_at:d!',
 };
