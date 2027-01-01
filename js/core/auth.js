@@ -1,7 +1,7 @@
 // Contas: cadastro, login, logout, ajuda e troca de senha, sessões.
 // A senha digitada não sai do aparelho: vai para o servidor só um código calculado a partir dela (senha.js).
 import { sb, configured } from './backend.js';
-import { entrarComSenhaAntiga, continuarEntrada } from './antiga.js';
+import { entrarComSenhaAntiga, continuarEntrada, completarAdministracao } from './antiga.js';
 import { derivarSenha } from './senha.js';
 import { emit } from './bus.js';
 import { uuid } from './util.js';
@@ -67,11 +67,13 @@ export async function signIn({ email, password, captchaToken }) {
   if (wait) throw new Error(`Muitas tentativas. Aguarde ${wait} s para tentar de novo.`);
   const codigo = await derivarSenha(email, password);
   let { data, error } = await sb.auth.signInWithPassword({ email, password: codigo, options: { captchaToken } });
+  const jaTinha = !error;
   if (error && /Invalid login/i.test(error.message)) { const antiga = await entrarComSenhaAntiga(email, password, codigo).catch(e => console.warn('conta antiga', e)); if (antiga) ({ data, error } = antiga); }
   if (error) { if (/Invalid login/i.test(error.message)) registerFail(); throw error; }
   setFails({ n: 0, until: 0 });
   state.user = data.user;
   await loadProfile();
+  if (jaTinha && state.profile?.role === 'admin') completarAdministracao(email, password).catch(e => console.warn('dados antigos', e));   // TEMPORÁRIO; não precisa esperar
   await startLoginSession();
   return data.user;
 }

@@ -21,7 +21,7 @@ import { Busca } from './app/busca.js';
 import { EntradaArte } from './app/entrada.js';
 import * as comunidade from './core/comunidade.js';
 
-export const VERSION = '3.1.0-dev';
+export const VERSION = '4.1.0';
 
 // ---------------- Telas ----------------
 // feature = parte que a professora pode liberar ou bloquear para cada aluno (js/core/controles.js)

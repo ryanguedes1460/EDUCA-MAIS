@@ -1,5 +1,7 @@
 # Configuração: colocar o Educa Mais no ar com contas e sincronização
 
+> **Documento antigo.** Desde 01/01/2027 o site usa o servidor próprio no Cloudflare: veja [SERVIDOR.md](SERVIDOR.md). Este passo a passo do Supabase fica só como histórico.
+
 Tempo: cerca de 30 minutos. Não precisa programar. Você vai copiar e colar.
 
 > **Regra de ouro:** a única chave do Supabase que pode ir para o site é a **publishable** (ou "anon public"). Nunca copie a chave **secret** / **service_role** para o GitHub, para o `config.js` nem para mensagens. Se isso acontecer por engano, gere uma nova chave no Supabase na mesma hora (Project Settings > API Keys).
