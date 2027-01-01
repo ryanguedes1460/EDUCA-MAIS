@@ -3,10 +3,10 @@
 // Regras:
 //  * Arquivos do app: guardados na instalação; servidos do cache e atualizados em segundo plano.
 //  * Página: tenta a rede primeiro (versão nova), senão usa a guardada.
-//  * Servidor (/auth, /rest e /storage: login, dados e arquivos privados): NUNCA passa pelo cache.
-//    Dados pessoais ficam no IndexedDB de cada conta.
+//  * Supabase (dados, login, arquivos privados): NUNCA passa pelo cache. Dados pessoais
+//    ficam no IndexedDB de cada conta, e credenciais só no armazenamento do Supabase.
 //  * Atualização controlada: a versão nova espera o usuário tocar em "Atualizar agora".
-const VERSION = 'f5e5ceb9f1b3';
+const VERSION = '43d3800fcd87';
 const CACHE = 'educa-mais-' + VERSION;
 const ASSETS = [
   './',
@@ -15,6 +15,7 @@ const ASSETS = [
   './css/educa.css',
   './css/vitrine.css',
   './js/app/busca.js',
+  './js/app/entrada.js',
   './js/app/icones.js',
   './js/app/jogo.js',
   './js/app/roleta.js',
@@ -186,13 +187,12 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === location.origin;
   const fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if ((!sameOrigin && !fonts) || (sameOrigin && /^\/(auth|rest|storage)\/v1\//.test(url.pathname))) return; // servidor e outros: direto na rede, sem cache
+  if (!sameOrigin && !fonts) return; // Supabase e outros: direto na rede, sem cache
   if (sameOrigin && url.pathname.endsWith('/config.js')) { // configuração: rede primeiro
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req)));
     return;
   }
   if (req.mode === 'navigate') {
-    if (url.pathname.includes('/criar-senha')) return; // página do link pessoal: só com internet, e não pode virar a página inicial guardada
     e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put('./', c)); } return r; })
       .catch(() => caches.match('./').then(r => r || caches.match('./index.html'))));
     return;
