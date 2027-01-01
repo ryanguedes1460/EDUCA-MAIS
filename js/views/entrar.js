@@ -12,13 +12,16 @@ const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const ic = (n, size = 18) => raw(iconSvg(n, size));
 // Campo com ícone à esquerda (e botão de mostrar senha quando for senha)
 const campo = (rotulo, icone, attrs, senha = false) => html`<label class="f">${rotulo}<span class="ifield">${ic(icone)}<input class="input" ${raw(attrs)}>${senha ? html`<button type="button" class="olho" data-olho aria-label="Mostrar senha" title="Mostrar senha">${ic('eye')}</button>` : ''}</span></label>`;
-const chips = (nome, itens) => html`<div class="ent-chips" role="radiogroup">${itens.map(([v, t, icone], k) => html`<label class="ent-chip"><input type="radio" name="${nome}" value="${v}" ${k === 0 ? raw('checked') : ''}><span>${ic(icone, 16)}${t}</span></label>`)}</div>`;
+const chips = (nome, itens, marcar = true) => html`<div class="ent-chips" role="radiogroup">${itens.map(([v, t, icone], k) => html`<label class="ent-chip"><input type="radio" name="${nome}" value="${v}" ${marcar && k === 0 ? raw('checked') : ''}><span>${ic(icone, 16)}${t}</span></label>`)}</div>`;
 const CABECALHO = {
   entrar: ['Bem-vindo de volta', 'Entrar', 'Continue de onde parou. Seu progresso está te esperando.'],
   cadastro: ['Comece agora, é grátis', 'Criar conta', 'Leva menos de um minuto. Depois, a equipe libera o seu acesso.'],
   recuperar: ['Acontece com todo mundo', 'Recuperar acesso', 'A nossa equipe ajuda você a entrar de novo.']
 };
 const strong = p => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
+
+/** Data do aviso em privacidade.html (o servidor confere: servidor/contas.js). */
+const AVISO = '2027-01-01';
 
 // Anti-robô opcional (Cloudflare Turnstile)
 let turnstileReady = null;
@@ -107,9 +110,16 @@ export default {
           </div>
           <div class="f">Vou usar como${chips('tipo', [['aluno', 'Aluno', 'graduation'], ['professor', 'Professor', 'teacher']])}</div>
           <div class="f">Estudo (ou ensino) para${chips('perfil', Object.entries(PERFIS).map(([k, v]) => [k, v, PERFIL_IC[k]]))}</div>
-          <label class="check ent-termos"><input type="checkbox" name="terms" required> <span>Aceito que meus dados de estudo fiquem guardados na minha conta para a plataforma funcionar. Se tenho menos de 18 anos, tenho autorização do meu responsável.</span></label>
+          <div class="f">Minha idade${chips('idade', [['maior', '18 anos ou mais', 'user'], ['menor', 'Menos de 18', 'users']], false)}</div>
+          <div class="stack" data-responsavel hidden>
+            <p class="small muted">Peça ao seu responsável para preencher com você. A equipe pode falar com ele antes de liberar a conta.</p>
+            ${campo('Nome do responsável', 'users', 'name="resp" maxlength="60" autocomplete="off" placeholder="Nome completo"')}
+            ${campo('Telefone ou e-mail do responsável', 'message', 'name="respContato" maxlength="120" autocomplete="off" placeholder="(99) 99999-9999"')}
+          </div>
+          <label class="check ent-termos"><input type="checkbox" name="terms" required> <span>Li o <a href="privacidade.html" target="_blank" rel="noopener">aviso de privacidade</a> e aceito que meus dados fiquem guardados na minha conta.<span data-responsavel hidden> Meu responsável leu o aviso e autoriza o meu cadastro.</span></span></label>
           <div data-captcha></div><p data-msg hidden role="alert"></p>
           <button class="btn ent-btn" type="submit">Criar minha conta ${ic('rocket', 18)}</button></form>`);
+        box.querySelectorAll('[name=idade]').forEach(r => r.onchange = () => box.querySelectorAll('[data-responsavel]').forEach(x => { x.hidden = r.value !== 'menor'; }));
         const form = box.querySelector('form'); const token = await captchaWidget(box.querySelector('[data-captcha]'));
         form.onsubmit = async e => {
           e.preventDefault();
@@ -118,10 +128,13 @@ export default {
           if (!validEmail(email)) return msg(box, 'E-mail inválido.');
           if (!strong(password)) return msg(box, 'A senha precisa de pelo menos 8 caracteres, com letras e números.');
           if (password !== form.password2.value) return msg(box, 'As senhas não são iguais.');
-          if (!form.terms.checked) return msg(box, 'É preciso aceitar os termos para criar a conta.');
+          const idade = form.idade.value, responsavel = form.resp.value.trim(), contato = form.respContato.value.trim();
+          if (!idade) return msg(box, 'Marque se você tem 18 anos ou mais.');
+          if (idade === 'menor' && (responsavel.length < 3 || !(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contato) || contato.replace(/\D/g, '').length >= 10))) return msg(box, 'Informe o nome e o telefone (com DDD) ou e-mail do seu responsável.');
+          if (!form.terms.checked) return msg(box, 'É preciso aceitar o aviso de privacidade para criar a conta.');
           busy(form, true); msg(box, '');
           try {
-            await auth.signUp({ email, password, name, studyProfile: form.perfil.value, accountType: form.tipo.value, captchaToken: token() });
+            await auth.signUp({ email, password, name, studyProfile: form.perfil.value, accountType: form.tipo.value, idade: { idade, aviso: AVISO, ...(idade === 'menor' ? { responsavel, responsavel_contato: contato } : {}) }, captchaToken: token() });
             auth.state.user = (await sb.auth.getSession()).data.session.user; await auth.loadProfile(); await auth.startLoginSession(); await ctx.enterAccount();
           } catch (err) { msg(box, friendlyError(err)); busy(form, false); }
         };

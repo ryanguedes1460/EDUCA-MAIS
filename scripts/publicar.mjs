@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ENDERECO_NO_CODIGO = 'https://ryanguedes1460.github.io/EDUCA-MAIS/';
-const ITENS = ['index.html', 'criar-senha.html', 'sw.js', 'config.js', 'manifest.webmanifest', 'sitemap.xml', 'css', 'js', 'vendor', 'icons', 'img', 'conteudo'];
+const ITENS = ['index.html', 'criar-senha.html', 'privacidade.html', 'sw.js', 'config.js', 'manifest.webmanifest', 'sitemap.xml', 'css', 'js', 'vendor', 'vendor-extra', 'icons', 'img', 'conteudo'];
 
 export function publicar(destino = join(ROOT, 'dist'), siteUrl = process.env.SITE_URL || 'https://educa-mais.pages.dev/') {
   const url = siteUrl.replace(/\/*$/, '/');
@@ -26,7 +26,7 @@ export function publicar(destino = join(ROOT, 'dist'), siteUrl = process.env.SIT
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Permissions-Policy: camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=()
   Content-Security-Policy: frame-ancestors 'none'
 /sw.js
   Cache-Control: no-cache

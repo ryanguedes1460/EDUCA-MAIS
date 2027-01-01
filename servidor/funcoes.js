@@ -4,6 +4,7 @@ import { PARTES, lerQuestao, editarQuestaoId, liberado, assinaturaAtiva } from '
 import { TABELAS, ler, config, BANCO_MIN, BANCO_MAX } from './tabelas.js';
 import { gravar, ordemAlfabetica } from './rest.js';
 import { guardarSenha } from './contas.js';
+import { COMUNIDADE, dadosComunidade } from './comunidade.js';
 
 const J = JSON.stringify;
 const id = v => { const s = String(v ?? '').toLowerCase(); if (!UUID.test(s)) throw new Erro('invalid input syntax for type uuid', '22P02'); return s; };
@@ -18,7 +19,7 @@ const auditar = (c, acao, tab, alvo, detalhes = {}) => cmd(c.db, 'INSERT INTO au
 const existe = async (c, tab, v) => !!(await linha(c.db, `SELECT 1 FROM ${tab} WHERE id = ?`, v));
 const verGente = c => c.pode('users.view') || c.pode('audit.view') || negar();
 async function perfilDe(c, uid) {
-  const p = await linha(c.db, `SELECT p.*, u.email, r.permissions, c.pending, c.blocked_features FROM profiles p JOIN usuarios u ON u.id = p.id JOIN roles r ON r.id = p.role LEFT JOIN student_controls c ON c.user_id = p.id WHERE p.id = ?`, uid);
+  const p = await linha(c.db, `SELECT p.*, u.email, u.dados, r.permissions, c.pending, c.blocked_features FROM profiles p JOIN usuarios u ON u.id = p.id JOIN roles r ON r.id = p.role LEFT JOIN student_controls c ON c.user_id = p.id WHERE p.id = ?`, uid);
   if (!p) throw new Erro('Usuário não encontrado.', 'P0002');
   p.blocked_features = JSON.parse(p.blocked_features || '[]'); p.permissions = JSON.parse(p.permissions);
   return p;
@@ -32,6 +33,7 @@ async function mudarUma(c, tab, v, campos, erro) {
 
 // ---------- a própria pessoa ----------
 const F = {
+  ...COMUNIDADE,
   my_profile: c => {
     const p = c.perfil; if (!p) return null;
     return { id: p.id, display_name: p.display_name, role: p.role, status: p.status, blocked_reason: p.blocked_reason, study_profile: p.study_profile, school_year: p.school_year, created_at: p.created_at, permissions: p.permissions, role_name: p.role_name, trocar_senha: !!p.trocar_senha };
@@ -71,6 +73,7 @@ const F = {
       ...Object.values(de).map(t => cmd(c.db, `SELECT * FROM ${t} WHERE user_id = ?`, c.uid))]);
     const u = r[1].results[0], out = { gerado_em: agora(), perfil: ler(TABELAS.profiles, r[0].results[0]), conta: { email: u.email, criada_em: u.criado_em, ultimo_login: u.ultimo_login }, preferencias: r[2].results[0] ? ler(TABELAS.user_settings, r[2].results[0]) : null };
     Object.entries(de).forEach(([k, t], i) => { out[k] = r[i + 3].results.map(l => ler(TABELAS[t], l)); });
+    out.comunidade = await dadosComunidade(c);
     return out;
   },
 
@@ -226,7 +229,7 @@ const F = {
   async admin_dismiss_password_request(c, a) { c.exigir('users.manage'); await cmd(c.db, 'DELETE FROM pedidos_senha WHERE user_id = ?', id(a.p_user)).run(); },
   admin_pending_students(c) {
     c.exigir('users.manage');
-    return linhas(c.db, 'SELECT p.id, p.display_name, u.email, k.requested_role, p.study_profile, p.school_year, p.created_at FROM student_controls k JOIN profiles p ON p.id = k.user_id JOIN usuarios u ON u.id = p.id WHERE k.pending = 1 ORDER BY p.created_at');
+    return linhas(c.db, "SELECT p.id, p.display_name, u.email, u.dados ->> 'idade' AS idade, u.dados ->> 'responsavel' AS responsavel, u.dados ->> 'responsavel_contato' AS responsavel_contato, k.requested_role, p.study_profile, p.school_year, p.created_at FROM student_controls k JOIN profiles p ON p.id = k.user_id JOIN usuarios u ON u.id = p.id WHERE k.pending = 1 ORDER BY p.created_at");
   },
   async admin_approve_student(c, a) {
     c.exigir('users.manage'); const u = id(a.p_user), b = partes(a.p_blocked), g = idOuNulo(a.p_group), t = agora(); await perfilDe(c, u);
@@ -280,8 +283,9 @@ const F = {
       itens('lessons', 'lesson', 'access', `ORDER BY x.subject_id IS NULL, x.subject_id, x.module IS NULL, ${ordemAlfabetica('x.module')}, x.position, ${ordemAlfabetica('x.title')}`),
       itens('materials', 'material', 'visibility', `AND x.access <> 'staff' ORDER BY ${ordemAlfabetica('x.title')}`),
       q('SELECT lesson_id, completed_at FROM lesson_progress WHERE user_id = ? AND deleted_at IS NULL')])).map(x => x.results);
+    const dados = JSON.parse(p.dados || '{}');
     const { display_name, status, study_profile, school_year, created_at, last_seen_at } = p, sn = { sn: ['rule', 'allowed'] };
-    return { profile: { id: u, display_name, status, study_profile, school_year, created_at, last_seen_at }, last_login: r[0][0].v, recent_lessons: r[1], recent_materials: r[2], study_7d_min: r[3][0].v, answers_total: r[4][0].n, answers_correct: r[4][0].ok,
+    return { profile: { id: u, idade: dados.idade ?? null, responsavel: dados.responsavel ?? null, responsavel_contato: dados.responsavel_contato ?? null, display_name, status, study_profile, school_year, created_at, last_seen_at }, last_login: r[0][0].v, recent_lessons: r[1], recent_materials: r[2], study_7d_min: r[3][0].v, answers_total: r[4][0].n, answers_correct: r[4][0].ok,
       controls: r[5][0] ? ler(TABELAS.student_controls, r[5][0]) : null, groups: r[6].map(g => g.group_id), lessons: tratar(r[7], sn), materials: tratar(r[8], sn), progress: r[9] };
   },
   admin_accounts_overview(c) {

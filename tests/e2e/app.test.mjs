@@ -53,6 +53,7 @@ describe('fluxo completo do estudante', () => {
     await A.fill('input[name=email]', email);
     await A.fill('input[name=password]', pass1);
     await A.fill('input[name=password2]', pass1);
+    await A.click('.ent-chip:has(input[value=maior])');
     await A.check('input[name=terms]');
     await A.click('form button[type=submit]');
     await A.waitForSelector('html[data-view="inicio"]', { timeout: 15000 });

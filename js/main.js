@@ -19,6 +19,7 @@ import * as uso from './core/uso.js';
 import { iniciarVisual, aplicar as aplicarVisual, telaEscura, alternarLuz } from './app/visual.js';
 import { Busca } from './app/busca.js';
 import { EntradaArte } from './app/entrada.js';
+import * as comunidade from './core/comunidade.js';
 
 export const VERSION = '3.1.0-dev';
 
@@ -56,11 +57,12 @@ export const VIEWS = {
   vestibular: { load: T('vestibular'), title: 'Meu Vestibular', feature: 'questoes' },
   roleta: { load: T('roleta'), title: 'Roleta de matérias', feature: 'questoes' },
   condutores: { load: T('condutores'), title: 'Formação de Condutores', feature: 'condutores' },
+  comunidade: { load: T('comunidade'), title: 'Comunidade', feature: 'comunidade', needs: 'login' },
   resumo: { load: T('trilhas'), title: 'Resumo', props: { modo: 'resumo' } },
   admin: { legacy: L('admin'), title: 'Painel da professora', needs: 'admin.access' }
 };
 // Endereços da versão anterior continuam funcionando
-const ALIAS = { 'meu-vestibular': 'vestibular', assinatura: 'planos', assinar: 'planos', plano: 'cronograma', cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', aparencia: 'perfil', inicio: 'inicio' };
+const ALIAS = { amigos: 'comunidade', salas: 'comunidade', 'meu-vestibular': 'vestibular', assinatura: 'planos', assinar: 'planos', plano: 'cronograma', cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', aparencia: 'perfil', inicio: 'inicio' };
 
 export function parseHash() {
   const raw = location.hash.slice(1);
@@ -77,6 +79,7 @@ const MENU = [
   [null, [['inicio', 'home', 'Início'], ['roleta', 'roleta', 'Roleta de matérias'], ['vestibular', 'graduation', 'Meu Vestibular']]],
   ['Estudar', [['estudar', 'bookOpen', 'Matérias'], ['trilhas', 'route', 'Trilhas e resumos'], ['aulas', 'play', 'Aulas'], ['redacao', 'feather', 'Redação'], ['anotacoes', 'note', 'Anotações'], ['materiais', 'folder', 'Materiais']]],
   ['Praticar', [['praticar', 'target', 'Treinos'], ['questoes', 'list', 'Banco de questões'], ['provas', 'landmark', 'Provas e bancas'], ['erros', 'bandage', 'Caderno de erros'], ['flashcards', 'cards', 'Flashcards']]],
+  ['Comunidade', [['comunidade', 'users', 'Salas e amigos']]],
   ['Habilitação', [['condutores', 'car', 'Formação de Condutores']]],
   ['Organizar', [['cronograma', 'calendar', 'Cronograma'], ['progresso', 'chart', 'Progresso'], ['objetivo', 'trophy', 'Meu objetivo'], ['foco', 'timer', 'Sala de foco']]]
 ];
@@ -337,6 +340,7 @@ async function boot() {
   await iniciarVisual();
   protecao.start();
   atividade.iniciar();
+  comunidade.iniciar();
   uso.iniciar();
   on('auth:change', async ({ event }) => {
     if (event === 'SIGNED_IN' && auth.state.user && store.currentScope() !== auth.state.user.id) await enterAccount();

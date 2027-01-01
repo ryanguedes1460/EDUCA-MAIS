@@ -50,11 +50,11 @@ export async function loadProfile() {
   return data;
 }
 
-export async function signUp({ email, password, name, studyProfile, accountType = 'aluno', captchaToken }) {
+export async function signUp({ email, password, name, studyProfile, accountType = 'aluno', idade, captchaToken }) {
   const { error } = await sb.auth.signUp({
     email, password: await derivarSenha(email, password),
     // account_type só registra o pedido: quem decide se a conta é de professor é a administração
-    options: { data: { display_name: name, study_profile: studyProfile, account_type: accountType === 'professor' ? 'professor' : 'aluno' }, captchaToken }
+    options: { data: { display_name: name, study_profile: studyProfile, account_type: accountType === 'professor' ? 'professor' : 'aluno', ...idade }, captchaToken }
   });
   if (error) throw error;
 }

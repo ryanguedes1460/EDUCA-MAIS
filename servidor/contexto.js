@@ -2,7 +2,7 @@
 // As regras que dependem só da pessoa são resolvidas aqui; as que dependem da linha viram pedaços de SQL.
 import { linha, lit, agora, negar } from './comum.js';
 
-export const PARTES = ['questoes', 'flashcards', 'plano', 'foco', 'anotacoes', 'desempenho', 'resultados', 'redacao', 'aulas', 'materiais', 'turmas', 'duvidas', 'condutores', 'prof_banco', 'prof_listas', 'prof_turmas', 'prof_pdf', 'prof_pesquisa', 'prof_banco_geral'];
+export const PARTES = ['questoes', 'flashcards', 'plano', 'foco', 'anotacoes', 'desempenho', 'resultados', 'redacao', 'aulas', 'materiais', 'turmas', 'duvidas', 'condutores', 'comunidade', 'prof_banco', 'prof_listas', 'prof_turmas', 'prof_pdf', 'prof_pesquisa', 'prof_banco_geral'];
 
 const SQL_PESSOA = `SELECT p.*, r.permissions, r.name AS role_name, u.email, u.trocar_senha, c.pending, c.blocked_features, c.requested_role
   FROM profiles p JOIN roles r ON r.id = p.role JOIN usuarios u ON u.id = p.id LEFT JOIN student_controls c ON c.user_id = p.id WHERE p.id = ?`;
