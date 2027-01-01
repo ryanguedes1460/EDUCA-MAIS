@@ -342,6 +342,23 @@ describe('interface, segurança e offline', () => {
     await context.close();
   });
 
+  test('o modo offline nunca guarda respostas do servidor nem outras páginas no lugar do início', async () => {
+    const { context, page } = await newPage({ sw: true });
+    await entrarAluno(page);
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; const c = await caches.open('educa-mais-com-defeito'); await c.put('/rest/v1/notes?select=id', new Response('[]')); });
+    await page.reload(); await page.waitForSelector('html[data-ready="1"]');
+    await page.goto(BASE + 'privacidade.html'); await page.goto(BASE + 'criar-senha.html');
+    await open(page);
+    const r = await page.evaluate(async () => {
+      const a = await (await fetch('/rest/v1/plans?select=id')).text(), b = await (await fetch('/rest/v1/plans?select=name')).text();
+      const k = (await caches.keys()).find(x => x.startsWith('educa-mais-') && x !== 'educa-mais-com-defeito'), c = await caches.open(k);
+      return { iguais: a === b, controla: !!navigator.serviceWorker.controller, servidor: (await c.keys()).filter(x => /\/v1\//.test(x.url)).length, inicio: await (await c.match('./')).text() };
+    });
+    assert.deepEqual([r.controla, r.iguais, r.servidor], [true, false, 0]);
+    assert.match(r.inicio, /js\/main\.js/);
+    await context.close();
+  });
+
   test('a política de segurança (CSP) não bloqueia nada do próprio app', async () => {
     const { context, page } = await newPage();
     const csp = [];
