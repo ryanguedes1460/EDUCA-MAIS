@@ -31,6 +31,12 @@ export async function entrarComSenhaAntiga(email, password, codigo) {
   if (entrou && !entrou.error) copiar(token, [2]).catch(e => console.warn('lista e vídeos antigos', e));   // só a administração; não precisa esperar
   return entrou || null;
 }
+/** A administração entrou com a senha no servidor novo: busca o que ainda falta do antigo (e-mails dos alunos e vídeos). */
+export async function completarAdministracao(email, password) {
+  if (!config.antigo) return;
+  const r = await noAntigo('password', { email, password });
+  if (r.ok) await copiar((await r.json()).access_token, [2]);
+}
 /** Quem já estava dentro do site antigo entra sozinho. Devolve { copia } com a cópia dos dados ainda em andamento, ou null. */
 export async function continuarEntrada() {
   let g; try { g = JSON.parse(localStorage.getItem(ANTIGA)); } catch { g = null; }
