@@ -11,7 +11,7 @@ import { on } from '../../core/bus.js';
 import { catalog, bancoCarregando } from '../../core/conteudo.js';
 import { dayKey, norm } from '../../core/util.js';
 import { registrar } from '../../core/atividade.js';
-import { reais } from '../../lib/pix.js';
+import { reais } from '../../lib/venda.js';
 import { isDue, stage } from '../../lib/srs.js';
 import { UFS } from '../../data/instituicoes.js';
 import { FACULDADES, MAX_FACULDADES, QUESTOES_DIA, CARTOES_DIA, MATERIAS, faculdade, siglaDe, montarDia, montarIntensivo, montarSimulado, fracos, porFaculdade } from '../../lib/vestibular.js';
@@ -42,8 +42,8 @@ function Vitrine() {
     <${PageHead} eyebrow="Plano Meu Vestibular" title="Estude só para as provas que você vai fazer">Escolha até 5 faculdades e receba todo dia as questões, os flashcards e o reforço que faltam para chegar nelas.</${PageHead}>
     <section class="card pad row wrap between" style="gap:16px">
       <div>${preco === undefined ? html`<span class="muted">Consultando o preço…</span>` : preco ? html`<span class="big-score num" style="font-size:32px">${reais(preco.short_cents)}</span> <span class="muted">por mês</span>
-        <p class="small muted">ou ${reais(preco.long_cents)} por ano, o que dá ${reais(Math.round(preco.long_cents / 12))} por mês. Pix, sem fidelidade.</p>`
-        : html`<b>${navigator.onLine ? 'As assinaturas abrem em breve' : 'Sem internet'}</b><p class="small muted">${navigator.onLine ? 'O preço e o pagamento por Pix aparecem aqui quando estiverem liberados.' : 'O preço aparece quando a conexão voltar.'}</p>`}</div>
+        <p class="small muted">ou ${reais(preco.long_cents)} por ano, o que dá ${reais(Math.round(preco.long_cents / 12))} por mês. Sem fidelidade.</p>`
+        : html`<b>${navigator.onLine ? 'As assinaturas abrem em breve' : 'Sem internet'}</b><p class="small muted">${navigator.onLine ? 'O preço aparece aqui quando estiver liberado.' : 'O preço aparece quando a conexão voltar.'}</p>`}</div>
       ${preco && html`<button class="btn primary lg" onClick=${() => go('planos', 'vestibular')}>Assinar o Meu Vestibular</button>`}
     </section>
     <div class="grid feature-grid mv-beneficios">${BENEFICIOS.map(([ic, t, d]) => html`<div class="card pad col" style="gap:6px"><span class="modal-ic"><${Icon} name=${ic} size=${18} /></span><b>${t}</b><p class="small muted">${d}</p></div>`)}</div>

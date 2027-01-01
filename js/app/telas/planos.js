@@ -1,40 +1,15 @@
-// Planos e assinatura: escolher um plano, pagar por Pix (QR Code e copia e cola), acompanhar os pedidos
+// Planos e assinatura: escolher um plano, combinar o pagamento pelo WhatsApp, acompanhar os pedidos
 // e, no Duo e no Família, adicionar as pessoas do plano. O preço vem sempre do servidor.
-import { html, useState, useEffect, useApp, go, PageHead, Seg, Modal, Loading, Empty, Bar, toast, Icon } from '../ui.js';
+import { html, useState, useEffect, useApp, go, PageHead, Seg, Loading, Empty, Bar, toast, Icon } from '../ui.js';
 import { sb, configured } from '../../core/backend.js';
 import * as auth from '../../core/auth.js';
 import * as plano from '../../core/plano.js';
 import { on } from '../../core/bus.js';
 import { friendlyError, fmtDate, fmtDateTime } from '../../core/util.js';
-import { brCode, reais } from '../../lib/pix.js';
-import qrcode from '../../../vendor/qrcode.js';
+import { reais, linkWhats, mensagemPlano } from '../../lib/venda.js';
 
 const STATUS = { waiting: ['Aguardando confirmação', 'warn'], paid: ['Pago', 'ok'], canceled: ['Cancelado', ''] };
 const mensal = (p, periodo) => periodo === 'long' && p.long_days >= 300 ? Math.round(p.long_cents / 12) : null;
-
-function qrSvg(texto) {
-  const q = qrcode(0, 'M'); q.addData(texto); q.make();
-  return q.createSvgTag({ cellSize: 5, margin: 3, scalable: true });
-}
-
-function PixModal({ pedido, onClose }) {
-  const codigo = brCode({ chave: pedido.pix_chave, nome: pedido.pix_nome, cidade: pedido.pix_cidade, valorCentavos: pedido.amount_cents, txid: pedido.txid });
-  const copiar = async () => { try { await navigator.clipboard.writeText(codigo); toast('Código Pix copiado'); } catch { toast('Selecione o código e copie.'); } };
-  return html`<${Modal} title=${`Pagar ${pedido.plan} com Pix`} icon="sparkles" onClose=${onClose}
-    foot=${html`<button class="btn ghost" onClick=${onClose}>Fechar</button><button class="btn primary" onClick=${copiar}><${Icon} name="clipboard" size=${16} />Copiar código Pix</button>`}>
-    <div class="col" style="gap:12px;align-items:center;text-align:center">
-      <div class="big-score num">${reais(pedido.amount_cents)}</div>
-      <p class="small muted">${pedido.days} dias de acesso · pedido <span class="mono">${pedido.txid}</span></p>
-      <div class="pix-qr" role="img" aria-label="QR Code do Pix" dangerouslySetInnerHTML=${{ __html: qrSvg(codigo) }}></div>
-      <textarea class="input mono tiny" rows="3" readonly onFocus=${e => e.target.select()} aria-label="Pix copia e cola">${codigo}</textarea>
-      <ol class="small" style="text-align:left;margin:0;padding-left:20px">
-        <li>Abra o app do seu banco e escolha Pix com QR Code ou Pix copia e cola.</li>
-        <li>Confira o valor e o recebedor (${pedido.pix_nome}) e pague.</li>
-        <li>A equipe Educa Mais confere o Pix e libera o plano, normalmente no mesmo dia. O plano aparece aqui sozinho.</li>
-      </ol>
-      <p class="tiny faint">Você tem 7 dias para desistir e receber o dinheiro de volta. Menores de 18 anos: peça para o responsável pagar.</p>
-    </div></${Modal}>`;
-}
 
 function Membros({ p, onChange }) {
   const [email, setEmail] = useState('');
@@ -61,7 +36,7 @@ function MeuPlano({ p, onChange }) {
   const L = { ...plano.LIMITES_PADRAO, ...(p.limits || {}) };
   if (plano.pago()) return html`<section class="card pad col" style="gap:10px">
     <div class="row between wrap"><div><span class="eyebrow">Seu plano</span><h2>${p.name}</h2></div><span class="chip ok"><${Icon} name="checkCircle" size=${16} />Ativo até ${fmtDate(p.ends_at)}</span></div>
-    <p class="small muted">${p.origin === 'cortesia' ? 'Plano de cortesia da Educa Mais.' : p.origin === 'escola' ? 'Plano liberado pela sua escola.' : 'Para continuar depois dessa data, pague um novo período: os dias são somados ao que ainda falta.'}</p>
+    <p class="small muted">${p.origin === 'cortesia' ? 'Plano de cortesia da Educa Mais.' : p.origin === 'escola' ? 'Plano liberado pela sua escola.' : 'Para continuar depois dessa data, renove pelo WhatsApp: os dias são somados ao que ainda falta.'}</p>
     ${(p.features || []).includes('vestibular') && html`<div><button class="btn primary" onClick=${() => go('vestibular')}><${Icon} name="graduation" size=${16} />Abrir Meu Vestibular</button></div>`}
     ${p.seats > 1 && html`<${Membros} p=${p} onChange=${onChange} />`}</section>`;
   return html`<section class="card pad col" style="gap:10px">
@@ -80,15 +55,15 @@ export default function Planos({ params = [] }) {
   const [lista, setLista] = useState(null);
   const [pedidos, setPedidos] = useState([]);
   const [periodo, setPeriodo] = useState('long');
-  const [pix, setPix] = useState(null);
-  const [busy, setBusy] = useState('');
+  const [contato, setContato] = useState('');
   const [erro, setErro] = useState('');
 
   const carregar = async () => {
     if (!configured || !auth.isLogged()) return;
     setP(await plano.load());
-    if (!navigator.onLine) { setErro('Sem internet. Os planos e o pagamento aparecem quando a conexão voltar.'); return; }
-    const [pl, pg] = await Promise.all([sb.from('plans').select('*').eq('active', true).order('position'), sb.from('payments').select('id, plan_id, amount_cents, days, txid, status, created_at, paid_at').order('created_at', { ascending: false }).limit(20)]);
+    if (!navigator.onLine) { setErro('Sem internet. Os planos aparecem quando a conexão voltar.'); return; }
+    const [pl, pg, ct] = await Promise.all([sb.from('plans').select('*').eq('active', true).order('position'), sb.from('payments').select('id, plan_id, amount_cents, days, txid, status, created_at, paid_at').order('created_at', { ascending: false }).limit(20), sb.from('app_settings').select('value').eq('key', 'contato.whatsapp').maybeSingle()]);
+    setContato(ct.data?.value || '');
     if (pl.error) { setErro(friendlyError(pl.error)); return; }
     setErro(''); setLista(pl.data.slice().sort((a, b) => (b.id === params[0]) - (a.id === params[0]) || a.position - b.position)); setPedidos(pg.data || []);
   };
@@ -97,23 +72,17 @@ export default function Planos({ params = [] }) {
   if (!configured) return html`<div class="card pad"><${Empty} icon="💾" title="Modo local">Sem servidor configurado, todos os recursos ficam liberados neste aparelho.</${Empty}></div>`;
   if (!auth.isLogged()) return html`<div class="card pad"><${Empty} icon="🔑" title="Entre na sua conta" action=${html`<button class="btn primary" onClick=${() => go('entrar')}>Entrar</button>`}>Para assinar um plano é preciso ter uma conta.</${Empty}></div>`;
 
-  const assinar = async pl => {
-    setBusy(pl.id);
-    const { data, error } = await sb.rpc('request_payment', { p_plan: pl.id, p_period: periodo });
-    setBusy('');
-    if (error) return toast(friendlyError(error), 4000);
-    setPix(data); carregar();
+  const zap = (texto) => linkWhats(contato, texto);
+  const pedir = async pl => {   // o link abre o WhatsApp; aqui só fica registrado o pedido, para a administração liberar
+    const { error } = await sb.rpc('request_payment', { p_plan: pl.id, p_period: periodo });
+    if (error) toast(friendlyError(error), 4000); else carregar();
   };
-  const reabrir = async pg => {
-    const { data, error } = await sb.rpc('payment_pix', { p_id: pg.id });
-    if (error || !data) return toast(error ? friendlyError(error) : 'Este pedido não está mais em aberto.', 4000);
-    setPix(data);
-  };
+  const conta = `${auth.state.profile?.display_name || ''} (${auth.state.user.email})`.trim();
   const cancelar = async pg => { const { error } = await sb.rpc('cancel_my_payment', { p_id: pg.id }); if (error) toast(friendlyError(error)); else { toast('Pedido cancelado'); carregar(); } };
 
   const nomePlano = id => lista?.find(x => x.id === id)?.name || id;
   return html`<div class="col fade-in" style="gap:18px;max-width:1080px;margin:0 auto">
-    <${PageHead} eyebrow="Planos e assinatura" title="Estude sem limite">Escolha o plano do seu objetivo. Pagamento por Pix, sem fidelidade e com 7 dias para desistir.</${PageHead}>
+    <${PageHead} eyebrow="Planos e assinatura" title="Estude sem limite">Escolha o plano do seu objetivo. O pagamento é combinado pelo WhatsApp, sem fidelidade e com 7 dias para desistir.</${PageHead}>
     <${MeuPlano} p=${p} onChange=${carregar} />
     ${erro && html`<div class="card pad"><p class="muted">${erro}</p></div>`}
     ${lista && html`<div class="row between wrap"><h2>Planos</h2><${Seg} value=${periodo} onChange=${setPeriodo} items=${[['short', 'Mensal ou curto'], ['long', 'Anual ou longo · mais barato']]} /></div>
@@ -126,17 +95,17 @@ export default function Planos({ params = [] }) {
           ${pl.self_service ? html`<div><span class="big-score num" style="font-size:30px">${reais(cents)}</span> <span class="small muted">${rot}</span></div>
             ${pm && html`<p class="tiny muted">equivale a ${reais(pm)} por mês</p>`}` : html`<p class="small"><b>Preço por aluno</b>, sob consulta</p>`}
           <p class="small grow">${pl.description}</p>
-          ${!pl.self_service ? html`<button class="btn" onClick=${() => go('duvidas')}>Falar com a equipe</button>`
-            : html`<button class=${'btn ' + (pl.highlight ? 'primary' : '')} disabled=${!!busy} onClick=${() => assinar(pl)}>${busy === pl.id ? 'Gerando Pix…' : atual ? 'Renovar' : 'Assinar com Pix'}</button>`}
+          ${!pl.self_service ? zap() ? html`<a class="btn" href=${zap(mensagemPlano({ plano: pl.name }))} target="_blank" rel="noopener">Falar no WhatsApp</a>` : html`<button class="btn" onClick=${() => go('duvidas')}>Falar com a equipe</button>`
+            : zap() ? html`<a class=${'btn ' + (pl.highlight ? 'primary' : '')} href=${zap(mensagemPlano({ plano: pl.name, preco: reais(cents), tempo: rot.toLowerCase(), conta }))} target="_blank" rel="noopener" onClick=${() => pedir(pl)}><${Icon} name="message" size=${16} />${atual ? 'Renovar' : 'Assinar'} pelo WhatsApp</a>`
+              : html`<button class="btn" disabled>Assinaturas em breve</button>`}
         </article>`;
       })}</div>`}
     ${!lista && !erro && html`<${Loading} />`}
     ${pedidos.length > 0 && html`<section class="card pad col" style="gap:8px"><h3>Seus pedidos</h3>
       ${pedidos.map(pg => { const [t, c] = STATUS[pg.status] || [pg.status, '']; return html`<div class="row between wrap" style="border-bottom:1px solid var(--line);padding:6px 0">
-        <span><b>${nomePlano(pg.plan_id)}</b> · ${reais(pg.amount_cents)} · ${pg.days} dias<br /><span class="tiny faint">${fmtDateTime(pg.created_at)} · <span class="mono">${pg.txid}</span></span></span>
-        <span class="row"><span class=${'chip ' + c}>${t}</span>${pg.status === 'waiting' && html`<button class="btn ghost sm" onClick=${() => reabrir(pg)}>Ver Pix</button><button class="btn ghost sm" onClick=${() => cancelar(pg)}>Cancelar</button>`}</span></div>`; })}
-      <p class="tiny faint">Já pagou e o plano ainda não apareceu? A confirmação é feita pela equipe; se passar de 1 dia, <a href="#duvidas">fale conosco</a> com o código do pedido.</p></section>`}
+        <span><b>${nomePlano(pg.plan_id)}</b> · ${reais(pg.amount_cents)} · ${pg.days} dias<br /><span class="tiny faint">${fmtDateTime(pg.created_at)} </span></span>
+        <span class="row"><span class=${'chip ' + c}>${t}</span>${pg.status === 'waiting' && html`<button class="btn ghost sm" onClick=${() => cancelar(pg)}>Cancelar</button>`}</span></div>`; })}
+      <p class="tiny faint">O plano é liberado pela equipe depois do pagamento e aparece aqui sozinho. Se passar de 1 dia, chame no WhatsApp ou <a href="#duvidas">fale conosco</a>. Menores de 18 anos: peça para o responsável pagar.</p></section>`}
     <p class="tiny faint center">Escolas e cursinhos: licenças por aluno com painel do professor. Pagamentos processados pela equipe Educa Mais.</p>
-    ${pix && html`<${PixModal} pedido=${pix} onClose=${() => { setPix(null); carregar(); }} />`}
   </div>`;
 }

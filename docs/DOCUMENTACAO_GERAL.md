@@ -25,9 +25,9 @@ O site oficial é https://educa-mais.pages.dev, com servidor próprio no Cloudfl
 
 ## Pendências
 1. **Dados de quem vende e contato**: preencher em Administração > Vendas e assinaturas > Contato e videochamada.
-2. **Chave Pix**: usar uma chave aleatória no lugar do CPF.
+2. **WhatsApp de vendas**: número completo, com DDD, na mesma tela. Sem ele, os botões de assinar não aparecem.
 3. **Videochamada**: criar a conta do LiveKit e colar a chave no mesmo lugar.
-4. **Pix automático**: hoje a administração confirma cada Pix. Para confirmar sozinho é preciso conta PJ em um banco com API Pix, com chaves e certificado.
+4. **Pagamento**: combinado no WhatsApp e liberado pela administração ([ASSINATURAS.md](ASSINATURAS.md)).
 5. **Domínio próprio**, que também permite enviar e-mail (confirmação de cadastro e senha).
 6. Aviso de privacidade: revisão por advogado.
 7. O limite de questões do plano grátis é contado no aparelho, não no servidor.
