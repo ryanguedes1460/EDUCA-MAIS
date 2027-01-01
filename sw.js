@@ -6,7 +6,7 @@
 //  * Servidor (/auth, /rest e /storage: login, dados e arquivos privados): NUNCA passa pelo cache.
 //    Dados pessoais ficam no IndexedDB de cada conta.
 //  * Atualização controlada: a versão nova espera o usuário tocar em "Atualizar agora".
-const VERSION = 'f5e5ceb9f1b3';
+const VERSION = '432ba41c6314';
 const CACHE = 'educa-mais-' + VERSION;
 const ASSETS = [
   './',
@@ -42,6 +42,8 @@ const ASSETS = [
   './js/app/telas/vestibular.js',
   './js/app/ui.js',
   './js/app/visual.js',
+  './js/core/antiga-chave.js',
+  './js/core/antiga.js',
   './js/core/aparencia.js',
   './js/core/atividade.js',
   './js/core/auth.js',

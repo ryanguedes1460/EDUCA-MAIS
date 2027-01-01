@@ -1,11 +1,13 @@
 # Histórico de alterações
 
-## Hospedagem no Cloudflare (em preparação)
+## 4.0.0 (01/01/2027) · Servidor próprio no Cloudflare
 - `npm run publicar` monta em `dist/` só os arquivos do site (sem banco, testes e scripts), com o endereço novo no canonical, no compartilhamento e no sitemap. Passo a passo em [HOSPEDAGEM.md](HOSPEDAGEM.md).
 - Servidor próprio em `servidor/` (Pages Functions + D1 + KV) no lugar do Supabase: contas, regras de acesso, dados e arquivos. Detalhes em [SERVIDOR.md](SERVIDOR.md).
 - A senha digitada não sai mais do aparelho. Recuperação de senha pela administração, com senha provisória, no lugar do e-mail.
 - A sincronização usa um pedido só, e o app envia o registro de atividades com menos frequência, para caber no plano grátis.
 - Arquivos enviados: até 24 MB cada.
+- Quem tinha conta no Supabase continua com a mesma conta: entra sozinho, ou com a senha de antes.
+- Segurança: conta aguardando liberação não entra em turma nem comenta; conta bloqueada não recebe os dados do Pix.
 
 ## 3.6.0 (no ar desde 26/12/2026) · Roleta de matérias
 **Novo**

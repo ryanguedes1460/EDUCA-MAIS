@@ -52,6 +52,7 @@ CREATE TABLE arquivos (
   tamanho INTEGER NOT NULL,
   dono TEXT REFERENCES profiles(id) ON DELETE SET NULL,
   criado_em TEXT NOT NULL,
+  pedacos INTEGER NOT NULL DEFAULT 0,      -- arquivo grande dividido (nome#0, nome#1...); 0 = inteiro
   PRIMARY KEY (balde, nome)
 ) STRICT, WITHOUT ROWID;
 

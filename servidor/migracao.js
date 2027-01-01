@@ -2,8 +2,9 @@
 // A pessoa entra com o e-mail e a senha de antes; o aparelho confirma a senha no Supabase e manda para cá só a chave de
 // acesso que recebeu. Aqui perguntamos ao Supabase de quem é a chave: é isso que prova que a conta é da pessoa.
 // Quando o Supabase for desligado, apague este arquivo, "antigo" no config.js e o trecho em js/core/auth.js.
-import { Erro, linha, cmd, agora } from './comum.js';
+import { Erro, linha, cmd, agora, daqui, DIA } from './comum.js';
 import { COLUNAS } from './colunas.js';
+import { PEDACO } from './arquivos.js';
 
 export const ANTIGO = 'https://aisordjzjqxomwoenymj.supabase.co', CHAVE = 'sb_publishable_XMLAS5NLoNym3FmFf25smw_k5xlfmuE';
 const pedir = (caminho, token, cab = {}) => fetch(ANTIGO + caminho, { headers: { apikey: CHAVE, authorization: `Bearer ${token}`, ...cab } });
@@ -17,17 +18,18 @@ export async function donoAntigo(token) {
   const p = await pedir(`/rest/v1/profiles?id=eq.${u.id}&select=display_name,study_profile,role,status`, token);
   const perfil = p.ok ? (await p.json())[0] : null;
   if (!perfil || perfil.status !== 'active') throw new Erro('Não foi possível confirmar a conta antiga.', 'invalid_credentials', 400);
-  return { id: u.id, email: u.email, perfil };
+  return { id: u.id, email: u.email, perfil, token };
 }
-/** Administração e professores continuam com o papel que já tinham, sem esperar liberação. */
-export async function manterPapel(db, dono) {
-  if (!['admin', 'teacher'].includes(dono.perfil.role)) return;
+/** Conta que não estava na lista trazida com a administração: mantém o papel, a liberação e as partes desligadas que já tinha. */
+export async function manterSituacao(db, dono) {
+  const r = await pedir(`/rest/v1/student_controls?user_id=eq.${dono.id}&select=pending,blocked_features`, dono.token), k = r.ok ? (await r.json())[0] : null, t = agora();
+  const pendente = k && dono.perfil.role === 'student' ? +!!k.pending : dono.perfil.role === 'student' ? null : 0;
   await db.batch([
-    cmd(db, 'UPDATE profiles SET role = ? WHERE id = ?', dono.perfil.role, dono.id),
-    cmd(db, 'DELETE FROM student_controls WHERE user_id = ?', dono.id),
-    cmd(db, "INSERT INTO audit_log (actor_id, action, target_table, target_id, details, created_at) VALUES (?1, 'conta.trazida', 'profiles', ?1, ?2, ?3)", dono.id, JSON.stringify({ papel: dono.perfil.role }), agora())]);
+    cmd(db, "UPDATE user_settings SET updated_at = '2000-01-01T00:00:00.000000Z' WHERE user_id = ?", dono.id),   // valem as preferências antigas
+    ...(['admin', 'teacher'].includes(dono.perfil.role) ? [cmd(db, 'UPDATE profiles SET role = ? WHERE id = ?', dono.perfil.role, dono.id)] : []),
+    ...(pendente === null ? [] : [cmd(db, 'INSERT INTO student_controls (user_id, pending, blocked_features, updated_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO UPDATE SET pending = excluded.pending, blocked_features = excluded.blocked_features', dono.id, pendente, JSON.stringify(k?.blocked_features || []), t)]),
+    cmd(db, "INSERT INTO audit_log (actor_id, action, target_table, target_id, details, created_at) VALUES (?1, 'conta.trazida', 'profiles', ?1, ?2, ?3)", dono.id, JSON.stringify({ papel: dono.perfil.role }), t)]);
 }
-
 /** Marca de quem já está na lista da administração, mas ainda não entrou no servidor novo. Não confere com senha nenhuma. */
 export const AGUARDANDO = 'aguardando.entrada';
 
@@ -46,7 +48,9 @@ export function sqlTrazer(tabela, pagina) {
     return tipo === 'j' ? `CASE WHEN ${x} IS NULL THEN NULL ELSE j.value -> '${c}' END` : x;
   };
   const dono = cols.some(([c]) => c === 'user_id') ? "(?2 IS NULL OR j.value ->> 'user_id' = ?2)" : '?2 IS NULL';
-  return `INSERT OR ${tabela === 'user_settings' ? 'REPLACE' : 'IGNORE'} INTO ${tabela} (${cols.map(c => c[0]).join(', ')}) SELECT ${cols.map(v).join(', ')} FROM json_each(?1) j WHERE ${dono} AND ?3 = ?3 AND ?4 = ?4`;
+  // Linha que já existe aqui só muda se a antiga for mais recente.
+  const mudar = cols.some(([c]) => c === 'updated_at') ? ` ON CONFLICT DO UPDATE SET ${cols.map(([c]) => `${c} = excluded.${c}`).join(', ')} WHERE excluded.updated_at > ${tabela}.updated_at` : '';
+  return `INSERT OR IGNORE INTO ${tabela} (${cols.map(c => c[0]).join(', ')}) SELECT ${cols.map(v).join(', ')} FROM json_each(?1) j WHERE ${dono} AND ?3 = ?3 AND ?4 = ?4${mudar}`;
 }
 
 // O plano grátis permite 50 pedidos para fora por vez; por isso são duas partes.
@@ -57,9 +61,11 @@ export async function guardarCopia(env, uid, { token, parte }) {
   if (![0, 1, 2].includes(parte)) throw new Erro('Parte inválida.', '22023');
   const dono = await donoAntigo(token), u = await linha(env.DB, 'SELECT email FROM usuarios WHERE id = ?', uid);
   if (dono.id !== uid && String(dono.email).toLowerCase() !== u?.email) throw new Erro('A chave é de outra conta.', 'forbidden', 403);
-  const nome = `migracao/${uid}/${parte}`;
-  if (await linha(env.DB, 'SELECT 1 FROM guardados WHERE chave = ?', nome)) return;
-  if (parte === 2) await listaDeContas(env, nome, dono, token);
+  // Repetir no mesmo dia não copia de novo. Cada cópia fica em um nome próprio: nenhuma substitui a outra.
+  const nome = `migracao/${uid}/${parte}`, copia = `${nome}-${agora().slice(0, 10)}`;
+  if (parte === 2) { if (dono.perfil.role !== 'admin') return; if (await trazerVideos(env, dono, token)) return { falta: true }; }
+  if (await linha(env.DB, 'SELECT 1 FROM guardados WHERE chave = ? AND em > ?', nome, daqui(-DIA))) return;
+  if (parte === 2) await listaDeContas(env, copia, token);
   else {
     const fora = '(id.lt.e1000000-0000-4000-a000-000000000000,id.gt.e4000000-0000-4000-a000-ffffffffffff)';
     const filtro = { questions: `&or=${fora}`, question_options: `&or=${fora.replace(/id\./g, 'question_id.')}` };
@@ -72,10 +78,10 @@ export async function guardarCopia(env, uid, { token, parte }) {
     let folga = 18;   // páginas a mais (acima de 1.000 linhas), só dos estudos
     for (const p of [...paginas]) for (let n = 1000, total = +(p.faixa || '').split('/')[1] || 0; DE_ESTUDO.includes(p.t) && n < total && folga > 0; n += 1000, folga--) paginas.push(await buscar(p.t, n));
     const vistas = {}, partes = paginas.map(p => { const n = vistas[p.t] = (vistas[p.t] || 0) + 1; return `${JSON.stringify(n > 1 ? `${p.t}#${n}` : p.t)}:{"situacao":${p.situacao},"total":${JSON.stringify(p.faixa)},"linhas":${p.texto}}`; });
-    await env.ARQUIVOS.put(nome, `{${partes.join(',')}}`);
+    await env.ARQUIVOS.put(copia, `{${partes.join(',')}}`);
     if (dono.id === uid) await gravarEstudos(env, uid, paginas);
   }
-  await cmd(env.DB, 'INSERT INTO guardados VALUES (?1, CAST(1 AS TEXT), ?2) ON CONFLICT DO NOTHING', nome, agora()).run();
+  await cmd(env.DB, 'INSERT INTO guardados VALUES (?1, CAST(1 AS TEXT), ?2) ON CONFLICT DO UPDATE SET em = excluded.em', nome, agora()).run();
 }
 async function gravarEstudos(env, uid, paginas) {
   const base = agora().slice(0, 19), cs = [], n = {};
@@ -85,24 +91,39 @@ async function gravarEstudos(env, uid, paginas) {
   await env.DB.batch(cs);
 }
 
-/** Só administração: e-mails de quem ainda vai entrar e os arquivos das aulas (até 24 MB; os maiores ficam anotados). */
-async function listaDeContas(env, nome, dono, token) {
-  if (dono.perfil.role !== 'admin') return;
+/** Só administração: e-mails de quem ainda vai entrar e o que mudou nas questões, para conferência. */
+async function listaDeContas(env, copia, token) {
   const r = await fetch(ANTIGO + '/rest/v1/rpc/admin_list_users', { method: 'POST', headers: { apikey: CHAVE, authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: '{"p_search":"","p_limit":200,"p_offset":0,"p_role":null}' });
-  const contas = r.ok ? await r.json() : { erro: r.status, texto: (await r.text()).slice(0, 300) }, arquivos = [];
+  const contas = r.ok ? await r.json() : { erro: r.status, texto: (await r.text()).slice(0, 300) };
   if (Array.isArray(contas) && contas.length) await env.DB.batch(contas.map(c => cmd(env.DB, 'UPDATE OR IGNORE usuarios SET email = ? WHERE id = ? AND senha = ?', String(c.email).toLowerCase(), c.id, AGUARDANDO)));
-  const aulas = await pedir("/rest/v1/lessons?select=id,video_ref&video_provider=eq.arquivo", token);
-  for (const { id, video_ref: ref } of (aulas.ok ? await aulas.json() : []).slice(0, 10)) {
-    const f = await pedir('/storage/v1/object/authenticated/aulas/' + ref.split('/').map(encodeURIComponent).join('/'), token);
-    const tamanho = +f.headers.get('content-length') || null, tipo = (f.headers.get('content-type') || '').split(';')[0];
-    let copiado = false;
-    if (f.ok && tamanho && tamanho <= 24 * 1048576) {
-      await env.ARQUIVOS.put(`aulas/${ref}`, await f.arrayBuffer());
-      await cmd(env.DB, 'INSERT OR IGNORE INTO arquivos VALUES (?, ?, ?, ?, ?, ?)', 'aulas', ref, tipo, tamanho, dono.id, agora()).run(); copiado = true;
-    } else await f.body?.cancel();
-    arquivos.push({ id, ref, situacao: f.status, tamanho, tipo, copiado });
-  }
-  // Edições feitas nas questões e ações da administração, para conferir se algo do banco de questões mudou depois da instalação.
   const [edicoes, acoes] = await Promise.all(['question_revisions?select=*&version=gt.1&limit=1000', 'audit_log?select=*&actor_id=not.is.null&order=id.desc&limit=1000'].map(async c => { const x = await pedir('/rest/v1/' + c, token); return { situacao: x.status, linhas: await x.json().catch(() => null) }; }));
-  await env.ARQUIVOS.put(nome, JSON.stringify({ contas, arquivos, edicoes, acoes }));
+  await env.ARQUIVOS.put(copia, JSON.stringify({ contas, edicoes, acoes }));
+}
+/**
+ * Vídeos das aulas, em pedaços de 8 MB (o KV aceita até 25 MB por item). Cada chamada traz até 5 pedaços e o andamento fica
+ * em "guardados"; devolve true enquanto faltar. Vídeo com mais de 400 MB fica de fora, para não encher o espaço grátis.
+ */
+async function trazerVideos(env, dono, token) {
+  const r = await pedir("/rest/v1/lessons?select=video_ref&video_provider=eq.arquivo", token);
+  const refs = r.ok ? await r.json() : [];
+  let vez = 5;
+  for (const { video_ref: ref } of refs) {
+    if (!ref || await linha(env.DB, "SELECT 1 FROM arquivos WHERE balde = 'aulas' AND nome = ?", ref)) continue;
+    const chave = 'video/' + ref, andou = await linha(env.DB, 'SELECT valor FROM guardados WHERE chave = ?', chave);
+    if (andou?.valor === 'fora') continue;
+    for (let n = +(andou?.valor || 0); ; n++) {
+      if (!vez--) return true;
+      const f = await pedir('/storage/v1/object/authenticated/aulas/' + ref.split('/').map(encodeURIComponent).join('/'), token, { range: `bytes=${n * PEDACO}-${(n + 1) * PEDACO - 1}` });
+      const total = +(f.headers.get('content-range') || '').split('/')[1];
+      const anotar = v => cmd(env.DB, 'INSERT INTO guardados VALUES (?1, ?2, ?3) ON CONFLICT DO UPDATE SET valor = excluded.valor, em = excluded.em', chave, String(v), agora()).run();
+      if (f.status !== 206 || !total || total > 4e8) { await f.body?.cancel(); await anotar('fora'); break; }
+      await env.ARQUIVOS.put(`aulas/${ref}${total > PEDACO ? `#${n}` : ''}`, await f.arrayBuffer());
+      await anotar(n + 1);
+      if ((n + 1) * PEDACO >= total) {
+        await cmd(env.DB, 'INSERT OR IGNORE INTO arquivos VALUES (?, ?, ?, ?, ?, ?, ?)', 'aulas', ref, (f.headers.get('content-type') || 'video/mp4').split(';')[0], total, dono.id, agora(), total > PEDACO ? n + 1 : 0).run();
+        break;
+      }
+    }
+  }
+  return false;
 }

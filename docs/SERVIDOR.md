@@ -31,7 +31,18 @@ DELETE FROM student_controls WHERE user_id = (SELECT id FROM usuarios WHERE emai
 Quando a administração não consegue entrar, crie um link de uso único: sorteie um código, grave em `guardados` a chave `convite:` + SHA-256 do código (base64url), com o id da pessoa em `valor` e a validade em `em`, e entregue `https://ENDERECO/criar-senha#CODIGO` só a ela. O link só troca a senha uma vez, e a senha não passa por mais ninguém.
 
 ## Contas que vieram do Supabase (temporário)
-Quem tinha conta no Supabase só precisa entrar com o e-mail e a senha de antes. O aparelho confirma a senha lá, e o servidor cria a mesma conta aqui, com o mesmo papel (`servidor/migracao.js`). Uma cópia do que a conta podia ler fica no KV em `migracao/<id>/0` e `/1`, para ser colocada no banco. Depois da troca, apague esse arquivo, `antigo` no `config.js`, o endereço do Supabase na política de segurança do `index.html` e as cópias no KV.
+As contas antigas chegam de dois jeitos, sempre com o mesmo id, papel, liberações e estudos:
+- **Sozinhas:** quem já estava dentro do site antigo entra sem digitar nada (`js/core/antiga.js`).
+- **Com a senha de antes:** o aparelho confirma a senha no Supabase, e a conta é completada aqui.
+
+Quem ainda não entrou aparece na lista com a senha `aguardando.entrada`, que não confere com nada. Quando a administração entra, vêm também os e-mails dos alunos e os vídeos das aulas, em pedaços de 8 MB. Cada cópia fica no KV em `migracao/<id>/<parte>-<data>`, e o andamento, na tabela `guardados`.
+
+O Supabase precisa continuar ativo até todos entrarem. Depois disso, apague `servidor/migracao.js`, `js/core/antiga.js`, `js/core/antiga-chave.js`, os trechos marcados com TEMPORÁRIO, `antigo` no `config.js`, o endereço do Supabase na política de segurança do `index.html` e as cópias no KV.
+
+## Voltar atrás
+1. **Site:** no Cloudflare, em Pages > `educa-mais` > Deployments, escolha a publicação anterior e use "Rollback". No GitHub, reverta o PR #30.
+2. **Banco:** o D1 guarda 7 dias de histórico no plano grátis (Time Travel).
+3. O Supabase não foi alterado: a versão antiga volta a funcionar com os dados que tinha. O que for feito no servidor novo depois da troca não volta sozinho para lá.
 
 ## Limites do plano grátis
 | Limite por dia | Quanto |
