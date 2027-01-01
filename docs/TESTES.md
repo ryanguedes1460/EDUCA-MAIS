@@ -9,7 +9,7 @@ Três níveis, todos rodados de verdade (nada simulado no lugar do banco ou do n
 | `npm run test:e2e` | Navegador Chromium real contra o servidor novo, com as 23 mil questões | O mesmo + Playwright |
 | `npm run test:tudo` | Os três em sequência | |
 
-O workflow `.github/workflows/testes.yml` foi feito para rodar os três a cada envio, mas **até 24/11/2026 ele nunca rodou** no GitHub (o GitHub Actions parece estar desligado no repositório). Os resultados abaixo são de execuções feitas no ambiente de desenvolvimento.
+O workflow `.github/workflows/testes.yml` foi feito para rodar os três a cada envio, mas **até 01/01/2027 não há registro de que tenha rodado** no GitHub (o GitHub Actions parece estar desligado no repositório). Os resultados abaixo são de execuções feitas no ambiente de desenvolvimento.
 
 ## Resultado da última execução (24/11/2026, versão 1.1 em desenvolvimento)
 **83 de 83 aprovados**: 18 de lógica, 49 de banco e 16 no navegador (Node 22, Supabase CLI 3.3.0, Playwright 1.63, Chromium).

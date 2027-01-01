@@ -1,5 +1,15 @@
 # Histórico de alterações
 
+## 4.1.0 (01/01/2027) · Comunidade, privacidade e entrada nova
+**Novo**
+- **Comunidade** (`#comunidade`): amigos, salas de estudo, conversa, bloqueio e denúncia; videochamada quando a administração colar a chave do LiveKit. Detalhes em [COMUNIDADE.md](COMUNIDADE.md).
+- **Tela de entrada nova** e **Início dividido em abas** (Hoje, Meu desempenho e Explorar).
+- **Idade no cadastro**: menor de 18 informa nome e contato do responsável, que aparecem para a administração antes de liberar a conta.
+- **Aviso de privacidade** (`privacidade.html`), com aceite guardado na conta.
+- **Administração > Vendas e assinaturas > Contato e videochamada**: dados de quem vende, e-mail e WhatsApp, que aparecem no rodapé e no aviso. Ao salvar uma chave Pix com formato de CPF, o painel avisa que ela fica visível para quem assina.
+
+**Banco**: aplicar `servidor/mudancas/20270101_comunidade_e_contato.sql` **antes** de publicar esta versão.
+
 ## 4.0.0 (01/01/2027) · Servidor próprio no Cloudflare
 - `npm run publicar` monta em `dist/` só os arquivos do site (sem banco, testes e scripts), com o endereço novo no canonical, no compartilhamento e no sitemap. Passo a passo em [HOSPEDAGEM.md](HOSPEDAGEM.md).
 - Servidor próprio em `servidor/` (Pages Functions + D1 + KV) no lugar do Supabase: contas, regras de acesso, dados e arquivos. Detalhes em [SERVIDOR.md](SERVIDOR.md).

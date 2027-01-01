@@ -1,8 +1,8 @@
-# Educa Mais: plataforma de estudos (versão 1.1 em desenvolvimento)
+# Educa Mais: plataforma de estudos
 
 Plataforma de estudos para ENEM, ensino fundamental e médio (e concursos), que funciona **online e offline** no computador, no tablet e no celular.
 
-Endereço público: https://ryanguedes1460.github.io/educa-mais/
+Endereço público: https://educa-mais.pages.dev
 
 ## O que o app faz
 - **Questões** com filtros (disciplina, assunto, nível, dificuldade, banca, ano, tipo), busca sem acento, dica do tutor, correção automática feita pelo servidor, explicação, comentários, favoritos e **simulados** que podem ser retomados.
@@ -12,19 +12,20 @@ Endereço público: https://ryanguedes1460.github.io/educa-mais/
 - **Anotações** com busca e favoritos.
 - **Desempenho**: sequência de dias, acerto por disciplina, assuntos com dificuldade, gráficos de tempo e evolução. Nada é inventado: tudo vem das suas respostas.
 - **Aparência**: temas, cores, estilo dos cartões, densidade, tamanho da letra e modo de tela (automático, computador, tablet ou celular). Fica salvo na conta.
-- **Conta**: cadastro com confirmação por e-mail, entrar, sair, recuperar e alterar senha, ver e encerrar sessões em outros aparelhos, baixar todos os seus dados, apagar o histórico ou a conta.
+- **Conta**: cadastro com idade e aviso de privacidade, entrar, sair, pedir senha nova à administração e alterar senha, ver e encerrar sessões em outros aparelhos, baixar todos os seus dados, apagar o histórico ou a conta.
 - **Professores**: banco de questões próprio e privado, listas e simulados, turmas com código, resultados de quem aceitou compartilhar.
 - **Minhas turmas** (aluno): entrar pelo código e fazer as listas do professor, inclusive sem internet.
 - **Painel do administrador (Ryan)**: estatísticas gerais, usuários (bloquear, desbloquear, mudar papel), editor de questões com imagem, matérias e categorias, materiais protegidos, moderação de comentários, configurações gerais, permissões e registro de auditoria.
 
 ## Situação atual
-Sem configuração, o site funciona em **modo local**: tudo fica só no aparelho, sem login. Para ligar as contas, a sincronização entre aparelhos e o painel do Ryan, siga **[docs/CONFIGURACAO.md](docs/CONFIGURACAO.md)** (cerca de 30 minutos, sem programar).
+Sem configuração, o site funciona em **modo local**: tudo fica só no aparelho, sem login. Para ligar as contas, a sincronização entre aparelhos e o painel do Ryan, siga **[docs/SERVIDOR.md](docs/SERVIDOR.md)**.
 
 ## Documentação
 | Arquivo | Para quê |
 |---|---|
 | [docs/DOCUMENTACAO_GERAL.md](docs/DOCUMENTACAO_GERAL.md) | **Comece aqui**: versões, o que está pronto e o que falta |
-| [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md) | Passo a passo para colocar tudo no ar (Supabase, e-mail, admin) |
+| [docs/SERVIDOR.md](docs/SERVIDOR.md) | Servidor e banco no Cloudflare |
+| [docs/COMUNIDADE.md](docs/COMUNIDADE.md) | Amigos, salas, conversa e videochamada |
 | [docs/SISTEMA_ADMINISTRATIVO.md](docs/SISTEMA_ADMINISTRATIVO.md) | Como o Ryan usa o painel |
 | [docs/SISTEMA_PROFESSORES.md](docs/SISTEMA_PROFESSORES.md) | Área do professor |
 | [docs/SISTEMA_ALUNOS.md](docs/SISTEMA_ALUNOS.md) | O que o aluno faz e Minhas turmas |
@@ -38,17 +39,14 @@ Sem configuração, o site funciona em **modo local**: tudo fica só no aparelho
 ## Serviços externos
 | Serviço | Uso | Custo |
 |---|---|---|
-| GitHub Pages | Hospeda o site | Grátis |
-| Supabase | Banco de dados, contas, arquivos | Grátis até 500 MB de banco e 1 GB de arquivos |
-| Provedor de e-mail SMTP (ex.: Resend ou Brevo) | Enviar confirmação de cadastro e recuperação de senha | Plano grátis basta no início |
-| Cloudflare Turnstile (opcional) | Anti-robô no login e cadastro | Grátis |
+| Cloudflare (Pages, D1 e KV) | Site, contas, banco e arquivos | Grátis, com limites por dia ([SERVIDOR.md](docs/SERVIDOR.md)) |
+| LiveKit (opcional) | Videochamada da Comunidade | Plano grátis com limite de minutos |
 
 ## Para quem programa
 ```bash
 npm install
-npm run servir          # abre em http://127.0.0.1:8080 (modo local)
+npm run servir          # abre em http://127.0.0.1:8080 (site e servidor, banco na memória)
 npm test                # testes de lógica
-npx supabase start      # banco local (precisa do Docker)
 npm run test:banco      # testes do banco e da segurança
 npm run test:e2e        # testes no navegador
 npm run build           # OBRIGATÓRIO depois de mudar arquivos do app (atualiza sw.js)

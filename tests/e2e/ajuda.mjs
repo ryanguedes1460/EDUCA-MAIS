@@ -10,7 +10,7 @@ export const BASE = `http://127.0.0.1:${PORT}/`;
 let server, browser;
 export async function setup() {
   server = await startServer(PORT, servidor);
-  browser = await chromium.launch();
+  browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   return browser;
 }
 export async function teardown() { await browser?.close(); server?.close(); }

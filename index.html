@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Política de segurança de conteúdo: só executa scripts deste site; conexões só com o servidor do Educa Mais. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://educa-mais.pages.dev; connect-src 'self' https://educa-mais.pages.dev https://aisordjzjqxomwoenymj.supabase.co https://pt.wikipedia.org; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob: https://educa-mais.pages.dev; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://educa-mais.pages.dev; connect-src 'self' https://educa-mais.pages.dev https://aisordjzjqxomwoenymj.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://pt.wikipedia.org; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob: https://educa-mais.pages.dev mediastream:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Educa Mais: questões do ENEM, simulados e flashcards para começar grátis</title>
 <meta name="description" content="Treine com questões do ENEM, simulados com nota estimada, flashcards e cronograma. Também tem PAES UEMA, escola, concursos e CNH. Funciona sem internet. Comece grátis, sem cartão.">
@@ -36,6 +36,7 @@
 <script src="vendor/supabase.js" defer></script>
 <script src="vendor/preact-htm.js" defer></script>
 <script type="module" src="js/vitrine.js"></script>
+<script type="module" src="js/contato.js"></script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -177,7 +178,8 @@
     </div></section>
     <section class="v-bloco"><div class="v-larg v-final"><h2>Comece com 20 questões hoje</h2><a class="btn primary lg" href="#entrar/cadastro">Criar conta grátis</a></div></section>
   </main>
-  <footer class="v-rodape"><div class="v-larg"><p>© 2026 Educa Mais</p><p>A nota dos simulados é uma estimativa. O Educa Mais não tem ligação com o INEP, as universidades nem o Detran.</p></div></footer>
+  <footer class="v-rodape"><div class="v-larg"><p>© 2027 Educa Mais · <a href="privacidade.html">Aviso de privacidade</a></p>
+    <p data-contato-bloco hidden><span data-contato-linha="nome" hidden><span data-contato="nome"></span>. </span><span data-contato-linha="documento" hidden>CNPJ ou CPF: <span data-contato="documento"></span>. </span><span data-contato-linha="endereco" hidden><span data-contato="endereco"></span>. </span><span data-contato-linha="email" hidden>E-mail: <a data-contato="email"></a>. </span><span data-contato-linha="whatsapp" hidden>WhatsApp: <a data-contato="whatsapp"></a></span></p><p>A nota dos simulados é uma estimativa. O Educa Mais não tem ligação com o INEP, as universidades nem o Detran.</p></div></footer>
 </div>
 <div id="app"><div class="boot"><div><img src="icons/marca.svg" width="56" height="56" alt="" class="boot-mark"><div class="small">Carregando a Educa Mais…</div></div></div></div>
 <noscript><p style="padding:24px">Para responder às questões e entrar na conta, ative o JavaScript no navegador.</p></noscript>

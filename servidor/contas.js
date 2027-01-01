@@ -88,14 +88,30 @@ export async function criarConta(db, { id = uuid(), email, senha, senhaPronta, d
   if (!nome) nome = cortar(email.split('@')[0], 60);
   const perfil = ['enem', 'medio', 'fundamental', 'concurso'].includes(dados.study_profile) ? dados.study_profile : 'enem';
   const pedido = dados.account_type === 'professor' ? 'teacher' : 'student';
-  const u = { id, email, senha: senhaPronta || await guardarSenha(senha), criado_em: agora(), ultimo_login: null, dados: JSON.stringify({ display_name: nome, study_profile: perfil, account_type: pedido === 'teacher' ? 'professor' : 'aluno' }) };
+  const u = { id, email, senha: senhaPronta || await guardarSenha(senha), criado_em: agora(), ultimo_login: null, dados: JSON.stringify({ display_name: nome, study_profile: perfil, account_type: pedido === 'teacher' ? 'professor' : 'aluno', ...idadeInformada(dados) }) };
+  // A Comunidade (conversa com outras pessoas) só começa ligada para quem informou ter 18 anos ou mais; para os outros, a administração decide.
+  const partes = dados.idade === 'maior' ? '[]' : '["comunidade"]';
   await db.batch([
     cmd(db, 'INSERT INTO usuarios (id, email, senha, dados, criado_em) VALUES (?1, ?2, ?3, ?4, ?5)', u.id, u.email, u.senha, u.dados, u.criado_em),
     // Sempre "student": ninguém vira administrador nem professor pelo cadastro.
     cmd(db, 'INSERT INTO profiles (id, display_name, study_profile, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?4)', u.id, nome, perfil, u.criado_em),
     cmd(db, 'INSERT INTO user_settings (user_id, updated_at, synced_at) VALUES (?1, ?2, ?2)', u.id, u.criado_em),
-    cmd(db, `INSERT INTO student_controls (user_id, pending, requested_role, updated_at) SELECT ?1, 1, ?2, ?3 FROM app_settings WHERE key = 'liberacao_manual' AND value = 'true'`, u.id, pedido, u.criado_em)]);
+    cmd(db, `INSERT INTO student_controls (user_id, pending, requested_role, blocked_features, updated_at) SELECT ?1, EXISTS (SELECT 1 FROM app_settings WHERE key = 'liberacao_manual' AND value = 'true'), ?2, ?3, ?4`, u.id, pedido, partes, u.criado_em)]);
   return u;
+}
+const texto = (v, n) => cortar(String(v ?? '').replace(/[<>\u0000-\u001f]/g, '').trim(), n);
+/** Idade, responsável (menores de 18) e aceite do aviso de privacidade, como informados no cadastro. */
+function idadeInformada(d) {
+  if (d.idade === 'maior') return { idade: 'maior', aceite: d.aceite };
+  if (d.idade === 'menor') return { idade: 'menor', responsavel: texto(d.responsavel, 60), responsavel_contato: texto(d.responsavel_contato, 120), aceite: d.aceite };
+  return {};
+}
+/** Versão do aviso em privacidade.html. Ao mudar o aviso, mude a data nos dois lugares. */
+export const AVISO = '2027-01-01';
+function conferirAceite(d) {
+  if (d.aviso !== AVISO || !['maior', 'menor'].includes(d.idade)) throw new Erro('Feche e abra a página de novo para atualizar o cadastro.', 'validation_failed', 422);
+  if (d.idade === 'menor' && (texto(d.responsavel, 60).length < 3 || !/@|(\d\D*){10}/.test(texto(d.responsavel_contato, 120)))) throw new Erro('Informe o nome e o telefone (com DDD) ou e-mail do responsável.', 'validation_failed', 422);
+  return { ...d, aceite: { aviso: AVISO, em: agora() } };
 }
 async function cadastrar(env, req) {
   const b = await req.json();
@@ -103,7 +119,7 @@ async function cadastrar(env, req) {
   if (aberto?.value === 'false') return falha(422, 'signup_disabled', 'O cadastro está fechado no momento.');
   if (await passou(env, await quem(env, req) + ':cadastro', 30, HORA)) return muitas();
   if (await linha(env.DB, 'SELECT 1 FROM usuarios WHERE email = ?', String(b.email || '').trim().toLowerCase())) return falha(422, 'user_already_exists', 'User already registered');
-  const u = await criarConta(env.DB, { email: b.email, senha: b.password, dados: b.data || {} });
+  const u = await criarConta(env.DB, { email: b.email, senha: b.password, dados: conferirAceite(b.data || {}) });
   return abrirSessao(env, u);
 }
 
@@ -192,6 +208,8 @@ export async function contas(env, caminho, url, req) {
     if (tem) return b.password === undefined && tem.id === dono.id ? abrirSessao(env, tem) : falha(400, 'invalid_credentials', 'Invalid login credentials');
     const u = await criarConta(env.DB, { id: dono.id, email, senhaPronta: senha, dados: dono.perfil });
     await manterSituacao(env.DB, dono);
+    // A conta antiga não informou a idade: a Comunidade começa desligada, como nas outras contas trazidas.
+    await cmd(env.DB, "UPDATE student_controls SET blocked_features = json_insert(blocked_features, '$[#]', 'comunidade') WHERE user_id = ?1 AND NOT EXISTS (SELECT 1 FROM json_each(blocked_features) WHERE value = 'comunidade')", u.id).run();
     return abrirSessao(env, u);
   }
   const d = await identificar(env, req);

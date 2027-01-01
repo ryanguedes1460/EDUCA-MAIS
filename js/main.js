@@ -18,8 +18,10 @@ import * as atividade from './core/atividade.js';
 import * as uso from './core/uso.js';
 import { iniciarVisual, aplicar as aplicarVisual, telaEscura, alternarLuz } from './app/visual.js';
 import { Busca } from './app/busca.js';
+import { EntradaArte } from './app/entrada.js';
+import * as comunidade from './core/comunidade.js';
 
-export const VERSION = '3.1.0-dev';
+export const VERSION = '4.1.0';
 
 // ---------------- Telas ----------------
 // feature = parte que a professora pode liberar ou bloquear para cada aluno (js/core/controles.js)
@@ -55,11 +57,12 @@ export const VIEWS = {
   vestibular: { load: T('vestibular'), title: 'Meu Vestibular', feature: 'questoes' },
   roleta: { load: T('roleta'), title: 'Roleta de matérias', feature: 'questoes' },
   condutores: { load: T('condutores'), title: 'Formação de Condutores', feature: 'condutores' },
+  comunidade: { load: T('comunidade'), title: 'Comunidade', feature: 'comunidade', needs: 'login' },
   resumo: { load: T('trilhas'), title: 'Resumo', props: { modo: 'resumo' } },
   admin: { legacy: L('admin'), title: 'Painel da professora', needs: 'admin.access' }
 };
 // Endereços da versão anterior continuam funcionando
-const ALIAS = { 'meu-vestibular': 'vestibular', assinatura: 'planos', assinar: 'planos', plano: 'cronograma', cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', aparencia: 'perfil', inicio: 'inicio' };
+const ALIAS = { amigos: 'comunidade', salas: 'comunidade', 'meu-vestibular': 'vestibular', assinatura: 'planos', assinar: 'planos', plano: 'cronograma', cnh: 'condutores', detran: 'condutores', habilitacao: 'condutores', desempenho: 'progresso', resultados: 'progresso', aparencia: 'perfil', inicio: 'inicio' };
 
 export function parseHash() {
   const raw = location.hash.slice(1);
@@ -76,6 +79,7 @@ const MENU = [
   [null, [['inicio', 'home', 'Início'], ['roleta', 'roleta', 'Roleta de matérias'], ['vestibular', 'graduation', 'Meu Vestibular']]],
   ['Estudar', [['estudar', 'bookOpen', 'Matérias'], ['trilhas', 'route', 'Trilhas e resumos'], ['aulas', 'play', 'Aulas'], ['redacao', 'feather', 'Redação'], ['anotacoes', 'note', 'Anotações'], ['materiais', 'folder', 'Materiais']]],
   ['Praticar', [['praticar', 'target', 'Treinos'], ['questoes', 'list', 'Banco de questões'], ['provas', 'landmark', 'Provas e bancas'], ['erros', 'bandage', 'Caderno de erros'], ['flashcards', 'cards', 'Flashcards']]],
+  ['Comunidade', [['comunidade', 'users', 'Salas e amigos']]],
   ['Habilitação', [['condutores', 'car', 'Formação de Condutores']]],
   ['Organizar', [['cronograma', 'calendar', 'Cronograma'], ['progresso', 'chart', 'Progresso'], ['objetivo', 'trophy', 'Meu objetivo'], ['foco', 'timer', 'Sala de foco']]]
 ];
@@ -194,12 +198,8 @@ function App() {
   const content = gate || (def.legacy ? html`<${Legacy} key=${key} load=${def.legacy} params=${params} />` : html`<${Screen} key=${key} def=${def} params=${params} view=${key} />`);
 
   if (def.bare) {
-    return html`<${AppCtx.Provider} value=${app}><div class="auth-wrap">
-      <section class="auth-art"><${Brand} />
-        <div class="auth-pitch"><span class="eyebrow">ENEM · vestibulares · fundamental e médio</span><h1>Estude com <span class="hl">tudo num só lugar</span>.</h1>
-          <p class="lead hide-sm">Questões oficiais do ENEM, simulados com nota estilo TRI, trilhas com resumos e mapas mentais, flashcards e o seu progresso salvo em qualquer aparelho. Funciona até sem internet.</p>
-          <ul class="auth-list hide-sm">${[['list', 'Mais de 23 mil questões com gabarito'], ['route', 'Trilhas do ensino médio com o que mais cai'], ['chart', 'Progresso, metas e cronograma automático']].map(([ic, t]) => html`<li><${Icon} name=${ic} size=${16} />${t}</li>`)}</ul></div>
-        <span class="tiny faint">© Educa Mais · <a href="./">conheça a plataforma e os preços</a></span></section>
+    return html`<${AppCtx.Provider} value=${app}><div class="auth-wrap entrada">
+      <${EntradaArte} />
       <section class="auth-side">${content}</section></div>${modal}</${AppCtx.Provider}>`;
   }
   const [sIc, sLabel, sTitle, sCls] = SYNC[sst.state] || SYNC.idle;
@@ -340,6 +340,7 @@ async function boot() {
   await iniciarVisual();
   protecao.start();
   atividade.iniciar();
+  comunidade.iniciar();
   uso.iniciar();
   on('auth:change', async ({ event }) => {
     if (event === 'SIGNED_IN' && auth.state.user && store.currentScope() !== auth.state.user.id) await enterAccount();

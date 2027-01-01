@@ -23,7 +23,8 @@ O site (HTML/JavaScript) é público e qualquer pessoa pode ler o código. Por i
 | HTTPS | O Cloudflare e o GitHub Pages só funcionam por HTTPS. |
 | Cache offline | O service worker guarda **só os arquivos do app**. Respostas do servidor (dados, sessões) nunca são guardadas em cache. Ao sair da conta, o banco local daquela conta é apagado do aparelho (se houver algo não enviado, o app avisa antes). |
 | Dependências | Só uma biblioteca no site (supabase-js, versão fixa em `vendor/`). O Dependabot avisa sobre atualizações e falhas de segurança. |
-| LGPD | Em **Conta**, o aluno baixa todos os seus dados, apaga o histórico ou exclui a conta (apaga tudo em cascata). |
+| Menores de 18 | O cadastro pede idade e, para menores, nome e contato do responsável. O servidor recusa cadastro sem isso. A Comunidade (conversa com outras pessoas) começa desligada para eles ([COMUNIDADE.md](COMUNIDADE.md)). |
+| LGPD | Aviso em `privacidade.html`, aceito no cadastro (a data do aviso fica na conta; ao mudar o texto, mude também `AVISO` em `servidor/contas.js`). Em **Conta**, o aluno baixa todos os seus dados, apaga o histórico ou exclui a conta (apaga tudo em cascata). |
 
 ## Proteção de conteúdo: limites honestos
 - **Materiais** (PDFs etc.) ficam num local privado. Só alunos com conta ativa conseguem abrir, por um link que **vale 60 segundos**, e cada acesso é registrado. Abrir muitos materiais em pouco tempo gera um evento de segurança para o admin.
@@ -34,7 +35,7 @@ O site (HTML/JavaScript) é público e qualquer pessoa pode ler o código. Por i
 - O e-mail do cadastro não é verificado: mantenha a liberação manual das contas novas ligada.
 
 ## Se algo der errado
-1. **Chave secreta vazou**: Supabase > Project Settings > API Keys > gere nova chave e revogue a antiga.
+1. **`SEGREDO` vazou**: troque a variável no projeto Pages, no Cloudflare. Todas as sessões caem e cada um entra de novo. Chave do LiveKit: revogue lá e cole a nova no painel.
 2. **Conta suspeita**: Administração > Usuários > Bloquear (derruba as sessões). Veja a aba Auditoria.
-3. **Senha do Ryan comprometida**: "Esqueci a senha" no site, e depois Conta > Sessões > Encerrar as outras.
-4. **Dados corrompidos**: no plano Pro, volte no tempo pelo painel do Supabase (Database > Backups).
+3. **Senha do Ryan comprometida**: troque em Conta e use Sessões > Encerrar as outras. Se não conseguir entrar, use o link pessoal descrito em [SERVIDOR.md](SERVIDOR.md).
+4. **Dados corrompidos**: o D1 guarda 7 dias de histórico (Time Travel). Veja "Voltar atrás" em [SERVIDOR.md](SERVIDOR.md).

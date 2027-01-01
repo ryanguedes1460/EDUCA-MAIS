@@ -62,7 +62,7 @@ export default {
           </div>
           <div class="card stack"><h2>Meus dados</h2>
             <p class="small">${counts.answers} respostas · ${counts.flashcards} flashcards · ${counts.flashcard_reviews} revisões · ${counts.notes} anotações · ${counts.study_sessions} sessões de estudo</p>
-            <p class="muted small">${auth.isLogged() ? 'Seus dados ficam guardados na sua conta e voltam sozinhos em qualquer aparelho.' : 'Sem conta, os dados ficam só neste aparelho. Crie uma conta para não perder nada.'} Você pode corrigir (editando nas telas) e excluir seus dados a qualquer momento. Para receber uma cópia, peça à administração.</p>
+            <p class="muted small">${auth.isLogged() ? 'Seus dados ficam guardados na sua conta e voltam sozinhos em qualquer aparelho.' : 'Sem conta, os dados ficam só neste aparelho. Crie uma conta para não perder nada.'} Você pode corrigir (editando nas telas) e excluir seus dados a qualquer momento. Para receber uma cópia, peça à administração. <a href="privacidade.html">Aviso de privacidade</a></p>
             <div class="row"><button class="btn ghost sm" type="button" data-action="resetData">Apagar meu histórico de estudo</button>${auth.isLogged() ? html`<button class="btn danger sm" type="button" data-action="deleteAccount">Excluir minha conta</button>` : ''}</div>
           </div>
         </div>

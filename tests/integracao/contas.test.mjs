@@ -1,4 +1,5 @@
 // Contas, sincronização e arquivos no servidor novo: o que antes era feito pronto pelo Supabase.
+import { AVISO } from '../../servidor/contas.js';
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { createClient } from '@supabase/supabase-js';
@@ -22,9 +23,31 @@ describe('contas', () => {
     const e = `novo-${uuid().slice(0, 8)}@teste.educamais.dev`, password = await derivarSenha(e, 'umaSenha12');
     assert.equal((await auth('signup', { email: e, password: 'umaSenha12' })).status, 422);
     assert.equal((await auth('signup', { email: 'sem-arroba', password })).status, 422);
-    assert.equal((await auth('signup', { email: e, password, data: { display_name: '<b>Nome', role: 'admin', account_type: 'professor' } })).status, 200);
+    assert.equal((await auth('signup', { email: e, password, data: { display_name: '<b>Nome', role: 'admin', account_type: 'professor', idade: 'maior', aviso: AVISO } })).status, 200);
     assert.equal(sql(`select role, display_name from profiles where id = (select id from usuarios where email = '${e}')`), 'student|bNome');
     assert.equal((await auth('signup', { email: e, password })).status, 422);
+  });
+  test('cadastro exige idade e aviso de privacidade; menor de 18 informa o responsável e começa sem a Comunidade', async () => {
+    const e = `menor-${uuid().slice(0, 8)}@teste.educamais.dev`, password = await derivarSenha(e, 'umaSenha12');
+    const tentar = data => auth('signup', { email: e, password, data: { display_name: 'Léo', ...data } });
+    assert.equal((await tentar({})).status, 422);
+    assert.equal((await tentar({ idade: 'maior', aviso: '2020-01-01' })).status, 422, 'aviso antigo');
+    assert.equal((await tentar({ idade: 'menor', aviso: AVISO })).status, 422);
+    assert.equal((await tentar({ idade: 'menor', aviso: AVISO, responsavel: 'Maria Souza', responsavel_contato: '123' })).status, 422);
+    assert.equal((await tentar({ idade: 'menor', aviso: AVISO, responsavel: 'Maria Souza', responsavel_contato: '(99) 98888-7777' })).status, 200);
+    const d = JSON.parse(sql(`select dados from usuarios where email = '${e}'`));
+    assert.equal(d.responsavel, 'Maria Souza'); assert.equal(d.aceite.aviso, AVISO); assert.ok(d.aceite.em);
+    assert.equal(sql(`select blocked_features from student_controls where user_id = (select id from usuarios where email = '${e}')`), '["comunidade"]');
+    const adm = await newAdmin('Ryan'), uid = sql(`select id from usuarios where email = '${e}'`);
+    sql(`update student_controls set pending = 1 where user_id = '${uid}'`);
+    const { data } = await adm.client.rpc('admin_pending_students'); assert.equal(data.find(p => p.id === uid).responsavel_contato, '(99) 98888-7777');
+    const det = await adm.client.rpc('admin_student_access', { p_user: uid }); assert.ifError(det.error); assert.equal(det.data.profile.idade, 'menor');
+  });
+  test('o aviso de privacidade tem a mesma data na página, na tela de cadastro e no servidor', async () => {
+    const { readFileSync } = await import('node:fs'), ler = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
+    assert.ok(ler('js/views/entrar.js').includes(`const AVISO = '${AVISO}'`));
+    const [a, m, d] = AVISO.split('-').map(Number), meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    assert.ok(ler('privacidade.html').includes(`${d === 1 ? '1º' : d} de ${meses[m - 1]} de ${a}`));
   });
   test('muitas senhas erradas bloqueiam as tentativas por um tempo, mesmo com a senha certa', async () => {
     const u = await newUser('Alvo');
