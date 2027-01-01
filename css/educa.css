@@ -1053,7 +1053,7 @@ summary > .ico { color: var(--accent); }
 .entrada button.ent-btn[type="submit"], .entrada .ent-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 12px; border: 0; font-size: 15.5px; font-weight: 700; color: var(--accent-ink); background: linear-gradient(110deg, #ffd77a, #f4b740 45%, #f97316); background-size: 200% 100%; box-shadow: 0 10px 30px rgba(244,183,64,.28); transition: background-position .4s, transform .15s, box-shadow .2s; }
 .entrada .ent-btn:hover:not(:disabled) { background-position: 100% 0; box-shadow: 0 14px 36px rgba(249,115,22,.35); }
 .entrada .ent-btn:active:not(:disabled) { transform: translateY(1px); }
-.entrada [data-msg].err { padding: 10px 12px; border-radius: 10px; background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.3); }
+.entrada [data-msg].err { color: #fecaca; padding: 10px 12px; border-radius: 10px; background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.3); }
 .entrada [data-msg].ok { padding: 10px 12px; border-radius: 10px; background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.3); }
 .ent-rodape { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: var(--faint); text-align: center; }
 
@@ -1153,7 +1153,7 @@ summary > .ico { color: var(--accent); }
 .cm-controles { gap: 8px; }
 @media (max-width: 760px) {
   .cm-sala-body.com-painel { grid-template-columns: 1fr; }
-  .cm-chat { height: calc(100vh - 260px); }
+  .cm-chat { height: calc(100dvh - 330px); min-height: 300px; }
   .cm-msg { max-width: 90%; }
   .cm-grade { grid-template-columns: repeat(2, 1fr); }
   .cm-quadro.grande { height: 42vh; }

@@ -2,6 +2,7 @@
 import { AVISO } from '../../servidor/contas.js';
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import { createClient } from '@supabase/supabase-js';
 import { newUser, newAdmin, anonClient, servidor, sql, uuid, Q1, URL_TESTE } from './ambiente.mjs';
 import { derivarSenha, senhaProvisoria } from '../../js/core/senha.js';
 
@@ -185,8 +186,11 @@ describe('contas trazidas do Supabase', () => {
     if (String(url).endsWith('/auth/v1/user')) return j({ id, email });
     if (String(url).includes('/profiles?id=eq.')) return j([{ display_name: 'Dona', study_profile: 'enem', role: papel, status: 'active' }]);
     if (String(url).includes('/rpc/admin_list_users')) return j([{ id: alunoId, email: 'Aluno@x.dev' }]);
-    if (String(url).includes('/lessons?select=id,video_ref')) return j([{ id: uuid(), video_ref: 'v.mp4' }]);
-    if (String(url).includes('/storage/')) return new Response(new Uint8Array(5), { headers: { 'content-type': 'video/mp4', 'content-length': '5' } });
+    if (String(url).includes('/lessons?select=video_ref')) return j([{ id: uuid(), video_ref: 'v.mp4' }]);
+    if (String(url).includes('/storage/')) {
+      const [, a, b] = /bytes=(\d+)-(\d+)/.exec(op.headers.range), total = 50e6, fim = Math.min(+b, total - 1);
+      return new Response(new Uint8Array(fim - a + 1).fill(Math.floor(a / 8388608) + 1), { status: 206, headers: { 'content-type': 'video/mp4', 'content-range': `bytes ${a}-${fim}/${total}` } });
+    }
     if (String(url).includes('/v1/notes?')) return j([{ id: notaId, user_id: id, title: 'Minha', body: 'b', subject_id: null, is_favorite: true, created_at: '2026-12-03T10:00:00.12+00:00', updated_at: '2026-12-03T10:00:00+00:00', deleted_at: null, synced_at: '2026-12-03T10:00:00+00:00' }, { id: uuid(), user_id: uuid(), title: 'De outra pessoa', body: '', is_favorite: false, created_at: '2026-12-03T10:00:00+00:00', updated_at: '2026-12-03T10:00:00+00:00', synced_at: '2026-12-03T10:00:00+00:00' }]);
     return j([]);
   };
@@ -200,22 +204,31 @@ describe('contas trazidas do Supabase', () => {
       const r = await auth('migrar', { token: T, password }); assert.equal(r.status, 200);
       const s = await r.json(); assert.equal(s.user.id, id);
       assert.equal(sql(`select role from profiles where id = '${id}'`), 'admin');
-      assert.equal(sql(`select count(*) from student_controls where user_id = '${id}'`), '0');
+      assert.equal(sql(`select pending from student_controls where user_id = '${id}'`), '0');
       assert.equal((await entrarCom(email, 'senhaAntiga1')).status, 200);
       assert.equal((await auth('migrar', { token: T, password: await derivarSenha(email, 'outra12345') })).status, 400, 'não troca a senha de conta que já existe');
       const cab = { authorization: 'Bearer ' + s.access_token };
       for (const parte of [0, 1]) assert.equal((await auth('migrar-dados', { token: T, parte }, cab)).status, 200);
-      const copia = JSON.parse(await servidor.ARQUIVOS.get(`migracao/${id}/1`)); assert.equal(copia.notes.situacao, 200);
+      const copia = JSON.parse(await servidor.ARQUIVOS.get(`migracao/${id}/1-${new Date().toISOString().slice(0, 10)}`)); assert.equal(copia.notes.situacao, 200);
       assert.equal(sql(`select title, is_favorite, created_at, updated_at from notes where user_id = '${id}'`), 'Minha|1|2026-12-03T10:00:00.120000Z|2026-12-03T10:00:00.000000Z');
       assert.equal(sql("select count(*) from notes where title = 'De outra pessoa'"), '0');
       // quem ainda não entrou: aparece na lista com as liberações e completa a conta na primeira entrada
       sql(`insert into usuarios values ('${alunoId}', 'antiga@aguardando', 'aguardando.entrada', 0, '{}', '2026-12-03T10:00:00.000000Z', null)`);
       sql(`insert into profiles (id, display_name, created_at, updated_at) values ('${alunoId}', 'Aluno', '2026-12-03T10:00:00.000000Z', '2026-12-03T10:00:00.000000Z')`);
-      assert.equal((await auth('migrar-dados', { token: T, parte: 2 }, cab)).status, 200);
+      assert.deepEqual(await (await auth('migrar-dados', { token: T, parte: 2 }, cab)).json(), { falta: true });
+      assert.deepEqual(await (await auth('migrar-dados', { token: T, parte: 2 }, cab)).json(), {});
       assert.equal(sql(`select email from usuarios where id = '${alunoId}'`), 'aluno@x.dev');
-      assert.equal(sql("select tamanho from arquivos where nome = 'v.mp4'"), '5');
+      assert.equal(sql("select tamanho, pedacos from arquivos where nome = 'v.mp4'"), '50000000|6');
+      const cv = createClient(URL_TESTE, 'educa-mais', { auth: { persistSession: false }, global: { headers: cab } });
+      const link = (await cv.storage.from('aulas').createSignedUrl('v.mp4', 60)).data.signedUrl, faixa = async r => { const x = await fetch(link, { headers: r ? { range: r } : {} }), b = new Uint8Array(await x.arrayBuffer()); return [x.status, b.length, b[0], x.headers.get('content-range')]; };
+      assert.deepEqual(await faixa('bytes=0-'), [206, 8388608, 1, 'bytes 0-8388607/50000000']);
+      assert.deepEqual(await faixa('bytes=8388600-8388700'), [206, 8, 1, 'bytes 8388600-8388607/50000000']);
+      assert.deepEqual(await faixa('bytes=-10'), [206, 10, 6, 'bytes 49999990-49999999/50000000']);
+      // quem já estava dentro do site antigo entra sem digitar a senha, e a senha de quem já tem conta não muda
+      assert.equal((await auth('migrar', { token: T })).status, 200); assert.equal((await entrarCom(email, 'senhaAntiga1')).status, 200);
       assert.equal((await entrarCom('aluno@x.dev', 'qualquer12')).status, 400);
       const dona = [id, email]; id = alunoId; email = 'aluno@x.dev'; papel = 'student';
+      assert.equal((await auth('migrar', { token: T })).status, 200); assert.equal((await entrarCom('aluno@x.dev', 'qualquer12')).status, 400);
       const ra = await auth('migrar', { token: T, password: await derivarSenha(email, 'doAluno123') }); assert.equal(ra.status, 200);
       assert.equal((await ra.json()).user.id, alunoId); assert.equal((await entrarCom(email, 'doAluno123')).status, 200);
       [id, email] = dona;

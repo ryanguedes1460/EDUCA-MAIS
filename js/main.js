@@ -346,6 +346,7 @@ async function boot() {
     if (event === 'SIGNED_IN' && auth.state.user && store.currentScope() !== auth.state.user.id) await enterAccount();
     if (event === 'SIGNED_OUT') await leaveAccount();
   });
+  on('conta:trazida', () => sync.syncNow({ content: true }));   // TEMPORÁRIO: os dados antigos acabaram de chegar ao servidor
   on('auth:recovery', () => { location.hash = '#entrar/nova-senha'; });
   sync.start();
   if (auth.isLogged()) await enterAccount();

@@ -2,7 +2,7 @@
 //
 // Senha: o aparelho faz o cálculo pesado (js/core/senha.js) e manda só o resultado. Aqui guardamos sal + resumo dele.
 // Sessão: uma chave de acesso que vale 1 hora (assinada com SEGREDO) e uma de renovação, que muda a cada uso.
-import { donoAntigo, manterPapel, guardarCopia, AGUARDANDO } from './migracao.js';
+import { donoAntigo, manterSituacao, guardarCopia, AGUARDANDO } from './migracao.js';
 import { Erro, responder, linha, cmd, agora, daqui, uuid, contarUso, cortar, UUID, DIA } from './comum.js';
 
 const HORA = 3600, txt = new TextEncoder();
@@ -81,14 +81,14 @@ async function usos(env, chave, seg) {
 const muitas = () => falha(429, 'over_request_rate_limit', 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.');
 
 // ---------- cadastro ----------
-export async function criarConta(db, { id = uuid(), email, senha, dados = {} }) {
+export async function criarConta(db, { id = uuid(), email, senha, senhaPronta, dados = {} }) {
   email = String(email || '').trim().toLowerCase();
   if (!EMAIL.test(email) || email.length > 254) throw new Erro('E-mail inválido.', 'validation_failed', 422);
   let nome = cortar(String(dados.display_name || '').replace(/[<>\u0000-\u001f]/g, '').trim(), 60);
   if (!nome) nome = cortar(email.split('@')[0], 60);
   const perfil = ['enem', 'medio', 'fundamental', 'concurso'].includes(dados.study_profile) ? dados.study_profile : 'enem';
   const pedido = dados.account_type === 'professor' ? 'teacher' : 'student';
-  const u = { id, email, senha: await guardarSenha(senha), criado_em: agora(), ultimo_login: null, dados: JSON.stringify({ display_name: nome, study_profile: perfil, account_type: pedido === 'teacher' ? 'professor' : 'aluno', ...idadeInformada(dados) }) };
+  const u = { id, email, senha: senhaPronta || await guardarSenha(senha), criado_em: agora(), ultimo_login: null, dados: JSON.stringify({ display_name: nome, study_profile: perfil, account_type: pedido === 'teacher' ? 'professor' : 'aluno', ...idadeInformada(dados) }) };
   // A Comunidade (conversa com outras pessoas) só começa ligada para quem informou ter 18 anos ou mais; para os outros, a administração decide.
   const partes = dados.idade === 'maior' ? '[]' : '["comunidade"]';
   await db.batch([
@@ -197,13 +197,19 @@ export async function contas(env, caminho, url, req) {
   if (rota === 'POST convite') return convite(env, req);
   if (rota === 'POST migrar') {
     if (await passou(env, await quem(env, req) + ':migrar', 10, HORA)) return muitas();
-    const b = await req.json(), dono = await donoAntigo(b.token);
+    const b = await req.json(), dono = await donoAntigo(b.token), email = String(dono.email).toLowerCase();
     // Já está na lista (trazida com a conta da administração), com liberações e grupos: falta só o e-mail e a senha.
-    const senha = await guardarSenha(b.password), espera = await linha(env.DB, 'UPDATE OR IGNORE usuarios SET email = ?, senha = ? WHERE id = ? AND senha = ? RETURNING *', String(dono.email).toLowerCase(), senha, dono.id, AGUARDANDO);
+    // Sem senha (quem já estava dentro do site antigo), a conta continua aguardando a senha da próxima entrada.
+    const senha = b.password === undefined ? AGUARDANDO : await guardarSenha(b.password);
+    const espera = await linha(env.DB, 'UPDATE OR IGNORE usuarios SET email = ?, senha = ? WHERE id = ? AND senha = ? RETURNING *', email, senha, dono.id, AGUARDANDO);
     if (espera) return abrirSessao(env, espera);
-    if (await linha(env.DB, 'SELECT 1 FROM usuarios WHERE email = ? OR id = ?', String(dono.email).toLowerCase(), dono.id)) return falha(400, 'invalid_credentials', 'Invalid login credentials');
-    const u = await criarConta(env.DB, { id: dono.id, email: dono.email, senha: b.password, dados: dono.perfil });
-    await manterPapel(env.DB, dono);
+    // Já tem conta completa: a chave antiga prova que é a mesma pessoa, mas não troca a senha.
+    const tem = await linha(env.DB, 'SELECT * FROM usuarios WHERE email = ? OR id = ?', email, dono.id);
+    if (tem) return b.password === undefined && tem.id === dono.id ? abrirSessao(env, tem) : falha(400, 'invalid_credentials', 'Invalid login credentials');
+    const u = await criarConta(env.DB, { id: dono.id, email, senhaPronta: senha, dados: dono.perfil });
+    await manterSituacao(env.DB, dono);
+    // A conta antiga não informou a idade: a Comunidade começa desligada, como nas outras contas trazidas.
+    await cmd(env.DB, "UPDATE student_controls SET blocked_features = json_insert(blocked_features, '$[#]', 'comunidade') WHERE user_id = ?1 AND NOT EXISTS (SELECT 1 FROM json_each(blocked_features) WHERE value = 'comunidade')", u.id).run();
     return abrirSessao(env, u);
   }
   const d = await identificar(env, req);
@@ -215,7 +221,7 @@ export async function contas(env, caminho, url, req) {
   }
   const u = await linha(env.DB, 'SELECT * FROM usuarios WHERE id = ?', d.sub);
   if (!u) return falha(403, 'user_not_found', 'User from sub claim in JWT does not exist');
-  if (rota === 'POST migrar-dados') { await guardarCopia(env, d.sub, await req.json()); return responder({}); }
+  if (rota === 'POST migrar-dados') return responder(await guardarCopia(env, d.sub, await req.json()) || {});
   if (rota === 'GET user') return responder(publico(u));
   if (rota === 'PUT user') {
     const b = await req.json();

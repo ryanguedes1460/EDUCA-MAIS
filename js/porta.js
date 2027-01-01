@@ -8,7 +8,7 @@
   var cfg = window.EDUCA_CONFIG || {};
   var semServidor = !cfg.servidor;   // modo local: não há conta para criar
   var instalado = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  function temConta() { try { return !!localStorage.getItem('educa-mais-auth'); } catch (e) { return false; } }
+  function temConta() { try { return !!(localStorage.getItem('educa-mais-auth') || localStorage.getItem('educa-mais-antiga')); } catch (e) { return false; } }
   function daPagina(hash) { return !hash || hash === '#' || hash.indexOf('#v-') === 0; }   // #v-... são as seções da apresentação
 
   function ligarApp() {
