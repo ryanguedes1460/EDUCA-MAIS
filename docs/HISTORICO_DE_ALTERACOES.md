@@ -6,10 +6,11 @@
 - **Administração > Faculdades pedidas**: fila com prazo, escolha dos estilos de questão e aviso de "não há prova pública".
 - **Área particular** dentro de Meu Vestibular: aparece só para a conta que tem conteúdo próprio no banco. Detalhes em [MEU_VESTIBULAR.md](MEU_VESTIBULAR.md).
 
-**Corrigido**
-- O aplicativo instalado guardava em cache respostas do servidor e podia devolver dados antigos, ou de outra conta no mesmo aparelho, no endereço do Cloudflare.
-
 **Banco**: aplicar `servidor/mudancas/20270101_meu_vestibular_pedidos.sql` **antes** de publicar esta versão.
+
+## 4.1.1 (01/01/2027) · Respostas do servidor fora do cache
+- O modo offline (`sw.js`) guardava respostas de `/rest/v1`, `/auth/v1` e `/storage/v1`, que agora ficam no mesmo endereço do site, e podia devolver dados antigos ou de outra conta do mesmo aparelho. Agora elas vão sempre direto à rede, e o cache antigo é apagado sozinho.
+- As páginas `criar-senha.html` e `privacidade.html` não são mais guardadas no lugar da página inicial.
 
 ## 4.1.0 (01/01/2027) · Comunidade, privacidade e entrada nova
 **Novo**

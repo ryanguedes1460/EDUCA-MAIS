@@ -178,8 +178,17 @@ const ASSETS = [
   './conteudo/placas/tur.svg'
 ];
 
+// Endereços do servidor (contas, dados e arquivos de cada pessoa): nunca vão para o cache.
+const DO_SERVIDOR = /\/(auth|rest|storage)\/v1\//;
+/** As versões 4.0.0 e 4.1.0 guardavam respostas do servidor. Quem tem uma delas recebe esta na hora, sem esperar o toque em "Atualizar agora". */
+async function guardouServidor() {
+  for (const k of (await caches.keys()).filter(k => k.startsWith('educa-mais-') && k !== CACHE))
+    if ((await (await caches.open(k)).keys()).some(r => DO_SERVIDOR.test(new URL(r.url).pathname))) return true;
+  return false;
+}
+
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(async () => { if (await guardouServidor()) await self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', e => {
@@ -195,7 +204,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === location.origin;
-  if (sameOrigin && /^\/(auth|rest|storage)\/v1\//.test(url.pathname)) return;   // servidor: sempre direto na rede
+  if (sameOrigin && DO_SERVIDOR.test(url.pathname)) return;
   const fonts = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !fonts) return; // Supabase e outros: direto na rede, sem cache
   if (sameOrigin && url.pathname.endsWith('/config.js')) { // configuração: rede primeiro
@@ -203,6 +212,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (req.mode === 'navigate') {
+    if (!/\/(index\.html)?$/.test(url.pathname)) return; // outras páginas (link pessoal de senha, privacidade) não podem virar a página inicial guardada
     e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put('./', c)); } return r; })
       .catch(() => caches.match('./').then(r => r || caches.match('./index.html'))));
     return;
