@@ -67,7 +67,7 @@ const F = {
   },
   async export_my_data(c) {
     if (!c.uid) negar('Faça login.');
-    const de = { respostas: 'answers', simulados: 'exam_attempts', favoritos: 'favorites', colecoes: 'decks', flashcards: 'flashcards', revisoes: 'flashcard_reviews', anotacoes: 'notes', cronograma: 'plan_tasks', metas: 'goals', sessoes_de_estudo: 'study_sessions', tempo_de_uso: 'app_usage', acessos: 'login_sessions', comentarios: 'question_comments' };
+    const de = { vestibular: 'vestibular_profiles', faculdades_pedidas: 'faculty_requests', respostas: 'answers', simulados: 'exam_attempts', favoritos: 'favorites', colecoes: 'decks', flashcards: 'flashcards', revisoes: 'flashcard_reviews', anotacoes: 'notes', cronograma: 'plan_tasks', metas: 'goals', sessoes_de_estudo: 'study_sessions', tempo_de_uso: 'app_usage', acessos: 'login_sessions', comentarios: 'question_comments' };
     const r = await c.db.batch([
       cmd(c.db, 'SELECT * FROM profiles WHERE id = ?', c.uid), cmd(c.db, 'SELECT email, criado_em, ultimo_login FROM usuarios WHERE id = ?', c.uid), cmd(c.db, 'SELECT * FROM user_settings WHERE user_id = ?', c.uid),
       ...Object.values(de).map(t => cmd(c.db, `SELECT * FROM ${t} WHERE user_id = ?`, c.uid))]);

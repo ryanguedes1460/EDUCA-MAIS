@@ -16,6 +16,17 @@
 
 A divisão entre matérias (`PESOS`) é uma escolha de estudo da Educa Mais, não o peso oficial dos editais.
 
+## Faculdades por pedido
+`conteudo/faculdades.json` tem as instituições do Censo da Educação Superior 2024 que não estão em `instituicoes.js` (`node scripts/gerar-faculdades.mjs` refaz o arquivo). O id delas é `ies:<código do INEP>`.
+
+1. Ao salvar a escolha, o servidor grava o pedido com prazo de 24 horas (`faculty_requests`). O prazo é marcado no servidor.
+2. Na mesma hora a pessoa já treina com o ENEM e o estilo de prova do estado.
+3. A administração responde em **Administração > Faculdades pedidas** (`faculty_kits`): escolhe os estilos das questões ou avisa que não há prova pública. A resposta vale para todos que escolherem aquela faculdade.
+4. Se o prazo passar sem resposta, a tela muda sozinha para "Treino geral" e diz que ainda não há questões no estilo próprio.
+
+## Área particular
+Tabela `private_area`: uma conta com a parte `geral` gravada no banco vê, em Meu Vestibular, a contagem de dias, conteúdos, provas, videoaulas, flashcards e a revisão total. Só a própria conta lê (nem outra administração), e pela internet ela só muda a parte `estado` (o andamento). **O conteúdo não fica neste repositório**: está nos arquivos do projeto, em `instalacao/`.
+
 ## Banco de dados (migração `20261224001700_meu_vestibular.sql`)
 - `vestibular_profiles`: escolhas da pessoa. Só ela lê; só grava quem tem o plano.
 - `vestibular_cards`: flashcards exclusivos. O servidor só entrega com `plan_allows('vestibular')`.

@@ -14,8 +14,9 @@ import { registrar } from '../../core/atividade.js';
 import { reais } from '../../lib/pix.js';
 import { isDue, stage } from '../../lib/srs.js';
 import { UFS } from '../../data/instituicoes.js';
-import { FACULDADES, MAX_FACULDADES, QUESTOES_DIA, CARTOES_DIA, MATERIAS, faculdade, siglaDe, montarDia, montarIntensivo, montarSimulado, fracos, porFaculdade } from '../../lib/vestibular.js';
+import { FACULDADES, MAX_FACULDADES, QUESTOES_DIA, CARTOES_DIA, MATERIAS, faculdade, siglaDe, situacao, montarDia, montarIntensivo, montarSimulado, fracos, porFaculdade } from '../../lib/vestibular.js';
 import { Revisao } from './flashcards.js';
+import { Particular, carregarArea } from './area-particular.js';
 
 const praticar = (qs, title) => {
   sessionStorage.setItem('em:novaPratica', JSON.stringify({ ids: qs.map(q => q.id), title, volta: 'vestibular' }));
@@ -24,7 +25,7 @@ const praticar = (qs, title) => {
 
 // ---------------- Quem ainda não assina ----------------
 const BENEFICIOS = [
-  ['landmark', 'Até 5 faculdades', 'Você diz onde quer passar. O treino usa questões no estilo dessas provas e do ENEM.'],
+  ['landmark', 'Até 5 faculdades, de todo o Brasil', 'A lista tem todas as faculdades do país. Se a sua ainda não tiver treino aqui, você pede e as questões aparecem em até um dia.'],
   ['calendar', 'Questões novas todo dia', 'De 10 a 40 por dia, já escolhidas e divididas entre as suas faculdades.'],
   ['flame', 'Treino intensivo', 'Os conteúdos em que você mais erra voltam com mais força até você acertar.'],
   ['cards', 'Flashcards exclusivos', 'Uma coleção separada, só para quem assina, com 10 cartões novos por dia.'],
@@ -52,6 +53,7 @@ function Vitrine() {
 }
 
 // ---------------- Escolha das faculdades ----------------
+const MOSTRAR = 60;   // linhas na tela; a busca olha a lista inteira
 function Escolha({ inicial, onSalvar, onCancelar }) {
   const obj = aparencia.settings().study_goal;
   const [facs, setFacs] = useState(inicial?.faculdades || []);
@@ -60,11 +62,15 @@ function Escolha({ inicial, onSalvar, onCancelar }) {
   const [uf, setUf] = useState('');
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
+  const [todas, setTodas] = useState(null);   // null: baixando · []: sem internet na primeira vez
+  useEffect(() => { mv.faculdades().then(setTodas).catch(() => setTodas([])); }, []);
+  const indice = useMemo(() => [...FACULDADES, ...(todas || [])].map(f => ({ f, t: norm(`${f.pedido ? f.sigla : f.id} ${f.nome} ${f.cidade || ''} ${UFS[f.uf] || ''}`), s: norm(f.pedido ? f.sigla : f.id) })), [todas]);
   const achadas = useMemo(() => {
-    const t = norm(q).trim();
-    return FACULDADES.filter(f => (!uf || f.uf === uf) && (!t || norm(`${f.id} ${f.nome} ${UFS[f.uf] || ''}`).includes(t)))
-      .sort((a, b) => (t ? (norm(b.id) === t) - (norm(a.id) === t) : 0) || b.proprio - a.proprio);
-  }, [q, uf]);
+    const ps = norm(q).trim().split(/\s+/).filter(Boolean), t = ps.join(' ');
+    return indice.filter(({ f, t: x }) => (!uf || f.uf === uf) && ps.every(p => x.includes(p)))
+      .sort((a, b) => (t ? (b.s === t) - (a.s === t) : 0) || !!a.f.pedido - !!b.f.pedido || b.f.proprio - a.f.proprio).map(x => x.f);
+  }, [q, uf, indice]);
+  const pedidos = facs.map(faculdade).filter(f => f?.pedido && !f.kit);
   const alternar = id => {
     if (facs.includes(id)) setFacs(facs.filter(x => x !== id));
     else if (facs.length >= MAX_FACULDADES) toast('Você já escolheu 5. Tire uma para trocar.');
@@ -83,10 +89,12 @@ function Escolha({ inicial, onSalvar, onCancelar }) {
         return f ? html`<button class="mv-vaga on" onClick=${() => alternar(f.id)} aria-label=${`Tirar ${f.nome}`}><b>${siglaDe(f)}</b><${Icon} name="x" size=${14} /></button>` : html`<span class="mv-vaga">Vaga ${i + 1}</span>`; })}</div>
       <div class="grid g2"><${Field} label="Buscar"><input class="input" type="search" value=${q} placeholder="Sigla, nome ou estado" onInput=${e => setQ(e.target.value)} /></${Field}>
         <${Field} label="Estado"><${Select} value=${uf} onChange=${setUf} all="Todos" options=${Object.entries(UFS)} /></${Field}></div>
-      <div class="mv-lista" role="group" aria-label="Faculdades">${achadas.map(f => html`<button key=${f.id} class=${'mv-fac' + (facs.includes(f.id) ? ' on' : '')} aria-pressed=${facs.includes(f.id)} onClick=${() => alternar(f.id)}>
-        <span class="grow"><b>${siglaDe(f)}</b>${f.uf ? html` <span class="tiny faint">${f.uf}</span>` : ''}<span class="small muted" style="display:block">${f.nome}</span></span>
-        <span class="tiny faint">${f.proprio ? 'vestibular próprio' : 'treino pelo ENEM'}</span>${facs.includes(f.id) && html`<${Icon} name="checkCircle" size=${18} />`}</button>`)}
-        ${!achadas.length && html`<p class="muted small">Nenhuma com esse nome. Se ela usa a nota do ENEM, escolha "Faculdade particular" ou outra que também use o ENEM.</p>`}</div>
+      <p class="tiny faint" aria-live="polite">${todas === null ? 'Carregando todas as faculdades do Brasil…' : !todas.length ? 'Sem internet: a lista completa aparece quando a conexão voltar.' : `${achadas.length.toLocaleString('pt-BR')} ${achadas.length === 1 ? 'faculdade' : 'faculdades'}${achadas.length > MOSTRAR ? `, mostrando ${MOSTRAR}. Busque pelo nome, pela sigla ou pela cidade.` : ''}`}</p>
+      <div class="mv-lista" role="group" aria-label="Faculdades">${achadas.slice(0, MOSTRAR).map(f => html`<button key=${f.id} class=${'mv-fac' + (facs.includes(f.id) ? ' on' : '')} aria-pressed=${facs.includes(f.id)} onClick=${() => alternar(f.id)}>
+        <span class="grow"><b>${siglaDe(f)}</b>${f.uf ? html` <span class="tiny faint">${f.cidade ? `${f.cidade}, ` : ''}${f.uf}</span>` : ''}${siglaDe(f) !== f.nome && html`<span class="small muted" style="display:block">${f.nome}</span>`}</span>
+        <span class="tiny faint">${f.proprio ? f.pedido ? 'treino pronto' : 'vestibular próprio' : f.pedido ? 'por pedido, em até 1 dia' : 'treino pelo ENEM'}</span>${facs.includes(f.id) && html`<${Icon} name="checkCircle" size=${18} />`}</button>`)}
+        ${!achadas.length && html`<p class="muted small">Nenhuma com esse nome. Tente só uma parte do nome. A cidade é a da sede, que pode ser diferente da sua. Se não achar, escolha "Faculdade particular", que treina pelo ENEM.</p>`}</div>
+      ${pedidos.length > 0 && html`<div class="mv-pedido" role="status"><${Icon} name="clock" size=${18} /><p class="small"><b>${pedidos.map(siglaDe).join(', ')}:</b> ao salvar, o pedido é feito e as questões escolhidas para ${pedidos.length === 1 ? 'ela' : 'elas'} aparecem em até um dia. Enquanto isso, você já treina com questões do ENEM e no estilo do estado dela. Se não existir prova pública da faculdade, o treino continua assim, e a gente avisa aqui.</p></div>`}
     </section>
     <section class="card pad col" style="gap:14px">
       <div class="field"><span>Questões por dia</span><div><${Seg} value=${n} onChange=${setN} items=${QUESTOES_DIA.map(x => [x, String(x)])} /></div></div>
@@ -94,7 +102,7 @@ function Escolha({ inicial, onSalvar, onCancelar }) {
     </section>
     <div class="row between">${onCancelar ? html`<button class="btn ghost" onClick=${onCancelar}>Cancelar</button>` : html`<span></span>`}
       <button class="btn primary lg" disabled=${busy || !facs.length} onClick=${salvar}>${inicial ? 'Salvar' : 'Montar meu treino'}</button></div>
-    <p class="tiny faint">A forma de ingresso muda de um ano para outro. Confira sempre o edital da faculdade.</p>
+    <p class="tiny faint">A forma de ingresso muda de um ano para outro. Confira sempre o edital da faculdade. Lista: INEP, Censo da Educação Superior 2024.</p>
   </div>`;
 }
 
@@ -116,6 +124,21 @@ function SimuladoFac({ cat, facs, answers, onClose }) {
   </${Modal}>`;
 }
 
+// ---------------- Faculdades pedidas ----------------
+const QUANDO = iso => new Date(iso).toLocaleString('pt-BR', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
+function Pedidos({ facs, pedidos }) {
+  const ls = facs.filter(f => f.pedido); if (!ls.length) return null;
+  const texto = (f, s) => f.kit?.recado || {
+    preparando: pedidos[f.id] ? `As questões aparecem até ${QUANDO(pedidos[f.id].due_at)}. Até lá, seu treino usa o ENEM e o estilo do estado dela.` : 'O pedido é enviado assim que houver internet. Até lá, seu treino usa o ENEM e o estilo do estado dela.',
+    pronta: 'As questões escolhidas para ela já estão no seu treino.',
+    sem_material: 'Não encontramos prova pública desta faculdade. O treino dela usa o ENEM e o estilo do estado. Se preferir, troque por outra.',
+    geral: 'O treino dela está montado com questões do ENEM e do estilo do estado. Ainda não há questões no estilo próprio da prova.'
+  }[s];
+  const ROTULO = { preparando: ['Em preparação', 'warn'], pronta: ['Pronta', 'ok'], sem_material: ['Sem prova pública', ''], geral: ['Treino geral', ''] };
+  return html`<section class="card pad col" style="gap:12px"><h3>Faculdades que você pediu</h3>
+    ${ls.map(f => { const s = situacao(f, pedidos[f.id]), [r, c] = ROTULO[s]; return html`<div class="row between wrap" style="gap:8px"><div class="grow" style="min-width:220px"><b>${siglaDe(f)}</b><p class="small muted">${texto(f, s)}</p></div><span class=${'chip ' + c}>${r}</span></div>`; })}</section>`;
+}
+
 // ---------------- Painel ----------------
 function Painel({ perfil, onEditar }) {
   const app = useApp();
@@ -125,19 +148,21 @@ function Painel({ perfil, onEditar }) {
   const facs = perfil.faculdades.map(faculdade).filter(Boolean);
   const carregar = async () => {
     if (bancoCarregando()) await bancoCarregando();
-    const [cat, answers, todos] = await Promise.all([catalog(), store.all('answers'), mv.cartoes()]);
+    const [cat, answers, todos, pedidos, refazer] = await Promise.all([catalog(), store.all('answers'), mv.cartoes(), mv.prepararFaculdades(perfil).catch(() => ({})), store.meta.get('mv:refazer', false)]);
     const dia = dayKey();
     // A lista de hoje fica guardada e não muda no meio do dia. Só é refeita se ainda não foi começada
     // e o banco cresceu bastante (primeiro acesso, com as questões ainda chegando do servidor).
     const salvo = await store.meta.get('mv:dia', null);
     let itens = salvo?.dia === dia ? salvo.itens.map(x => ({ ...x, q: cat.question(x.id) })) : [];
+    const facs = perfil.faculdades.map(faculdade).filter(Boolean);
     const comecou = answers.some(a => dayKey(a.answered_at) === dia && itens.some(x => x.id === a.question_id));
-    if (!itens.length || itens.some(x => !x.q) || (!comecou && cat.bank.length > salvo.banco * 1.1)) {
+    if (!itens.length || itens.some(x => !x.q) || (!comecou && (refazer || await store.meta.get('mv:refazer', false) || cat.bank.length > salvo.banco * 1.1))) {
+      await store.meta.set('mv:refazer', false);
       itens = montarDia({ cat, perfil, answers, dia, semente: mv.semente() });
       if (itens.length) await store.meta.set('mv:dia', { dia, banco: cat.bank.length, itens: itens.map(x => ({ id: x.q.id, tipo: x.tipo, fac: x.fac })) });
     }
     const hoje = new Map(answers.filter(a => dayKey(a.answered_at) === dia).map(a => [a.question_id, a.is_correct]));
-    setD({ cat, answers, todos, itens, hoje, col: await mv.colecao(todos), fracos: fracos(cat, facs, answers), acertos: porFaculdade(cat, facs, answers) });
+    setD({ cat, answers, todos, pedidos, itens, hoje, col: await mv.colecao(todos), fracos: fracos(cat, facs, answers), acertos: porFaculdade(cat, facs, answers) });
   };
   useEffect(() => { carregar().catch(e => { console.error(e); setErro('Não consegui montar o treino agora. Recarregue a página.'); }); return on('content:change', () => carregar().catch(() => {})); }, []);
   if (erro) return html`<div class="card pad"><p>${erro}</p></div>`;
@@ -171,6 +196,8 @@ function Painel({ perfil, onEditar }) {
           : html`<button class="btn primary lg" onClick=${() => praticar(itens.filter(x => !hoje.has(x.q.id)).map(x => x.q), 'Questões de hoje')}>${feitas ? 'Continuar' : 'Começar'}</button>`}</div>`}
     </section>
 
+    <${Pedidos} facs=${facs} pedidos=${d.pedidos} />
+
     <div class="grid mv-tres">
       <section class="card pad col" style="gap:10px"><div class="row"><span class="modal-ic"><${Icon} name="flame" size=${18} /></span><h3>Treino intensivo</h3></div>
         ${d.fracos.length ? html`<p class="small muted">15 questões só do que você mais erra:</p><div class="col" style="gap:8px">${d.fracos.slice(0, 3).map(t => html`<div><div class="row between small"><span>${t.name} <span class="faint">${t.subject}</span></span><span class="num">${Math.round(t.rate * 100)}%</span></div><${Bar} value=${t.rate * 100} /></div>`)}</div>`
@@ -189,12 +216,22 @@ function Painel({ perfil, onEditar }) {
     </div>
 
     <section class="card pad col" style="gap:12px"><h3>Seu acerto em cada faculdade</h3>
-      ${d.acertos.map(({ fac: f, n, ok }) => html`<div><div class="row between small wrap"><span><b>${siglaDe(f)}</b> <span class="faint">${f.proprio ? 'questões no estilo da prova' : 'questões do ENEM e no estilo dele'}</span></span><span class="num">${n ? `${Math.round(ok / n * 100)}% em ${n} ${n === 1 ? 'questão' : 'questões'}` : 'ainda sem respostas'}</span></div><${Bar} value=${ok} max=${n || 1} /></div>`)}
+      ${d.acertos.map(({ fac: f, n, ok }) => html`<div><div class="row between small wrap"><span><b>${siglaDe(f)}</b> <span class="faint">${f.proprio && !f.pedido ? 'questões no estilo da prova' : f.proprio ? 'questões escolhidas para ela' : 'questões do ENEM e no estilo dele'}</span></span><span class="num">${n ? `${Math.round(ok / n * 100)}% em ${n} ${n === 1 ? 'questão' : 'questões'}` : 'ainda sem respostas'}</span></div><${Bar} value=${ok} max=${n || 1} /></div>`)}
       <p class="tiny faint">Conta tudo o que você já respondeu na plataforma nesses estilos. Não é previsão de aprovação. Faltam questões de humanas e linguagens em alguns estilos; nesses casos, o treino usa as do ENEM.</p></section>
   </div>`;
 }
 
 export default function Vestibular() {
+  const [area, setArea] = useState(undefined);
+  const [modo, setModo] = useState('area');
+  useEffect(() => { carregarArea().then(a => setArea(a || null)).catch(() => setArea(null)); }, []);
+  if (area === undefined) return html`<${Loading} />`;
+  if (!area) return html`<${Assinante} />`;
+  return html`<div class="col" style="gap:16px"><div class="center"><${Seg} value=${modo} onChange=${setModo} items=${[['area', area.geral.sigla], ['faculdades', 'Outras faculdades']]} /></div>
+    ${modo === 'area' ? html`<${Particular} area=${area} />` : html`<${Assinante} />`}</div>`;
+}
+
+function Assinante() {
   const [liberado, setLiberado] = useState(plano.tem('vestibular'));
   const [p, setP] = useState(undefined);
   const [editar, setEditar] = useState(false);
