@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 4.2.0 (01/01/2027) · Assinatura pelo WhatsApp
+- Os planos continuam com os valores no site. Ao tocar em um plano, abre o WhatsApp de quem vende com a mensagem pronta dizendo o plano, o valor e a conta. Saíram o QR Code, o Pix copia e cola e a chave Pix.
+- A administração libera o plano em **Pedidos** e pode registrar um valor menor, quando houve desconto.
+- O número de WhatsApp só é aceito completo, com DDD.
+
 ## 4.1.0 (01/01/2027) · Comunidade, privacidade e entrada nova
 **Novo**
 - **Comunidade** (`#comunidade`): amigos, salas de estudo, conversa, bloqueio e denúncia; videochamada quando a administração colar a chave do LiveKit. Detalhes em [COMUNIDADE.md](COMUNIDADE.md).

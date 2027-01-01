@@ -1,12 +1,12 @@
 // Preenche os dados de contato e de quem vende (Administração > Vendas e assinaturas > Contato) onde houver [data-contato].
+import { linkWhats } from './lib/venda.js';
 const navegador = typeof document !== 'undefined', c = navegador && window.EDUCA_CONFIG || {}, lugares = !navegador ? [] : [...document.querySelectorAll('[data-contato-bloco]')];
 
 /** Link certo para cada tipo de contato (ou null, quando é só texto). */
 export function linkContato(tipo, valor) {
   if (tipo === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor) ? 'mailto:' + valor : null;
   if (tipo !== 'whatsapp') return null;
-  const n = String(valor).replace(/\D/g, '');
-  return n.length === 10 || n.length === 11 ? 'https://wa.me/55' + n : n.length >= 12 && n.length <= 13 && n.startsWith('55') ? 'https://wa.me/' + n : null;
+  return linkWhats(valor);
 }
 
 if (c.servidor && lugares.length) fetch(`${c.servidor}/rest/v1/app_settings?select=key,value&key=in.(contato.nome,contato.documento,contato.endereco,contato.email,contato.whatsapp)`)

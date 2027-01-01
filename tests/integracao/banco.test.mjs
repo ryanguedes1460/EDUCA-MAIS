@@ -240,7 +240,7 @@ describe('administração', () => {
     const w = await u.client.from('notes').insert({ id: uuid(), title: 'x' });
     assert.ok(w.error);
     const q = await u.client.from('questions').select('id').limit(1);
-    assert.equal((await u.client.rpc('request_payment', { p_plan: 'enem', p_period: 'short' })).error?.code, '42501', 'conta bloqueada não recebe os dados do Pix');
+    assert.equal((await u.client.rpc('request_payment', { p_plan: 'enem', p_period: 'short' })).error?.code, '42501', 'conta bloqueada não faz pedido');
     assert.equal(q.data.length, 0);
     const { data: p } = await u.client.rpc('my_profile');
     assert.equal(p.status, 'blocked');

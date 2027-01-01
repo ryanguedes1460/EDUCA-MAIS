@@ -1,4 +1,5 @@
 // Página de apresentação: questões para experimentar, preços mensal/anual e menu.
+import { linkWhats, mensagemPlano } from './lib/venda.js';
 const raiz = document.getElementById('vitrine');
 const $$ = (s, el = raiz) => [...el.querySelectorAll(s)];
 const reais = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/,00$/, '');
@@ -24,7 +25,7 @@ function questoes() {
 }
 
 function precos() {
-  let periodo = 'longo';
+  let periodo = 'longo', zap = '';
   const desenhar = () => {
     $$('[data-periodo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.periodo === periodo));
     $$('[data-plano]').forEach(p => {
@@ -32,6 +33,8 @@ function precos() {
       p.querySelector('.v-valor').textContent = reais(cents);
       p.querySelector('.v-tempo').textContent = periodo === 'curto' ? (dias >= 300 ? 'por mês' : 'por 30 dias') : (anual ? 'por ano' : `por ${dias} dias`);
       p.querySelector('.v-por-mes').textContent = anual ? `dá ${reais(Math.round(cents / 12))} por mês` : '';
+      const link = linkWhats(zap, mensagemPlano({ plano: p.querySelector('h3').textContent, preco: reais(cents), tempo: p.querySelector('.v-tempo').textContent })), a = p.querySelector('.v-zap');
+      a.hidden = !link; if (link) a.href = link;
     });
   };
   $$('[data-periodo]').forEach(b => b.addEventListener('click', () => { periodo = b.dataset.periodo; desenhar(); }));
@@ -39,6 +42,7 @@ function precos() {
   // Os preços escritos na página são os do lançamento; se mudarem no banco, a página acompanha.
   const c = window.EDUCA_CONFIG || {};
   if (!c.servidor) return;
+  fetch(`${c.servidor}/rest/v1/app_settings?select=value&key=eq.contato.whatsapp`).then(r => (r.ok ? r.json() : [])).then(l => { zap = l[0]?.value || ''; desenhar(); }).catch(() => {});
   fetch(`${c.servidor}/rest/v1/plans?select=id,short_cents,long_cents,long_days&active=eq.true&self_service=eq.true`)
     .then(r => (r.ok ? r.json() : []))
     .then(lista => {

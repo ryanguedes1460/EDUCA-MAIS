@@ -30,11 +30,11 @@ describe('comunidade e cadastro', () => {
     await foto(a.page, 'liberar-menor');
     await a.page.click('dialog button[type=submit], dialog [data-ok]'); await a.page.waitForSelector('text=Conta liberada');
     assert.match(sql("select blocked_features from student_controls where user_id = (select id from usuarios where email = 'leo@teste.dev')"), /comunidade/);
-    // contato e alerta do Pix com CPF
+    // contato; número sem DDD é recusado
     await go(a.page, 'admin/vendas'); await a.page.click('[data-t=contato]');
     await a.page.fill('[name="contato.email"]', 'oi@educamais.dev'); await a.page.fill('[name="contato.whatsapp"]', '(99) 91234-5678'); await a.page.click('#contcfg [type=submit]'); await a.page.waitForSelector('text=Contato salvo');
     await foto(a.page, 'contato');
-    await a.page.click('[data-t=config]'); await a.page.fill('[name="pagamento.pix_chave"]', '529.982.247-25'); await a.page.click('#pixcfg [type=submit]'); await a.page.waitForSelector('text=chave aleatória, cole');
+    await a.page.fill('[name="contato.whatsapp"]', '91234-5678'); await a.page.click('#contcfg [type=submit]'); await a.page.waitForSelector('text=Confira o WhatsApp');
     assert.deepEqual([...page.errors, ...a.page.errors], []);
     await context.close(); await a.context.close();
     const v = await newPage(celular); await v.page.goto(BASE + 'privacidade.html'); await v.page.waitForSelector('a[href="mailto:oi@educamais.dev"]');
@@ -42,6 +42,30 @@ describe('comunidade e cadastro', () => {
     await v.page.goto(BASE); await v.page.waitForSelector('.v-rodape a[href="mailto:oi@educamais.dev"]'); await v.page.locator('.v-rodape').scrollIntoViewIfNeeded(); await foto(v.page, 'rodape');
     assert.deepEqual(v.page.errors, []); await v.context.close();
     sql("update app_settings set value = 'false' where key = 'liberacao_manual'");
+  });
+
+  test('assinar abre o WhatsApp com o plano escolhido; a administração libera com desconto', async () => {
+    await createConfirmedUser('Caio Lima', 'caio@teste.dev', 'senhaCaio12', { idade: 'maior' });
+    const texto = async l => new URL(await l.getAttribute('href')).searchParams.get('text');
+    const v = await newPage(celular); await v.page.goto(BASE); const q = v.page.locator('[data-plano=enem] .v-zap'); await q.waitFor();
+    assert.match(await texto(q), /plano ENEM do Educa Mais \(R\$ 199, por ano\)\.$/);
+    await v.page.click('[data-periodo=curto]'); assert.match(await texto(q), /R\$ 24,90, por mês/);
+    await q.scrollIntoViewIfNeeded(); await foto(v.page, 'precos'); assert.deepEqual(v.page.errors, []); await v.context.close();
+    const c = await newPage(celular); await c.context.route('https://wa.me/**', r => r.fulfill({ body: 'zap' }));
+    await login(c.page, 'caio@teste.dev', 'senhaCaio12'); await go(c.page, 'planos');
+    const b = c.page.locator('.plano:has(h3:text-is("ENEM")) a.btn'); await b.waitFor();
+    const t = await texto(b); assert.match(t, /plano ENEM/); assert.match(t, /R\$ 199,00/); assert.match(t, /Caio Lima \(caio@teste\.dev\)/); console.log(t);
+    await b.scrollIntoViewIfNeeded(); await foto(c.page, 'planos');
+    const [aba] = await Promise.all([c.context.waitForEvent('page'), b.click()]); await aba.waitForURL(/^https:\/\/wa\.me\/5599912345678\?text=/); await aba.close();
+    await c.page.waitForSelector('text=Seus pedidos');
+    const d = await Promise.all([c.context.waitForEvent('page'), b.click()]); await d[0].close(); await c.page.waitForTimeout(600);
+    assert.equal(Number(sql("select count(*) from payments")), 1, 'tocar duas vezes não cria dois pedidos');
+    assert.equal(await c.page.locator('text=/pix/i').count(), 0);
+    const a = await newPage(); await login(a.page, 'adm@teste.dev', 'senhaAdm123'); await go(a.page, 'admin/vendas');
+    await a.page.click('[data-action=confirmar]'); await a.page.fill('dialog [name=v]', '150,00'); await foto(a.page, 'liberar-plano'); await a.page.click('dialog button[type=submit]'); await a.page.waitForSelector('text=plano liberado');
+    assert.equal(Number(sql("select amount_cents from payments where status = 'paid'")), 15000);
+    await go(c.page, 'inicio'); await go(c.page, 'planos'); await c.page.waitForSelector('text=Ativo até');
+    assert.deepEqual([...c.page.errors, ...a.page.errors], []); await c.context.close(); await a.context.close();
   });
 
   test('dois alunos viram amigos e conversam; a mensagem chega sozinha', async () => {

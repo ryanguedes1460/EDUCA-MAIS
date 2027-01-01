@@ -354,16 +354,13 @@ const F = {
     const p = await linha(c.db, 'SELECT * FROM plans WHERE id = ? AND active = 1 AND self_service = 1', String(a.p_plan));
     if (!p) throw new Erro('Plano indisponível.', '22023');
     if (!['short', 'long'].includes(a.p_period)) throw new Erro('Período inválido.', '22023');
-    const pix = await dadosPix(c);
-    if (!pix.pix_chave) throw new Erro('O pagamento por Pix ainda não foi configurado. Tente mais tarde.');
-    if ((await linha(c.db, "SELECT count(*) AS n FROM payments WHERE user_id = ? AND status = 'waiting' AND created_at > ?", c.uid, daqui(-DIA))).n >= 5) throw new Erro('Você já tem pedidos de pagamento em aberto. Use um deles ou espere a confirmação.');
+    // Tocar de novo no mesmo plano usa o pedido que já está aberto.
+    const aberto = await linha(c.db, "SELECT id, txid, amount_cents, days FROM payments WHERE user_id = ? AND plan_id = ? AND period = ? AND amount_cents = ? AND status = 'waiting' LIMIT 1", c.uid, p.id, a.p_period, p[a.p_period + '_cents']);
+    if (aberto) return { ...aberto, plan: p.name };
+    if ((await linha(c.db, "SELECT count(*) AS n FROM payments WHERE user_id = ? AND status = 'waiting' AND created_at > ?", c.uid, daqui(-DIA))).n >= 5) throw new Erro('Você já tem 5 pedidos em aberto. Cancele um deles ou espere a confirmação.');
     const pg = { id: uuid(), txid: 'EM' + uuid().replace(/-/g, '').slice(0, 18).toUpperCase(), amount_cents: p[a.p_period + '_cents'], days: p[a.p_period + '_days'] };
     await cmd(c.db, 'INSERT INTO payments (id, user_id, plan_id, period, days, amount_cents, txid, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', pg.id, c.uid, p.id, a.p_period, pg.days, pg.amount_cents, pg.txid, agora()).run();
-    return { ...pg, plan: p.name, ...pix };
-  },
-  async payment_pix(c, a) {
-    const p = await linha(c.db, "SELECT g.id, g.txid, g.amount_cents, g.days, p.name AS plan FROM payments g JOIN plans p ON p.id = g.plan_id WHERE g.id = ? AND g.user_id = ? AND g.status = 'waiting'", id(a.p_id), c.uid);
-    return p && { ...p, ...await dadosPix(c) };
+    return { ...pg, plan: p.name };
   },
   async cancel_my_payment(c, a) { await cmd(c.db, "UPDATE payments SET status = 'canceled' WHERE id = ? AND user_id = ? AND status = 'waiting'", id(a.p_id), c.uid).run(); },
   async add_plan_member(c, a) {
@@ -385,14 +382,17 @@ const F = {
   async admin_confirm_payment(c, a) {
     c.exigir('users.manage');
     const g = await linha(c.db, 'SELECT * FROM payments WHERE id = ?', id(a.p_id)), t = agora();
+    // O valor recebido pode ser menor que o da tabela (desconto combinado na conversa).
+    const pago = a.p_amount_cents == null ? g?.amount_cents : Number(a.p_amount_cents);
+    if (g && (!Number.isInteger(pago) || pago < 1 || pago > 1e7)) throw new Erro('Valor inválido.', '22023');
     // muda de "esperando" para "pago" antes de tudo: dois toques seguidos não somam os dias duas vezes
-    const feito = g && await linha(c.db, "UPDATE payments SET status = 'paid', paid_at = ?1, confirmed_by = ?2, method = 'pix' WHERE id = ?3 AND status = 'waiting' RETURNING id", t, c.uid, g.id);
+    const feito = g && await linha(c.db, "UPDATE payments SET status = 'paid', paid_at = ?1, confirmed_by = ?2, method = 'pix', amount_cents = ?4 WHERE id = ?3 AND status = 'waiting' RETURNING id", t, c.uid, g.id, pago);
     if (!feito) throw new Erro('Pagamento não encontrado ou já tratado.');
     const s = await linha(c.db, "SELECT id, ends_at FROM subscriptions WHERE owner_id = ? AND plan_id = ? AND status = 'active' AND ends_at > ? ORDER BY ends_at DESC LIMIT 1", g.user_id, g.plan_id, t);
     const sid = s?.id || uuid(), fim = data(Date.parse(s?.ends_at || t) + g.days * DIA);
     await c.db.batch([s ? cmd(c.db, 'UPDATE subscriptions SET ends_at = ?, updated_at = ? WHERE id = ?', fim, t, sid)
       : cmd(c.db, "INSERT INTO subscriptions (id, owner_id, plan_id, starts_at, ends_at, origin, created_by, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, 'pix', ?6, ?4, ?4)", sid, g.user_id, g.plan_id, t, fim, c.uid),
-    cmd(c.db, 'UPDATE payments SET subscription_id = ? WHERE id = ?', sid, g.id), auditar(c, 'pagamento.confirmar', 'payments', g.id, { plano: g.plan_id, dias: g.days })]);
+    cmd(c.db, 'UPDATE payments SET subscription_id = ? WHERE id = ?', sid, g.id), auditar(c, 'pagamento.confirmar', 'payments', g.id, { plano: g.plan_id, dias: g.days, valor: pago })]);
     return sid;
   },
   async admin_cancel_payment(c, a) { c.exigir('users.manage'); await cmd(c.db, "UPDATE payments SET status = 'canceled', note = ?, confirmed_by = ? WHERE id = ? AND status = 'waiting'", cortar(a.p_note, 300), c.uid, id(a.p_id)).run(); },
@@ -418,10 +418,6 @@ const F = {
 function protegerAdmin(c, p) { if (p.permissions.includes('*') && !c.perfil.permissions.includes('*')) negar(); }
 function partes(v) { const b = Array.isArray(v) ? [...new Set(v)] : []; if (b.some(x => !PARTES.includes(x))) throw new Erro('violates check constraint "student_controls_blocked_features_check"', '23514'); return b; }
 async function porEmail(c, email, erro) { const u = await linha(c.db, 'SELECT id FROM usuarios WHERE email = ?', String(email ?? '').trim().toLowerCase()); if (!u) throw new Erro(erro); return u.id; }
-async function dadosPix(c) {
-  const r = Object.fromEntries((await linhas(c.db, "SELECT key, value FROM app_settings WHERE key IN ('pagamento.pix_chave', 'pagamento.pix_nome', 'pagamento.pix_cidade')")).map(l => [l.key.replace('pagamento.', ''), JSON.parse(l.value)]));
-  return { pix_chave: r.pix_chave ?? null, pix_nome: r.pix_nome ?? null, pix_cidade: r.pix_cidade ?? null };
-}
 async function donoOuEquipe(c, turma) {
   if (!c.pode('content.manage') && !(c.professor && await linha(c.db, 'SELECT 1 FROM classes WHERE id = ? AND owner_id = ?', id(turma), c.uid))) negar();
 }
