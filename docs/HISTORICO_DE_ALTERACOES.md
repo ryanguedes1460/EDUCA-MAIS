@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 4.1.1 (01/01/2027) · Respostas do servidor fora do cache
+- O modo offline (`sw.js`) guardava respostas de `/rest/v1`, `/auth/v1` e `/storage/v1`, que agora ficam no mesmo endereço do site, e podia devolver dados antigos ou de outra conta do mesmo aparelho. Agora elas vão sempre direto à rede, e o cache antigo é apagado sozinho.
+- As páginas `criar-senha.html` e `privacidade.html` não são mais guardadas no lugar da página inicial.
+
 ## 4.1.0 (01/01/2027) · Comunidade, privacidade e entrada nova
 **Novo**
 - **Comunidade** (`#comunidade`): amigos, salas de estudo, conversa, bloqueio e denúncia; videochamada quando a administração colar a chave do LiveKit. Detalhes em [COMUNIDADE.md](COMUNIDADE.md).
